@@ -1,0 +1,64 @@
+\chapter{Finding related alarms and the paths of propagation}\label{ch:corr}
+\begin{roadmap}
+A malfunction rarely raises one alarm. It travels through the plant along material, energy and control connections, and the alarms it raises on its way are related in time. This chapter measures how alarms belong together: by the overlap of their activity, by the lag between them, by the direction of the information flow, and by the network of production units that the alarms connect.
+\end{roadmap}
+
+Correlated alarms are the raw material of almost every later step. Redundant alarms are found among pairs that are always active together; suppression rules are built from alarms that follow each other; root causes are found where the propagation network starts. The tools of this chapter therefore work on the cleaned log of \cref{ch:nuisance}, because a chattering alarm correlates with everything that happens while it chatters.
+
+\section{Similarity of alarm activity}\label{sec:corr:similarity}
+
+The simplest representation of an alarm log for correlation is binary: the time is cut into intervals, and an alarm is $1$ in an interval if it was active (or annunciated) there. Two alarms are similar if their ones coincide. With $a$ the number of intervals in which both alarms are active, $b$ and $c$ the intervals in which only one of them is, and $d$ the intervals in which neither is, the Jaccard coefficient $a/(a+b+c)$ ignores the common quiet intervals, which dominate every alarm log; the Sorgenfrei coefficient $a^2/((a+b)(a+c))$ penalises pairs of very different frequency, the Ochiai coefficient $a/\sqrt{(a+b)(a+c)}$ is the cosine of the two binary vectors, and the $\phi$ coefficient is their Pearson correlation \cite{yang:2013:similarity}. Small timing differences, a common feature of alarms raised by one cause on different sensors, would make the coincidence fragile; \code{alarm\_similarity} therefore dilates the binary sequences by a few intervals before comparing them, the idea behind the alarm similarity colour map (ASCM) of Kondaveeti et al.\ \cite{kondaveeti:2012:graphical}.
+
+\pysnippet{examples/05_correlation/plot_01_similarity_map.py}{measures}
+
+The four coefficients rank the pairs in the same order but on different scales: the redundant temperature pair of the separator and the cooler scores 0.60 with Jaccard and 0.77 with Ochiai, and the pair formed by the reactor temperature and pressure alarms scores 0.41 and 0.62. The lagged correlation of the second pair \cite{hu:2015:delays} peaks when the pressure alarm is shifted by 210 seconds, which is the time the temperature needs to raise the pressure through the vapour pressure of the reactor content; \code{correlation\_delays} computes the best lag of every pair.
+
+Ordering the alarms so that similar ones sit next to each other turns the similarity matrix into a map of the alarm system. \code{AlarmClusterer} does the ordering by hierarchical clustering on $1-S$ and cuts the tree at a similarity threshold; each cluster is a group of alarms that are raised together and are candidates for grouping, for a common first-out indication or for removal of the redundant members.
+
+\pysnippet{examples/05_correlation/plot_01_similarity_map.py}{ascm}
+
+Of the 56 alarms that were annunciated at least ten times, ten groups have more than one member (\cref{fig:05_correlation/plot_01_similarity_map_1}). The largest collects the low temperature and pressure alarms of the reactor, the cooler and the separator, which move together whenever the reaction section cools down; the second contains the compressor current, pressure and temperature alarms and the recycle flow alarm, which a compressor trip raises in one step, and its two most similar members, the low motor current and the low-low suction pressure, coincide in 89 percent of their active intervals. Groups like these are where rationalisation starts: one alarm of the group may carry the message for all.
+
+\exf{05_correlation/plot_01_similarity_map_1}[Alarm similarity colour map]{Jaccard similarity of the alarms of the benchmark plant after dilation by one minute, ordered by hierarchical clustering. Dark blocks on the diagonal are groups of alarms raised together.}
+
+Co-activity is not the only way two alarms can belong together. Borrowing from natural language processing, Cai et al.\ treated alarms as words and alarm sequences as sentences \cite{cai:2019:embedding}: alarms that appear in the same contexts receive similar vectors, even if they are never active in the same interval, as the high and the high-high alarm of one variable in different episodes. \code{AlarmEmbedding} computes such vectors without a training loop, by a singular value decomposition of the positive pointwise mutual information of the co-occurrences within a few positions of the traces.
+
+\pysnippet{examples/05_correlation/plot_01_similarity_map.py}{embedding}
+
+The nearest neighbours of the reactor high temperature alarm are its own high-high alarm and the coolant temperature and reactor pressure alarms; those of the low-low suction pressure are the other alarms of a compressor trip. The embedding is also a compact numerical representation of alarms for any later model.
+
+\section{Networks of propagation}\label{sec:corr:network}
+
+Similarity is symmetric and blind to order, while propagation has a direction. Counting how often an alarm in unit $u$ is followed within a window $\omega$ by an alarm in unit $v$ gives the transition count $n_{uv}$ and the confidence $n_{uv}/n_u$ of the transition. Frequent units follow everything, so the confidence of a transition into a busy unit is high even when there is no physical connection. The lift
+\begin{equation}
+\mathrm{lift}(u\to v)=\frac{n_{uv}/n_u}{P_\omega(v)},
+\end{equation}
+with $P_\omega(v)$ the probability that a window of length $\omega$ contains an alarm of $v$ at all, corrects for this: a lift of one means that $u$ tells nothing about $v$. Two further measures of the process-mining literature describe the direction. The dependency of van der Aalst et al., $(n_{uv}-n_{vu})/(n_{uv}+n_{vu}+1)$ \cite{vanderaalst:2007:heuristics}, is close to one when $u$ is followed by $v$ but not the other way round, and the directionality $(c_{uv}-c_{vu})$ compares the confidences. Bántay et al.\ used these quantities to draw the process map of alarms and operator actions \cite{bantay:2022:processmining}; \code{PropagationNetwork} builds the same network on any level of the plant hierarchy.
+
+\pysnippet{examples/05_correlation/plot_02_propagation.py}{network}
+
+On the level of production units the network reproduces the flowsheet (\cref{fig:05_correlation/plot_02_propagation_1}). The strongest edges run from the cooler to the separator and the reactor, from the reactor to the separator, and from the separator and the column to the reboiler. The edge from the cooler to the separator has a lift of 23 and a directionality of 0.46: half of the cooler alarms are followed by a separator alarm within a minute, the reverse almost never happens. The PageRank of the units \cite{page:1999:pagerank} ranks the reboiler first, because every path of the column ends there; it is the unit where malfunctions arrive, not where they start, and the negative source score of the reboiler and the separator says the same. The feed tank and the preheater, where several faults start, have small but positive source scores.
+
+\exf{05_correlation/plot_02_propagation_1}[Propagation network of production units]{Directionality of alarm transitions between production units (left; blue: the row unit precedes the column unit) and the propagation network after the chance correction with a lift of at least two (right). Node size is proportional to the number of alarms.}
+
+\section{Direction of information flow}\label{sec:corr:te}
+
+Transitions counted within a window confuse cause and coincidence when two alarms are raised by a third, earlier one. Transfer entropy asks a sharper question: does the past of alarm $x$ reduce the uncertainty about the next value of $y$ beyond what the past of $y$ already tells? For binary sequences with histories of length $k$,
+\begin{equation}
+T_{x\to y}=\sum p\bigl(y_{t+1},\mathbf{y}_t^{(k)},\mathbf{x}_{t-\ell}^{(k)}\bigr)\log\frac{p\bigl(y_{t+1}\mid \mathbf{y}_t^{(k)},\mathbf{x}_{t-\ell}^{(k)}\bigr)}{p\bigl(y_{t+1}\mid\mathbf{y}_t^{(k)}\bigr)},
+\end{equation}
+and Hu et al.\ applied it to alarm sequences to find the alarm that starts a propagation \cite{hu:2017:te}. Transfer entropy is never exactly zero in finite data, so \code{transfer\_entropy\_matrix} compares each value with the values obtained after the source sequence is shifted randomly in time, and reports the share of such surrogates that reach the observed value as a $p$-value.
+
+\pysnippet{examples/05_correlation/plot_03_transfer_entropy.py}{te}
+
+Among the seven temperature and pressure alarms of the reaction section, the strongest flows go from the cooler outlet temperature to the separator temperature and pressure, from the reactor pressure to the separator temperature, and from the coolant temperature and the reactor temperature to the reactor pressure (\cref{fig:05_correlation/plot_03_transfer_entropy_1}). Each of them is higher than all nineteen surrogates. The values are small, a few thousandths of a bit per interval, because the alarms are inactive most of the time; their order, and not their size, carries the information. The flows agree with the propagation network built from unit-level transitions and add the direction inside the units.
+
+\exf[0.6\textwidth]{05_correlation/plot_03_transfer_entropy_1}[Transfer entropy between alarms]{Transfer entropy (bits per 30-second interval) from the row alarm to the column alarm in the reaction section of the benchmark plant.}
+
+Where the process measurements behind the alarms are available, the same question can be asked of them. Granger causality is the linear counterpart of transfer entropy: $x$ causes $y$ if the past of $x$ improves an autoregressive prediction of $y$, which an $F$-test decides \cite{yang:2014:causality}.
+
+\pysnippet{examples/05_correlation/plot_03_transfer_entropy.py}{granger}
+
+On one-minute samples of the six variables behind the alarms above, the strongest relation again runs from the cooler outlet temperature to the separator temperature, followed by the relations from the reactor pressure to the separator. The reverse direction from the separator to the cooler is also significant, though half as strong: the gas recycle and the control loops close the path, and in a plant with recycles pairwise causality measures show feedback as two-way causation. The alarm-based analysis, which sees only the excursions beyond the limits, gave the cleaner picture here.
+
+Correlation, transitions, transfer entropy and Granger causality rank related alarms; they do not explain how a malfunction unfolds step by step. That requires the temporal patterns of the next chapter.

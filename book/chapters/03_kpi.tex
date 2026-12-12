@@ -1,0 +1,77 @@
+\chapter{Measuring alarm-system performance}\label{ch:kpi}
+\begin{roadmap}
+What makes a good alarm system, and how can it be measured? This chapter presents the seven categories of data-based metrics of Dörgő et al.\ \cite{dorgo:2021:quality}, computes the load-based metrics of the standards and the diagnostic metrics that point to the problematic alarms, and shows on a before--after comparison why the alarm rate alone is a poor judge of quality.
+\end{roadmap}
+
+\section{Seven questions, seven categories}\label{sec:kpi:categories}
+
+The standards list many performance indicators, and plants report a selection of them in daily or monthly alarm reports. Dörgő and co-authors grouped the indicators by the question they answer \cite{dorgo:2021:quality}. \emph{Load-based} metrics ask whether the operator is overloaded: alarm rates per operator position and time unit, peaks, the time spent in floods, the share of the most frequent alarms and the priority distribution. \emph{Diagnostic} metrics ask which alarms cause the problems: the list of bad actors, chattering, fleeting and stale alarms, shelved and out-of-service alarms. \emph{Deployment} metrics follow a rationalisation project: the share of alarms rationalised, documented and prioritised. \emph{Scaling} metrics normalise other metrics per operator position, per tag or per time unit. \emph{Audit} metrics count unauthorised changes and suppressions; ISA-18.2 moved them out of the performance monitoring in its 2016 edition, but they remain useful. \emph{Design} metrics --- false and missed alarm rates, detection delay --- judge alarm limits and need ground truth, which is why academia uses them much more than industry. Finally the \emph{operator's perspective} asks whether the alarms are useful to the people who receive them: are they acted upon, how fast are they acknowledged, how often do the operators change the configured parameters.
+
+The first two categories dominate industrial practice, and they share a weakness: they treat every alarm as a cost to be minimised. A load target can be met by deleting informative alarms as well as by deleting nuisance; none of the load metrics would notice. Quality --- informativeness and actionability --- has to be measured as well. The \code{KPIReport} class computes all seven categories for a log, and its \code{compare} method puts two periods side by side.
+
+\section{Load-based metrics}\label{sec:kpi:load}
+
+The load of an operator is counted in annunciated alarms per operator position: alarms that were shelved or suppressed did not reach the operator and are not counted. ISA-18.2 regards about one alarm per ten minutes (six per hour, 150 per day) as very likely to be acceptable and two per ten minutes as the maximum manageable; it targets less than one percent of ten-minute periods with more than ten alarms, at most ten alarms in any ten minutes, less than one percent of the time in flood, and a share of at most five percent for the ten most frequent alarms \cite{isa:2016}. The thesis traces how the recommended time unit moved from ten minutes to an hour, then to a day, and back to ten minutes and an hour in 2016: an operator can perform extraordinarily for a short time, like a sprinter, but not for a whole shift \cite{dorgo:2021:thesis}. The averages therefore have to be read together with the peaks.
+
+\pysnippet{examples/02_kpi/plot_01_load_metrics.py}{load}
+
+The benchmark plant is far from the targets: on its busier console about 2.8 alarms are annunciated per ten minutes on average and 405 per day, the peak is 22 alarms in ten minutes, the plant spends 13 percent of its time in alarm floods and the ten most frequent alarms cause 78 percent of the load. \Cref{fig:02_kpi/plot_01_load_metrics_1} shows a week of the alarm rate of the two consoles.
+
+\exf{02_kpi/plot_01_load_metrics_1}[Alarm rate of the two consoles]{Annunciated alarms per ten minutes on the two consoles of the benchmark plant during one week, with the flood threshold (dashed) and the ISA-18.2 target of one alarm per ten minutes (dotted).}
+
+A single average says little: a high rate can mean an upset that the alarm system reports correctly, or a badly designed system in a quiet plant. The EEMUA guide therefore plots the average alarm rate per ten minutes against the peak and divides the plane into regions from \emph{overloaded} through \emph{reactive}, \emph{stable} and \emph{robust} to \emph{predictive} \cite{eemua:2013}. The package uses an approximation of the published chart whose boundaries can be replaced by the site's own. Both consoles of the benchmark plant are \emph{reactive} (\cref{fig:02_kpi/plot_01_load_metrics_2}).
+
+\pysnippet{examples/02_kpi/plot_01_load_metrics.py}{eemua}
+
+\exf[0.6\textwidth]{02_kpi/plot_01_load_metrics_2}[The EEMUA performance chart]{The EEMUA~191 performance chart: average against peak alarm rate per ten minutes; the two consoles of the benchmark plant lie in the reactive region.}
+
+\section{Diagnostic metrics}\label{sec:kpi:diagnostic}
+
+A few alarms usually produce most of the load. ISA-18.2 notes that ten to twenty alarms often cause twenty to eighty percent of the annunciations, and the literature reports cases where a single tag produced more than half of them \cite{izadi:2009:introduction}. The list of these \emph{bad actors}, drawn as a Pareto chart (\cref{fig:02_kpi/plot_02_bad_actors_1}), is the most effective tool of everyday alarm management: every week, the top of the list is reviewed and fixed.
+
+\pysnippet{examples/02_kpi/plot_02_bad_actors.py}{pareto}
+
+\exf[0.85\textwidth]{02_kpi/plot_02_bad_actors_1}[Bad actors of the benchmark plant]{The ten most frequent annunciated alarms of the benchmark plant (bars) and their cumulative share of the load (line).}
+
+In the benchmark plant the low and high fresh-feed flow alarms lead the list: they follow every change of throughput, because their limits were set for the normal operating mode. The chattering motor-current alarm of the compressor comes third even though nearly nine tenths of its activations were shelved by the operator, and the reboiler temperature alarms follow the setpoint changes of the column. The high-density alarm plot (HDAP) of Kondaveeti et al.\ \cite{kondaveeti:2012:graphical} adds time to the ranking: it colours, for every bad actor, the number of activations per time bin (\cref{fig:02_kpi/plot_02_bad_actors_2}). Alarms that are active all the time, alarms that appear in bursts and alarms that come together are told apart at a glance.
+
+\exf{02_kpi/plot_02_bad_actors_2}[High-density alarm plot]{High-density alarm plot of the twenty most frequent alarms of the benchmark plant in four-hour bins (logarithmic colour scale).}
+
+The priority distribution of the annunciated alarms should be roughly 80 percent low, 15 percent medium and 5 percent high, so that the priority itself carries information \cite{isa:2016}. The benchmark plant is close to this target (88, 11 and 1 percent).
+
+\pysnippet{examples/02_kpi/plot_02_bad_actors.py}{priority}
+
+The remaining diagnostic metrics --- chattering, fleeting and stale alarms --- have their own chapter (\cref{ch:nuisance}).
+
+\section{The operator's perspective}\label{sec:kpi:operator}
+
+The quality of an alarm is decided by the operator who receives it. Nochur et al.\ described the operator, the alarm system and the process as a loop with dead times and probabilities of interaction \cite{nochur:2001:metrics}; Hu et al.\ were the first to analyse the operator actions that answer alarms \cite{hu:2016:operator}. Two simple metrics follow from the thesis. The \emph{actionability} of an alarm is the share of its annunciations that are followed by an operator action within a time window $\tau$, the reaction time of the operator; an alarm that is never answered either needs no action or is ignored. The \emph{number of parameter deviations} between the master alarm database and the running configuration shows how much the operators accept the engineered settings; in the HF alkylation plant of the thesis it fell from about 1{,}800 a day before rationalisation to a few tens after it, the clearest sign of improvement that the data contained \cite{dorgo:2021:quality}.
+
+Actionability is not a benchmark across plants, because many actions --- a valve turned in the field, a call to the field operator --- never reach the log. On the alkylation log, 16 percent of the alarms are followed by a logged operator action within one minute, and the shares of single alarms range from 2--3 percent for the two most frequent alarms to more than 40 percent for others.
+
+\pysnippet{examples/02_kpi/plot_04_alkylation.py}{alk}
+
+\exf[0.85\textwidth]{02_kpi/plot_04_alkylation_1}[Load and bad actors of the alkylation plant]{The alkylation plant: annunciated alarms per hour with the ISA-18.2 target of six (top) and its ten most frequent alarms (bottom).}
+
+\section{Quality versus quantity}\label{sec:kpi:quality}
+
+The HF alkylation unit of the thesis was rationalised in 2020. Its operators and engineers reported a clear improvement, yet the alarm load did not decrease; the number of annunciations even grew by a quarter, and the share of answered alarms rose only from 22 to 25 percent \cite{dorgo:2021:quality}. The improvement was real, but it was visible only in metrics that most plants do not monitor: the priority distribution, the number of parameter deviations, the share of very short alarms.
+
+The benchmark plant reproduces the experiment under control. The same four weeks --- the same faults, modes and operators --- are simulated twice, once with the three nuisance alarms of the non-rationalised configuration and once with them rationalised.
+
+\pysnippet{examples/02_kpi/plot_03_quality_vs_quantity.py}{twins}
+
+The plant-wide annunciations fell by 11 percent, the average and peak rates barely moved, the EEMUA level stayed \emph{reactive}, the top bad actor and the share of the ten most frequent alarms did not change. A plant manager who looked at these numbers would conclude that the project achieved little. Yet the chattering alarm and the seven stale annunciations disappeared, the operators no longer had to shelve anything (337 shelving actions in four weeks before), and the share of time in which the plant-wide alarm rate exceeded the flood threshold fell from 59 to 19 percent, because the chattering alarm no longer pushed the rate over it. \Cref{fig:02_kpi/plot_03_quality_vs_quantity_1} shows the two views: on the EEMUA chart the two systems are neighbours, while the distribution of annunciation durations shows that the mass of short annunciations is gone.
+
+\exf{02_kpi/plot_03_quality_vs_quantity_1}[Before and after rationalisation]{The same plant before and after the rationalisation of three alarms: the EEMUA chart barely changes (left), the distribution of annunciation durations does (right).}
+
+The lesson of the thesis is that alarm-system performance is multi-objective. A single metric, once it becomes a target, stops being a good measure (Goodhart's law), and a load target can be met by removing exactly the alarms that carry information. The informativeness and actionability of the alarms have to be part of every assessment, and the next chapters give the tools to measure them.
+
+\begin{summarybox}{Measuring alarm systems}
+\begin{itemize}
+\item Load metrics answer whether the operator is overloaded; diagnostic metrics point to the alarms that cause it; deployment, scaling, audit, design and operator metrics complete the picture.
+\item Rates are counted per operator position, for annunciated (not shelved, not suppressed) alarms, and the averages are read together with the peaks.
+\item The Pareto chart of bad actors and the high-density alarm plot are the everyday tools; the EEMUA chart summarises the state of the system.
+\item Quality is visible in actionability, parameter deviations, durations and the absence of nuisance, often not in the alarm rate.
+\end{itemize}
+\end{summarybox}

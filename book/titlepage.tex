@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Data-Driven\\Alarm Management\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\ttfamily\mdseries\upshape alarmkit} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}Gyula D\"org\H{o}\\L\'aszl\'o B\'antay\\J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Data-Driven Alarm Management in Python. The \texttt{alarmkit} toolbox}\\
+Gyula D\"org\H{o}, L\'aszl\'o B\'antay, J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 Gyula D\"org\H{o}, L\'aszl\'o B\'antay, J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{alarmkit} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/alarmkit}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/alarmkit}\\
+Installation: \texttt{pip install alarmkit}
+
+\bigskip
+\noindent The methods of the book build on the doctoral thesis of Gyula D\"org\H{o} (\emph{Machine learning techniques for alarm management}, University of Pannonia, 2021) and on the alarm-management research of the group at the University of Pannonia. The bundled alarm and operator-action log of an industrial HF alkylation plant is the anonymised log published with Bántay and Abonyi (PLOS ONE 19(5): e0301262, 2024). The research summarised in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the ADVANCED\_26 programme, project 157695.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows four weeks of alarms of the benchmark plant of the package: each row is an alarm, each mark an annunciation, coloured by the area of the plant.
+\par}

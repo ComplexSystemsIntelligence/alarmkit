@@ -1,0 +1,68 @@
+\chapter{Nuisance alarms: chattering, fleeting and standing}\label{ch:nuisance}
+\begin{roadmap}
+Nuisance alarms distort every statistic and every model computed from an alarm log, so they are removed first. This chapter quantifies chattering with the chatter index, removes chattering annunciations with the run-length based filter of the thesis, and replays delay-timers and duration limits on the recorded log to see what they would have removed before anything is changed in the control system.
+\end{roadmap}
+
+\section{Run lengths and the chatter index}\label{sec:nuisance:chatter}
+
+A chattering alarm activates and returns to normal repeatedly within a short time, usually because a noisy or oscillating variable sits at the limit. ISA-18.2 calls an alarm chattering when it activates three or more times in a minute \cite{isa:2016}; Hollifield and Habibi estimate that chattering alarms make up a large share of all annunciations in plants that have never been rationalised \cite{hollifield:2011}. They violate the basic rule that every alarm should require a response: no operator can respond to an alarm that clears in seconds and returns in seconds.
+
+The chatter index of Kondaveeti et al.\ \cite{kondaveeti:2013:chatter,naghoosi:2011:chatter} quantifies chattering from the run lengths of an alarm, the times $r$ between two consecutive activations of the same state. With $n_r$ the number of run lengths of $r$ seconds, the run-length distribution normalised to a probability function, and every run length weighted by its frequency $1/r$,
+\begin{equation}
+\psi=\sum_{r} P_r\,\frac{1}{r},\qquad P_r=\frac{n_r}{\sum_{r'} n_{r'}} .
+\end{equation}
+Short run lengths dominate the sum, so $\psi$ is large exactly when the alarm returns quickly. The ISA-18.2 definition gives the cut-off $\psi=3/60=0.05$ alarms per second. Because a malfunction lasts a finite time, the thesis ignores run lengths longer than a horizon $\tau$ (1200~s for the delayed-coker plant); the result is the modified index $\psi_\tau$ \cite{dorgo:2018:hierarchical}.
+
+\pysnippet{examples/03_nuisance/plot_01_chatter_index.py}{index}
+
+In the benchmark plant one alarm chatters by both definitions: the motor current of the compressor, which oscillates around its limit during surges. Its modified index is 0.072, against 0.026 for the next alarm, and in more than eleven thousand one-minute windows it activated three or more times. \Cref{fig:03_nuisance/plot_01_chatter_index_1} compares its run-length distribution with that of a healthy alarm.
+
+\exf{03_nuisance/plot_01_chatter_index_1}[Run-length distributions]{Run-length distributions of the chattering compressor motor-current alarm (left) and of the separator level alarm (right), with their chatter indices.}
+
+The chatter index depends on the sampling of the alarm logic. With a five-second scan, the shortest possible run length is ten seconds, which caps the index at 0.1; an alarm can chatter in the ISA-18.2 sense and still have an index below 0.05. The function \code{chattering\_alarms} therefore reports both criteria.
+
+\section{Run-length based cleaning}\label{sec:nuisance:filter}
+
+Removing a chattering alarm from the analysis would remove its informative annunciations too. The thesis instead removes the annunciations that make the alarm chatter (app.~9.3 of \cite{dorgo:2021:thesis}). The probabilities $P_r/r$ are summed from the longest run length downwards; the run length $r^*$ at which the sum reaches the cut-off splits the distribution into an informative part and a chattering part, and the first activation of every pair of activations closer than $r^*$ is dropped. Each alarm gets its own limit, chosen from its own data. \code{ChatterFilter} learns the limits in \code{fit} and applies them in \code{transform}; with \code{method="merge"} it instead merges activations that follow each other within a fixed gap, the effect of an off-delay timer.
+
+\pysnippet{examples/03_nuisance/plot_01_chatter_index.py}{filter}
+
+The filter finds a limit of 15~seconds for the motor-current alarm and removes 61 percent of its activations, which brings its index down to 0.019 (\cref{fig:03_nuisance/plot_01_chatter_index_2}). The other alarms are untouched.
+
+\exf{03_nuisance/plot_01_chatter_index_2}[Chatter indices before and after cleaning]{Modified chatter indices of the worst alarms before and after the run-length based cleaning, with the cut-off of three alarms per minute.}
+
+\section{Delay-timers and what they would have done}\label{sec:nuisance:delays}
+
+The classic remedies of nuisance alarms are configured in the control system. A deadband requires the variable to return beyond the limit by a margin before the alarm clears; an on-delay requires the condition to persist for some time before the alarm is raised; an off-delay requires the variable to stay normal for some time before the alarm clears \cite{izadi:2009:introduction}. Each of them reduces nuisance and adds detection delay; \cref{ch:design} quantifies the trade-off. Before changing anything in a running plant, an engineer wants to know what a delay-timer would have done to the recorded history. \code{DelayTimerFilter} replays on- and off-delays on a log without process data: annunciations shorter than the on-delay disappear, the others start later; annunciations that return within the off-delay merge with the previous one. The function \code{delay\_what\_if} tabulates the effect for a grid of settings.
+
+\pysnippet{examples/03_nuisance/plot_02_delays_and_durations.py}{whatif}
+
+A ten-second on-delay with a two-minute off-delay would have removed 92 percent of the annunciations of the chattering alarm and about two fifths of those of the feed-flow alarms, at the price of ten seconds of delay (\cref{fig:03_nuisance/plot_02_delays_and_durations_1}).
+
+\exf{03_nuisance/plot_02_delays_and_durations_1}[What delay-timers would have removed]{Share of the annunciations of the six worst alarms that on- and off-delay timers would have removed from the recorded log.}
+
+\section{Fleeting and standing alarms}\label{sec:nuisance:durations}
+
+The duration of an annunciation says a lot about its value. An alarm that clears in a few seconds is unlikely to be actionable; Buddaraju estimated the reaction time of control-room operators at about twenty seconds, and the thesis removed annunciations shorter than ten seconds before mining. An alarm that stands for hours is either a long-lasting problem or, much more often, a bad limit that the operators have learned to ignore or shelve; the thesis removed annunciations longer than two hours \cite{dorgo:2018:hierarchical}. In the benchmark plant almost half of the annunciations are shorter than ten seconds, and the decanter temperature alarm stood for four, five and eight days. \code{DurationFilter} removes both kinds.
+
+\pysnippet{examples/03_nuisance/plot_02_delays_and_durations.py}{stats}
+
+\pysnippet{examples/03_nuisance/plot_02_delays_and_durations.py}{duration}
+
+\exf[0.75\textwidth]{03_nuisance/plot_02_delays_and_durations_2}[Durations before and after filtering]{Distribution of annunciation durations in the recorded log and after the duration filter.}
+
+The filters are log transformers and compose into a pipeline, which is the usual first step of every analysis in the following chapters:
+
+\begin{lstlisting}
+from sklearn.pipeline import make_pipeline
+clean = make_pipeline(ak.ChatterFilter(), ak.DurationFilter(), ak.TraceSegmenter("60s")).fit_transform(log)
+\end{lstlisting}
+
+\begin{summarybox}{Nuisance alarms}
+\begin{itemize}
+\item The chatter index weights the run-length distribution of an alarm by the inverse run lengths; ISA-18.2 gives the cut-off 0.05 alarms per second. Report the ISA count as well, because the scan time caps the index.
+\item The run-length based filter keeps the informative annunciations of a chattering alarm and removes the chattering ones, with a limit learned from each alarm's own data.
+\item Replaying delay-timers on the recorded log shows what they would remove before the configuration is changed.
+\item Annunciations shorter than about ten seconds and longer than about two hours carry little information for analysis.
+\end{itemize}
+\end{summarybox}

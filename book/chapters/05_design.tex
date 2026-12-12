@@ -1,0 +1,82 @@
+\chapter{Designing informative alarms}\label{ch:design}
+\begin{roadmap}
+A good alarm is raised when, and only when, the operator has something to do. This chapter treats the design of alarms from three directions: the trade-off between false alarms, missed alarms and detection delay of a single limit with deadbands and delay-timers; limits chosen by a decision tree so that the alarms identify faults; and alarms that look at many variables at once or follow the operating mode.
+\end{roadmap}
+
+\section{False alarms, missed alarms and delay}\label{sec:design:far}
+
+Process variables are noisy, and their values in normal and abnormal operation overlap. Let $q(x)$ and $p(x)$ be the densities of a variable $x$ in normal and in abnormal operation and $\xtp$ the trip point of a high alarm. The false alarm rate and the missed alarm rate are
+\begin{equation}
+\FAR=\int_{\xtp}^{\infty} q(x)\,dx,\qquad \MAR=\int_{-\infty}^{\xtp} p(x)\,dx ,
+\end{equation}
+and moving the limit trades one for the other \cite{xu:2012:far}. The receiver operating characteristic draws the whole trade-off. The example takes the reactor temperature of the benchmark plant in normal operation and while the coolant valve is stuck (fault 3).
+
+\pysnippet{examples/04_design/plot_01_far_mar.py}{data}
+
+The configured limit, placed outside everything seen on a fault-free reference day, gives a false alarm rate of 0.5 percent of the normal samples and misses 8 percent of the abnormal ones; the limit that balances the two rates is half a degree lower and halves the missed alarms at the price of three times more false alarms (\cref{fig:04_design/plot_01_far_mar_1}). Which point is right depends on the consequence of a missed alarm, not on statistics.
+
+\exf{04_design/plot_01_far_mar_1}[FAR, MAR and the ROC curve of an alarm]{False and missed alarm rate of the reactor temperature alarm as a function of the limit (left; dashed: the configured limit) and the ROC curve (right).}
+
+Deadbands and delay-timers change the trade-off. Adnan, Izadi and Chen modelled an alarm with these elements as a Markov chain whose states count the consecutive samples beyond (or within) the limit \cite{adnan:2011:delays}. With independent samples, the probability $p$ that a sample exceeds the limit and the probability $r$ that it lies inside the deadband-shifted limit define the transitions; the stationary distribution in normal operation gives the false alarm rate, in abnormal operation the missed alarm rate, and the expected hitting time of the alarm states from the no-alarm state gives the expected detection delay (EDD). For an on-delay of $n$ samples and no deadband, for example, the alarm needs $n$ consecutive exceedances and
+\begin{equation}
+\EDD=\sum_{k=1}^{n} p^{-k}\quad\text{samples}.
+\end{equation}
+The function \code{markov\_performance} solves the chain for any combination; \code{evaluate\_alarm} estimates the probabilities from recorded data, and \code{design\_alarm} searches a grid of limits, deadbands and delays for the lowest weighted cost.
+
+\pysnippet{examples/04_design/plot_01_far_mar.py}{markov}
+
+At the balanced limit, a two-sample on-delay with a three-sample off-delay reduces the false alarm rate from 1.6 percent to less than 0.1 percent and the missed alarm rate to practically zero, for an expected delay of about two samples --- ten seconds. \Cref{fig:04_design/plot_01_far_mar_2} shows the price of longer delays: every additional sample of on-delay lowers the false alarm rate by one to two orders of magnitude and adds a little more than one sample of expected delay, while the missed alarm rate grows. A wide deadband alone does the opposite of what is wanted at this limit: with a deadband of one degree, an alarm raised by noise stays active for long, and the false alarm rate of the undelayed alarm jumps to 44 percent.
+
+Filtering the signal before it is compared with the limit is the third classical remedy \cite{izadi:2009:introduction}: a moving average narrows both distributions, so both error rates fall, again at the price of delay. \code{filter\_signal} offers moving-average, exponentially weighted and median filters.
+
+\pysnippet{examples/04_design/plot_01_far_mar.py}{filter}
+
+A moving average over twelve samples, one minute, lowers the false alarm rate at the balanced limit from 1.6 to 0.9 percent and the missed alarm rate from 4.0 to 0.8 percent. The filter and the delay-timer answer the same problem; the filter is the better choice against measurement noise, the delay-timer against short real excursions.
+
+\exf[0.7\textwidth]{04_design/plot_01_far_mar_2}[False alarm rate against detection delay]{False alarm rate against expected detection delay for on-delays of $n=1$--$5$ samples and three deadbands, from the Markov analysis of the reactor temperature alarm.}
+
+\section{Limits that identify faults}\label{sec:design:tree}
+
+The design above judges each alarm alone. An operator, however, reads alarms together: the co-occurrence of a few alarms is the fingerprint of a malfunction. Dörgő, Palazoglu and Abonyi turned this observation into a design method \cite{dorgo:2021:trees}: if the alarms should identify faults, the limits should be placed where they separate the faults from normal operation and from each other. That is a classification problem, and a decision tree solves it in a way an operator can read.
+
+A binary decision tree splits the data by tests $x_k\le\kappa$, choosing at every node the variable and the threshold that most increase the purity of the classes (Gini index or entropy). Every test is an alarm limit: the variable $x_k$ is alarmed, and the side of the split that holds fewer normal samples is the alarm side. Variables that the tree does not use need no alarm for fault identification, and the tree itself is the rule that turns the alarms into a diagnosis. The variables to alarm and their limits are chosen in one step.
+
+The input of the tree matters. Training on every sample of the process data gives a large, unstable tree, because during a fault some variables are already abnormal and others not yet. The thesis therefore trains on the extrema: every fault occurrence becomes one sample with the maxima and minima of all variables over a horizon after the onset, and normal operation contributes windows of the same length. Online, the extrema over a sliding window of the same length feed the tree.
+
+\pysnippet{examples/04_design/plot_02_decision_tree_limits.py}{train}
+
+On four weeks of the benchmark plant, a tree of depth six classifies the extrema of the first ten minutes after each onset with 92 percent ten-fold cross-validated accuracy, using seventeen limits on ten variables (\cref{fig:04_design/plot_02_decision_tree_limits_1}). The two slowly developing faults, the fouling of the reboiler and of the cooler, are hardly visible in ten minutes and are classified as normal; most of the remaining faults are recognised with few errors.
+
+\exf{04_design/plot_02_decision_tree_limits_1}[The alarm-design tree]{The upper three levels of the decision tree trained on the extrema of the first ten minutes after the faults. Every split is an alarm limit; every path from the root is an alarm-based rule that identifies a fault.}
+
+The online test runs the tree on the sliding-window extrema of a fortnight it has never seen.
+
+\pysnippet{examples/04_design/plot_02_decision_tree_limits.py}{online}
+
+In normal operation the tree names a fault in only 0.4 percent of the samples. During the faults the sample-wise accuracy is only 37 percent, because every fault starts before its symptoms reach the limits; per fault occurrence, the first class that the tree names is the right one in 63 percent of the cases, after a median of three and a half minutes (\cref{fig:04_design/plot_02_decision_tree_limits_2}). The confusions are physically sensible: the faults that disturb the reactor temperature are mistaken for each other, and the slow fouling faults are found late or not at all.
+
+\exf[0.62\textwidth]{04_design/plot_02_decision_tree_limits_2}[Online fault identification by the tree]{Online fault identification by the alarm-design tree on an unseen fortnight: the true fault of each occurrence against the first class the tree named.}
+
+\section{Multivariate and state-based alarms}\label{sec:design:multivariate}
+
+Univariate limits handle two situations badly. When variables are coupled, the normal operating region is not a box, and a fault may move the process out of it without any single variable crossing its limit. A multivariate alarm on the principal components of normal data, Hotelling's $T^2$ in the model space and the squared prediction error $Q$ in the residual space, watches the correlation structure as well \cite{kondaveeti:2009:multivariate}. \code{PCAAlarm} fits the model on normal operation, sets the control limits of both statistics at a chosen confidence, and returns the annunciations of the two alarms with delay-timers if needed.
+
+\pysnippet{examples/04_design/plot_03_multivariate_and_modes.py}{pca}
+
+On the benchmark plant the two statistics raise an alarm in 65 percent of the faulty samples and in 7 percent of the normal ones (\cref{fig:04_design/plot_03_multivariate_and_modes_1}). The false alarms come mostly from operating modes that the model has seen rarely, which leads to the second situation.
+
+\exf{04_design/plot_03_multivariate_and_modes_1}[PCA-based multivariate alarms]{Hotelling's $T^2$ and the $Q$ statistic of the benchmark plant over two days, with their control limits (dashed) and the faults (shaded).}
+
+When the plant changes its operating point, fixed limits that were set for one mode raise alarms that are normal for the new one; when the limits are widened to cover all modes, they miss the faults within each mode. State-based alarming moves the limits with the mode \cite{wang:2016:statebased}. \code{ModeBasedLimits} places the limits at quantiles of the normal data of each mode and applies the limits of the current mode.
+
+\pysnippet{examples/04_design/plot_03_multivariate_and_modes.py}{modes}
+
+For the four throughput-sensitive variables of the feed tank and the mixer, the fixed limits raised 9{,}869 annunciations in four weeks, almost all of them at mode changes; the mode-based limits raise 21, which belong to the faults of the feed valve. This is the configuration that the benchmark plant uses with \code{state\_based=True}.
+
+\begin{summarybox}{Designing alarms}
+\begin{itemize}
+\item False alarm rate, missed alarm rate and detection delay are the three objectives of alarm design; the Markov analysis computes them for any limit, deadband and delay-timer.
+\item A decision tree trained on the extrema after the faults chooses the variables to alarm and their limits in one step and turns the alarms into an interpretable fault-identification rule.
+\item Multivariate alarms watch the correlation of the variables; mode-based limits follow the operating point and remove the alarms that a change of mode would raise.
+\end{itemize}
+\end{summarybox}

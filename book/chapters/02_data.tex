@@ -1,0 +1,83 @@
+\chapter{Alarm data: logs, configuration, hierarchy and benchmarks}\label{ch:data}
+\begin{roadmap}
+Every method of the book works on three kinds of data: the alarm and event log, the master alarm database and the plant hierarchy, with the process data behind them where available. This chapter describes their structure and the data structures of the package that hold them, then introduces the two data sets used throughout the book: the simulated benchmark plant, whose faults are known, and the real log of an alkylation plant.
+\end{roadmap}
+
+\section{The alarm and event log}\label{sec:data:log}
+
+A control system records every alarm transition in its alarm and event (A\&E) journal: the alarm becomes active, the operator acknowledges it, it returns to normal, it is shelved or suppressed and later released. The journal also records operator actions taken through the console and system events. Table 2.1 of Dörgő's thesis lists the attributes found in industrial journals \cite{dorgo:2021:thesis}: the tag, the alarm type or condition (\ev{LL}, \ev{LO}, \ev{HI}, \ev{HH} and their variants), the actual limit, the activation and return-to-normal time stamps, the description, the event type, the priority, the shelving and suppression flags and, for parameter changes, the old and new values.
+
+The package represents a log as a sequence of \emph{annunciations}. An annunciation is an event $e=\langle s, t^s, t^e\rangle$: an alarm \emph{state} $s=\langle v, a\rangle$ --- a tag $v$ with a condition $a$, written as \code{TI-101.HI} --- that is active from $t^s$ to $t^e$. The log $\Lg=\{e_1,\dots,e_N\}$ is ordered by activation time. Operator actions and system events are annunciations without an end. The \code{AlarmLog} class holds the log as a pandas table with the canonical columns \code{alarm}, \code{tag}, \code{condition}, \code{start}, \code{end}, \code{priority} and \code{kind} (\code{"alarm"}, \code{"warning"}, \code{"action"} or \code{"event"}); any other column --- acknowledgement time, console, unit, trace, ground-truth fault --- is kept.
+
+\pysnippet{examples/01_data/plot_01_alarm_log.py}{construct}
+
+Many control systems export one row per transition rather than one row per annunciation. \code{AlarmLog.from\_transitions} pairs the activation of an alarm with its next return to normal, attaches the acknowledgement time, and turns action rows into action events.
+
+\pysnippet{examples/01_data/plot_01_alarm_log.py}{transitions}
+
+Three derived representations recur in the book. The binary matrix $\mathbf{B}\in\{0,1\}^{T\times|\Ss|}$ marks, on a regular time grid, the bins in which each state is active (or activated); it feeds correlation and causality analysis. Counts per bin give alarm rates. Traces --- chains of events separated by quiet periods longer than a gap --- cut the log into episodes that sequence methods can work on; alarm floods are another kind of episode (\cref{ch:floods}). An \code{EpisodeSet} holds episodes as sequences of states with their times and optional labels.
+
+\pysnippet{examples/01_data/plot_01_alarm_log.py}{matrices}
+
+\exf[0.82\textwidth]{01_data/plot_01_alarm_log_1}[A small alarm log as a timeline]{The small alarm log of the listings as a timeline: one row per state, bars from activation to return to normal, coloured by priority; the diamond is an operator action.}
+
+\section{Configuration and hierarchy}\label{sec:data:config}
+
+The master alarm database (MAD) is the rationalised definition of every alarm: tag, condition, limit, deadband, on- and off-delay, priority, the consequence of ignoring the alarm, the corrective action and the allowable response time. The \code{MasterAlarmDatabase} class holds it as a table. Its \code{apply} method runs the configuration on process data --- limit checking with deadband hysteresis and delay-timers, exactly as a control system would --- and returns the alarm log that the configuration would have raised. Its \code{audit} method compares it with the configuration found in the control system and lists every deviating attribute; the daily number of deviations is the enforcement metric of \cref{sec:kpi:operator}.
+
+Priorities follow from the severity of the consequence and the time available to respond. The function \code{priority\_from\_matrix} implements the usual ISA-18.2 style matrix: a severe consequence with less than ten minutes to respond is priority 1, a minor consequence is priority 3 whatever the time.
+
+Alarms of a large plant only make sense in their place. The ISA-95 standard organises a site into areas, production units, units and the sensors and actuators of the units \cite{dorgo:2018:hierarchical}. A \code{PlantHierarchy} maps every tag to its ancestors, rolls a log up to any level (replacing each alarm by its production unit, for example) and annotates a log with the level columns. \Cref{ch:corr,ch:patterns} use it to analyse how malfunctions spread from unit to unit.
+
+\section{The benchmark plant}\label{sec:data:simulator}
+
+Research on alarm management suffers from the lack of reproducible data: industrial logs are confidential, and they never say which alarms were caused by which fault. Dörgő extended the vinyl-acetate simulator of Chen et al.\ \cite{chen:2003:vac} for this purpose in MATLAB; the package follows the same idea in Python, with a model reduced to deviation-variable dynamics so that weeks of operation run in seconds.
+
+The simulated plant has three areas (\cref{tab:data:plant}). In the reaction area a feed tank, a mixer that joins the fresh feed with the gas recycle, a preheater and an exothermic reactor with a coolant loop; in the separation area a cooler, a flash separator and a recycle compressor; in the purification area a distillation column with reboiler, condenser and a decanter. Twenty-six variables are measured every five seconds and eleven PI loops keep levels, temperatures, flows and pressures at their setpoints. The plant switches between low, normal and high throughput, the operators change setpoints from time to time, and the recycle compressor occasionally surges.
+
+\begin{table}[htbp]\centering\small
+\caption{Faults of the benchmark plant.}\label{tab:data:plant}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Id & Fault & Type & Operator action \\\midrule
+1 & feed valve stuck closed & stuck valve & \code{OP.FEED\_BYPASS} \\
+2 & preheater duty stuck high & stuck actuator & \code{OP.PH\_MANUAL} \\
+3 & reactor coolant valve stuck closed & stuck valve & \code{OP.COOLANT\_BYPASS} \\
+4 & separator liquid valve stuck closed & stuck valve & \code{OP.SP\_DRAIN} \\
+5 & compressor trip & stuck actuator & \code{OP.K\_RESTART} \\
+6 & reboiler fouling & slow drift & \code{OP.REBOILER\_SWITCH} \\
+7 & reflux pump trip & stuck actuator & \code{OP.REFLUX\_SPARE\_PUMP} \\
+8 & reactor temperature sensor bias & sensor fault & \code{OP.RT\_SENSOR\_CHECK} \\
+9 & cooler fouling & slow drift & \code{OP.COOLER\_CLEAN} \\
+10 & decanter valve stuck open & stuck valve & \code{OP.DC\_MANUAL} \\
+11 & coolant supply temperature high & utility disturbance & \code{OP.UTILITY\_CALL} \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Faults arrive at random, on average every three hours, and last from a few minutes to an hour. The alarm limits come from a fault-free reference day, as in the thesis: each variable has a \ev{HI} and a \ev{LO} limit outside the range seen in normal operation, and the six critical variables also have \ev{HH} and \ev{LL} limits, with deadbands and two-sample delay-timers. Three artefacts of a non-rationalised system are configured on purpose: the motor-current alarm of the compressor has no deadband and chatters whenever the compressor surges, the decanter temperature alarm sits below the high-throughput operating point and stands for days, and the separator temperature alarm duplicates the cooler outlet alarm. With \code{nuisance=False} the same plant runs with these three alarms rationalised, and with \code{state\_based=True} the throughput-sensitive flow alarms use mode-dependent limits.
+
+The simulated operator acknowledges most alarms within a minute or two, shelves the chattering alarm for half an hour when it activates three times within five minutes, and recognises three faults out of four, taking the corrective action of \cref{tab:data:plant}, which ends the fault. Every annunciation carries the fault that was active when it was raised (\code{fault\_id}, 0 for normal operation), the console of the operator, the area and the production unit.
+
+\pysnippet{examples/01_data/plot_02_plant_simulator.py}{simulate}
+
+Four weeks contain 175 faults and some 33{,}000 alarm annunciations. \Cref{fig:01_data/plot_02_plant_simulator_1} follows one fault --- the reactor coolant valve stuck closed --- through the reactor temperature and the alarm log: the temperature crosses its \ev{HI} and \ev{HH} limits, the alarms spread to the reactor pressure, the cooler, the separator and the compressor, and three minutes after the onset the operator opens the coolant bypass, which ends the fault.
+
+\pysnippet{examples/01_data/plot_02_plant_simulator.py}{fault}
+
+\exf{01_data/plot_02_plant_simulator_1}[A fault of the benchmark plant]{A stuck coolant valve (fault 3, shaded) in the benchmark plant: the reactor temperature with its \ev{HI} and \ev{HH} limits (top), and the alarms raised in the same hour, coloured by production unit (bottom).}
+
+The sunburst of \cref{fig:01_data/plot_02_plant_simulator_2} distributes the annunciations over the hierarchy. The feed tank dominates, because its flow alarms follow every change of throughput; the reboiler follows, whose temperature alarms react to the setpoint changes of the operators, and the compressor, whose motor-current alarm chatters during surges even after a part of its annunciations was shelved --- problems that \cref{ch:nuisance,ch:design} will solve.
+
+\exf[0.62\textwidth]{01_data/plot_02_plant_simulator_2}[The alarm load over the plant hierarchy]{The alarm load of four weeks over the plant hierarchy: areas (inner ring), production units and tags (outer ring).}
+
+\section{The alkylation-plant log}\label{sec:data:alkylation}
+
+The second data set is real. The anonymised alarm and operator-action log of the hydrofluoric-acid alkylation plant of an oil refinery was published with the network-based visualisation of frequent sequences of Bántay and Abonyi \cite{bantay:2024:nbvfs}; the same plant is the case study of the before--after comparison in Dörgő's thesis. It contains 28{,}536 events from September to December 2020: 6{,}252 alarm activations of codes 100--499, written \ev{A300}, and 22{,}284 operator actions of codes above 1000, written \ev{O1084}, grouped into 3{,}956 traces. It has activation times only, so it shows what the methods can do with the most common kind of industrial log.
+
+\pysnippet{examples/01_data/plot_01_alarm_log.py}{alkylation}
+
+\section{Public benchmarks}\label{sec:data:public}
+
+A third bundled data set is the benchmark of the recurrent network of \cref{ch:pred}: the 2200 alarm sequences that follow eleven controller faults of the simulated vinyl-acetate process, published with the paper of Dörgő, Pigler and Abonyi \cite{dorgo:2018:rnn}. \code{load\_vam\_sequences} returns them as a labelled \code{EpisodeSet} in the three encodings of the paper (alarms only, alarms and warnings, and with the normal range as an event), with or without the temporal predicates between the events.
+
+Two public alarm datasets complement the bundled data; they cannot be redistributed and must be downloaded by the user. The Tennessee-Eastman-Process alarm management dataset of Manca \cite{manca:2020:tep,manca:2021:subsequences} contains process and alarm data of repeated, labelled abnormal situations; \code{load\_tep\_alarms} reads its alarm transitions into an \code{AlarmLog} with the scenario as label. The vinyl-acetate-monomer alarm flood dataset of Chen and Hu \cite{chen:vam} contains alarm floods with their root causes; \code{load\_vam\_floods} reads it into an \code{EpisodeSet}. The Secure Water Treatment testbed \cite{goh:2016:swat}, used in the thesis to show how multi-temporal sequences describe the operation of a tank, is read by \code{load\_swat}, which turns sensor quantiles and actuator switches into events.

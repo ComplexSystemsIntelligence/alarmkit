@@ -1,0 +1,45 @@
+{
+  "title": "alarmkit: data-driven alarm management in Python",
+  "upload_type": "software",
+  "description": "<p><b>alarmkit</b> covers the alarm management lifecycle of ISA-18.2 / IEC 62682 with data: performance metrics, nuisance-alarm reduction, alarm design, correlation and causality, multi-temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support, and the operation of the models with time-aware validation, model cards, drift monitoring, an online assistant and evidence-grounded explanations by language models. Every model is a scikit-learn estimator.</p><p>The archive contains the source code, the tests, the 37 gallery examples, the Colab notebooks, the Sphinx documentation and the LaTeX source of the companion book <em>Data-Driven Alarm Management in Python: The alarmkit toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/alarmkit. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the ADVANCED_26 project 157695.",
+  "creators": [
+    {
+      "name": "Dörgő, Gyula",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Bántay, László",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "alarm management",
+    "ISA-18.2",
+    "EEMUA 191",
+    "alarm floods",
+    "chattering alarms",
+    "fault diagnosis",
+    "sequence mining",
+    "scikit-learn",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/alarmkit",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/alarmkit",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

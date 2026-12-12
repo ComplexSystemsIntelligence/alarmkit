@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use alarmkit, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "alarmkit: data-driven alarm management in Python"
+version: "1.0"
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/alarmkit"
+url: "https://complexsystemsintelligence.github.io/alarmkit"
+authors:
+  - family-names: Dörgő
+    given-names: Gyula
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Bántay
+    given-names: László
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+keywords:
+  - alarm management
+  - ISA-18.2
+  - EEMUA 191
+  - alarm floods
+  - fault diagnosis
+  - sequence mining
+  - process safety
+  - scikit-learn
+references:
+  - type: thesis
+    title: "Machine learning techniques for alarm management"
+    authors:
+      - family-names: Dörgő
+        given-names: Gyula
+    thesis-type: "PhD thesis"
+    institution:
+      name: "University of Pannonia, Veszprém, Hungary"
+    year: 2021

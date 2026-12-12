@@ -1,0 +1,62 @@
+\chapter{Detecting, comparing and classifying alarm floods}\label{ch:floods}
+\begin{roadmap}
+In an alarm flood the operator receives more alarms than can be read, and the alarm system fails when it is most needed. This chapter detects floods, compares them by local sequence alignment, clusters the floods of a history into recurring types with a common pattern, and classifies a new flood, from its first alarms and with a way to say that it is of a type never seen before.
+\end{roadmap}
+
+\section{Detecting floods}\label{sec:floods:detect}
+
+ISA-18.2 and EEMUA 191 define a flood by the alarm rate: it starts when more than ten alarms are annunciated in ten minutes for one operator and ends when the rate falls below five \cite{isa:2016,eemua:2013}. \code{detect\_floods} implements this definition with a trailing window evaluated on a fine time grid, so a flood is not cut by the boundaries of fixed ten-minute intervals, and it reports the first alarm of every flood. \code{flood\_episodes} turns each flood into an episode: the sequence of the alarms it contains, optionally with every alarm only at its first occurrence, and labelled with the fault that was active.
+
+\pysnippet{examples/07_floods/plot_01_flood_detection.py}{detect}
+
+After the chattering filter, four weeks of the benchmark plant contain 100 floods. An average flood contains forty annunciations of nine different alarms, the largest more than three hundred, and the peak rate reaches 33 alarms in ten minutes (\cref{fig:07_floods/plot_01_flood_detection_1}). Most floods have a fault behind them; the rest are caused by large changes of throughput, which move many variables at once. A flood of the second kind is a design problem for state-based alarming (\cref{sec:design:multivariate}), a flood of the first kind a diagnostic problem for the methods below.
+
+\exf{07_floods/plot_01_flood_detection_1}[Alarm floods in three days]{Alarm rate in three days of the benchmark plant. Shaded intervals are the detected floods.}
+
+\section{Comparing floods by sequence alignment}\label{sec:floods:align}
+
+Two floods caused by the same fault raise similar alarms in a similar order, but rarely the same ones in exactly the same order: an alarm may be missing because the variable stayed just inside its limit, another may be inserted by an unrelated disturbance, and two alarms raised almost together may swap. Cheng, Izadi and Chen therefore compared floods with the Smith--Waterman local alignment of bioinformatics \cite{cheng:2013:sw}. The algorithm fills a matrix of partial scores,
+\begin{equation}
+H_{ij}=\max\bigl(0,\;H_{i-1,j-1}+s(a_i,b_j),\;H_{i-1,j}-\delta,\;H_{i,j-1}-\delta\bigr),
+\end{equation}
+with a positive score for a match, a negative one for a mismatch and a gap penalty $\delta$; the largest entry is the score of the best local alignment, and the path that leads to it pairs the common alarms. The time-weighted variant multiplies the scores by a factor that decreases with the difference of the times since the start of the two floods, so that alarms matched far apart in time count less. The normalised similarity divides the score by the score of the shorter flood aligned with itself.
+
+\pysnippet{examples/07_floods/plot_01_flood_detection.py}{align}
+
+Two floods of the stuck coolant valve share the reactor temperature, pressure and composition alarms and the cooler and separator temperature alarms, but the second starts with alarms of the compressor and the column that the first does not have (\cref{fig:07_floods/plot_01_flood_detection_2}). The alignment skips them, matches the common core in the right order and gives a normalised similarity of 0.44.
+
+\exf{07_floods/plot_01_flood_detection_2}[Alignment of two floods]{Smith--Waterman alignment of two floods caused by the stuck reactor coolant valve. Lines connect the matched alarms.}
+
+\section{Clustering floods into recurring types}\label{sec:floods:cluster}
+
+A history of floods contains a few recurring types. Finding them gives the alarm engineer a list of situations to address, from the most frequent down, and gives the operator a library of known floods. \code{FloodClusterer} computes the pairwise similarity of the floods with the Jaccard coefficient of their alarm sets, the Smith--Waterman similarity or its time-weighted variant, and clusters them hierarchically; the pattern of each cluster is the sequence of alarms that most of its members share, in their typical order \cite{lai:2017:pattern}.
+
+\pysnippet{examples/07_floods/plot_02_flood_clustering.py}{cluster}
+
+On the 100 floods the three similarities give different clusterings (\cref{fig:07_floods/plot_02_flood_clustering_1}). Compared with the faults behind the floods, the Jaccard similarity reaches an adjusted Rand index of 0.87, the Smith--Waterman similarity 0.73, and the time-weighted similarity only 0.25, because it splits floods of the same fault that unfold at different speeds into 49 small clusters. In this plant the faults raise distinctive sets of alarms and the order adds little; where several faults raise the same alarms in a different order, as in the plants studied by Lai et al., alignment is the better choice. The cluster patterns are readable descriptions: the compressor trip appears as its low suction pressure, low recycle flow and low motor current alarms, the reflux pump trip as the condenser, column and decanter alarms it raises.
+
+Frequent itemsets give a view of the floods that needs no clustering: the sets of alarms that occur together in many floods \cite{hu:2018:itemsets}.
+
+\pysnippet{examples/07_floods/plot_02_flood_clustering.py}{itemsets}
+
+The high separator level, the high and low column bottom levels and the low decanter level occur together in a quarter of all floods: the level wave of a feed disturbance, already met among the suppression rules, is the most common ingredient of the floods of this plant.
+
+\exf{07_floods/plot_02_flood_clustering_1}[Clustering of floods]{Smith--Waterman similarity of the 100 floods (left) and the dendrogram of their clustering (right).}
+
+\section{Classifying a new flood early}\label{sec:floods:classify}
+
+Once the types are known, a new flood can be classified by its nearest neighbours in the library. \code{FloodClassifier} is a scikit-learn classifier on episodes with the same three similarities. The operator gains most if the class is known early, while the flood is still building up; \code{EarlyFloodClassifier} classifies the flood from its first $k$ alarms and reports the accuracy as a function of $k$ \cite{lai:2017:online}.
+
+\pysnippet{examples/07_floods/plot_03_flood_classification.py}{classify}
+
+With the whole flood, one nearest neighbour on the Jaccard similarity names the right fault in 90 percent of the test floods, the cosine similarity of the frequency-weighted alarm counts of Ahmed et al.\ \cite{ahmed:2013:floods} in 88, alignment in 72 and the time-weighted alignment in 76 percent. With the alignment similarity the first alarm alone gives 38 percent, three alarms 74 percent, and six alarms 78 percent; more alarms do not help, because floods of different faults become more similar as they spread. The Jaccard similarity is useless with one alarm but overtakes alignment after four alarms and settles above 85 percent (\cref{fig:07_floods/plot_03_flood_classification_1}). The first few alarms carry most of the diagnostic information, which is good news for the operator.
+
+\exf[0.6\textwidth]{07_floods/plot_03_flood_classification_1}[Early classification of floods]{Accuracy of the nearest-neighbour classification of floods from their first alarms, with the Jaccard and the Smith--Waterman similarity.}
+
+A classifier trained on a history knows only the faults of that history. A new flood whose nearest neighbour is far away should be reported as unknown rather than forced into a known class. With \code{unknown\_threshold}, the classifier reports every flood whose best similarity stays below the threshold as unknown, and the threshold sets the balance between the two errors.
+
+\pysnippet{examples/07_floods/plot_03_flood_classification.py}{early}
+
+When the floods of the stuck coolant valve are removed from the library, a Jaccard similarity threshold of 0.4 flags 71 percent of the floods of this fault as unknown and 9 percent of the known floods; at 0.5 every flood of the new fault is flagged, but so are a quarter of the known ones. A false unknown costs the operator little, since the flood is simply handled without a suggestion, so the higher threshold is the safer setting.
+
+The nearest-neighbour classifiers of this chapter are transparent and need few examples. Classifiers that learn the representation of the flood, such as the convolutional-kernel method of Manca et al.\ \cite{manca:2024:casim}, are a recent alternative developed on the public Tennessee-Eastman floods \cite{manca:2020:tep}; they are outside the scope of the package, but its readers of the public data sets make a comparison on the same data possible.

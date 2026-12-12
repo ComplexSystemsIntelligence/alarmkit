@@ -1,0 +1,106 @@
+\chapter{Alarm management as a data problem}\label{ch:intro}
+\begin{roadmap}
+This chapter explains why alarm systems overload their operators, how the alarm-management lifecycle of the standards turns the problem into a sequence of data-analysis tasks, and how the \code{alarmkit} package supports each of them. It ends with a first session with the package and the roadmap of the book.
+\end{roadmap}
+
+\section{Why alarm systems fail}\label{sec:intro:why}
+
+The purpose of an alarm, in the words of the EEMUA~191 guide, is to direct the operator's attention towards plant conditions that require timely assessment or action \cite{eemua:2013}. When alarms were lamps and horns wired into a panel, each of them cost money and was added only after some thought. In a distributed control system an alarm is a few fields in a configuration table; defining one costs nothing, and removing one requires a justification that nobody has the time to write. The number of configured alarms has therefore grown with every project, and with the smart field devices of the last two decades a new wave of diagnostic messages joined them.
+
+The consequences are well documented \cite{wang:2016:overview,goel:2017:challenges}. The ISA-18.2 standard regards about six annunciated alarms per hour and operator position as very likely to be acceptable and twelve as the maximum manageable \cite{isa:2016}; surveys of the oil and gas, petrochemical and power industries report average rates that are several times higher, with peaks of hundreds of alarms in ten minutes \cite{rothenberg:2009,hollifield:2011}. A large share of these alarms are \emph{nuisance alarms}: chattering alarms that activate and clear many times a minute, fleeting alarms that clear before anyone can react, standing alarms that stay active for days, and redundant alarms that repeat what another alarm has already said. Operators learn to ignore them --- the cry-wolf effect described by Breznitz \cite{breznitz:1984:crywolf} --- and with them, sometimes, the alarm that was real.
+
+The most dangerous moment is the alarm flood. A malfunction propagates through the coupled units of a plant, every deviation crosses some limit, and the operator receives dozens of alarms within minutes, most of which are consequences of the same root cause. The information that would identify the cause is present in the flood, but it is buried in it.
+
+\section{The lifecycle and the data}\label{sec:intro:lifecycle}
+
+The alarm-management standards ISA-18.2 and IEC~62682 describe a lifecycle \cite{isa:2016,iec:2014}. A philosophy document sets the rules; every alarm is identified, rationalised (is it needed, what is the consequence of ignoring it, what should the operator do, how fast, how important is it) and documented in the master alarm database; the alarms are designed, implemented and operated; and the system is monitored, maintained, assessed and changed under management of change. The loop never closes for good: the performance of an alarm system decays over time as the plant, its equipment and its people change \cite{dorgo:2021:quality}.
+
+Every stage of the loop needs evidence, and most of the evidence is recorded. The alarm and event log of the control system lists every annunciation with its activation, acknowledgement and return-to-normal times, every shelving and suppression, and every operator action that went through the human--machine interface. The process historian stores the measurements behind the alarms. The master alarm database records the intended configuration. The analysis of these data is the subject of this book. \Cref{fig:intro:tasks} arranges its tasks along the lifecycle.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=6mm and 5mm, every node/.style={font=\small}]
+  \node[data, text width=27mm] (log) {alarm \& event log\\ process data\\ master database};
+  \node[block, right=of log, text width=27mm] (kpi) {measure\\ performance\\ (Ch.~\ref{ch:kpi})};
+  \node[block, right=of kpi, text width=27mm] (nui) {remove nuisance\\ alarms\\ (Ch.~\ref{ch:nuisance})};
+  \node[block, right=of nui, text width=27mm] (des) {design informative\\ alarms\\ (Ch.~\ref{ch:design})};
+  \node[block, below=8mm of des, text width=27mm] (cor) {correlation,\\ causality\\ (Ch.~\ref{ch:corr})};
+  \node[block, left=of cor, text width=27mm] (pat) {temporal patterns,\\ suppression\\ (Ch.~\ref{ch:patterns})};
+  \node[block, left=of pat, text width=27mm] (fl) {alarm floods\\ (Ch.~\ref{ch:floods})};
+  \node[block, left=of fl, text width=27mm] (pr) {prediction\\ (Ch.~\ref{ch:pred})};
+  \node[result, below=8mm of pr, text width=27mm] (dia) {fault diagnosis,\\ operator support\\ (Ch.~\ref{ch:operator})};
+  \node[result, right=of dia, text width=27mm] (ops) {pipelines,\\ monitoring,\\ assistant (Ch.~\ref{ch:operation})};
+  \node[result, right=of ops, text width=27mm] (rat) {rationalisation\\ and management\\ of change};
+  \node[data, right=of rat, text width=27mm] (plant) {the operating\\ plant and its\\ operators};
+  \draw[arrow] (log) -- (kpi);
+  \draw[arrow] (kpi) -- (nui);
+  \draw[arrow] (nui) -- (des);
+  \draw[arrow] (des) -- (cor);
+  \draw[arrow] (cor) -- (pat);
+  \draw[arrow] (pat) -- (fl);
+  \draw[arrow] (fl) -- (pr);
+  \draw[arrow] (pr) -- (dia);
+  \draw[arrow] (dia) -- (ops);
+  \draw[arrow] (ops) -- (rat);
+  \draw[arrow] (rat) -- (plant);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The data-driven tasks of alarm management]{The data-driven tasks of alarm management and the chapters that treat them. The results return to the plant through rationalisation and management of change; the plant produces new data, and the loop starts again.}
+\label{fig:intro:tasks}
+\end{figure}
+
+The tasks build on each other. Measurement tells where the problems are and whether a change helped. Nuisance alarms must be removed before anything else, because they dominate every statistic computed on a raw log. Well-designed alarms carry information about faults; correlated alarms and the propagation paths of malfunctions show which alarms say the same thing; temporal patterns turn into suppression rules; past floods become a library that recognises a new flood; predictive models warn before the alarm; and classifiers and recommenders support the diagnosis. Finally, models that run in a plant must be validated, documented, monitored and kept honest.
+
+\section{The package}\label{sec:intro:package}
+
+The \code{alarmkit} package implements these tasks in Python. It is the alarm-management member of a series of open toolboxes of the group, and it follows three principles.
+
+The first is a small set of data structures. An \code{AlarmLog} holds the annunciations of a plant, a \code{MasterAlarmDatabase} the rationalised configuration, a \code{PlantHierarchy} the ISA-95 structure of areas, production units and tags, and an \code{EpisodeSet} the traces or floods that sequence methods work on (\cref{ch:data}). Every analysis takes these objects and returns pandas tables or matplotlib figures.
+
+The second is the estimator contract of scikit-learn \cite{pedregosa:2011:sklearn}. Filters of alarm logs, vectorizers of episodes, alarm-limit designers, pattern miners, predictors and classifiers are configured in their constructor, learn in \code{fit}, and can be cloned, cross-validated and chained in pipelines. A chattering filter followed by a duration filter and a trace segmenter is a pipeline; a bag-of-alarms vectorizer followed by a random forest is a fault classifier; a grid search can tune both.
+
+The third is reproducibility. The package contains a simulator of a reaction--separation--purification plant with a gas recycle and three areas, eleven fault types, operating modes, setpoint changes, compressor surges and an operator who acknowledges, shelves and acts (\cref{sec:data:simulator}). Every simulated annunciation carries the fault that was active when it was raised, so every supervised method can be scored. The package also contains the anonymised log of an industrial alkylation plant with 28{,}536 alarms and operator actions \cite{bantay:2024:nbvfs}, and readers of the public Tennessee-Eastman and vinyl-acetate alarm datasets \cite{manca:2020:tep,chen:vam}.
+
+\begin{table}[htbp]\centering\small
+\caption{Modules of the package.}\label{tab:intro:modules}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Contents \\\midrule
+\code{log}, \code{config} & alarm logs, episodes, master alarm database, plant hierarchy \\
+\code{datasets} & plant simulator, alkylation log, readers of public benchmarks \\
+\code{kpi} & load, diagnostic, deployment, scaling, audit, design and operator metrics \\
+\code{preprocessing} & chatter, duration and delay-timer filters, segmenters, vectorizers, window features \\
+\code{design} & FAR, MAR and detection delay, Markov analysis, decision-tree limits, PCA and mode-based alarms \\
+\code{correlation}, \code{causality} & similarity of alarms, clustering, transfer entropy, propagation networks \\
+\code{patterns} & multi-temporal and hierarchical mining, suppression rules, compression \\
+\code{floods} & detection, alignment, clustering, early and open-set classification \\
+\code{prediction} & Markov and progression predictors, predictive alarms, LSTM classifier \\
+\code{diagnosis}, \code{operator} & fault isolation, embedding analysis, process maps, action recommendation \\
+\code{hmi} & workflows, display coefficient and data-driven design of operator displays \\
+\code{rationalization}, \code{mlops}, \code{llm} & worksheets, validation, model cards, drift monitoring, online assistant, language support \\
+\code{viz} & all figures of the book \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{A first session}\label{sec:intro:first}
+
+The package is installed with \code{pip install alarmkit}; it needs only numpy, scipy, pandas, scikit-learn, networkx and matplotlib. The following session simulates four weeks of the benchmark plant, measures its alarm load against the ISA-18.2 targets, removes the chattering annunciations and learns suppression rules from the first half of the history.
+
+\begin{lstlisting}
+import alarmkit as ak
+
+res = ak.datasets.load_plant(days=28)          # process data, alarms, faults
+log = res.log
+print(ak.isa_benchmark(log, by="console"))       # load against ISA-18.2
+
+clean = ak.ChatterFilter().fit_transform(log)    # run-length based cleaning
+train, test = ak.mlops.time_split(clean, 0.5)
+rules = ak.SuppressionRules(min_confidence=0.8).fit(train.alarms_only())
+print(rules.report(test))                        # what the rules would suppress
+\end{lstlisting}
+
+Every chapter that follows extends one line of this session into a method, its theory and its limits.
+
+\section{Roadmap of the book}\label{sec:intro:roadmap}
+
+\Cref{ch:data} introduces the data: the structure of alarm and event logs, the master alarm database, the plant hierarchy, the benchmark plant and the real log. \Cref{ch:kpi} measures alarm systems with the seven categories of metrics of Dörgő et al.\ and shows, on a before--after comparison, why the alarm rate alone is a poor judge of quality. \Cref{ch:nuisance} treats chattering, fleeting and standing alarms with chatter indices, run-length filters and delay-timers. \Cref{ch:design} designs informative alarms: the trade-off between false alarms, missed alarms and detection delay, limits chosen by decision trees, multivariate and state-based alarms. \Cref{ch:corr} finds correlated alarms and the paths along which malfunctions spread. \Cref{ch:patterns} mines multi-temporal and hierarchical patterns and turns them into suppression rules. \Cref{ch:floods} detects, compares, clusters and classifies alarm floods. \Cref{ch:pred} predicts the next alarm, the progression of an alarm sequence and alarms from process data. \Cref{ch:operator} diagnoses faults from alarms, analyses what a recurrent network learned about them, and supports the operator with the experience recorded in the log and with displays designed around the scenarios. \Cref{ch:operation} brings the models into operation: validation, model cards, drift monitoring, an online assistant, language models and a benchmark suite. The appendices list the API and the example scripts.

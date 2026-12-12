@@ -1,0 +1,272 @@
+\chapter{API reference}\label{app:api}
+\begin{roadmap}
+The public objects of the package, module by module, with their call signatures and the first sentence of their documentation. The complete reference with all parameters, attributes and examples is part of the online documentation.
+\end{roadmap}
+
+\section{Alarm logs and episodes: \code{alarmkit.log}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{AlarmLog} {\footnotesize\color{fcgray}class} & An alarm and event (A\&E) log. \\[2pt]
+\code{Episode} {\footnotesize\color{fcgray}class} & A trace or an alarm flood: states with activation (and end) times. \\[2pt]
+\code{EpisodeSet} {\footnotesize\color{fcgray}class} & A collection of Episode objects (traces, floods, fault scenarios). \\[2pt]
+\code{to\_timedelta} {\footnotesize\color{fcgray}function} & Convert a window specification to a pandas.Timedelta. \\[2pt]
+\code{CANONICAL\_COLUMNS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\end{longtable}}
+
+\section{Master alarm database and plant hierarchy: \code{alarmkit.config}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{MasterAlarmDatabase} {\footnotesize\color{fcgray}class} & Rationalised alarm definitions (the alarm philosophy in table form). \\[2pt]
+\code{PlantHierarchy} {\footnotesize\color{fcgray}class} & ISA-95 style hierarchy of the plant (area $\rightarrow$ production unit $\rightarrow$ unit $\rightarrow$ tag). \\[2pt]
+\code{priority\_from\_matrix} {\footnotesize\color{fcgray}function} & Priority from consequence severity and allowable response time. \\[2pt]
+\code{ISA\_PRIORITY\_MATRIX} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\end{longtable}}
+
+\section{Benchmark data: \code{alarmkit.datasets}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{PlantSimulator} {\footnotesize\color{fcgray}class} & Reaction--separation--purification plant with alarms and an operator model. \\[2pt]
+\code{SimulationResult} {\footnotesize\color{fcgray}class} & Output of PlantSimulator.run. \\[2pt]
+\code{PLANT\_FAULTS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{PLANT\_VARIABLES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{load\_alkylation} {\footnotesize\color{fcgray}function} & Alarm and operator-action log of an industrial HF alkylation plant. \\[2pt]
+\code{load\_tep\_alarms} {\footnotesize\color{fcgray}function} & Read the Tennessee-Eastman-Process alarm management dataset. \\[2pt]
+\code{load\_vam\_floods} {\footnotesize\color{fcgray}function} & Read the VAM alarm-flood sequence dataset (Chen \& Hu, IEEE DataPort, doi:10.21227/031m-r471). \\[2pt]
+\code{load\_swat} {\footnotesize\color{fcgray}function} & Read the SWaT testbed data and turn it into an alarm log (thesis, ch. \\[2pt]
+\code{make\_alarm\_sequences} {\footnotesize\color{fcgray}function} & Labelled alarm sequences from fault templates (quick tests and didactic examples). \\[2pt]
+\code{load\_plant} {\footnotesize\color{fcgray}function} & Simulate (and cache) the benchmark plant of PlantSimulator. \\[2pt]
+\code{load\_vam\_sequences} {\footnotesize\color{fcgray}function} & Alarm sequences of the vinyl-acetate benchmark of Dörgő, Pigler \& Abonyi (J. \\[2pt]
+\end{longtable}}
+
+\section{Performance metrics: \code{alarmkit.kpi}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{annunciated} {\footnotesize\color{fcgray}function} & Alarms that reached the operator: alarms and warnings that were not shelved or suppressed. \\[2pt]
+\code{alarm\_rate} {\footnotesize\color{fcgray}function} & Annunciated alarms per time bin (per column value with by, e.g. \\[2pt]
+\code{load\_metrics} {\footnotesize\color{fcgray}function} & Load-based metrics of ISA-18.2 / EEMUA 191. \\[2pt]
+\code{top\_bad\_actors} {\footnotesize\color{fcgray}function} & The most frequent annunciated alarms with their share of the total load. \\[2pt]
+\code{priority\_distribution} {\footnotesize\color{fcgray}function} & Share of annunciated alarms by priority (target ≈ 80/15/5 \% low/medium/high). \\[2pt]
+\code{run\_lengths} {\footnotesize\color{fcgray}function} & Run lengths (s) per alarm: times between consecutive activations of the same state. \\[2pt]
+\code{chatter\_index} {\footnotesize\color{fcgray}function} & Chatter index $\psi$ of each alarm (Kondaveeti et al., 2013; thesis app. \\[2pt]
+\code{chattering\_alarms} {\footnotesize\color{fcgray}function} & Alarms whose chatter index exceeds cutoff (default 3 alarms/min). \\[2pt]
+\code{fleeting\_alarms} {\footnotesize\color{fcgray}function} & Share of annunciations shorter than max\_duration seconds, per alarm. \\[2pt]
+\code{stale\_alarms} {\footnotesize\color{fcgray}function} & Annunciations that stayed active longer than threshold (default 24 h). \\[2pt]
+\code{standing\_alarms} {\footnotesize\color{fcgray}function} & Number of alarms standing (active) in each bin --- the operator's background load. \\[2pt]
+\code{duration\_statistics} {\footnotesize\color{fcgray}function} & Distribution summary of annunciation durations (s): quantiles and share below 10/60/200 s. \\[2pt]
+\code{eemua\_level} {\footnotesize\color{fcgray}function} & Performance level of an alarm system on the EEMUA 191 chart. \\[2pt]
+\code{EEMUA\_LEVELS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{ISA\_TARGETS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{isa\_benchmark} {\footnotesize\color{fcgray}function} & Compare the log with the ISA-18.2 performance targets. \\[2pt]
+\code{KPIReport} {\footnotesize\color{fcgray}class} & All seven categories of alarm-system metrics for one log. \\[2pt]
+\code{daily\_kpis} {\footnotesize\color{fcgray}function} & Load and diagnostic KPIs per day (or other period): the input of drift monitoring. \\[2pt]
+\code{alarms\_per\_window} {\footnotesize\color{fcgray}function} & Number of annunciated alarms in the trailing window at each activation. \\[2pt]
+\end{longtable}}
+
+\section{Cleaning and features: \code{alarmkit.preprocessing}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ChatterFilter} {\footnotesize\color{fcgray}class} & Remove chattering annunciations. \\[2pt]
+\code{DurationFilter} {\footnotesize\color{fcgray}class} & Drop fleeting and long-standing annunciations (thesis, ch. \\[2pt]
+\code{DelayTimerFilter} {\footnotesize\color{fcgray}class} & Apply on- and off-delay timers to a recorded log (what-if analysis). \\[2pt]
+\code{TraceSegmenter} {\footnotesize\color{fcgray}class} & Add a trace column: event chains separated by quiet periods longer than gap. \\[2pt]
+\code{FloodSegmenter} {\footnotesize\color{fcgray}class} & Add a flood column with the index of the alarm flood (NaN outside floods). \\[2pt]
+\code{Deduplicator} {\footnotesize\color{fcgray}class} & Remove repeated activations of the same alarm within window seconds. \\[2pt]
+\code{BagOfAlarms} {\footnotesize\color{fcgray}class} & Counts (or presence) of states in each episode --- the "fingerprint" of a fault. \\[2pt]
+\code{SequenceVectorizer} {\footnotesize\color{fcgray}class} & n-grams of consecutive states (order-aware fingerprint of an episode). \\[2pt]
+\code{FirstAlarmsEncoder} {\footnotesize\color{fcgray}class} & One-hot encoding of the first k distinct states (first-out alarms) of each episode. \\[2pt]
+\code{EpisodeFeatures} {\footnotesize\color{fcgray}class} & Descriptive features of episodes: size, timing and alarm co-activation. \\[2pt]
+\code{MaxMinWindowFeatures} {\footnotesize\color{fcgray}class} & Rolling maxima and minima of process variables (thesis, ch. \\[2pt]
+\code{RollingFeatures} {\footnotesize\color{fcgray}class} & Trailing-window statistics of process variables (mean, std, min, max, slope, last). \\[2pt]
+\code{extrema\_dataset} {\footnotesize\color{fcgray}function} & Training set of the "max--min" alarm design (thesis, ch. \\[2pt]
+\end{longtable}}
+
+\section{Alarm design: \code{alarmkit.design}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{far\_mar} {\footnotesize\color{fcgray}function} & Empirical false and missed alarm rate of a plain limit. \\[2pt]
+\code{roc\_table} {\footnotesize\color{fcgray}function} & FAR and MAR over a range of limits (the ROC curve of an alarm). \\[2pt]
+\code{optimal\_limit} {\footnotesize\color{fcgray}function} & Limit minimising weight * FAR + (1 - weight) * MAR. \\[2pt]
+\code{markov\_performance} {\footnotesize\color{fcgray}function} & FAR, MAR and EDD of an alarm with deadband and delay-timers (Markov chain). \\[2pt]
+\code{evaluate\_alarm} {\footnotesize\color{fcgray}function} & FAR, MAR and EDD of one alarm configuration from recorded data. \\[2pt]
+\code{design\_alarm} {\footnotesize\color{fcgray}function} & Grid search of limit, deadband and delay-timers. \\[2pt]
+\code{detection\_delays} {\footnotesize\color{fcgray}function} & Delay from each fault onset to the first alarm (of alarms) within horizon. \\[2pt]
+\code{filter\_signal} {\footnotesize\color{fcgray}function} & Causal filter of a process signal before the alarm limit is applied. \\[2pt]
+\code{AlarmLimitTree} {\footnotesize\color{fcgray}class} & Informative alarm limits from a decision tree (thesis, ch. \\[2pt]
+\code{PCAAlarm} {\footnotesize\color{fcgray}class} & PCA-based multivariate alarm on Hotelling's T\textasciicircum{}2 and the Q (SPE) statistic. \\[2pt]
+\code{ModeBasedLimits} {\footnotesize\color{fcgray}class} & State-based (mode-dependent) alarm limits. \\[2pt]
+\end{longtable}}
+
+\section{Correlated alarms: \code{alarmkit.correlation}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{binary\_similarity} {\footnotesize\color{fcgray}function} & Pairwise similarity of the columns of a binary matrix. \\[2pt]
+\code{alarm\_similarity} {\footnotesize\color{fcgray}function} & Similarity of alarms from their binary sequences on a time grid. \\[2pt]
+\code{lagged\_correlation} {\footnotesize\color{fcgray}function} & Cross-correlation of the activation sequences of a and b over lags. \\[2pt]
+\code{correlation\_delays} {\footnotesize\color{fcgray}function} & Best lag and correlation for every pair of alarms (long table). \\[2pt]
+\code{ascm\_order} {\footnotesize\color{fcgray}function} & Order of the alarms that brings similar alarms next to each other (for the ASCM plot). \\[2pt]
+\code{AlarmClusterer} {\footnotesize\color{fcgray}class} & Groups of correlated alarms (hierarchical clustering of the similarity matrix). \\[2pt]
+\code{redundant\_pairs} {\footnotesize\color{fcgray}function} & Pairs of alarms whose similarity exceeds threshold (candidates for removal or grouping). \\[2pt]
+\code{first\_out\_alarms} {\footnotesize\color{fcgray}function} & How often each alarm is the first of an episode (first-out alarm), overall and per label. \\[2pt]
+\code{SIMILARITY\_MEASURES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{AlarmEmbedding} {\footnotesize\color{fcgray}class} & Unsupervised embedding of alarms from their contexts ("alarm2vec"). \\[2pt]
+\end{longtable}}
+
+\section{Causality and propagation: \code{alarmkit.causality}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{follow\_counts} {\footnotesize\color{fcgray}function} & Counts of ordered pairs a ⇒ b: b is activated after a within window. \\[2pt]
+\code{dependency} {\footnotesize\color{fcgray}function} & Dependency measure of heuristic process mining (thesis eq. \\[2pt]
+\code{directionality} {\footnotesize\color{fcgray}function} & Difference of the transition confidences in the two directions (thesis eq. \\[2pt]
+\code{PropagationNetwork} {\footnotesize\color{fcgray}class} & Directed network of how alarms (or plant units) follow each other. \\[2pt]
+\code{transfer\_entropy} {\footnotesize\color{fcgray}function} & Transfer entropy from binary sequence x to y in bits. \\[2pt]
+\code{transfer\_entropy\_matrix} {\footnotesize\color{fcgray}function} & Transfer entropy between all pairs of alarms (long table). \\[2pt]
+\code{granger\_causality} {\footnotesize\color{fcgray}function} & Does the past of x improve the linear prediction of y? (Granger causality.) \\[2pt]
+\code{granger\_matrix} {\footnotesize\color{fcgray}function} & Pairwise Granger causality of process variables. \\[2pt]
+\end{longtable}}
+
+\section{Temporal patterns and suppression: \code{alarmkit.patterns}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{RELATIONS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{relation} {\footnotesize\color{fcgray}function} & Temporal predicate of two events with st1 <= st2 (times in seconds), or None. \\[2pt]
+\code{MultiTemporalMiner} {\footnotesize\color{fcgray}class} & Frequent multi-temporal patterns of alarm (and action/fault) events. \\[2pt]
+\code{HierarchicalTemporalMiner} {\footnotesize\color{fcgray}class} & Multi-temporal mining over the levels of the plant hierarchy (thesis, ch. \\[2pt]
+\code{SuppressionRules} {\footnotesize\color{fcgray}class} & Alarm suppression rules from multi-temporal patterns (thesis, ch. \\[2pt]
+\code{add\_fault\_events} {\footnotesize\color{fcgray}function} & Insert the known faults as events (kind="event") so that patterns can start with them. \\[2pt]
+\code{compress} {\footnotesize\color{fcgray}function} & Grammar-based (Re-Pair) compression of alarm sequences. \\[2pt]
+\code{run\_length\_compress} {\footnotesize\color{fcgray}function} & Remove immediate repetitions: a a b b b a $\rightarrow$ a b a. \\[2pt]
+\code{characteristic\_patterns} {\footnotesize\color{fcgray}function} & Characteristic sub-sequences found by compress, with their frequency. \\[2pt]
+\code{pattern\_string} {\footnotesize\color{fcgray}function} & ("a", "b", "c"), ("B", "O") $\rightarrow$ "a -B-> b -O-> c". \\[2pt]
+\code{partition\_log} {\footnotesize\color{fcgray}function} & Partition a log into sub-logs by its frequent patterns (Bántay \& Abonyi, 2023). \\[2pt]
+\code{transition\_times} {\footnotesize\color{fcgray}function} & Delays between the activations of source and the next activation of target. \\[2pt]
+\end{longtable}}
+
+\section{Alarm floods: \code{alarmkit.floods}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{detect\_floods} {\footnotesize\color{fcgray}function} & Alarm floods of an alarm log (ISA-18.2 definition). \\[2pt]
+\code{flood\_episodes} {\footnotesize\color{fcgray}function} & The annunciations of each flood as an EpisodeSet. \\[2pt]
+\code{smith\_waterman} {\footnotesize\color{fcgray}function} & Local alignment score of two alarm sequences. \\[2pt]
+\code{align} {\footnotesize\color{fcgray}function} & Local alignment with traceback. \\[2pt]
+\code{similarity\_matrix} {\footnotesize\color{fcgray}function} & Pairwise similarity of floods (or any episodes) in [0,1]. \\[2pt]
+\code{FloodClusterer} {\footnotesize\color{fcgray}class} & Hierarchical clustering of floods on alignment similarity. \\[2pt]
+\code{FloodClassifier} {\footnotesize\color{fcgray}class} & Nearest-neighbour flood classifier with an "unknown" option (open-set). \\[2pt]
+\code{EarlyFloodClassifier} {\footnotesize\color{fcgray}class} & Classify a flood while it is still developing. \\[2pt]
+\code{flood\_itemsets} {\footnotesize\color{fcgray}function} & Frequent sets of alarms that annunciate together in floods (Apriori). \\[2pt]
+\code{consensus\_pattern} {\footnotesize\color{fcgray}function} & Alarms that a group of floods share, in their typical order. \\[2pt]
+\end{longtable}}
+
+\section{Prediction: \code{alarmkit.prediction}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{next\_event\_dataset} {\footnotesize\color{fcgray}function} & All (prefix, next state) pairs of a collection of sequences. \\[2pt]
+\code{NextAlarmPredictor} {\footnotesize\color{fcgray}class} & Variable-order Markov model of alarm sequences. \\[2pt]
+\code{ProgressionPredictor} {\footnotesize\color{fcgray}class} & Predict how an alarm sequence continues by alignment to past episodes. \\[2pt]
+\code{AlarmForecaster} {\footnotesize\color{fcgray}class} & Probability that an alarm will be raised within a horizon, from process data. \\[2pt]
+\code{LSTMSequenceClassifier} {\footnotesize\color{fcgray}class} & Embedding + LSTM + softmax classifier of alarm sequences, in numpy. \\[2pt]
+\code{top\_k\_accuracy} {\footnotesize\color{fcgray}function} & Share of cases whose true class is among the k most probable predictions. \\[2pt]
+\code{predict\_sequence} {\footnotesize\color{fcgray}function} & Roll a next-event model forward: the most probable continuation of prefix. \\[2pt]
+\code{event\_tree} {\footnotesize\color{fcgray}function} & Tree of the probable continuations of a sequence (Abonyi et al., Complexity 2021). \\[2pt]
+\code{sequence\_similarity} {\footnotesize\color{fcgray}function} & Similarity of a predicted and an actual sequence: 1 $-$ normalised edit distance. \\[2pt]
+\code{sequence\_metrics} {\footnotesize\color{fcgray}function} & Scores of predicted against actual continuations (Abonyi et al., 2021). \\[2pt]
+\end{longtable}}
+
+\section{Fault diagnosis: \code{alarmkit.diagnosis}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{AlarmFaultClassifier} {\footnotesize\color{fcgray}class} & Fault isolation from alarm episodes with any scikit-learn classifier. \\[2pt]
+\code{fault\_signatures} {\footnotesize\color{fcgray}function} & Alarms that appear in at least min\_share of the episodes of each fault. \\[2pt]
+\code{fault\_similarity} {\footnotesize\color{fcgray}function} & Jaccard similarity of the alarm sets of the faults (thesis eq. \\[2pt]
+\code{first\_alarm\_types} {\footnotesize\color{fcgray}function} & Number of different first alarms after each fault (thesis Table 4.7) and the most common one. \\[2pt]
+\code{fault\_complexity} {\footnotesize\color{fcgray}function} & Characterise faults by the frequent sequences that follow them (thesis Table 4.4, Fig. \\[2pt]
+\code{EmbeddingAnalysis} {\footnotesize\color{fcgray}class} & Analysis of a trained alarmkit.prediction.LSTMSequenceClassifier (thesis ch. \\[2pt]
+\code{alarm\_importance} {\footnotesize\color{fcgray}function} & Drop in accuracy when an alarm is removed from all episodes (model-agnostic importance). \\[2pt]
+\end{longtable}}
+
+\section{Operator support: \code{alarmkit.operator}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{actionability} {\footnotesize\color{fcgray}function} & Share of alarms followed by an operator action within window (thesis ch. \\[2pt]
+\code{response\_times} {\footnotesize\color{fcgray}function} & Acknowledgement delay and time to return to normal of each annunciation (s). \\[2pt]
+\code{operator\_load} {\footnotesize\color{fcgray}function} & Annunciated alarms per operator position and time bin. \\[2pt]
+\code{process\_map} {\footnotesize\color{fcgray}function} & Directly-follows map of alarms and operator actions (heuristic process mining). \\[2pt]
+\code{ActionRecommender} {\footnotesize\color{fcgray}class} & Recommend operator actions from the alarms of the recent past. \\[2pt]
+\code{handover\_summary} {\footnotesize\color{fcgray}function} & Facts of a shift for the handover: load, top alarms, floods, standing alarms, actions. \\[2pt]
+\code{process\_model\_metrics} {\footnotesize\color{fcgray}function} & Structural measures of a process map: is it a readable model or a "spaghetti"? \\[2pt]
+\end{longtable}}
+
+\section{Operator displays: \code{alarmkit.hmi}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{transition\_graph} {\footnotesize\color{fcgray}function} & Directed graph of the directly-follows transitions of a set of sequences (edge attribute count). \\[2pt]
+\code{workflow\_displays} {\footnotesize\color{fcgray}function} & Number of displays the operator must open to follow each workflow. \\[2pt]
+\code{display\_coefficient} {\footnotesize\color{fcgray}function} & Community coefficient of a display assignment: \textbackslash{}sum\_i V\_\{ext\}(D\_i)/V\_\{int\}(D\_i). \\[2pt]
+\code{DisplayDesigner} {\footnotesize\color{fcgray}class} & Propose operator displays from the event scenarios of a log. \\[2pt]
+\end{longtable}}
+
+\section{Rationalisation: \code{alarmkit.rationalization}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{rationalization\_worksheet} {\footnotesize\color{fcgray}function} & One row per alarm with the evidence and suggested review actions. \\[2pt]
+\code{delay\_what\_if} {\footnotesize\color{fcgray}function} & Annunciations that on/off delay-timers would have removed from the recorded log. \\[2pt]
+\code{compare\_logs} {\footnotesize\color{fcgray}function} & KPIs of two periods side by side (e.g. \\[2pt]
+\end{longtable}}
+
+\section{Operation and MLOps: \code{alarmkit.mlops}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{EpisodeSplit} {\footnotesize\color{fcgray}class} & Forward-chaining split of time-ordered episodes. \\[2pt]
+\code{ModelCard} {\footnotesize\color{fcgray}class} & Documentation of a deployed alarm-management model. \\[2pt]
+\code{save\_model} {\footnotesize\color{fcgray}function} & Save a model (pickle) with its model card (JSON and Markdown) into a directory. \\[2pt]
+\code{load\_model} {\footnotesize\color{fcgray}function} & Load a model saved by save\_model; returns (model, card). \\[2pt]
+\code{KPIDriftMonitor} {\footnotesize\color{fcgray}class} & Detect a lasting change in alarm KPIs with the Page--Hinkley test. \\[2pt]
+\code{OnlineAssistant} {\footnotesize\color{fcgray}class} & Event-by-event operator support. \\[2pt]
+\code{benchmark} {\footnotesize\color{fcgray}function} & The standard task suite of alarmkit on one dataset. \\[2pt]
+\code{time\_split} {\footnotesize\color{fcgray}function} & Split a log at the time that leaves fraction of the span in the first part. \\[2pt]
+\end{longtable}}
+
+\section{Language support: \code{alarmkit.llm}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{situation\_context} {\footnotesize\color{fcgray}function} & Collect the evidence about the situation at now (default: end of the log). \\[2pt]
+\code{build\_prompt} {\footnotesize\color{fcgray}function} & Instructions + evidence for a language model (the model sees nothing else). \\[2pt]
+\code{OperatorAssistant} {\footnotesize\color{fcgray}class} & Turn alarm evidence into text, with or without a language model. \\[2pt]
+\code{anthropic\_llm} {\footnotesize\color{fcgray}function} & A llm(prompt) function that calls Claude through the anthropic SDK. \\[2pt]
+\end{longtable}}
+
+\section{Figures: \code{alarmkit.viz}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{PALETTE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{BRAND} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{plot\_timeline} {\footnotesize\color{fcgray}function} & Gantt chart of annunciations: one row per state, actions as diamonds. \\[2pt]
+\code{plot\_alarm\_rate} {\footnotesize\color{fcgray}function} & Annunciated alarms per time bin, with the flood threshold and the ISA target. \\[2pt]
+\code{plot\_hdap} {\footnotesize\color{fcgray}function} & High-density alarm plot: activations of the top alarms per time bin (Kondaveeti et al. \\[2pt]
+\code{plot\_pareto} {\footnotesize\color{fcgray}function} & Top bad actors (bars) and their cumulative share of the load (line). \\[2pt]
+\code{plot\_eemua} {\footnotesize\color{fcgray}function} & EEMUA 191 performance chart: average vs. \\[2pt]
+\code{plot\_priority} {\footnotesize\color{fcgray}function} & Priority distribution of annunciated alarms, one bar per log (target 80/15/5 \%). \\[2pt]
+\code{plot\_run\_lengths} {\footnotesize\color{fcgray}function} & Run-length distribution of one alarm and its chatter index. \\[2pt]
+\code{plot\_chatter} {\footnotesize\color{fcgray}function} & Chatter indices of the worst alarms (before and after cleaning). \\[2pt]
+\code{plot\_durations} {\footnotesize\color{fcgray}function} & Distribution of annunciation durations (log scale), one curve per log. \\[2pt]
+\code{plot\_similarity\_map} {\footnotesize\color{fcgray}function} & Alarm similarity colour map (ASCM): the similarity matrix with similar alarms side by side. \\[2pt]
+\code{plot\_dendrogram} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{plot\_sunburst} {\footnotesize\color{fcgray}function} & Sunburst (nested pie) of the alarm load over the levels of the plant hierarchy. \\[2pt]
+\code{plot\_network} {\footnotesize\color{fcgray}function} & Directed network (propagation network, process map) with weighted edges. \\[2pt]
+\code{plot\_parallel\_sequences} {\footnotesize\color{fcgray}function} & Parallel coordinates of frequent sequences (thesis Fig. \\[2pt]
+\code{plot\_heatmap} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{plot\_far\_mar} {\footnotesize\color{fcgray}function} & FAR and MAR against the limit (left) and the ROC curve (right). \\[2pt]
+\code{plot\_limits} {\footnotesize\color{fcgray}function} & A process variable with its alarm limits; abnormal periods shaded. \\[2pt]
+\code{plot\_alignment} {\footnotesize\color{fcgray}function} & Two alarm sequences with the matched positions of their alignment connected. \\[2pt]
+\code{plot\_confusion} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{plot\_embedding} {\footnotesize\color{fcgray}function} & Alarms on the first two principal components of the LSTM embedding; the most significant labelled. \\[2pt]
+\code{plot\_suppression} {\footnotesize\color{fcgray}function} & Share of the annunciations of each alarm that the rules predicted (thesis Fig. \\[2pt]
+\code{plot\_fault\_complexity} {\footnotesize\color{fcgray}function} & Faults by the number and the maximal length of their characteristic sequences (thesis Fig. \\[2pt]
+\code{plot\_drift} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{plot\_risk} {\footnotesize\color{fcgray}function} & Predicted risk of an alarm over time with the actual activations. \\[2pt]
+\code{plot\_accuracy\_curve} {\footnotesize\color{fcgray}function} & Accuracy of early classification against the observed time (or number of alarms). \\[2pt]
+\code{plot\_kpi\_dashboard} {\footnotesize\color{fcgray}function} & Four-panel overview: alarm rate, bad actors, EEMUA chart and durations. \\[2pt]
+\code{plot\_process} {\footnotesize\color{fcgray}function} & Map of which alarms (left) are answered by which operator actions (right). \\[2pt]
+\code{plot\_alarm\_tree} {\footnotesize\color{fcgray}function} & The alarm-design tree of alarmkit.design.AlarmLimitTree: alarm limits at the splits, faults at the leaves. \\[2pt]
+\code{plot\_event\_tree} {\footnotesize\color{fcgray}function} & Event tree of alarmkit.prediction.event\_tree: probable continuations of a sequence. \\[2pt]
+\code{plot\_display\_matrix} {\footnotesize\color{fcgray}function} & Transition counts between events, ordered and framed by display. \\[2pt]
+\end{longtable}}

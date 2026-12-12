@@ -1,0 +1,72 @@
+\chapter{Predicting alarms}\label{ch:pred}
+\begin{roadmap}
+An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole scenario or as a tree of scenarios, and the risk of an alarm from the process measurements before any alarm is raised. A recurrent network that reads alarm sequences, tested on the original benchmark of its authors, closes the chapter and opens the next.
+\end{roadmap}
+
+\section{The next alarm of a sequence}\label{sec:pred:next}
+
+The simplest predictor of the next alarm counts what followed the last few alarms in the past. A Markov model of order $m$ estimates $P(s_{t+1}\mid s_{t-m+1},\dots,s_t)$ from the frequencies of the $(m+1)$-grams of the training sequences. A long context is specific but rare, a short one is frequent but vague; \code{NextAlarmPredictor} interpolates the estimates of all orders up to a maximum, giving the shorter contexts a smaller weight and falling back on them when the longer context was never seen, so it is a variable-order model. With \code{dedupe} it ignores immediate repetitions of the same alarm, which would otherwise dominate the predictions of every chattering or re-annunciated alarm. The model is a scikit-learn classifier whose input is the list of alarms observed so far.
+
+Bántay et al.\ proposed a predictor that needs no model at all \cite{bantay:2023:compression}. The log is compressed into a library of characteristic sequences, the running sequence is aligned to the library, and the alarms that follow the aligned position in the best matches are the predicted progression, several steps ahead. On four months of a delayed-coker plant the original method, built on minimum-description-length compression and global alignment, predicted correctly in 43 percent of its predictions, in less than a second each \cite{bantay:2025:thesis}. The implementation of the package, \code{ProgressionPredictor}, keeps the idea in a lighter form: the library holds the distinct episodes after the removal of repetitions, and a local alignment is anchored at the last observed alarm.
+
+\pysnippet{examples/08_prediction/plot_01_next_alarm.py}{predict}
+
+On the alarm and action traces of the alkylation plant, with the first 70 percent of the traces for training, the first-order Markov model names the next event correctly in 31 percent of the cases, and the right event is among its three most probable candidates in half of them (\cref{fig:08_prediction/plot_01_next_alarm_1}). A third-order model does not do better: the traces are short, and a longer context is rarely seen often enough to be trusted. The progression predictor reaches 24 percent; its value lies in what the Markov model cannot give, a continuation over several steps that comes from concrete past episodes and can be shown to the operator as such.
+
+\pysnippet{examples/08_prediction/plot_01_next_alarm.py}{progression}
+
+\exf[0.6\textwidth]{08_prediction/plot_01_next_alarm_1}[Next-event prediction]{Top-1, top-3 and top-5 accuracy of the next-event prediction on the test traces of the alkylation plant.}
+
+Thirty percent sounds low, but the base rate is low too: the log contains hundreds of different alarms and actions, and many traces end in an event that never occurred in the same context before. The useful output for the operator is the short list, not the single guess.
+
+\section{From the next event to scenarios}\label{sec:pred:scenarios}
+
+The operator is interested less in the next event than in how the situation will unfold. Dörgő and Abonyi trained a sequence-to-sequence network to continue a sequence of alarms and operator actions \cite{dorgo:2019:strategies,dorgo:2018:escape}. Any next-event model gives such a continuation when it is rolled forward: the most probable event is appended to the sequence and the model is asked again. \code{predict\_sequence} does this for every model of the package, and \code{sequence\_metrics} scores the predicted continuations with the measures of Abonyi et al.\ \cite{abonyi:2021:eventtree}: the share of cases with at least one correctly predicted event, the share of the actual events that were predicted, and the similarity derived from the edit distance.
+
+\pysnippet{examples/08_prediction/plot_05_event_tree.py}{rollout}
+
+For the next three events of the alkylation traces, the rolled-forward Markov model predicts at least one of them in 61 percent of the cases and 30 percent of them on average; the edit similarity of 0.2 shows that the order is rarely right. A single predicted sequence hides how uncertain it is.
+
+The event tree makes the uncertainty visible \cite{abonyi:2021:eventtree}. The output of the model is read as a distribution of transition probabilities; every event above a probability threshold opens a branch, the branches are expanded step by step, and the probability of a path is the product of the transition probabilities along it. \code{event\_tree} builds the tree from any next-event model.
+
+\pysnippet{examples/08_prediction/plot_05_event_tree.py}{tree}
+
+After alarm A235 the most probable event is the operator action O1084, with a probability of 0.28, followed by O1085 and O1133 (\cref{fig:08_prediction/plot_05_event_tree_1}). No complete path of three events has a probability above 0.03. The tree says honestly what the log supports: the first response to this alarm is fairly predictable, the rest of the scenario is not, and a display that showed only the single most probable path would claim more than is known.
+
+\exf{08_prediction/plot_05_event_tree_1}[Event tree after an alarm]{Event tree of the continuations of alarm A235 in the alkylation plant. Every node shows the predicted event and its transition probability; the number after a leaf is the probability of the whole path.}
+
+\section{Predictive alarms from process data}\label{sec:pred:process}
+
+Alarms are raised when a variable crosses its limit, but the process often drifts towards the limit long before. A classifier of the recent history of the process variables can estimate the risk that an alarm will be raised within a horizon $h$ and warn the operator earlier \cite{lucke:2019:advances}; with a dynamic simulator of the process, the same question can be answered by simulating ahead and checking whether the operating point leaves its safe region \cite{varga:2010:safe}. \code{AlarmForecaster} builds the target from the alarm log, one if one of the selected alarms activates within the next $h$ and zero otherwise, computes trailing-window statistics of the process variables as features, and fits any probabilistic scikit-learn classifier, by default gradient boosting. Samples during which the alarm is already active are excluded, since the question is whether it will start.
+
+\pysnippet{examples/08_prediction/plot_02_predictive_alarms.py}{forecast}
+
+Trained on the first two weeks and tested on the following two, the risk of a high reactor temperature or pressure alarm within ten minutes reaches an area under the ROC curve of 0.71. At a risk threshold of one half, two thirds of the warnings are followed by an alarm, and two thirds of the alarms are preceded by at least one warning, with a median lead time of 220 seconds (\cref{fig:08_prediction/plot_02_predictive_alarms_1}). Most samples before an alarm, however, are not flagged, so the sample-wise recall is only 13 percent: the warning usually comes in the last minutes, when the reactor temperature has already begun to rise.
+
+\exf{08_prediction/plot_02_predictive_alarms_1}[Predicted alarm risk]{Predicted risk of a reactor temperature or pressure alarm within ten minutes over four test days; vertical lines mark the actual alarms.}
+
+A predictive alarm is a new alarm and must meet the requirements of every other alarm: it has to be rationalised, have a defined response, and be included in the performance metrics of \cref{ch:kpi}. Its first use is often in the design phase, where a risk that rises well before the alarm shows that the limit could be placed at an earlier and more informative point.
+
+\section{A recurrent network that reads alarm sequences}\label{sec:pred:lstm}
+
+The predictors above see the sequence as a list of symbols. Dörgő, Pigler and Abonyi trained a long short-term memory network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. Every alarm is one-hot encoded and mapped by a linear embedding layer into a few dimensions, an LSTM layer \cite{hochreiter:1997:lstm} reads the embedded sequence, and a softmax layer turns its last activity vector into class probabilities. \code{LSTMSequenceClassifier} implements this architecture in numpy, with Adam training and early stopping on a validation share, so it needs no deep-learning framework; its gradients are checked against finite differences in the test suite.
+
+\pysnippet{examples/08_prediction/plot_03_lstm.py}{train}
+
+The training data are the alarms of the first fifteen minutes after the 320 faults of eight weeks of the benchmark plant, the test data those of 168 faults of four other weeks. The network stops after about eighty epochs, when the validation loss starts to rise, and classifies 91 percent of the test faults correctly (\cref{fig:08_prediction/plot_03_lstm_1}). A random forest on the bag of the first six alarms reaches 92 percent. On data of this size a simple representation competes well with the recurrent network; the network earns its place by what its internal representation reveals, which is the subject of the next chapter.
+
+\exf{08_prediction/plot_03_lstm_1}[Training and evaluation of the LSTM]{Training and validation loss of the LSTM classifier (left) and the confusion matrix of the test faults (right).}
+
+The benchmark plant is our own; the network should also be tested on the data it was proposed with. The package bundles the 2200 sequences of the vinyl-acetate benchmark of the original paper (\cref{sec:data:public}), and the example repeats its experiments with seven-fold cross-validation.
+
+\pysnippet{examples/08_prediction/plot_04_vam_benchmark.py}{encodings}
+
+With five events and their temporal predicates, the encoding with alarms and warnings gives 92.7 percent accuracy, against 87.7 percent with alarms only and 86.2 percent when the normal range is also an event (\cref{fig:08_prediction/plot_04_vam_benchmark_1}). The order agrees with the paper, which reported about 91 percent for the same encoding: warnings add information, while the normal-range events dilute it.
+
+\pysnippet{examples/08_prediction/plot_04_vam_benchmark.py}{events}
+
+One event identifies the fault in 87 percent of the cases, two in 91 and three in 92 percent, after which the accuracy does not improve, as the paper also found. The temporal predicates make no measurable difference, and a random forest on the bag of the same events equals the network at every length. The embedding of the trained network ranks the high alarm of the circulation stream temperature among the most significant alarms, one of the characteristic alarms that the paper also lists.
+
+\exf{08_prediction/plot_04_vam_benchmark_1}[The vinyl-acetate benchmark]{Seven-fold cross-validated accuracy of fault isolation on the vinyl-acetate benchmark: the three encodings with five events (left) and the effect of the number of events for the network with and without temporal predicates and for a random forest (right).}
+
+Recurrent networks are no longer the only neural sequence models; transformers have been proposed for alarm prediction as well \cite{strem:2025:apt}. They need far more data than the logs used here and are outside the scope of a package without a deep-learning framework, but every such model that exposes \code{predict\_proba} can be scored, rolled forward and turned into an event tree with the functions of this chapter.

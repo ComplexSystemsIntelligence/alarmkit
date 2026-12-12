@@ -1,0 +1,90 @@
+\chapter{Mining temporal patterns and suppressing predictable alarms}\label{ch:patterns}
+\begin{roadmap}
+Alarms are intervals, not points: they start, last and end, and the order of their starts and ends carries the physics of the malfunction. This chapter mines frequent multi-temporal sequences of alarm intervals, uses them to characterise faults, turns the most reliable ones into suppression rules, repeats the mining on the levels of the plant hierarchy, compresses whole alarm traces into a grammar of recurring patterns, and uses the patterns to partition the log into scenarios with readable process models.
+\end{roadmap}
+
+\section{Multi-temporal sequences of alarm intervals}\label{sec:patterns:mtsm}
+
+Point-based sequence mining reduces an alarm to its start and loses everything that the duration says. Two intervals $s_a$ and $s_b$, with $s_a$ starting first, can stand in a few qualitatively different relations, and the thesis uses four of them after Karoly and Abonyi \cite{karoly:2016:multitemporal}: $s_a$ ends before $s_b$ starts (B, before), $s_a$ contains $s_b$ (D, during), $s_a$ overlaps the beginning of $s_b$ (O, overlaps), or the two start together (E, equal start). A tolerance absorbs the timestamp noise of the log, so that two alarms raised one scan apart still start together.
+
+A multi-temporal sequence is a chain $s_1 \xrightarrow{r_1} s_2 \xrightarrow{r_2}\cdots$ in which every consecutive pair satisfies its relation and the whole chain fits into a window $\omega$. The support of a sequence is the share of anchor events (occurrences of $s_1$) that are followed by the full chain; the transition confidence of the last step is the share of occurrences of the prefix that are extended by it, and the confidence of the whole sequence is its support divided by the support of $s_1$ \cite{dorgo:2018:hierarchical}. Support is anti-monotone, so the miner extends only frequent prefixes, in the manner of the Apriori algorithm. The example database of the thesis shows the definitions at work.
+
+\pysnippet{examples/06_patterns/plot_01_multitemporal.py}{toy}
+
+Within a window of four minutes, two of the three occurrences of $s_2$ are followed by another $s_2$ that starts after the first one ends, so the sequence $s_2\xrightarrow{B}s_2$ has support and confidence 0.67. The sequence $s_2\xrightarrow{D}s_5$ occurs only once, but $s_5$ never occurs without it, and its confidence relative to its own first element is one (\cref{fig:06_patterns/plot_01_multitemporal_1}).
+
+\exf[0.6\textwidth]{06_patterns/plot_01_multitemporal_1}[The example database]{The alarm intervals of the example database of the thesis.}
+
+On real data the window decides what can be found. Starting the sequences at the fault events of four weeks of the benchmark plant, the number of frequent sequences grows from about 800 with a one-minute window to more than 6000 with thirty minutes, and it falls quickly as the confidence threshold is raised (\cref{fig:06_patterns/plot_01_multitemporal_2}). The window should be as long as the propagation of the slowest relevant fault and no longer; the confidence threshold separates the sequences that explain a fault from those that merely happen after it.
+
+\pysnippet{examples/06_patterns/plot_01_multitemporal.py}{sensitivity}
+
+\exf{06_patterns/plot_01_multitemporal_2}[Sensitivity to window and confidence]{Number of frequent multi-temporal sequences that start with a fault event as a function of the window (left) and, for a twenty-minute window, of the confidence threshold (right).}
+
+\section{Characterising faults by their alarm patterns}\label{sec:patterns:faults}
+
+When the anchors are the fault events themselves, the sequences describe what each fault does to the alarm system. Dörgő and Abonyi measured the complexity of a fault by the number of characteristic sequences it starts and by their maximal length \cite{dorgo:2018:hierarchical}. A fault with many long sequences is easy to recognise but floods the operator; a fault with few short ones is quiet and hard to isolate.
+
+\pysnippet{examples/06_patterns/plot_02_fault_characterization.py}{complexity}
+
+The faults of the benchmark plant span both ends (\cref{fig:06_patterns/plot_02_fault_characterization_1}). The stuck feed valve (F1) starts more than 500 sequences of length three, and its feed tank high level alarm follows with certainty. The reboiler fouling (F6) and the cooler fouling (F9) start fewer than ten sequences, and the best of them reach a confidence of only 0.58 and 0.46: these slow faults raise different alarms each time, depending on the load and the operating mode at the moment they become visible. The step of the coolant supply temperature (F11) starts only four sequences, but they are certain, because the fault always enters the alarm system through the same coolant temperature alarm.
+
+\pysnippet{examples/06_patterns/plot_02_fault_characterization.py}{similarity}
+
+The Jaccard similarity of the alarm sets of the fault traces shows which faults an operator may confuse. Most pairs share less than a fifth of their alarms, but the reboiler fouling and the stuck-open decanter valve share 60 percent, because both end in the same column temperature and level alarms, and the stuck preheater and the high coolant supply temperature share 40 percent through the reactor temperature alarms. For such pairs the set of alarms is not enough; the order of the first alarms must tell them apart, and \cref{ch:operator} returns to this question with classifiers.
+
+\exf{06_patterns/plot_02_fault_characterization_1}[Complexity and similarity of faults]{Complexity of the faults: number of characteristic sequences and their maximal length (left, logarithmic horizontal axis). Jaccard similarity of the alarm sets of the fault traces (right).}
+
+\section{Suppression rules}\label{sec:patterns:suppression}
+
+A sequence with a transition confidence close to one makes its last alarm predictable: whenever the prefix has occurred, the consequent follows. Such an alarm carries no new information for the operator, and the thesis proposed to suppress it dynamically while the prefix is active \cite{dorgo:2018:suppression}. \code{SuppressionRules} mines the sequences on a training period, keeps those whose transition confidence and count exceed thresholds, and marks the annunciations of a new log that the rules predict. With \code{exclude\_repeats} the trivial rules of an alarm predicting its own repetition are dropped; they would hide a chattering alarm instead of fixing it.
+
+\pysnippet{examples/06_patterns/plot_03_suppression_rules.py}{rules}
+
+Trained on the first half of four weeks, nineteen rules pass a transition confidence of 0.8. The strongest describe the level wave of a feed disturbance: a reactor high level followed by a separator high level predicts the column bottom high level with a confidence of 0.98. On the second half the rules mark 6 percent of the annunciations as suppressible, with very different shares by alarm (\cref{fig:06_patterns/plot_03_suppression_rules_1}): more than half of the column bottom level alarms and 40 percent of the separator level alarms are predicted by earlier alarms of the same wave, while less than a tenth of the compressor current alarms are.
+
+\exf[0.8\textwidth]{06_patterns/plot_03_suppression_rules_1}[Suppressible annunciations]{Share of the annunciations of each alarm in the test period that the suppression rules predict.}
+
+A rule also needs a time-out: how long should the consequent be expected after the antecedent? The distribution of the delays between two alarms answers this, and it shows how fast the malfunction spreads \cite{dorgo:2018:suppression}.
+
+\pysnippet{examples/06_patterns/plot_03_suppression_rules.py}{times}
+
+The separator level alarm follows 99 percent of the reactor level alarms within half an hour, half of them within two minutes and 95 percent within eleven (\cref{fig:06_patterns/plot_03_suppression_rules_2}). The distribution is strongly right-skewed and close to lognormal, which is typical of propagation times; its upper quantile is the natural time-out of the rule.
+
+\exf[0.65\textwidth]{06_patterns/plot_03_suppression_rules_2}[Delay between two alarms of a rule]{Distribution of the delay between the reactor high level alarm and the following separator high level alarm; the dashed line is the 95th percentile.}
+
+Suppression changes what the operator sees and is a change to a safety-related system. The package never removes an annunciation; \code{apply} marks it, and the rules are meant to be reviewed one by one by the engineer responsible for the alarm system, documented in the master alarm database and tested against the process safety requirements before they are switched on. \Cref{ch:operation} shows how the rules are versioned and monitored.
+
+\section{Patterns on the levels of the plant hierarchy}\label{sec:patterns:hierarchy}
+
+Mining on the level of individual alarms splits one physical event into many variants that differ only in which tag happened to cross its limit first. Mining on the levels of the ISA-95 hierarchy first, and descending only into the frequent patterns, finds the general structure before the details \cite{dorgo:2018:hierarchical}. \code{HierarchicalTemporalMiner} renames the alarms to their area or production unit, mines there, and repeats the mining on the next level with the constraint that every pattern must refine a frequent pattern of the level above.
+
+\pysnippet{examples/06_patterns/plot_04_hierarchical.py}{hier}
+
+On the benchmark plant, 648 sequences are frequent on the level of areas and 1656 on the level of production units; the constrained search finds 1154 sequences on the level of alarms, fewer than the 1413 of the unconstrained flat search, because alarm combinations that do not refine a frequent unit-level pattern are not explored. The most informative patterns are those that cross unit boundaries: a low reflux of the condenser is followed by a high decanter level and by a low top composition of the column with a confidence of 0.94 (\cref{fig:06_patterns/plot_04_hierarchical_1}).
+
+\exf{06_patterns/plot_04_hierarchical_1}[Hierarchical patterns]{Frequent four-step sequences on the level of production units. Each line is a sequence; its width is proportional to the support.}
+
+\section{Compressing alarm traces into a grammar}\label{sec:patterns:compression}
+
+Patterns of fixed length miss the structure of longer traces. Bántay et al.\ compressed whole alarm and action traces with a grammar: the most frequent pair of adjacent symbols is replaced by a new symbol, and the replacement is repeated until no pair is frequent enough \cite{bantay:2023:compression}. The rules of the grammar are the characteristic patterns of the log, of any length, and the compressed traces are shorter sequences on which every later method runs faster.
+
+\pysnippet{examples/06_patterns/plot_05_compression.py}{compress}
+
+The 2726 traces of the alkylation plant, alarms and operator actions together, give 115 characteristic patterns, and the grammar shortens the traces from 27,165 to 18,924 symbols after run-length encoding. The most frequent pattern is an alarm pair, A309 followed by A330, that appears in almost three hundred traces in either order; the others are routines of the operators, such as the actions O1084 and O1085 that follow each other in more than two hundred traces (\cref{fig:06_patterns/plot_05_compression_1}). A routine that runs the same way hundreds of times is a candidate for an operating procedure or for automation.
+
+\exf[0.75\textwidth]{06_patterns/plot_05_compression_1}[Characteristic patterns of the alkylation plant]{The most frequent characteristic patterns of the alkylation plant and the share of all events they explain.}
+
+\section{Partitioning the log by its patterns}\label{sec:patterns:partition}
+
+A process model mined from a whole alarm and event log is unreadable, because the log mixes every scenario of the plant. Bántay and Abonyi proposed to let the frequent patterns divide it \cite{bantay:2023:partition}: the traces that contain the same frequent itemset or sequence describe the same scenario, and their sub-log, after the events that are rare in it are removed, gives a small model of that scenario. \code{partition\_log} builds the sub-logs from the characteristic patterns of the grammar or from any list of patterns, and \code{process\_model\_metrics} measures the models with the indicators of the paper, among them the definitive index, the share of event pairs that occur together in at least one trace.
+
+\pysnippet{examples/06_patterns/plot_06_log_partition.py}{partition}
+
+The eight most frequent patterns of the alkylation plant select sub-logs of 200 to 500 traces. Some are operator routines with a handful of actions and hundreds of variants in their order; the sub-log of the alarm pair A309 and A330 contains 286 traces in only six variants.
+
+\pysnippet{examples/06_patterns/plot_06_log_partition.py}{models}
+
+The process map of the whole log has 224 events and 630 transitions, and only 18 percent of its event pairs ever meet in a trace: it is a union of unrelated scenarios. The models of the sub-logs have two to ten events, and their definitive index is one (\cref{fig:06_patterns/plot_06_log_partition_1}). Each of them can be drawn, read and discussed with the operators, which is the purpose of a process model.
+
+\exf{06_patterns/plot_06_log_partition_1}[Process models of the whole log and of its sub-logs]{Size of the process model and definitive index of the whole alkylation log and of the sub-logs defined by its eight most frequent patterns.}

@@ -1,0 +1,55 @@
+% Book cover, front (page 1) and back (page 2), A4.
+% Build: cd book/cover && python make_cover_art.py && latexmk -pdf cover.tex
+\documentclass{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[type1,lining]{raleway}
+\usepackage[scale=0.9]{plex-mono}
+\usepackage{xcolor,tikz,graphicx}
+\usetikzlibrary{fadings,arrows.meta}
+\pagestyle{empty}
+\input{brand}
+\tikzfading[name=artfade, top color=transparent!0, bottom color=transparent!100]
+\begin{document}
+% ---------------------------------------------------------------- front cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    % artwork: four weeks of alarms of the benchmark plant, one row per alarm
+    \node[anchor=south west, inner sep=0, opacity=0.9] at (0,10.2) {\includegraphics[width=21cm,height=19.5cm]{cover_art.png}};
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,9.6) rectangle (21,14.2);
+    \fill[fcverm] (2.0,10.35) rectangle (3.6,10.47);
+    \node[anchor=north west, inner sep=0, text=white, align=left, font=\fcblack\fontsize{36}{41}\selectfont]
+      at (1.95,9.85) {Data-Driven\\Alarm Management\\in Python};
+    \node[anchor=north west, inner sep=0, text=fclight, font=\fcmedium\fontsize{17}{21}\selectfont]
+      at (2.0,3.95) {The {\plexmono alarmkit} toolbox};
+    \node[anchor=south west, inner sep=0, text=white, font=\fcsemi\fontsize{14.5}{18}\selectfont] at (2.0,2.0)
+      {Gyula D\"org\H{o}\enspace\textperiodcentered\enspace L\'aszl\'o B\'antay\enspace\textperiodcentered\enspace J\'anos Abonyi};
+    \node[anchor=south west, inner sep=0, text=fclight, font=\fclightface\fontsize{10.5}{13}\selectfont] at (2.0,1.35) {University of Pannonia, Veszpr\'em};
+    \node[anchor=south east, inner sep=0] at (19.0,1.3) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% ----------------------------------------------------------------- back cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    \begin{scope}
+      \clip (0,23.2) rectangle (21,29.7);
+      \node[anchor=south west, inner sep=0, opacity=0.5] at (0,16.2) {\includegraphics[width=21cm,height=19.5cm]{cover_art.png}};
+    \end{scope}
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,22.6) rectangle (21,25.4);
+    \node[anchor=north west, inner sep=0, text width=15.2cm, text=white, align=justify,
+          font=\fontsize{11.5}{16}\selectfont] at (2.9,20.6) {%
+      {\fcbold\fontsize{15}{19}\selectfont From alarm logs to informative alarms and a supported operator\par}
+      \vspace{10pt}
+      An alarm should draw the operator's attention to a situation that needs a timely response. In practice control systems raise thousands of alarms a day, many of them chattering, standing, redundant or simply uninformative, and the alarm floods that follow a malfunction bury the few alarms that matter. The data to fix this are already recorded: the alarm and event logs of the control system and the process data behind them.\par\vspace{6pt}
+      This book shows how to use them along the whole alarm-management lifecycle: measuring the performance of an alarm system beyond the alarm rate, removing nuisance alarms, designing limits that point to faults, finding correlated alarms and the paths along which malfunctions spread, mining temporal patterns and suppression rules, recognising alarm floods, predicting alarms, diagnosing faults, and supporting the operator online --- with the validation and monitoring that keep such models trustworthy in a changing plant.\par\vspace{6pt}
+      Every method is implemented in {\plexmono alarmkit}, an open-source Python package compatible with scikit-learn, with a simulator of a plant that produces process data, alarms and operator actions with known faults, and a real alarm log of an alkylation plant. Each figure in the book is produced by an example script of the package.};
+    \node[anchor=south west, inner sep=0, text=fclight, align=left, font=\fcmedium\fontsize{10}{14}\selectfont] at (2.9,2.0)
+      {{\plexmono pip install alarmkit}\\github.com/ComplexSystemsIntelligence/alarmkit};
+    \node[anchor=south east, inner sep=0] at (18.1,1.9) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
