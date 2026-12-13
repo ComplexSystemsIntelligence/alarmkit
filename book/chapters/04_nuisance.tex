@@ -3,6 +3,18 @@
 Nuisance alarms distort every statistic and every model computed from an alarm log, so they are removed first. This chapter quantifies chattering with the chatter index, removes chattering annunciations with the run-length based filter of the thesis, and replays delay-timers and duration limits on the recorded log to see what they would have removed before anything is changed in the control system.
 \end{roadmap}
 
+\taskcard{Monitoring and assessment (H) finds them, detailed design (D) removes them, maintenance (G) handles alarms that stand because equipment is out of service}
+{No chattering or fleeting alarms; fewer than five stale alarms; deadbands and delays chosen by signal type; shelving controlled and time-limited}
+{Which annunciations carry no information for the operator, why are they raised, and which remedy removes them at the least cost in detection delay?}
+{Alarm log with activation and return-to-normal times}
+{Chatter index and run-length limit of every alarm; a cleaned log; the predicted effect of delay-timers}
+
+\section{Where nuisance alarms come from}\label{sec:nuisance:causes}
+
+A nuisance alarm is an alarm that annunciates excessively, unnecessarily, or does not return to normal after the correct response was taken \cite{isa:2016}. The definition covers three behaviours with three different mechanisms. A \emph{chattering} alarm goes in and out of alarm many times in a short period. It arises when a variable stays near its limit and something moves it back and forth across it: measurement noise, a control loop that oscillates, the on--off cycle of a pump. A \emph{fleeting} alarm activates and clears once, within seconds; the cause is a spike, such as a pressure surge when a valve opens. A \emph{standing} or stale alarm stays active for hours or days, because its limit lies inside the normal operating range of some operating mode, or because the equipment it watches is out of service.
+
+All three are failures of design, and none says anything about the state of the plant. They matter for two reasons. For the operator, every such annunciation is an interruption that trains the habit of ignoring alarms. For the analyst, they are the largest source of error in everything that follows: a chattering alarm is correlated with every other alarm that happens to be active while it chatters, it fills the frequent patterns, and it pushes the alarm rate over the flood threshold. For this reason the cleaning of this chapter precedes every other analysis of the book.
+
 \section{Run lengths and the chatter index}\label{sec:nuisance:chatter}
 
 A chattering alarm activates and returns to normal repeatedly within a short time, usually because a noisy or oscillating variable sits at the limit. ISA-18.2 calls an alarm chattering when it activates three or more times in a minute \cite{isa:2016}; Hollifield and Habibi estimate that chattering alarms make up a large share of all annunciations in plants that have never been rationalised \cite{hollifield:2011}. They violate the basic rule that every alarm should require a response: no operator can respond to an alarm that clears in seconds and returns in seconds.
@@ -12,6 +24,12 @@ The chatter index of Kondaveeti et al.\ \cite{kondaveeti:2013:chatter,naghoosi:2
 \psi=\sum_{r} P_r\,\frac{1}{r},\qquad P_r=\frac{n_r}{\sum_{r'} n_{r'}} .
 \end{equation}
 Short run lengths dominate the sum, so $\psi$ is large exactly when the alarm returns quickly. The ISA-18.2 definition gives the cut-off $\psi=3/60=0.05$ alarms per second. Because a malfunction lasts a finite time, the thesis ignores run lengths longer than a horizon $\tau$ (1200~s for the delayed-coker plant); the result is the modified index $\psi_\tau$ \cite{dorgo:2018:hierarchical}.
+
+A small example shows how the index behaves. Suppose an alarm activates at 0, 10, 20 and 30 seconds and once more at 330 seconds. Its run lengths are 10, 10, 10 and 300 seconds, so $P_{10}=0.75$ and $P_{300}=0.25$, and
+\[
+\psi = \frac{0.75}{10}+\frac{0.25}{300}=0.075+0.0008=0.076 .
+\]
+The three short run lengths contribute almost everything, the long one almost nothing. The index can be read as the mean activation frequency of the alarm while it is repeating: 0.076 activations per second is four and a half per minute, above the three per minute of the standard. An alarm that returned every 300 seconds would have $\psi=0.003$, and one that returned every 20 seconds exactly the cut-off.
 
 \pysnippet{examples/03_nuisance/plot_01_chatter_index.py}{index}
 
@@ -25,6 +43,24 @@ The chatter index depends on the sampling of the alarm logic. With a five-second
 
 Removing a chattering alarm from the analysis would remove its informative annunciations too. The thesis instead removes the annunciations that make the alarm chatter (app.~9.3 of \cite{dorgo:2021:thesis}). The probabilities $P_r/r$ are summed from the longest run length downwards; the run length $r^*$ at which the sum reaches the cut-off splits the distribution into an informative part and a chattering part, and the first activation of every pair of activations closer than $r^*$ is dropped. Each alarm gets its own limit, chosen from its own data. \code{ChatterFilter} learns the limits in \code{fit} and applies them in \code{transform}; with \code{method="merge"} it instead merges activations that follow each other within a fixed gap, the effect of an off-delay timer.
 
+In the small example above, the contribution of the longest run length, $0.25/300=0.0008$, is below the cut-off, and adding the next one, $0.75/10$, exceeds it. The limit is therefore $r^*=300$~seconds: the activations at 0, 10 and 20 seconds, each followed by another one within the limit, are dropped, and those at 30 and 330 seconds remain. One activation survives from the burst, the last one, so the information that the alarm was active in that period is kept, and its chatter is not. \Cref{alg:nuisance:runlength} states the procedure.
+
+\begin{algobox}{Run-length based removal of chattering annunciations}{nuisance:runlength}
+\begin{algorithm}[H]
+\KwIn{activation times $t_1<\dots<t_n$ of one alarm, cut-off $\psi_{\max}$, horizon $\tau$}
+\KwOut{the activations to keep}
+run lengths $r_i\leftarrow t_{i+1}-t_i$; discard $r_i>\tau$\;
+$P_r\leftarrow$ relative frequency of the run length $r$\;
+\lIf{$\sum_r P_r/r<\psi_{\max}$}{\Return all activations}
+$r^*\leftarrow$ the smallest $r$ with $\sum_{r'\ge r}P_{r'}/r'\le\psi_{\max}$\;
+\Return the activations $t_i$ with $r_i\ge r^*$, and $t_n$\;
+\end{algorithm}
+\end{algobox}
+
+\begin{apibox}{ChatterFilter(method="runlength", tau=1200, cutoff=0.05, min\_count=10, merge\_gap=60)}
+\code{tau}: horizon of the modified index in seconds; set it to the longest time in which two activations can belong to the same malfunction. \code{cutoff}: the chatter index above which an alarm is treated; 0.05 is the three activations per minute of ISA-18.2, and a lower value cleans more aggressively. \code{min\_count}: alarms with fewer activations are left alone, because their run-length distribution is not reliable. \code{method="merge"} with \code{merge\_gap} joins activations closer than the gap into one annunciation instead. After \code{fit}, \code{thresholds\_} holds the limit $r^*$ of every treated alarm; it should be inspected, since a limit of many minutes means that the alarm does not chatter but repeats, which is a different problem.
+\end{apibox}
+
 \pysnippet{examples/03_nuisance/plot_01_chatter_index.py}{filter}
 
 The filter finds a limit of 15~seconds for the motor-current alarm and removes 61 percent of its activations, which brings its index down to 0.019 (\cref{fig:03_nuisance/plot_01_chatter_index_2}). The other alarms are untouched.
@@ -33,13 +69,19 @@ The filter finds a limit of 15~seconds for the motor-current alarm and removes 6
 
 \section{Delay-timers and what they would have done}\label{sec:nuisance:delays}
 
-The classic remedies of nuisance alarms are configured in the control system. A deadband requires the variable to return beyond the limit by a margin before the alarm clears; an on-delay requires the condition to persist for some time before the alarm is raised; an off-delay requires the variable to stay normal for some time before the alarm clears \cite{izadi:2009:introduction}. Each of them reduces nuisance and adds detection delay; \cref{ch:design} quantifies the trade-off. Before changing anything in a running plant, an engineer wants to know what a delay-timer would have done to the recorded history. \code{DelayTimerFilter} replays on- and off-delays on a log without process data: annunciations shorter than the on-delay disappear, the others start later; annunciations that return within the off-delay merge with the previous one. The function \code{delay\_what\_if} tabulates the effect for a grid of settings.
+The classic remedies of nuisance alarms are configured in the control system. A deadband requires the variable to return beyond the limit by a margin before the alarm clears; an on-delay requires the condition to persist for some time before the alarm is raised; an off-delay requires the variable to stay normal for some time before the alarm clears \cite{izadi:2009:introduction}. Each of them acts on a different cause. The deadband answers noise around the limit and adds no delay to the activation, only to the clearing. The on-delay answers spikes and fleeting alarms and delays every activation by its length. The off-delay answers chattering by holding the alarm through its short returns to normal; it adds no delay to the detection, but the alarm stays on the list longer. EEMUA~191 and ISA-18.2 recommend starting values by signal type, with deadbands of a few percent of the range and delays from about fifteen seconds for flow and pressure to a minute for level and temperature \cite{eemua:2013,isa:2016}; \cref{ch:design} quantifies the trade-off between nuisance and delay for a given signal. Before changing anything in a running plant, an engineer wants to know what a delay-timer would have done to the recorded history. \code{DelayTimerFilter} replays on- and off-delays on a log without process data: annunciations shorter than the on-delay disappear, the others start later; annunciations that return within the off-delay merge with the previous one. The function \code{delay\_what\_if} tabulates the effect for a grid of settings.
+
+\begin{apibox}{DelayTimerFilter(on\_delay=0, off\_delay=0, alarms=None)}
+\code{on\_delay}: seconds an alarm condition must persist; shorter annunciations are removed, longer ones start later. \code{off\_delay}: seconds the condition must be absent; annunciations that return sooner are merged. \code{alarms}: restrict the timers to some alarms, as a real configuration would. The replay works on the recorded intervals and therefore cannot know about excursions that the existing timers already hid; it gives the additional effect of a setting.
+\end{apibox}
 
 \pysnippet{examples/03_nuisance/plot_02_delays_and_durations.py}{whatif}
 
 A ten-second on-delay with a two-minute off-delay would have removed 92 percent of the annunciations of the chattering alarm and about two fifths of those of the feed-flow alarms, at the price of ten seconds of delay (\cref{fig:03_nuisance/plot_02_delays_and_durations_1}).
 
 \exf{03_nuisance/plot_02_delays_and_durations_1}[What delay-timers would have removed]{Share of the annunciations of the six worst alarms that on- and off-delay timers would have removed from the recorded log.}
+
+The table is read row by row, and the rows differ in kind. For the motor-current alarm a ten-second on-delay alone removes 97 percent of the annunciations and a thirty-second off-delay alone 74 percent: its annunciations are short and follow each other quickly, the two marks of chattering, and either timer cures it. The flow and temperature alarms behave differently. A ten-second on-delay removes none of their annunciations, so they are not spikes; a two-minute off-delay merges a third to two fifths of them, so many repeat within minutes; and only an on-delay of a full minute would remove nearly all, which shows that they typically last less than a minute. A minute of delay on a flow alarm is a high price, and it would treat a symptom. These alarms are raised because the limit does not fit the operating modes of the plant, and the remedy is in \cref{sec:design:multivariate}.
 
 \section{Fleeting and standing alarms}\label{sec:nuisance:durations}
 
@@ -57,6 +99,27 @@ The filters are log transformers and compose into a pipeline, which is the usual
 from sklearn.pipeline import make_pipeline
 clean = make_pipeline(ak.ChatterFilter(), ak.DurationFilter(), ak.TraceSegmenter("60s")).fit_transform(log)
 \end{lstlisting}
+
+\section{Choosing the remedy}\label{sec:nuisance:choosing}
+
+The remedies of this chapter fall into two groups that must not be confused. Filters applied to the log clean the data for analysis and change nothing in the plant; they are always safe. Deadbands, delays and limits change what the operator sees and go through the management of change. The filters are also the way to find out which change is worth proposing (\cref{tab:nuisance:methods}).
+
+The order of the diagnosis follows the mechanisms. An alarm with a chatter index above the cut-off and a run-length limit of seconds chatters, and needs a deadband or an off-delay. An alarm whose annunciations are mostly shorter than the reaction time of an operator is fleeting, and needs an on-delay or a filter on the signal. An alarm that the timers cannot reduce, or that stands for days, has a limit in the wrong place, and no timer will repair it.
+
+\begin{table}[htbp]\centering\small
+\caption[Remedies of nuisance alarms]{The remedies of nuisance alarms: what each acts on, what it costs, and when to choose it.}\label{tab:nuisance:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Remedy & Removes & Cost & Choose when \\\midrule
+\code{ChatterFilter} (run length) & repeated activations within a learned limit & none; acts on the log & preparing any analysis; finding which alarms chatter and how fast \\
+\code{DurationFilter} & annunciations shorter or longer than limits & none; acts on the log & preparing sequence mining and flood analysis \\
+\code{DelayTimerFilter}, \code{delay\_what\_if} & what a timer would remove & none; a prediction & before proposing a timer \\
+Deadband & chatter from noise at the limit & delayed clearing & noisy signal, limit otherwise correct \\
+On-delay & spikes, fleeting alarms & detection delay equal to the timer & the process allows the delay \\
+Off-delay & chatter from oscillation & alarm stays longer on the list & repetitions within seconds to minutes \\
+New or mode-dependent limit & standing alarms, alarms that follow the operating mode & engineering review & timers do not help \\\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{summarybox}{Nuisance alarms}
 \begin{itemize}
