@@ -34,7 +34,7 @@ Point-based sequence mining reduces an alarm to its start and loses everything t
       \node[anchor=west, font=\footnotesize] at (6,0.65) {$e_1$};
       \node[anchor=west, font=\footnotesize] at (6,-0.45) {$e_2$};
     \end{scope}}
-  \draw[arrow] (0,-6.55) -- (5.6,-6.55) node[right, font=\footnotesize]{time};
+  \draw[arrow] (0,-10.1) -- (5.6,-10.1) node[right, font=\footnotesize]{time};
 \end{tikzpicture}
 \caption[The four temporal relations of alarm intervals]{The four temporal relations between an earlier-starting event $e_1$ and a later-starting event $e_2$.}
 \label{fig:patterns:relations}
@@ -181,7 +181,7 @@ A practical sequence of work is to compress first, because it costs nothing and 
 
 \begin{table}[htbp]\centering\footnotesize
 \caption[Pattern methods]{The pattern methods of this chapter: what they need, what they return, and when to choose them.}\label{tab:patterns:methods}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Method & Needs & Returns & Choose when \\\midrule
 \code{MultiTemporalMiner} & activation and return times; a window & sequences with relations, support, confidence & explaining faults; preparing suppression rules \\

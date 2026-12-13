@@ -1,5 +1,22 @@
 # Changelog
 
+
+## Unreleased
+
+Book and gallery reworked from the fundamentals (no change of the public API).
+
+- Book: the tasks are framed by the ISA-18.2 / IEC 62682 lifecycle, EEMUA 191 and the levels of
+  situation awareness; every chapter opens with a task card and closes with a section on choosing
+  and reading the methods; every method has its mechanism, a hand-computed example, an algorithm
+  box and a parameter box. New sections on the LSTM (embedding, gates, training, reading the
+  results), sequence alignment, multi-temporal measures, the Page-Hinkley test and the limits of
+  the methods.
+- Gallery: all 37 examples are written as worked case studies with the question, the reading of
+  every table and figure, and a take-away.
+- Cross-links: every listing of the book links to its example in the gallery and in Colab, and
+  every example links to the sections of the web book that explain it (`tools/link_examples.py`).
+- `examples/08_prediction/plot_03_lstm.py`: belief of the network after every alarm.
+
 ## 1.0 (2026-12-12) — first release
 
 * Data model: `AlarmLog` (annunciation intervals with priority, console, unit, acknowledgement, event kind; built from tables, DCS transition journals, process time series or sequences), `Episode` and `EpisodeSet`; master alarm database with audit; ISA-18.2 priority matrix; ISA-95 `PlantHierarchy`.
