@@ -141,3 +141,8 @@ html_theme_options = {
 }
 html_context = {"github_user": "ComplexSystemsIntelligence", "github_repo": "alarmkit", "github_version": "main", "doc_path": "docs"}
 mathjax3_config = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1]}}}
+
+# GoatCounter page-view counter (added by add_goatcounter.py)
+html_js_files = list(globals().get("html_js_files", [])) + [
+    ("https://gc.zgo.at/count.js", {"async": "async", "data-goatcounter": "https://complexsystemsintelligence.goatcounter.com/count"}),
+]
