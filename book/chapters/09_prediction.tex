@@ -1,13 +1,43 @@
 \chapter{Predicting alarms}\label{ch:pred}
 \begin{roadmap}
-An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole scenario or as a tree of scenarios, and the risk of an alarm from the process measurements before any alarm is raised. A recurrent network that reads alarm sequences, tested on the original benchmark of its authors, closes the chapter and opens the next.
+An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole scenario or as a tree of scenarios, and the risk of an alarm from the process measurements before any alarm is raised. The second half of the chapter is devoted to the recurrent network that reads alarm sequences: how it represents alarms, how its memory cell works, how it is trained, how its results are read, and when it is worth choosing over simpler models.
 \end{roadmap}
+
+\taskcard{Operation (F): decision support beyond the alarm list; detailed design (D): predictive and advanced alarming}
+{The operator has enough time to respond; every alarm, including a predictive one, is rationalised and has a defined response}
+{What will happen next: which alarm, which scenario, with what probability, and how long before it happens can it be known?}
+{Alarm and event sequences of past episodes; for predictive alarms, the process measurements; for classification, sequences labelled with their cause}
+{A short list of probable next events; a tree of probable scenarios; an early warning with a lead time; the probable cause of a running sequence}
+
+\section{What can be predicted, and how a prediction is judged}\label{sec:pred:problems}
+
+Prediction serves the third level of situation awareness of \cref{sec:intro:operator}, the projection of the present state into the near future. Four prediction problems recur in alarm management, and they differ in what is known and what is asked. The first asks for the next event of a sequence that is unfolding; the second for its continuation over several steps. Both learn from past sequences only. The third asks whether an alarm will be raised within a given time and learns from the process measurements, so it can warn before the first alarm. The fourth does not predict an event but a label: the fault behind the sequence, which is prediction in the sense that the label is asked for while the sequence is still short. The recurrent network of this chapter was proposed for the fourth problem and is used for the first as well.
+
+Every predictor of this chapter returns probabilities, and three rules apply to judging them. The data are split in time, the model is trained on the earlier part and tested on the later part; a random split would let the model see the future of the plant. The accuracy is compared with what a trivial predictor achieves, always the most frequent event or the most frequent fault, because with hundreds of possible events an accuracy of 30 percent may be an achievement and with two classes an accuracy of 90 percent may be none. And since the operator can be shown a short list, the top-$k$ accuracy, the share of cases in which the true event is among the $k$ most probable ones, is as relevant as the share of exact hits.
 
 \section{The next alarm of a sequence}\label{sec:pred:next}
 
-The simplest predictor of the next alarm counts what followed the last few alarms in the past. A Markov model of order $m$ estimates $P(s_{t+1}\mid s_{t-m+1},\dots,s_t)$ from the frequencies of the $(m+1)$-grams of the training sequences. A long context is specific but rare, a short one is frequent but vague; \code{NextAlarmPredictor} interpolates the estimates of all orders up to a maximum, giving the shorter contexts a smaller weight and falling back on them when the longer context was never seen, so it is a variable-order model. With \code{dedupe} it ignores immediate repetitions of the same alarm, which would otherwise dominate the predictions of every chattering or re-annunciated alarm. The model is a scikit-learn classifier whose input is the list of alarms observed so far.
+The simplest predictor of the next alarm counts what followed the last few alarms in the past. A Markov model of order $m$ assumes that the next event depends only on the last $m$ events, and estimates
+\begin{equation}
+P(s_{t+1}=s\mid s_{t-m+1},\dots,s_t)=\frac{N(s_{t-m+1},\dots,s_t,s)}{N(s_{t-m+1},\dots,s_t)}
+\end{equation}
+from the number of times $N(\cdot)$ the sequences of events occurred one after the other in the training data. The order is a trade-off. A long context is specific but rare, and an estimate from three occurrences is not to be trusted; a short one is frequent but vague. \code{NextAlarmPredictor} does not choose: it starts from the overall frequencies of the events, $p_0$, and for $n=1,\dots,m$ mixes in the estimate $q_n$ of the context of the last $n$ events whenever this context was seen in training,
+\begin{equation}
+p_n=\lambda\,p_{n-1}+(1-\lambda)\,q_n ,
+\end{equation}
+so that the longest known context has the largest weight and an unseen context falls back on the shorter ones. The result is a variable-order model.
 
-Bántay et al.\ proposed a predictor that needs no model at all \cite{bantay:2023:compression}. The log is compressed into a library of characteristic sequences, the running sequence is aligned to the library, and the alarms that follow the aligned position in the best matches are the predicted progression, several steps ahead. On four months of a delayed-coker plant the original method, built on minimum-description-length compression and global alignment, predicted correctly in 43 percent of its predictions, in less than a second each \cite{bantay:2025:thesis}. The implementation of the package, \code{ProgressionPredictor}, keeps the idea in a lighter form: the library holds the distinct episodes after the removal of repetitions, and a local alignment is anchored at the last observed alarm.
+Four short training sequences show the computation: $(a,b,c)$, $(a,b,d)$, $(a,b,c)$ and $(x,b,d)$. Among the events that follow something, $b$ occurs four times and $c$ and $d$ twice each, so $p_0=(0.5,0.25,0.25)$ for $(b,c,d)$. After $b$, $c$ and $d$ follow twice each, $q_1=(0,0.5,0.5)$. After $(a,b)$, $c$ follows twice and $d$ once, $q_2=(0,0.67,0.33)$. For the running sequence $(a,b)$ and $\lambda=0.4$ the model gives $p_1=(0.2,0.4,0.4)$ and $p_2=(0.08,0.56,0.36)$: $c$ is the most probable next event, $d$ is a serious second, and the small remaining probability of $b$ is the price of never ruling anything out. For the running sequence $(x,b)$ the same computation gives $d$ a probability of 0.76. The first-order model could not tell the two situations apart.
+
+\begin{apibox}{NextAlarmPredictor(max\_order=3, backoff=0.4, dedupe=False)}
+\code{max\_order}: the longest context $m$. \code{backoff}: the weight $\lambda$ of the shorter contexts; zero trusts the longest known context alone. \code{dedupe}: ignore immediate repetitions of the same alarm, which would otherwise make ``the same alarm again'' the best prediction after every chattering alarm. \code{fit} takes sequences, or pairs of running sequences and next events from \code{next\_event\_dataset}; \code{predict\_proba} returns the distribution of the next event, \code{top(prefix, k)} the $k$ most probable events. \code{top\_k\_accuracy} scores any model that has \code{predict\_proba}.
+\end{apibox}
+
+Bántay et al.\ proposed a predictor that needs no probabilistic model at all \cite{bantay:2023:compression}. The log is compressed into a library of characteristic sequences (\cref{sec:patterns:compression}), the running sequence is aligned to the library with the alignment of \cref{sec:floods:align}, and the alarms that follow the aligned position in the best matches are the predicted progression, several steps ahead. On four months of a delayed-coker plant the original method, built on minimum-description-length compression and global alignment, predicted correctly in 43 percent of its predictions, in less than a second each \cite{bantay:2025:thesis}. The implementation of the package, \code{ProgressionPredictor}, keeps the idea in a lighter form: the library holds the distinct episodes after the removal of repetitions, and a local alignment is anchored at the last observed alarm. Where the Markov model answers with a distribution, this predictor answers with precedents: the past episodes that began like the present one, and how they went on.
+
+\begin{apibox}{ProgressionPredictor(n\_matches=5, horizon=5, match=1.0, mismatch=-0.6, gap=-0.4, max\_prefix=10)}
+\code{n\_matches}: the number of best-matching library episodes whose continuations are combined. \code{horizon}: the number of steps predicted. \code{max\_prefix}: only the last events of the running sequence are aligned. The scores are those of the alignment. \code{continuation(prefix)} returns the expected events step by step with the share of the matches that support them.
+\end{apibox}
 
 \pysnippet{examples/08_prediction/plot_01_next_alarm.py}{predict}
 
@@ -27,7 +57,25 @@ The operator is interested less in the next event than in how the situation will
 
 For the next three events of the alkylation traces, the rolled-forward Markov model predicts at least one of them in 61 percent of the cases and 30 percent of them on average; the edit similarity of 0.2 shows that the order is rarely right. A single predicted sequence hides how uncertain it is.
 
-The event tree makes the uncertainty visible \cite{abonyi:2021:eventtree}. The output of the model is read as a distribution of transition probabilities; every event above a probability threshold opens a branch, the branches are expanded step by step, and the probability of a path is the product of the transition probabilities along it. \code{event\_tree} builds the tree from any next-event model.
+The event tree makes the uncertainty visible \cite{abonyi:2021:eventtree}. The output of the model is read as a distribution of transition probabilities; every event above a probability threshold opens a branch, the branches are expanded step by step, and the probability of a path is the product of the transition probabilities along it. \code{event\_tree} builds the tree from any next-event model (\cref{alg:pred:tree}). Its two parameters decide how much of the uncertainty is shown: the number of branches per node and the probability below which a branch is not opened.
+
+\begin{algobox}{Event tree of the continuations of a sequence}{pred:tree}
+\begin{algorithm}[H]
+\KwIn{next-event model, running sequence $\sigma$, depth $D$, branches per node $b$, threshold $p_{\min}$}
+\KwOut{tree of continuations with transition and path probabilities}
+open nodes $\leftarrow\{(\sigma,1)\}$\;
+\For{$d=1$ \KwTo $D$}{
+  \ForEach{open node $(\tau,\pi)$}{
+    ask the model for the distribution of the event after $\tau$\;
+    \ForEach{of the $b$ most probable events $s$ with probability $p\ge p_{\min}$}{add the child $(\tau s,\ \pi p)$ with transition probability $p$}}
+  the children are the open nodes of the next level}
+\end{algorithm}
+\end{algobox}
+
+\begin{apibox}{event\_tree(model, prefix, depth=3, top=3, min\_probability=0.05)}
+\code{model}: anything with \code{predict\_proba} and \code{classes\_}. Returns one row per node with its path, its transition probability, the probability of the whole path and a flag for leaves. \code{predict\_sequence(model, prefix, horizon)} returns the single most probable continuation with the probability of each step, and \code{sequence\_metrics(predicted, actual)} compares predicted and actual continuations.
+\end{apibox}
+
 
 \pysnippet{examples/08_prediction/plot_05_event_tree.py}{tree}
 
@@ -37,7 +85,13 @@ After alarm A235 the most probable event is the operator action O1084, with a pr
 
 \section{Predictive alarms from process data}\label{sec:pred:process}
 
-Alarms are raised when a variable crosses its limit, but the process often drifts towards the limit long before. A classifier of the recent history of the process variables can estimate the risk that an alarm will be raised within a horizon $h$ and warn the operator earlier \cite{lucke:2019:advances}; with a dynamic simulator of the process, the same question can be answered by simulating ahead and checking whether the operating point leaves its safe region \cite{varga:2010:safe}. \code{AlarmForecaster} builds the target from the alarm log, one if one of the selected alarms activates within the next $h$ and zero otherwise, computes trailing-window statistics of the process variables as features, and fits any probabilistic scikit-learn classifier, by default gradient boosting. Samples during which the alarm is already active are excluded, since the question is whether it will start.
+Alarms are raised when a variable crosses its limit, but the process often drifts towards the limit long before. A classifier of the recent history of the process variables can estimate the risk that an alarm will be raised within a horizon $h$ and warn the operator earlier \cite{lucke:2019:advances}; with a dynamic simulator of the process, the same question can be answered by simulating ahead and checking whether the operating point leaves its safe region \cite{varga:2010:safe}.
+
+The data-driven version is ordinary supervised learning once the target is defined. \code{AlarmForecaster} builds it from the alarm log: the target at time $t$ is one if one of the selected alarms activates in the interval $(t,t+h]$ and zero otherwise. The features are statistics of every process variable over a trailing window, such as its last value, mean, spread and slope, so the classifier sees the level and the direction of the process. Samples during which the alarm is already active are excluded, since the question is whether it will start. Any probabilistic scikit-learn classifier can learn the mapping; the default is gradient boosting.
+
+\begin{apibox}{AlarmForecaster(alarms=None, horizon="10min", window=60, estimator=None, step=6, exclude\_active=True)}
+\code{alarms}: the alarms whose activation is predicted. \code{horizon}: how far ahead; it should exceed the time the operator needs to act, and it cannot usefully exceed the time over which the process announces the alarm. \code{window}: the number of samples of the trailing feature window. \code{step}: every \code{step}-th sample is used for training, since neighbouring samples are almost identical. \code{fit(X, log)}; \code{risk(X)} returns the predicted probability over time; \code{evaluate(X, log, threshold)} reports the sample-wise and the event-wise measures discussed below.
+\end{apibox}
 
 \pysnippet{examples/08_prediction/plot_02_predictive_alarms.py}{forecast}
 
@@ -45,19 +99,109 @@ Trained on the first two weeks and tested on the following two, the risk of a hi
 
 \exf{08_prediction/plot_02_predictive_alarms_1}[Predicted alarm risk]{Predicted risk of a reactor temperature or pressure alarm within ten minutes over four test days; vertical lines mark the actual alarms.}
 
+The two recalls answer different questions, and only one of them is the operator's. The sample-wise measures ask at every instant whether the prediction was right; the event-wise measures ask whether an alarm was announced at all, and how long before. An operator needs one warning per alarm, early enough, and few warnings without an alarm, so the event-wise recall, the precision of the warnings and the lead time are the numbers to report. The lead time has a physical bound: an alarm caused by a sudden failure is not announced by the measurements, and no classifier will predict it.
+
 A predictive alarm is a new alarm and must meet the requirements of every other alarm: it has to be rationalised, have a defined response, and be included in the performance metrics of \cref{ch:kpi}. Its first use is often in the design phase, where a risk that rises well before the alarm shows that the limit could be placed at an earlier and more informative point.
 
 \section{A recurrent network that reads alarm sequences}\label{sec:pred:lstm}
 
-The predictors above see the sequence as a list of symbols. Dörgő, Pigler and Abonyi trained a long short-term memory network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. Every alarm is one-hot encoded and mapped by a linear embedding layer into a few dimensions, an LSTM layer \cite{hochreiter:1997:lstm} reads the embedded sequence, and a softmax layer turns its last activity vector into class probabilities. \code{LSTMSequenceClassifier} implements this architecture in numpy, with Adam training and early stopping on a validation share, so it needs no deep-learning framework; its gradients are checked against finite differences in the test suite.
+The predictors of the previous sections treat every alarm as a symbol without properties. For a Markov model, the high and the high-high alarm of the same temperature are as different as two alarms from opposite ends of the plant, and what was learned about one says nothing about the other. Their memory is also fixed: whatever happened more than $m$ events ago is forgotten, however important. A recurrent neural network removes both limitations. It learns a representation in which similar alarms are close to each other, and it carries a memory along the sequence whose content it learns to manage. Dörgő, Pigler and Abonyi trained such a network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. The network has three layers (\cref{fig:pred:lstm}), and each of them has a meaning that can be inspected afterwards.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=27mm, y=13mm, every node/.style={font=\small}]
+  \foreach \k/\al in {1/R.T.HI, 2/R.CWT.HI, 3/R.T.HH, 4/R.P.HI}{
+    \node[data, minimum width=20mm] (a\k) at (\k,0) {\code{\al}};
+    \node[block, minimum width=20mm] (e\k) at (\k,1) {$\mathbf{x}_\k=\mathbf{E}\T\mathbf{o}_\k$};
+    \node[result, minimum width=20mm] (l\k) at (\k,2.1) {LSTM cell};
+    \draw[arrow] (a\k) -- (e\k);
+    \draw[arrow] (e\k) -- (l\k);}
+  \foreach \k/\n in {1/2, 2/3, 3/4}{
+    \draw[arrow] (l\k) -- node[above, font=\scriptsize]{$\mathbf{h}_\k,\mathbf{c}_\k$} (l\n);}
+  \node[block, minimum width=20mm] (sm) at (4,3.2) {softmax};
+  \node[data, minimum width=20mm] (out) at (4,4.2) {$P(\text{fault}\mid\text{sequence})$};
+  \draw[arrow] (l4) -- node[right, font=\scriptsize]{$\mathbf{h}_4$} (sm);
+  \draw[arrow] (sm) -- (out);
+  \node[note, anchor=east] at (0.55,0) {alarms};
+  \node[note, anchor=east] at (0.55,1) {embedding};
+  \node[note, anchor=east] at (0.55,2.1) {memory};
+\end{tikzpicture}
+\caption[Architecture of the recurrent classifier]{The recurrent classifier unrolled along a sequence of four alarms. Every alarm is mapped to its embedding vector; the same LSTM cell reads the vectors one after the other and passes its activity $\mathbf{h}$ and cell state $\mathbf{c}$ on; the softmax layer turns the last activity into the probabilities of the faults.}
+\label{fig:pred:lstm}
+\end{figure}
+
+The first layer is the embedding. An alarm enters the network as a one-hot vector $\mathbf{o}_t$, a vector with as many elements as there are alarms and a single one at the place of the alarm. The embedding matrix $\mathbf{E}$ has one row of $n_e$ numbers for every alarm, and $\mathbf{x}_t=\mathbf{E}\T\mathbf{o}_t$ simply selects the row of the alarm. The rows are parameters and are learned with the rest of the network. Because the following layers see an alarm only through its $n_e$ numbers, two alarms that should lead to the same conclusion are pushed towards similar rows during training, and the trained embedding is a map of the alarms by their diagnostic meaning. With a few dimensions, four in the original work, the map can be analysed, which \cref{sec:operator:embedding} does.
+
+The second layer is the memory. A recurrent layer keeps a vector of activities $\mathbf{h}_t$ and updates it at every element of the sequence from the element and from its own previous value; the same weights are used at every step, so a sequence of any length can be read. In the simplest recurrent layer the new activity is a squashed linear function of the two inputs. Such a layer forgets quickly, and it is hard to train, because the error signal that must travel back along the sequence is multiplied by the same matrix at every step and shrinks or explodes. The long short-term memory cell of Hochreiter and Schmidhuber solves this with a second vector, the cell state $\mathbf{c}_t$, that is changed only by element-wise gates \cite{hochreiter:1997:lstm}. With $\mathbf{z}_t=[\mathbf{h}_{t-1},\mathbf{x}_t]$, the logistic function $\sigma$ and element-wise products $\odot$,
+\begin{align}
+\mathbf{f}_t&=\sigma(\mathbf{W}_f\mathbf{z}_t+\mathbf{b}_f), &
+\mathbf{i}_t&=\sigma(\mathbf{W}_i\mathbf{z}_t+\mathbf{b}_i), &
+\mathbf{g}_t&=\tanh(\mathbf{W}_g\mathbf{z}_t+\mathbf{b}_g),\nonumber\\
+\mathbf{c}_t&=\mathbf{f}_t\odot\mathbf{c}_{t-1}+\mathbf{i}_t\odot\mathbf{g}_t, &
+\mathbf{o}_t&=\sigma(\mathbf{W}_o\mathbf{z}_t+\mathbf{b}_o), &
+\mathbf{h}_t&=\mathbf{o}_t\odot\tanh(\mathbf{c}_t).
+\end{align}
+The equations read as a small procedure. The candidate $\mathbf{g}_t$ is what the present alarm, seen in the light of the present activity, would add to the memory. The input gate $\mathbf{i}_t$, a vector of numbers between zero and one, decides how much of the candidate is written into each unit; an alarm that says nothing new about the fault can be let through with a gate near zero. The forget gate $\mathbf{f}_t$ decides how much of the old content is kept; a gate near one carries a unit unchanged over many alarms, and a gate near zero erases what a later alarm has made obsolete. The output gate decides how much of the memory is shown to the next step and to the classifier. Each of the $n_U$ units is thus a small store with a learned policy of writing, keeping and reading. In alarm terms: a unit can come to mean ``a reactor temperature alarm has been seen'', keep this through a series of unrelated compressor alarms, and release it when a pressure alarm arrives that only makes sense together with it.
+
+The third layer is the classifier. The activity after the last alarm, $\mathbf{h}_T$, summarises the sequence, and the softmax layer turns it into probabilities,
+\begin{equation}
+P(y=k\mid s_1,\dots,s_T)=\frac{\exp(\mathbf{v}_k\T\mathbf{h}_T+c_k)}{\sum_{l}\exp(\mathbf{v}_l\T\mathbf{h}_T+c_l)} ,
+\end{equation}
+one for every fault. The same network predicts the next alarm when the classes are the alarms themselves and the sequence is cut at its last alarms.
+
+Training adjusts all parameters together so that the probability of the true class is high. The loss is the cross-entropy, the mean of $-\ln P(y_n\mid\text{sequence}_n)$ over the training sequences; it is zero for a perfect and confident classifier, $\ln K$ for $K$ equally likely classes, and it punishes confident errors heavily. Its gradient is computed by running the chain rule backwards through the unrolled network of \cref{fig:pred:lstm}, from the softmax through every cell to the embedding, which is called backpropagation through time. The parameters are then moved against the gradient in small steps, one for every batch of sequences, with the Adam rule, which scales the step of every parameter by the recent size of its gradients (\cref{alg:pred:lstm}). A network of this kind has more than enough parameters to memorise a few hundred sequences, so the training must be stopped in time: a share of the training sequences is held out, the loss on it is computed after every pass, and the parameters of the pass with the lowest validation loss are kept.
+
+\begin{algobox}{Training the recurrent classifier}{pred:lstm}
+\begin{algorithm}[H]
+\KwIn{sequences with labels; $n_e$, $n_U$, length $T$, learning rate, batch size, patience}
+\KwOut{embedding, LSTM and softmax parameters}
+cut or pad every sequence to $T$ alarms; number the alarms\;
+set a validation share aside; initialise the parameters with small random numbers\;
+\For{epoch $=1,2,\dots$}{
+  \ForEach{batch of training sequences}{
+    forward: embed, run the LSTM cell along the sequence, softmax, cross-entropy\;
+    backward: gradient of the loss with respect to every parameter\;
+    update the parameters with the Adam rule}
+  compute the validation loss; remember the parameters if it is the lowest so far\;
+  stop if it has not improved for \emph{patience} epochs}
+return the remembered parameters
+\end{algorithm}
+\end{algobox}
+
+\code{LSTMSequenceClassifier} implements this architecture and its training in numpy, so it needs no deep-learning framework, and its gradients are checked against finite differences in the test suite. It is a scikit-learn classifier whose inputs are lists of alarms.
+
+\begin{apibox}{LSTMSequenceClassifier(embedding\_dim=4, n\_units=16, max\_len=10, truncate="head", epochs=60, batch\_size=32, learning\_rate=0.02, l2=1e-4, validation\_fraction=0.0, patience=10, random\_state=0)}
+\code{embedding\_dim}: $n_e$; two to eight for a few dozen to a few hundred alarms. \code{n\_units}: $n_U$, the size of the memory; about the number of classes is a sound start. \code{max\_len}: the number of alarms read; \code{truncate="head"} keeps the first alarms, for early fault isolation, \code{"tail"} the last ones, for next-event prediction. \code{epochs}, \code{patience}, \code{validation\_fraction}: the upper limit of training and the early stopping; set a validation share whenever the data allow. \code{learning\_rate}: the step size of Adam. \code{l2}: a penalty on large weights. After \code{fit}: \code{history\_} (the losses per epoch), \code{embedding\_} and \code{embedding\_frame()}, \code{states\_}; \code{predict\_proba}; \code{transform} returns the activities $\mathbf{h}_T$.
+\end{apibox}
+
+\section{Training the network and reading its results}\label{sec:pred:reading}
+
+The size of the network should be set against the size of the data before anything is trained. With $V$ alarms and $K$ classes the network has $V n_e$ embedding parameters, $4n_U(n_U+n_e+1)$ parameters in the LSTM cell and $K(n_U+1)$ in the softmax layer. For the experiment below, with 55 alarms, eleven faults, $n_e=4$ and $n_U=16$, that is 228, 1344 and 187 parameters, about 1750 in all, against 256 training sequences. The network can memorise them, and only the validation loss tells when it starts to.
 
 \pysnippet{examples/08_prediction/plot_03_lstm.py}{train}
 
-The training data are the alarms of the first fifteen minutes after the 320 faults of eight weeks of the benchmark plant, the test data those of 168 faults of four other weeks. The network stops after about eighty epochs, when the validation loss starts to rise, and classifies 91 percent of the test faults correctly (\cref{fig:08_prediction/plot_03_lstm_1}). A random forest on the bag of the first six alarms reaches 92 percent. On data of this size a simple representation competes well with the recurrent network; the network earns its place by what its internal representation reveals, which is the subject of the next chapter.
+The training data are the alarms of the first fifteen minutes after the 320 faults of eight weeks of the benchmark plant, the test data those of 168 faults of four other weeks; the network reads the first six alarms. The curves of the two losses are the first thing to read (\cref{fig:08_prediction/plot_03_lstm_1}, left). Both start near $\ln 11\approx2.4$, the loss of knowing nothing. The training loss falls quickly and keeps creeping down; the validation loss follows it for the first ten epochs, flattens, reaches its minimum at epoch 56 and then rises while the training loss still improves. From there on the network is learning the training sequences by heart. Training stops 25 epochs later, and the parameters of epoch 56 are kept. Other shapes have their own diagnoses. A validation loss that never comes near the training loss means too few data for the size of the network; two losses that stay high together mean a network that is too small or a learning rate that is too low; a loss that jumps up and down means a learning rate that is too high.
+
+The network classifies 91 percent of the test faults correctly. The confusion matrix shows where the remaining errors are (\cref{fig:08_prediction/plot_03_lstm_1}, right): nine of the eleven faults are recognised almost without error, and most of the errors are reboiler fouling taken for cooler fouling. These are the two slow faults that \cref{sec:patterns:faults} found to have no reliable alarm pattern, so the error is a property of the alarm system and not of the classifier: the alarms do not tell the two apart.
 
 \exf{08_prediction/plot_03_lstm_1}[Training and evaluation of the LSTM]{Training and validation loss of the LSTM classifier (left) and the confusion matrix of the test faults (right).}
 
-The benchmark plant is our own; the network should also be tested on the data it was proposed with. The package bundles the 2200 sequences of the vinyl-acetate benchmark of the original paper (\cref{sec:data:public}), and the example repeats its experiments with seven-fold cross-validation.
+A random forest on the bag of the first six alarms reaches 92 percent. On data of this size a simple representation competes well with the recurrent network, and the comparison should always be made; the network earns its place by what it gives beyond the label.
+
+The first of these is the course of its belief along the sequence. The network can be asked after every alarm, and its answers show which alarm carried the decision.
+
+\pysnippet{examples/08_prediction/plot_03_lstm.py}{evolve}
+
+For a fault of the stuck coolant valve that raises the reactor high temperature, the high coolant temperature, the reactor high-high temperature and the reactor high pressure alarm, the network first names the high coolant supply temperature, with a probability of 0.79 after one alarm and 0.99 after two (\cref{fig:08_prediction/plot_03_lstm_2}, left). The three temperature alarms are what both faults produce. The pressure alarm is what only the stuck valve produces, and with it the probability of this fault jumps to 0.92 and then to one. The figure is an explanation an operator can follow, and it names the alarm that matters for telling these two faults apart.
+
+The same figure carries a warning about the probabilities. After two alarms the network was 99 percent sure of the wrong fault. It was trained on sequences of six alarms and has never been told that a short sequence is an unfinished one. Over all test sequences its accuracy is 32 percent after one alarm, 50 percent after three, 74 percent after four and 91 percent after six (\cref{fig:08_prediction/plot_03_lstm_2}, right), well below the 67 percent that the classifier of \cref{sec:operator:isolation}, trained on the first alarm alone, reaches on the same kind of data. A network that is to be used early must be trained on short sequences as well, or separately for every length, as in the benchmark below. And a probability of a softmax layer is a statement about the training data: on the complete test sequences the answers given with more than 0.95 are right in 97 percent of the cases, but the less confident ones only in about seven of ten, and a sequence unlike anything in the training data can receive a confident answer too.
+
+\exf{08_prediction/plot_03_lstm_2}[The belief of the network along a sequence]{Predicted probabilities of four faults after each alarm of a sequence of the stuck reactor coolant valve (left), and the test accuracy of the network as a function of the number of alarms it is shown (right).}
+
+The second gift of the network is its parameters. The embedding is a learned map of the alarms and the activities $\mathbf{h}_T$ a learned map of the sequences; \cref{sec:operator:embedding} analyses both and derives from them which alarms carry diagnostic information and which do not.
+
+\section{The network on its original benchmark}\label{sec:pred:vam}
+
+The benchmark plant is our own; the network should also be tested on the data it was proposed with. The package bundles the 2200 sequences of the vinyl-acetate benchmark of the original paper (\cref{sec:data:public}), two hundred for each of eleven faults. The paper asked three questions about the representation of the sequences, and the example repeats them with seven-fold cross-validation. The first is which events to include: alarms only (encoding A), alarms and the warnings that precede them (B), or also the returns to the normal range (C). The second is whether the temporal predicates of \cref{sec:patterns:relations} help; with them a sequence of $k$ events is written as $2k-1$ symbols, the events alternating with the relations between them. The third is how many events are needed.
 
 \pysnippet{examples/08_prediction/plot_04_vam_benchmark.py}{encodings}
 
@@ -69,4 +213,25 @@ One event identifies the fault in 87 percent of the cases, two in 91 and three i
 
 \exf{08_prediction/plot_04_vam_benchmark_1}[The vinyl-acetate benchmark]{Seven-fold cross-validated accuracy of fault isolation on the vinyl-acetate benchmark: the three encodings with five events (left) and the effect of the number of events for the network with and without temporal predicates and for a random forest (right).}
 
+The two negative findings are as useful as the positive one. In this benchmark the fault is decided by which events occur first, so neither the order within the first events nor the relations of their intervals add anything, and a model without memory does as well as one with it. The recurrent network is the right tool where the same events in a different order mean different things; whether a given plant is of that kind is an empirical question, and the comparison with a bag-of-events model answers it.
+
+\section{Choosing a predictor}\label{sec:pred:choosing}
+
+The predictors of this chapter are ordered by how much they assume and how much data they need (\cref{tab:pred:methods}). The counting models need little data, cannot overfit badly, and their answers can be traced to the past cases they were counted from; they should be the first model on any log and the baseline of every other. The progression predictor gives precedents and several steps at once. The event tree is a way of presenting any of them honestly. The forecaster is the only one that can warn before the first alarm, and the only one that needs process data. The recurrent network needs the most data and the most care, hundreds of sequences per class for a network of the size used here, and it repays them where order matters and where its embedding and activities are wanted for analysis.
+
 Recurrent networks are no longer the only neural sequence models; transformers have been proposed for alarm prediction as well \cite{strem:2025:apt}. They need far more data than the logs used here and are outside the scope of a package without a deep-learning framework, but every such model that exposes \code{predict\_proba} can be scored, rolled forward and turned into an event tree with the functions of this chapter.
+
+Whatever the model, a prediction shown to an operator is an intervention in a safety-related task. It should come as a short list or a tree and not as a single verdict, with the cases it rests on where the model allows, and its accuracy on recent data should be monitored like any other indicator of the alarm system (\cref{ch:operation}).
+
+\begin{table}[htbp]\centering\small
+\caption[Predictors]{The predictors of this chapter: what they need, what they return, and when to choose them.}\label{tab:pred:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Needs & Returns & Choose when \\\midrule
+\code{NextAlarmPredictor} & past sequences & distribution of the next event & always first; baseline; short lists for the operator \\
+\code{ProgressionPredictor} & past sequences & continuation over several steps, with precedents & recurring long scenarios; explanations by past cases \\
+\code{predict\_sequence}, \code{event\_tree} & any next-event model & most probable scenario; tree of scenarios with probabilities & showing what may follow and how uncertain it is \\
+\code{AlarmForecaster} & process data and alarm log & risk of an alarm within a horizon; lead time & slow drifts towards a limit; redesign of limits \\
+\code{LSTMSequenceClassifier} & many labelled sequences & class probabilities; embedding; activities & order matters; analysis of what the alarms mean \\\bottomrule
+\end{tabularx}
+\end{table}
