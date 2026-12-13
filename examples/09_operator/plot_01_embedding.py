@@ -22,6 +22,13 @@ many units are really used.
 
 The network is the one of :ref:`the LSTM example
 <sphx_glr_auto_examples_08_prediction_plot_03_lstm.py>`.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 10,
+   *Supporting the operator*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 10.3, `What the recurrent network learned <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#sec-10-3>`__
 """
 
 import matplotlib.pyplot as plt

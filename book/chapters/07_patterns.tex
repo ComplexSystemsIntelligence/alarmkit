@@ -40,7 +40,7 @@ Point-based sequence mining reduces an alarm to its start and loses everything t
 \label{fig:patterns:relations}
 \end{figure}
 
-Each relation says something physical. \emph{Equal} events start and end together: two alarms raised by the same cause at the same moment, usually redundant measurements. \emph{During} means that the second alarm appeared and disappeared while the first was active: a disturbance within a disturbance, such as a short pressure excursion in the middle of a long temperature deviation. \emph{Overlaps} means that the second alarm started while the first was active and outlived it, which is the typical picture of propagation: the upstream variable recovers while the downstream one is still disturbed. \emph{Before} means that the first alarm had cleared when the second began, with a gap of at most the window $\omega$; the connection is weaker, and the window decides how much weaker it may be. A tolerance absorbs the timestamp noise of the log, so that two alarms raised one scan apart still start together.
+Each relation says something physical. \emph{Equal} events start and end together: two alarms raised by the same cause at the same moment, usually redundant measurements. \emph{During} means that the second alarm appeared and disappeared while the first was active: a disturbance within a disturbance, such as a short pressure excursion in the middle of a long temperature deviation. \emph{Overlaps} means that the second alarm started while the first was active and outlived it, which is the typical picture of propagation: the upstream variable recovers while the downstream one is still disturbed. \emph{Before} means that the first alarm had cleared when the second began, with a gap of at most the window $\omega$; the connection is weaker, and the window decides how much weaker it may be. A tolerance absorbs the timestamp noise of the log, so that two alarms raised one scan apart still start together. The example \exlink{06_patterns/plot_01_multitemporal} works through the relations and the measures of the next section on a database of eight events.
 
 \section{Multi-temporal sequences and their measures}\label{sec:patterns:mtsm}
 
@@ -179,9 +179,9 @@ The methods of this chapter differ in what they assume about the data and in wha
 
 A practical sequence of work is to compress first, because it costs nothing and shows what recurs; to mine multi-temporal sequences around the patterns and faults of interest; and to turn into suppression rules only those sequences that survive a test on later data and a review by the people responsible for the plant.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering\footnotesize
 \caption[Pattern methods]{The pattern methods of this chapter: what they need, what they return, and when to choose them.}\label{tab:patterns:methods}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Method & Needs & Returns & Choose when \\\midrule
 \code{MultiTemporalMiner} & activation and return times; a window & sequences with relations, support, confidence & explaining faults; preparing suppression rules \\

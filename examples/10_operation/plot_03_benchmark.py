@@ -20,6 +20,14 @@ gives a mean and a standard deviation for every result.
 The second part shows a *model card*: a short record that states what a model
 is for, what data it was trained on, how well it works and where it must not
 be trusted.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 11,
+   *Bringing alarm analytics into operation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 11.3, `Model cards and versioning <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-3>`__
+   * Section 11.7, `A common benchmark <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-7>`__
 """
 
 import matplotlib.pyplot as plt

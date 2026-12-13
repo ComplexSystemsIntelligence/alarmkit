@@ -17,6 +17,13 @@ with chance.
 The example analyses seven temperature and pressure alarms of the reaction
 section, and then asks the same question of the process variables with the
 linear Granger test.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 6,
+   *Finding related alarms and the paths of propagation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 6.3, `Direction of information flow <https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html#sec-6-3>`__
 """
 
 import matplotlib.pyplot as plt

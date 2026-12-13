@@ -16,6 +16,13 @@ compared:
 
 The classifier is a random forest. If the order of the alarms mattered, the
 n-gram curve would lie above the bag curve.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 10,
+   *Supporting the operator*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 10.2, `Isolating faults from the first alarms <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#sec-10-2>`__
 """
 
 import matplotlib.pyplot as plt

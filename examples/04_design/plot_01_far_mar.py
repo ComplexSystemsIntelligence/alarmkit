@@ -20,6 +20,13 @@ reactor temperature, and one fault, the stuck coolant valve, and
 
 FAR is the share of *normal* samples on the alarm side of the limit; MAR is
 the share of *faulty* samples on the normal side.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 5,
+   *Designing informative alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 5.1, `False alarms, missed alarms and delay <https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html#sec-5-1>`__
 """
 
 import matplotlib.pyplot as plt

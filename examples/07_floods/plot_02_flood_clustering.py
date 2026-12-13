@@ -18,6 +18,13 @@ The result depends on what "similar" means. Three definitions are compared:
 The simulator knows the fault behind every flood, so the clusters can be
 checked. The adjusted Rand index (ARI) is 1 when the clusters are exactly the
 faults and 0 when the agreement is no better than chance.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 8,
+   *Detecting, comparing and classifying alarm floods*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 8.4, `Clustering floods into recurring types <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html#sec-8-4>`__
 """
 
 import matplotlib.pyplot as plt

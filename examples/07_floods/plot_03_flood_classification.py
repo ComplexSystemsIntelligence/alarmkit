@@ -17,6 +17,13 @@ Two practical requirements go beyond plain classification.
 
 Eight weeks are simulated; the floods of the first half form the library,
 those of the second half are the test.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 8,
+   *Detecting, comparing and classifying alarm floods*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 8.5, `Classifying a new flood early <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html#sec-8-5>`__
 """
 
 import matplotlib.pyplot as plt

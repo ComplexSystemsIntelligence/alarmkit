@@ -16,6 +16,13 @@ and Abonyi, 2018) with seven-fold cross-validation.
 
 A random forest on the set of the same events answers a fourth question that
 the paper did not ask: is a sequence model needed at all?
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 9,
+   *Predicting alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 9.7, `The network on its original benchmark <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-7>`__
 """
 
 import matplotlib.pyplot as plt

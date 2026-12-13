@@ -16,6 +16,14 @@ This example
 
 The alignment is the basis of the next two examples, so it is worth seeing on
 one pair before it is applied to thousands.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 8,
+   *Detecting, comparing and classifying alarm floods*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 8.2, `Detecting floods <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html#sec-8-2>`__
+   * Section 8.3, `Measuring the similarity of two floods <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html#sec-8-3>`__
 """
 
 import matplotlib.pyplot as plt

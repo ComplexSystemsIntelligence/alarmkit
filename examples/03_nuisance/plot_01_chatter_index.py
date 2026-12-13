@@ -20,6 +20,14 @@ run lengths are 10, 10, 10 and 300 s. The index weights the relative frequency
 of every run length by its inverse: 0.75/10 + 0.25/300 = 0.076 activations per
 second. Short run lengths dominate. ISA-18.2 calls an alarm chattering at
 three activations per minute, which is an index of 0.05.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 4,
+   *Nuisance alarms: chattering, fleeting and standing*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 4.2, `Run lengths and the chatter index <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html#sec-4-2>`__
+   * Section 4.3, `Run-length based cleaning <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html#sec-4-3>`__
 """
 
 import matplotlib.pyplot as plt

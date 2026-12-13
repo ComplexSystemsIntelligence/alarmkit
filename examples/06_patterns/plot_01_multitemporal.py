@@ -26,6 +26,15 @@ activation of s2". Three numbers describe a pattern:
 The example first works these out on a database small enough to check by hand,
 then shows how the two main parameters decide what the miner finds on the
 benchmark plant.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.2, `Relations between alarm intervals <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-2>`__
+   * Section 7.3, `Multi-temporal sequences and their measures <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-3>`__
+   * Section 7.4, `Mining frequent sequences <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-4>`__
 """
 
 import matplotlib.pyplot as plt

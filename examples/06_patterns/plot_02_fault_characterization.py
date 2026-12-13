@@ -11,6 +11,13 @@ consequences, and two questions can be answered with numbers:
   length say how much the operator has to take in.
 * **Which faults look alike?** Faults whose traces contain the same alarms
   are hard to tell apart from the alarm list.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.5, `Characterising faults by their alarm patterns <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-5>`__
 """
 
 import matplotlib.pyplot as plt

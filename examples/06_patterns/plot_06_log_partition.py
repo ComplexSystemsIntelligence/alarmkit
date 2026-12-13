@@ -14,6 +14,13 @@ Two measures say whether a map is readable: its **size** (events and
 transitions) and the **definitive index**, the share of event pairs of the
 model that occur together in at least one trace. A low index means the model
 glues together events that never meet.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.9, `Partitioning the log by its patterns <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-9>`__
 """
 
 import matplotlib.pyplot as plt

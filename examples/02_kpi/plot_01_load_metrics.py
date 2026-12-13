@@ -14,6 +14,13 @@ Two rules of counting matter more than any formula:
   and suppressed alarms do not;
 * the load is counted *per operator position* (console), because it is a
   person who is overloaded, not a plant.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 3,
+   *Measuring alarm-system performance*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 3.2, `Load-based metrics <https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html#sec-3-2>`__
 """
 
 import matplotlib.pyplot as plt

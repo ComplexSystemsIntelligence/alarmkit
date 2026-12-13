@@ -15,6 +15,13 @@ plant records, together with the ground truth:
 
 The example simulates four weeks, follows one fault from the process variable
 to the alarm list, and shows where the alarm load of the plant comes from.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 2,
+   *Alarm data: logs, configuration, hierarchy and benchmarks*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 2.3, `The benchmark plant <https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html#sec-2-3>`__
 """
 
 import matplotlib.pyplot as plt

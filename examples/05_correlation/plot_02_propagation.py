@@ -16,6 +16,13 @@ quantities describe each pair:
 * **lift**: the confidence divided by what chance alone would give. A busy
   unit follows everything; lift 1 means "no more often than by chance";
 * **directionality**: confidence of one direction minus the other.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 6,
+   *Finding related alarms and the paths of propagation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 6.2, `Networks of propagation <https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html#sec-6-2>`__
 """
 
 import matplotlib.pyplot as plt

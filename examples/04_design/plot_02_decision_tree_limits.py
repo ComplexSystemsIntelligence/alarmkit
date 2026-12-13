@@ -19,6 +19,13 @@ The example
    fault,
 2. reads the alarm limits off the tree,
 3. runs the tree online on a fortnight it has never seen.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 5,
+   *Designing informative alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 5.2, `Limits that identify faults <https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html#sec-5-2>`__
 """
 
 import matplotlib.pyplot as plt

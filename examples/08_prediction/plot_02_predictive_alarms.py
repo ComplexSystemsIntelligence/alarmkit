@@ -18,6 +18,13 @@ The recipe is ordinary supervised learning:
 
 The chosen alarms are the high temperature and pressure alarms of the reactor.
 Two weeks are used for training, the following two for testing.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 9,
+   *Predicting alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 9.4, `Predictive alarms from process data <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-4>`__
 """
 
 import matplotlib.pyplot as plt

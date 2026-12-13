@@ -12,6 +12,13 @@ result shows how disturbances travel between areas. Then mine the production
 units, keeping only patterns whose area-level image was frequent, and so on
 down to the alarms. A pattern of alarms survives only if the units they belong
 to are related as well.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.7, `Patterns on the levels of the plant hierarchy <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-7>`__
 """
 
 import matplotlib.pyplot as plt

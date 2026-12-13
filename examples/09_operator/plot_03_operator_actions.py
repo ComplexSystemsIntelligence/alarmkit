@@ -19,6 +19,13 @@ Two tools read it.
 
 The data are the alarms (``A...``) and operator actions (``O...``) of the
 alkylation plant.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 10,
+   *Supporting the operator*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 10.4, `Learning from the actions of the operators <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#sec-10-4>`__
 """
 
 import matplotlib.pyplot as plt

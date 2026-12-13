@@ -85,7 +85,7 @@ The table is read row by row, and the rows differ in kind. For the motor-current
 
 \section{Fleeting and standing alarms}\label{sec:nuisance:durations}
 
-The duration of an annunciation says a lot about its value. An alarm that clears in a few seconds is unlikely to be actionable; Buddaraju estimated the reaction time of control-room operators at about twenty seconds, and the thesis removed annunciations shorter than ten seconds before mining. An alarm that stands for hours is either a long-lasting problem or, much more often, a bad limit that the operators have learned to ignore or shelve; the thesis removed annunciations longer than two hours \cite{dorgo:2018:hierarchical}. In the benchmark plant almost half of the annunciations are shorter than ten seconds, and the decanter temperature alarm stood for four, five and eight days. \code{DurationFilter} removes both kinds.
+The duration of an annunciation says a lot about its value. An alarm that clears in a few seconds is unlikely to be actionable; Buddaraju estimated the reaction time of control-room operators at about twenty seconds, and the thesis removed annunciations shorter than ten seconds before mining. An alarm that stands for hours is either a long-lasting problem or, much more often, a bad limit that the operators have learned to ignore or shelve; the thesis removed annunciations longer than two hours \cite{dorgo:2018:hierarchical}. In the benchmark plant almost half of the annunciations are shorter than ten seconds, and the decanter temperature alarm stood for four, five and eight days. \code{DurationFilter} removes both kinds. The distribution of the durations before and after the filter is shown in \cref{fig:03_nuisance/plot_02_delays_and_durations_2}.
 
 \pysnippet{examples/03_nuisance/plot_02_delays_and_durations.py}{stats}
 
@@ -108,7 +108,7 @@ The order of the diagnosis follows the mechanisms. An alarm with a chatter index
 
 \begin{table}[htbp]\centering\small
 \caption[Remedies of nuisance alarms]{The remedies of nuisance alarms: what each acts on, what it costs, and when to choose it.}\label{tab:nuisance:methods}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Remedy & Removes & Cost & Choose when \\\midrule
 \code{ChatterFilter} (run length) & repeated activations within a learned limit & none; acts on the log & preparing any analysis; finding which alarms chatter and how fast \\

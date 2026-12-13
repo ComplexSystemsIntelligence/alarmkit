@@ -19,6 +19,13 @@ propose a better grouping:
 For a display, the ratio (transitions crossing its border) / (transitions
 inside) should be small; the sum of the ratios over all displays is the
 *community coefficient* of a layout.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 10,
+   *Supporting the operator*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 10.5, `Displays that follow the scenarios <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#sec-10-5>`__
 """
 
 import matplotlib.pyplot as plt

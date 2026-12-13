@@ -7,6 +7,13 @@ cheapest improvement in alarm management, and it needs nothing but counting.
 The example ranks the alarms of the benchmark plant (Pareto chart), adds the
 time dimension to the ranking (high-density alarm plot) and checks whether the
 priorities still carry information.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 3,
+   *Measuring alarm-system performance*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 3.3, `Diagnostic metrics <https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html#sec-3-3>`__
 """
 
 import matplotlib.pyplot as plt

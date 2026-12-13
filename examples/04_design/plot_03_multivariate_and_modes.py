@@ -12,6 +12,13 @@ Fixed limits on single variables fail in two typical situations.
 
 The example shows a remedy for each: a PCA-based alarm on Hotelling's T² and
 the Q statistic, and limits that follow the operating mode.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 5,
+   *Designing informative alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 5.3, `Multivariate and state-based alarms <https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html#sec-5-3>`__
 """
 
 import matplotlib.pyplot as plt

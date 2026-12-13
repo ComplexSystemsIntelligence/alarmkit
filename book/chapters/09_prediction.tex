@@ -105,20 +105,20 @@ A predictive alarm is a new alarm and must meet the requirements of every other 
 
 \section{A recurrent network that reads alarm sequences}\label{sec:pred:lstm}
 
-The predictors of the previous sections treat every alarm as a symbol without properties. For a Markov model, the high and the high-high alarm of the same temperature are as different as two alarms from opposite ends of the plant, and what was learned about one says nothing about the other. Their memory is also fixed: whatever happened more than $m$ events ago is forgotten, however important. A recurrent neural network removes both limitations. It learns a representation in which similar alarms are close to each other, and it carries a memory along the sequence whose content it learns to manage. Dörgő, Pigler and Abonyi trained such a network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. The network has three layers (\cref{fig:pred:lstm}), and each of them has a meaning that can be inspected afterwards.
+The predictors of the previous sections treat every alarm as a symbol without properties. For a Markov model, the high and the high-high alarm of the same temperature are as different as two alarms from opposite ends of the plant, and what was learned about one says nothing about the other. Their memory is also fixed: whatever happened more than $m$ events ago is forgotten, however important. A recurrent neural network removes both limitations. It learns a representation in which similar alarms are close to each other, and it carries a memory along the sequence whose content it learns to manage. Dörgő, Pigler and Abonyi trained such a network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. The network has three layers (\cref{fig:pred:lstm}), and each of them has a meaning that can be inspected afterwards. The example \exlink{08_prediction/plot_03_lstm} trains the network step by step.
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[x=31mm, y=13mm, every node/.style={font=\small}]
+\begin{tikzpicture}[x=28mm, y=13mm, every node/.style={font=\small}]
   \foreach \k/\al in {1/R.T.HI, 2/R.CWT.HI, 3/R.T.HH, 4/R.P.HI}{
-    \node[data, minimum width=20mm] (a\k) at (\k,0) {\code{\al}};
-    \node[block, minimum width=20mm] (e\k) at (\k,1) {$\mathbf{x}_\k=\mathbf{E}\T\mathbf{u}_\k$};
-    \node[result, minimum width=20mm] (l\k) at (\k,2.1) {LSTM cell};
+    \node[data, minimum width=19mm] (a\k) at (\k,0) {\code{\al}};
+    \node[block, minimum width=19mm] (e\k) at (\k,1) {$\mathbf{x}_\k=\mathbf{E}\T\mathbf{u}_\k$};
+    \node[result, minimum width=19mm] (l\k) at (\k,2.1) {LSTM cell};
     \draw[arrow] (a\k) -- (e\k);
     \draw[arrow] (e\k) -- (l\k);}
   \foreach \k/\n in {1/2, 2/3, 3/4}{
     \draw[arrow] (l\k) -- node[above, font=\tiny]{$\mathbf{h}_\k,\mathbf{c}_\k$} (l\n);}
-  \node[block, minimum width=20mm] (sm) at (4,3.2) {softmax};
-  \node[data, minimum width=20mm] (out) at (4,4.2) {$P(\text{fault}\mid\text{sequence})$};
+  \node[block, minimum width=19mm] (sm) at (4,3.2) {softmax};
+  \node[data, minimum width=19mm] (out) at (4,4.2) {$P(\text{fault}\mid\text{sequence})$};
   \draw[arrow] (l4) -- node[right, font=\scriptsize]{$\mathbf{h}_4$} (sm);
   \draw[arrow] (sm) -- (out);
   \node[note, anchor=east] at (0.6,0) {alarms};
@@ -223,9 +223,9 @@ Recurrent networks are no longer the only neural sequence models; transformers h
 
 Whatever the model, a prediction shown to an operator is an intervention in a safety-related task. It should come as a short list or a tree and not as a single verdict, with the cases it rests on where the model allows, and its accuracy on recent data should be monitored like any other indicator of the alarm system (\cref{ch:operation}).
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering\footnotesize
 \caption[Predictors]{The predictors of this chapter: what they need, what they return, and when to choose them.}\label{tab:pred:methods}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Method & Needs & Returns & Choose when \\\midrule
 \code{NextAlarmPredictor} & past sequences & distribution of the next event & always first; baseline; short lists for the operator \\

@@ -8,6 +8,13 @@ alarms cannot be computed, but it has something the simulated plant cannot
 offer in the same way: the logged actions of real operators. The example
 measures the load and then asks of every alarm how often an operator action
 follows it.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 3,
+   *Measuring alarm-system performance*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 3.4, `The operator's perspective <https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html#sec-3-4>`__
 """
 
 import matplotlib.pyplot as plt

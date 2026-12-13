@@ -11,6 +11,14 @@ for days has stopped meaning anything. The example
 2. replays on- and off-delay timers on the recorded log to see what they
    *would have* removed, before anything is changed in the control system,
 3. removes the annunciations that are too short or too long for analysis.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 4,
+   *Nuisance alarms: chattering, fleeting and standing*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 4.4, `Delay-timers and what they would have done <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html#sec-4-4>`__
+   * Section 4.5, `Fleeting and standing alarms <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html#sec-4-5>`__
 """
 
 import matplotlib.pyplot as plt

@@ -13,6 +13,14 @@ journal into something a method can work on:
 3. load the real log of an industrial alkylation plant and read its summary.
 
 The data are six events, small enough to check every number by hand.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 2,
+   *Alarm data: logs, configuration, hierarchy and benchmarks*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 2.1, `The alarm and event log <https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html#sec-2-1>`__
+   * Section 2.4, `The alkylation-plant log <https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html#sec-2-4>`__
 """
 
 import matplotlib.pyplot as plt

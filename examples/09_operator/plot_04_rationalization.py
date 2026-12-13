@@ -21,6 +21,13 @@ times the load share, plus the chatter index relative to its cut-off (at most
 
 The plant is simulated *without* state-based alarming, as an alarm system
 before rationalisation.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 10,
+   *Supporting the operator*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 10.6, `The rationalisation worksheet <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#sec-10-6>`__
 """
 
 import matplotlib.pyplot as plt

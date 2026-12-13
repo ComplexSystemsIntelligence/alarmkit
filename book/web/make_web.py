@@ -264,6 +264,9 @@ def build_site() -> None:
         sections = []
         for h in body.find_all("h3", class_=re.compile("sectionHead|likesectionHead")):
             anchor = h.find("a", id=True)
+            mark = h.find("span", class_="titlemark")
+            if mark and re.match(r"[\dA-Z]+\.\d+", mark.get_text(strip=True)):
+                h["id"] = "sec-" + mark.get_text(strip=True).replace(".", "-")   # stable target for the gallery
             if anchor:
                 sections.append(f"<li><a href='#{anchor['id']}'>{html.escape(h.get_text(' ', strip=True))}</a></li>")
         right = ("<nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul>"

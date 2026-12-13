@@ -16,6 +16,13 @@ The log is that of an industrial alkylation plant. It contains alarms
 (``A...``) and operator actions (``O...``) but no return-to-normal times, so
 interval relations cannot be used; the order of events is enough for
 compression.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.8, `Compressing alarm traces into a grammar <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-8>`__
 """
 
 import matplotlib.pyplot as plt

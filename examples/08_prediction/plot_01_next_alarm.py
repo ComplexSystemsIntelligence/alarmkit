@@ -17,6 +17,13 @@ Both are tested on the alkylation log (alarms ``A...`` and operator actions
 ``O...``). The first 70 % of the traces are the past, the last 30 % the
 future. Accuracy is given as *top-k*: is the true next event among the k most
 probable predictions? An operator can read a list of three.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 9,
+   *Predicting alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 9.2, `The next alarm of a sequence <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-2>`__
 """
 
 import matplotlib.pyplot as plt

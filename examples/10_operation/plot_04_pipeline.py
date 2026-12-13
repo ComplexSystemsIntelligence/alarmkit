@@ -14,6 +14,15 @@ The example goes through the routine of putting a model into service:
    training floods,
 3. saving the model with its model card,
 4. the facts of one shift for the hand-over.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 11,
+   *Bringing alarm analytics into operation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 11.2, `Validation that respects time <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-2>`__
+   * Section 11.3, `Model cards and versioning <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-3>`__
+   * Section 11.4, `Watching the alarm system for change <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-4>`__
 """
 
 import tempfile

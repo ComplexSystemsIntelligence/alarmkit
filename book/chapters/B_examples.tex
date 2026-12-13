@@ -57,12 +57,12 @@ Folder \code{examples/06\_patterns/}. The methods are described in \cref{ch:patt
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_multitemporal.py} & Multi-temporal sequences & \ref{fig:06_patterns/plot_01_multitemporal_1} \\[2pt]
-\code{plot\_02\_fault\_characterization.py} & Characterising faults by the sequences that follow them & \ref{fig:06_patterns/plot_02_fault_characterization_1} \\[2pt]
-\code{plot\_03\_suppression\_rules.py} & Alarm suppression rules & \ref{fig:06_patterns/plot_03_suppression_rules_1} \\[2pt]
-\code{plot\_04\_hierarchical.py} & Hierarchical sequence mining & \ref{fig:06_patterns/plot_04_hierarchical_1} \\[2pt]
-\code{plot\_05\_compression.py} & Characteristic sequences by compression & \ref{fig:06_patterns/plot_05_compression_1} \\[2pt]
-\code{plot\_06\_log\_partition.py} & Partitioning a log by its frequent patterns & \ref{fig:06_patterns/plot_06_log_partition_1} \\[2pt]
+\code{plot\_01\_multitemporal.py} & What follows what, and how? Multi-temporal sequences & \ref{fig:06_patterns/plot_01_multitemporal_1} \\[2pt]
+\code{plot\_02\_fault\_characterization.py} & What does each fault do to the alarm system? & \ref{fig:06_patterns/plot_02_fault_characterization_1} \\[2pt]
+\code{plot\_03\_suppression\_rules.py} & Which alarms can be predicted, and safely suppressed? & \ref{fig:06_patterns/plot_03_suppression_rules_1} \\[2pt]
+\code{plot\_04\_hierarchical.py} & From areas to alarms: mining along the plant hierarchy & \ref{fig:06_patterns/plot_04_hierarchical_1} \\[2pt]
+\code{plot\_05\_compression.py} & Finding recurring patterns by compression & \ref{fig:06_patterns/plot_05_compression_1} \\[2pt]
+\code{plot\_06\_log\_partition.py} & One readable process model per scenario & \ref{fig:06_patterns/plot_06_log_partition_1} \\[2pt]
 \end{longtable}}
 
 \section{Alarm floods}
@@ -70,9 +70,9 @@ Folder \code{examples/07\_floods/}. The methods are described in \cref{ch:floods
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_flood\_detection.py} & Detecting and comparing alarm floods & \ref{fig:07_floods/plot_01_flood_detection_1} \\[2pt]
-\code{plot\_02\_flood\_clustering.py} & Clustering floods & \ref{fig:07_floods/plot_02_flood_clustering_1} \\[2pt]
-\code{plot\_03\_flood\_classification.py} & Classifying floods, early and open-set & \ref{fig:07_floods/plot_03_flood_classification_1} \\[2pt]
+\code{plot\_01\_flood\_detection.py} & When was the operator flooded, and are two floods the same? & \ref{fig:07_floods/plot_01_flood_detection_1} \\[2pt]
+\code{plot\_02\_flood\_clustering.py} & Which floods keep coming back? Clustering floods into types & \ref{fig:07_floods/plot_02_flood_clustering_1} \\[2pt]
+\code{plot\_03\_flood\_classification.py} & What is this flood? Early and open-set classification & \ref{fig:07_floods/plot_03_flood_classification_1} \\[2pt]
 \end{longtable}}
 
 \section{Predicting alarms}
@@ -80,11 +80,11 @@ Folder \code{examples/08\_prediction/}. The methods are described in \cref{ch:pr
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_next\_alarm.py} & What comes next? & \ref{fig:08_prediction/plot_01_next_alarm_1} \\[2pt]
-\code{plot\_02\_predictive\_alarms.py} & Predictive alarms from process data & \ref{fig:08_prediction/plot_02_predictive_alarms_1} \\[2pt]
-\code{plot\_03\_lstm.py} & A recurrent network for fault isolation & \ref{fig:08_prediction/plot_03_lstm_1} \\[2pt]
-\code{plot\_04\_vam\_benchmark.py} & The vinyl-acetate benchmark of the recurrent network & \ref{fig:08_prediction/plot_04_vam_benchmark_1} \\[2pt]
-\code{plot\_05\_event\_tree.py} & From the next event to scenarios: sequences and event trees & \ref{fig:08_prediction/plot_05_event_tree_1} \\[2pt]
+\code{plot\_01\_next\_alarm.py} & What comes next? Predicting the next event of a sequence & \ref{fig:08_prediction/plot_01_next_alarm_1} \\[2pt]
+\code{plot\_02\_predictive\_alarms.py} & Can an alarm be announced before it is raised? & \ref{fig:08_prediction/plot_02_predictive_alarms_1} \\[2pt]
+\code{plot\_03\_lstm.py} & A recurrent network that reads alarm sequences & \ref{fig:08_prediction/plot_03_lstm_1} \\[2pt]
+\code{plot\_04\_vam\_benchmark.py} & The recurrent network on its original benchmark & \ref{fig:08_prediction/plot_04_vam_benchmark_1} \\[2pt]
+\code{plot\_05\_event\_tree.py} & From the next event to scenarios: roll-outs and event trees & \ref{fig:08_prediction/plot_05_event_tree_1} \\[2pt]
 \end{longtable}}
 
 \section{Diagnosis and the operator}
@@ -92,11 +92,11 @@ Folder \code{examples/09\_operator/}. The methods are described in \cref{ch:oper
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_embedding.py} & What the recurrent network learned about the alarms & \ref{fig:09_operator/plot_01_embedding_1} \\[2pt]
-\code{plot\_02\_early\_isolation.py} & How early can a fault be isolated? & \ref{fig:09_operator/plot_02_early_isolation_1} \\[2pt]
-\code{plot\_03\_operator\_actions.py} & Alarms and operator actions & \ref{fig:09_operator/plot_03_operator_actions_1} \\[2pt]
-\code{plot\_04\_rationalization.py} & The rationalisation worksheet & \ref{fig:09_operator/plot_04_rationalization_1} \\[2pt]
-\code{plot\_05\_display\_design.py} & Designing operator displays from event scenarios & \ref{fig:09_operator/plot_05_display_design_1} \\[2pt]
+\code{plot\_01\_embedding.py} & What did the recurrent network learn about the alarms? & \ref{fig:09_operator/plot_01_embedding_1} \\[2pt]
+\code{plot\_02\_early\_isolation.py} & How early can a fault be named? & \ref{fig:09_operator/plot_02_early_isolation_1} \\[2pt]
+\code{plot\_03\_operator\_actions.py} & What do the operators do when an alarm comes? & \ref{fig:09_operator/plot_03_operator_actions_1} \\[2pt]
+\code{plot\_04\_rationalization.py} & Where should the rationalisation team start? & \ref{fig:09_operator/plot_04_rationalization_1} \\[2pt]
+\code{plot\_05\_display\_design.py} & Do the displays fit the scenarios? & \ref{fig:09_operator/plot_05_display_design_1} \\[2pt]
 \end{longtable}}
 
 \section{From analysis to operation}
@@ -104,8 +104,8 @@ Folder \code{examples/10\_operation/}. The methods are described in \cref{ch:ope
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_drift.py} & Watching the alarm system decay & \ref{fig:10_operation/plot_01_drift_1} \\[2pt]
-\code{plot\_02\_online\_assistant.py} & An online operator assistant & \ref{fig:10_operation/plot_02_online_assistant_1} \\[2pt]
-\code{plot\_03\_benchmark.py} & The benchmark suite and model cards & \ref{fig:10_operation/plot_03_benchmark_1} \\[2pt]
-\code{plot\_04\_pipeline.py} & A scikit-learn pipeline, from the log to a saved model & \ref{fig:10_operation/plot_04_pipeline_1} \\[2pt]
+\code{plot\_01\_drift.py} & Has the alarm system changed? Detecting drift in daily KPIs & \ref{fig:10_operation/plot_01_drift_1} \\[2pt]
+\code{plot\_02\_online\_assistant.py} & All models together: an online assistant and its explanations & \ref{fig:10_operation/plot_02_online_assistant_1} \\[2pt]
+\code{plot\_03\_benchmark.py} & How good is a method, and how sure are we? A benchmark and model cards & \ref{fig:10_operation/plot_03_benchmark_1} \\[2pt]
+\code{plot\_04\_pipeline.py} & From the log to a saved model: pipelines, honest validation, hand-over & \ref{fig:10_operation/plot_04_pipeline_1} \\[2pt]
 \end{longtable}}

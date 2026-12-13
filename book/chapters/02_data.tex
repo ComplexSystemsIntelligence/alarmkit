@@ -16,7 +16,7 @@ A control system records every alarm transition in its alarm and event (A\&E) jo
 Behind these records is the state model of an alarm that the standards define \cite{isa:2016}. An alarm is normal until the process condition becomes true. It then becomes active and unacknowledged, and it is annunciated: it sounds and flashes. The acknowledgement of the operator silences it, and the return of the process to normal, beyond the deadband, clears it; when the process returns before the acknowledgement, the alarm passes through the state of an unacknowledged return to normal instead (\cref{fig:data:states}). Three further states take an alarm away from the operator without clearing its cause. A \emph{shelved} alarm is hidden by the operator for a limited time; an alarm \emph{suppressed by design} is hidden by logic, for example while its unit is shut down; and an alarm \emph{out of service} is disabled for maintenance. Each transition is a row of the journal, and each of the three hiding states must be authorised and visible, which is why the performance indicators of \cref{ch:kpi} count them.
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[node distance=9mm and 25mm, every node/.style={font=\small}]
+\begin{tikzpicture}[node distance=9mm and 14mm, every node/.style={font=\small}]
   \node[data, text width=26mm] (n) {normal};
   \node[result, right=of n, text width=30mm] (u) {active,\\ unacknowledged};
   \node[block, right=of u, text width=30mm] (a) {active,\\ acknowledged};
@@ -41,7 +41,7 @@ Many control systems export one row per transition rather than one row per annun
 
 \pysnippet{examples/01_data/plot_01_alarm_log.py}{transitions}
 
-Three derived representations recur in the book. The binary matrix $\mathbf{B}\in\{0,1\}^{T\times|\Ss|}$ marks, on a regular time grid, the bins in which each state is active (or activated); it feeds correlation and causality analysis. Counts per bin give alarm rates. Traces --- chains of events separated by quiet periods longer than a gap --- cut the log into episodes that sequence methods can work on; alarm floods are another kind of episode (\cref{ch:floods}). An \code{EpisodeSet} holds episodes as sequences of states with their times and optional labels.
+Three derived representations recur in the book. The binary matrix $\mathbf{B}\in\{0,1\}^{T\times|\Ss|}$ marks, on a regular time grid, the bins in which each state is active (or activated); it feeds correlation and causality analysis. Counts per bin give alarm rates. Traces --- chains of events separated by quiet periods longer than a gap --- cut the log into episodes that sequence methods can work on; alarm floods are another kind of episode (\cref{ch:floods}). The timeline of \cref{fig:01_data/plot_01_alarm_log_1} shows the log of the listings, which is small enough to follow every step by eye. An \code{EpisodeSet} holds episodes as sequences of states with their times and optional labels.
 
 \pysnippet{examples/01_data/plot_01_alarm_log.py}{matrices}
 
@@ -99,6 +99,8 @@ The numbers already contain a diagnosis. Six faults a day cannot explain twelve 
 \section{The alkylation-plant log}\label{sec:data:alkylation}
 
 The second data set is real. The anonymised alarm and operator-action log of the hydrofluoric-acid alkylation plant of an oil refinery was published with the network-based visualisation of frequent sequences of Bántay and Abonyi \cite{bantay:2024:nbvfs}; the same plant is the case study of the before--after comparison in Dörgő's thesis. It contains 28{,}536 events from September to December 2020: 6{,}252 alarm activations of codes 100--499, written \ev{A300}, and 22{,}284 operator actions of codes above 1000, written \ev{O1084}, grouped into 3{,}956 traces. It has activation times only, so it shows what the methods can do with the most common kind of industrial log.
+
+The two data sets complement each other, and the book uses each where it can teach something. The benchmark plant has everything: process data, return-to-normal times, the true faults and a documented configuration, so methods can be checked against the truth. The alkylation log has none of these, but it has what no simulator provides, the behaviour of real operators over four months. It carries the chapters on compression, log partition, next-event prediction and operator actions, and it is the reminder that a method which needs return times, labels or process data cannot be applied to most logs as they come.
 
 \pysnippet{examples/01_data/plot_01_alarm_log.py}{alkylation}
 

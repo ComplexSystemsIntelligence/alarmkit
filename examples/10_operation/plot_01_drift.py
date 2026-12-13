@@ -18,6 +18,13 @@ slightly worse days is.
 
 The example joins three weeks of normal operation with three weeks in which
 faults occur three times as often.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 11,
+   *Bringing alarm analytics into operation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 11.4, `Watching the alarm system for change <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-4>`__
 """
 
 import matplotlib.pyplot as plt

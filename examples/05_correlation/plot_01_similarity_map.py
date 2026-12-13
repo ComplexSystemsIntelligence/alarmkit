@@ -23,6 +23,13 @@ The example
 
 The log is cleaned with the chatter filter first; a chattering alarm would be
 similar to everything.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 6,
+   *Finding related alarms and the paths of propagation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 6.1, `Similarity of alarm activity <https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html#sec-6-1>`__
 """
 
 import matplotlib.pyplot as plt

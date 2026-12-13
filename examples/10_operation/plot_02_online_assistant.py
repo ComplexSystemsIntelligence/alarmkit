@@ -20,6 +20,14 @@ language model can write such a text fluently, and can invent an alarm or a
 cause just as fluently. So the evidence is first collected in a record in
 which every item has an identifier, and the text may use only these items and
 must cite them.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 11,
+   *Bringing alarm analytics into operation*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 11.5, `An online assistant beside the operator <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-5>`__
+   * Section 11.6, `Explaining the situation in words <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#sec-11-6>`__
 """
 
 import matplotlib.pyplot as plt

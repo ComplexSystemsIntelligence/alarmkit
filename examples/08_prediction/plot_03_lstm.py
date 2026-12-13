@@ -23,6 +23,14 @@ not be trusted.
 
 The package implements the network in numpy; no deep-learning framework is
 needed.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 9,
+   *Predicting alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 9.5, `A recurrent network that reads alarm sequences <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-5>`__
+   * Section 9.6, `Training the network and reading its results <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-6>`__
 """
 
 import matplotlib.pyplot as plt

@@ -14,6 +14,13 @@ ways.
 
 The roll-out looks more decisive; the tree is more truthful. The example shows
 both on the alkylation log with a second-order Markov model.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 9,
+   *Predicting alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 9.3, `From the next event to scenarios <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-3>`__
 """
 
 import matplotlib.pyplot as plt

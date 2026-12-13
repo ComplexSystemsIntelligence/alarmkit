@@ -16,6 +16,13 @@ only the consequence is marked, never the first alarm of a chain.
 A rule is a prediction, and a prediction must be tested on data it has not
 seen. The rules are learned on the first two weeks and applied to the last
 two.
+
+.. admonition:: In the book
+
+   The method, its parameters and the reading of the results are explained in Chapter 7,
+   *Mining temporal patterns and suppressing predictable alarms*, of the `companion book <https://complexsystemsintelligence.github.io/alarmkit/book/>`__:
+
+   * Section 7.6, `Suppression rules <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html#sec-7-6>`__
 """
 
 import matplotlib.pyplot as plt
