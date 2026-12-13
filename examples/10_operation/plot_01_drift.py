@@ -1,13 +1,23 @@
 """
-Watching the alarm system decay
-===============================
+Has the alarm system changed? Detecting drift in daily KPIs
+===========================================================
 
-The performance of an alarm system decays: equipment ages, limits are
-changed, new nuisance appears. Daily KPIs of a fortnight of good operation
-set the baseline; the Page–Hinkley test flags the day when a KPI shifts. The
-KPIs are computed after the chattering and fleeting annunciations are
-removed, so that they follow the plant rather than the nuisance.
-Here the plant degrades halfway: its faults become three times as frequent.
+An alarm system that was put in order does not stay in order. Equipment ages,
+limits are adjusted, the plant is modified. The standards therefore ask for
+continuous monitoring. The practical difficulty: daily alarm counts are noisy.
+A fixed limit on the daily count either reports every bad day or misses a
+moderate change that lasts.
+
+The **Page–Hinkley test** solves this by accumulating. For each day it takes
+the KPI in units of the baseline spread, subtracts a tolerated change
+(``delta``), and adds the result to a running sum. In normal operation the
+terms are mostly negative and nothing builds up. After a lasting increase the
+sum grows every day, and a drift is reported when it has risen by more than
+``threshold`` above its lowest value. One bad day is not enough; a week of
+slightly worse days is.
+
+The example joins three weeks of normal operation with three weeks in which
+faults occur three times as often.
 """
 
 import matplotlib.pyplot as plt
@@ -15,6 +25,13 @@ import pandas as pd
 
 import alarmkit as ak
 from alarmkit.viz import plot_drift
+
+# %%
+# Baseline, monitor, detection
+# ----------------------------
+#
+# Chattering and fleeting alarms are filtered first, so the KPIs follow the
+# plant and not the nuisance. Days 3 to 16 are the baseline.
 
 # [snippet:drift]
 good = ak.datasets.load_plant(days=21, random_state=11, fault_interval=6.0, state_based=True).log
@@ -35,3 +52,29 @@ for ax, c in zip(axes, daily.columns):
     ax.axvline(pd.Timestamp("2025-03-24 06:00"), color="gray", ls=":")
 fig.tight_layout()
 plt.show()
+
+# %%
+# The dotted line is the day the plant changes (24 March); the dots are the
+# days on which a drift is reported.
+#
+# * The first report comes on **28 March**, in the number of annunciations:
+#   four days after the change. This delay is the price of not
+#   reacting to single days, and it is set by ``threshold``.
+# * The reports continue every other day, in turn for the number of
+#   annunciations, the peak rate and the number of different alarms. After a
+#   report the sum restarts from zero, so a persisting change is reported
+#   again and again until the baseline is renewed.
+# * Before the change there are high days as well, and none of them is
+#   reported.
+#
+# Take-away
+# ---------
+#
+# * Monitor daily KPIs with an accumulating test, not with a fixed limit.
+# * ``delta`` is the change you do not want to hear about; ``threshold`` is
+#   your patience. With ``delta=0.5`` and ``threshold=4`` a shift of 1.5
+#   baseline standard deviations is reported after about four days.
+# * A report says *when to look*. :ref:`The KPI report
+#   <sphx_glr_auto_examples_02_kpi_plot_01_kpi_report.py>` and :ref:`the
+#   worksheet <sphx_glr_auto_examples_09_operator_plot_04_rationalization.py>`
+#   say what to look at.

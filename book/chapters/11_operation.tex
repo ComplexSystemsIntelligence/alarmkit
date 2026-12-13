@@ -3,9 +3,21 @@
 A model that worked in a notebook has not yet helped anyone. This chapter covers what happens after the analysis: validating models without leaking the future into the past, documenting them in model cards, watching the alarm system for lasting changes, running the models together as an online assistant beside the operator, explaining the situation in words with a language model that may only use the evidence, and comparing methods on a common benchmark.
 \end{roadmap}
 
+\taskcard{Monitoring and assessment (H); management of change (I); audit (J); operation (F) with decision support}
+{Performance is measured continuously against targets; every change to the alarm system is assessed, authorised, documented and tested; the practice is audited against the alarm philosophy}
+{Does the model work on data it has not seen, who approved it and for what, has the alarm system changed since, and how do the models reach the operator without becoming a hazard of their own?}
+{Time-ordered logs and episodes; trained models; daily indicators; the master alarm database}
+{Honest estimates of performance; model cards stored with the models; drift reports; an annotated alarm stream and explanations that cite their evidence; comparable benchmark results}
+
+\section{Models are changes to the alarm system}\label{sec:operation:moc}
+
+The lifecycle of \cref{sec:intro:standards} has three stages that surround all the others: monitoring and assessment, management of change, and audit. They exist because an alarm system degrades without anyone deciding that it should, through limits adjusted during one night shift, alarms added after one incident and never removed, and instruments that age. The standards answer with discipline: measure continuously, let no change in without assessment and documentation, and check from time to time that practice matches the philosophy.
+
+Data-driven models enter this discipline in two roles. They are instruments of monitoring, and the drift monitor of this chapter is one. And they are changes themselves. A suppression rule, a predictive alarm or a suggested action alters what the operator sees or does, exactly as a new alarm limit would, and it should pass the same gate: a stated purpose, evidence that it works on data it has not seen, a named person who approved it, a record of its limits, and a watch on its performance afterwards. The sections of this chapter supply the pieces in this order.
+
 \section{Validation that respects time}\label{sec:operation:validation}
 
-Alarm data are time series of events, and the usual random cross-validation leaks information: a model trained on a random half of the floods has seen the neighbours in time of every test flood, often the same fault in the same operating mode an hour earlier. Every result in this book is therefore computed on a later period than the one the model was trained on. \code{time\_split} cuts a log at a fraction of its time span, and \code{EpisodeSplit} is a scikit-learn cross-validator for time-ordered episodes: fold $i$ trains on the first $i$ blocks and tests on the next one, with an optional gap between them. Because every estimator of the package follows the scikit-learn conventions, it works with \code{cross\_val\_score}, \code{GridSearchCV} and pipelines without adaptation \cite{pedregosa:2011:sklearn}.
+Alarm data are time series of events, and the usual random cross-validation leaks information: a model trained on a random half of the floods has seen the neighbours in time of every test flood, often the same fault in the same operating mode an hour earlier. Every result in this book is therefore computed on a later period than the one the model was trained on. \code{time\_split} cuts a log at a fraction of its time span, and \code{EpisodeSplit} is a scikit-learn cross-validator for time-ordered episodes: the episodes are divided into $n+1$ consecutive blocks, and fold $i$ trains on the first $i$ blocks and tests on the next one, with an optional gap between them. With 100 episodes and four folds the models are trained on episodes 1--20, 1--40, 1--60 and 1--80 and tested on the twenty that follow. The estimate is the average over models trained on growing histories, as they would be in a plant, and the early folds show how much history the method needs. Because every estimator of the package follows the scikit-learn conventions, it works with \code{cross\_val\_score}, \code{GridSearchCV} and pipelines without adaptation \cite{pedregosa:2011:sklearn}.
 
 The feature extractors are scikit-learn transformers too: \code{BagOfAlarms}, \code{SequenceVectorizer}, \code{FirstAlarmsEncoder} and \code{EpisodeFeatures} turn episodes into feature matrices. Two more transformers, \code{RollingFeatures} and \code{MaxMinWindowFeatures}, do the same for process data. Feature extraction and model are therefore tuned together in one pipeline.
 
@@ -21,6 +33,10 @@ A model that changes what the operator sees is part of the alarm system and need
 
 \pysnippet{examples/10_operation/plot_03_benchmark.py}{card}
 
+\begin{apibox}{ModelCard(name, task, version="1.0", data=\{\}, parameters=\{\}, metrics=\{\}, intended\_use="", limitations="", approved\_by="")}
+\code{data}: source, period and split. \code{metrics}: the results on the test period. \code{intended\_use}, \code{limitations}: what the model may be used for and where it must not be trusted. \code{approved\_by}: the person who authorised it. The date of creation and the version of the package are recorded automatically. \code{to\_markdown()} and \code{to\_json()} export the card; \code{save\_model(model, folder, card)} and \code{load\_model(folder)} keep model and card together.
+\end{apibox}
+
 \code{load\_model} returns the model with its card. The stored model is a pickle and, like every pickle, must only be loaded from a trusted location.
 
 \pysnippet{examples/10_operation/plot_04_pipeline.py}{save}
@@ -29,11 +45,19 @@ The card of the suppression rules states that they are meant for decision suppor
 
 \section{Watching the alarm system for change}\label{sec:operation:drift}
 
-An alarm system that was rationalised once does not stay rationalised. Instruments age, the process is modified, operating modes change, and alarm limits are adjusted one by one; EEMUA 191 therefore asks for continuous monitoring of the performance metrics \cite{eemua:2013}. Monitoring in practice means noticing a lasting change in a noisy daily metric without raising an alarm on every bad day. \code{KPIDriftMonitor} applies the Page--Hinkley test to each daily KPI: it learns the mean and the standard deviation of a baseline period, accumulates the deviations that exceed a tolerated change, and reports a drift when the cumulative sum passes a threshold.
+An alarm system that was rationalised once does not stay rationalised. Instruments age, the process is modified, operating modes change, and alarm limits are adjusted one by one; EEMUA 191 therefore asks for continuous monitoring of the performance metrics \cite{eemua:2013}. Monitoring in practice means noticing a lasting change in a noisy daily metric without raising an alarm on every bad day. A fixed limit on the daily value cannot do this: set tight, it reports every bad day; set wide, it misses a moderate change that lasts. The remedy is the one \cref{ch:design} used for noisy process signals, accumulation over time. \code{KPIDriftMonitor} applies the Page--Hinkley test to each daily KPI. It learns the mean $\mu_0$ and the standard deviation $\sigma_0$ of a baseline period, standardises every new value, $z_t=(x_t-\mu_0)/\sigma_0$, and accumulates the part of the deviations that exceeds a tolerated change $\delta$:
+\begin{equation}
+m_t=\sum_{i\le t}(z_i-\delta),\qquad M_t=\min_{i\le t}m_i,\qquad \text{drift if } m_t-M_t>\lambda .
+\end{equation}
+While the indicator stays at its baseline, the terms $z_i-\delta$ are mostly negative, $m_t$ decreases and the difference from its minimum stays near zero. After a lasting upward shift the terms turn positive and the difference grows by the size of the shift, less $\delta$, every day. Take $\delta=0.5$ and $\lambda=4$ and the standardised values $0.2$, $-0.5$, $1.0$, $0.3$, $2.0$, $2.5$, $2.2$. The sums $m_t$ are $-0.3$, $-1.3$, $-0.8$, $-1.0$, $0.5$, $2.5$, $4.2$, their running minimum settles at $-1.3$, and the differences are $0$, $0$, $0.5$, $0.3$, $1.8$, $3.8$ and $5.5$: the drift is reported on the third day of the shift. A single day at $z=3$ would have added $2.5$ and reported nothing. The two parameters have plain meanings: $\delta$ is the change that is not worth reporting, and $\lambda$ sets the patience, since a shift of size $\Delta$ is reported after about $\lambda/(\Delta-\delta)$ days.
+
+\begin{apibox}{KPIDriftMonitor(delta=0.5, threshold=5.0, direction="up")}
+\code{delta}: the tolerated change $\delta$, in baseline standard deviations. \code{threshold}: $\lambda$; larger values report later and more rarely. \code{direction}: \code{"up"}, \code{"down"} or \code{"both"}; for alarm loads only increases matter, for the accuracy of a model decreases do. \code{fit(baseline)} on a table of daily values; \code{detect(values)} returns a flag per indicator and day. After a report the statistic starts again from zero. \code{daily\_kpis(log)} computes the daily table.
+\end{apibox}
 
 \pysnippet{examples/10_operation/plot_01_drift.py}{drift}
 
-The example joins three weeks of the benchmark plant with three weeks in which faults occur three times as often, after the chattering and fleeting alarms have been filtered. With two weeks of baseline, the monitor reports the first drift in the number of annunciations six days after the change, and confirms it on the following days in the number of annunciations, the peak rate and the number of different alarms (\cref{fig:10_operation/plot_01_drift_1}). The bad days before the change raise no report, because a single day is not enough to accumulate the statistic.
+The example joins three weeks of the benchmark plant with three weeks in which faults occur three times as often, after the chattering and fleeting alarms have been filtered. With two weeks of baseline, the monitor reports the first drift in the number of annunciations four days after the change, and confirms it on the following days in the number of annunciations, the peak rate and the number of different alarms (\cref{fig:10_operation/plot_01_drift_1}). The bad days before the change raise no report, because a single day is not enough to accumulate the statistic.
 
 \exf{10_operation/plot_01_drift_1}[Drift of daily alarm KPIs]{Daily number of annunciations, peak rate per ten minutes and number of different alarms. The dotted line marks the change of the fault frequency; the dots mark the days on which the Page--Hinkley monitor reports a drift.}
 
@@ -45,11 +69,15 @@ In the benchmark plant the median acknowledgement takes 77 seconds, and 73 perce
 
 \exf{10_operation/plot_04_pipeline_1}[The KPI dashboard]{The KPI dashboard of one week: alarm rate per console, the most frequent alarms and the position on the EEMUA chart.}
 
-The monitor answers the question when to look again; the metrics of \cref{ch:kpi} and the worksheet of \cref{sec:operator:rationalisation} answer what to look at.
+The monitor answers the question when to look again; the metrics of \cref{ch:kpi} and the worksheet of \cref{sec:operator:rationalisation} answer what to look at. The same monitor watches the models. The daily share of annunciations that the suppression rules predict, the top-3 accuracy of the next-alarm predictor and the share of floods reported as unknown are daily indicators like any other, and a lasting fall of the first two or a rise of the third says that the plant has moved away from the data the models were trained on.
 
 \section{An online assistant beside the operator}\label{sec:operation:assistant}
 
-The models of the previous chapters each answer one question. \code{OnlineAssistant} runs them together on a stream of alarms, in time order, and annotates every annunciation with what the models know at that moment: whether a suppression rule predicted it, whether the plant is in a flood and which known flood it resembles, which alarms are expected next, and which action operators took in similar situations. The assistant is trained on the first half of four weeks and replayed on the second.
+The models of the previous chapters each answer one question. \code{OnlineAssistant} runs them together on a stream of alarms, in time order, and annotates every annunciation with what the models know at that moment: whether a suppression rule predicted it, whether the plant is in a flood and which known flood it resembles, which alarms are expected next, and which action operators took in similar situations. It keeps a short history of the stream, updates the alarm rate at every event, and asks each model only with what was known at that moment, so a replay of a past period shows exactly what the operator would have been shown. The assistant is trained on the first half of four weeks and replayed on the second.
+
+\begin{apibox}{OnlineAssistant(rules=None, predictor=None, flood\_classifier=None, recommender=None, flood\_threshold=10, window="10min", history=30)}
+Every model is optional; the assistant annotates with what it was given. \code{flood\_threshold}, \code{window}: the flood definition of \cref{sec:floods:detect}. \code{history}: the number of recent alarms passed to the predictor and the classifier. \code{run(log)} replays a log and returns one row per event with the columns \code{suppressible}, \code{in\_flood}, \code{flood\_class}, \code{next} and \code{recommended\_action}.
+\end{apibox}
 
 \pysnippet{examples/10_operation/plot_02_online_assistant.py}{assistant}
 
@@ -74,6 +102,14 @@ Methods of alarm management are hard to compare, because every paper uses its ow
 Over three seeds of the benchmark plant, fault isolation from the first five alarms reaches 90 percent with a standard deviation of 4 percentage points, flood classification by alignment 75 percent, and the next-alarm predictors about 25 percent top-1 and 48 percent top-3 accuracy (\cref{fig:10_operation/plot_03_benchmark_1}). The chattering filter removes 39 percent of the annunciations and, combined with the duration filter, 62 percent; the suppression rules mark 9 percent of the annunciations as predictable. The load metrics vary much more between seeds than the method metrics: the share of time in floods has a mean of 19 percent and a standard deviation of 17 percentage points, depending on how the faults of a run happen to cluster in time. A method should be judged on several runs, and a plant on more than one month.
 
 \exf[0.75\textwidth]{10_operation/plot_03_benchmark_1}[Benchmark results]{Mean and standard deviation of the benchmark metrics over three simulated plants.}
+
+\section{What the methods cannot do}\label{sec:operation:limits}
+
+The examples of this book were chosen to show the methods at work, and a reader should leave with an equally clear view of where they stop. Four limits are in the data. An alarm log records limit crossings and nothing between them, so whatever happens inside the limits is invisible to every method of \cref{ch:corr,ch:patterns,ch:floods}, and a fault that raises no distinctive alarm cannot be recognised from alarms. A log records what happened and not what could have: the rare, severe event for which an alarm exists may not occur once in the period analysed, and no frequency statistic can speak for such an alarm. Logs are rarely labelled, and the supervised methods owe their clean results here to a simulator that knows every fault; in a plant the labels have to be built from incident records, slowly. And a log reflects the alarm system as it was configured, so every change of limits, delays or suppression shifts the ground under the models trained before it.
+
+Three limits are in the methods. Co-occurrence, order and even transfer entropy describe association in the recorded data. They suggest causes and do not establish them, and a suppression rule or a propagation path needs the confirmation of someone who knows the process. Probabilities returned by the models are estimates from limited histories and tend to be too confident, most of all for situations unlike the past, as \cref{sec:pred:reading} showed with a network that was sure and wrong. And accuracy on a benchmark plant with eleven well-separated faults says little about a plant with hundreds of failure modes; the results of this book are illustrations of method and are not promises of performance.
+
+The last limit is one of purpose. None of the methods decides whether an alarm is needed. That depends on the consequence of the event and on the response available to the operator, which are matters of process safety and are settled in rationalisation by people. The data can show that an alarm is frequent, redundant, predictable or unanswered. They cannot show that it is unnecessary, and the alarm that has never been raised may be the most important one in the system.
 
 \section{Closing remarks}\label{sec:operation:closing}
 

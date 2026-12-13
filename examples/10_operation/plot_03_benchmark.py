@@ -1,11 +1,25 @@
 """
-The benchmark suite and model cards
-===================================
+How good is a method, and how sure are we? A benchmark and model cards
+======================================================================
 
-``mlops.benchmark`` runs the standard tasks of the package on a dataset with
-a time split: load KPIs, nuisance reduction, suppression rules, next-alarm
-prediction, fault isolation and flood classification. Three plant histories
-show how stable the results are; a model card documents a deployed model.
+A number from one run on one data set says little. Run the same analysis on
+another month of the same plant and the number changes. How much?
+
+``mlops.benchmark`` runs a fixed set of tasks on a labelled log, always with
+the first half for training and the second half for testing:
+
+* alarm load (KPIs),
+* nuisance reduction by the filters,
+* suppression rules,
+* next-alarm prediction,
+* flood classification and fault isolation.
+
+Running it on three simulated months that differ only in their random seed
+gives a mean and a standard deviation for every result.
+
+The second part shows a *model card*: a short record that states what a model
+is for, what data it was trained on, how well it works and where it must not
+be trusted.
 """
 
 import matplotlib.pyplot as plt
@@ -13,6 +27,10 @@ import pandas as pd
 
 import alarmkit as ak
 from alarmkit.viz import PALETTE
+
+# %%
+# Three plant histories
+# ---------------------
 
 # [snippet:bench]
 runs = []
@@ -22,6 +40,22 @@ for seed in (0, 1, 2):
 table = pd.concat(runs).groupby(["task", "method", "metric"])["value"].agg(["mean", "std"]).round(3)
 print(table.to_string())
 # [/snippet:bench]
+
+# %%
+# Read the ``std`` column next to every ``mean``.
+#
+# * **Method results are stable.** Fault isolation is 0.90 ± 0.04, the
+#   next-alarm top-3 accuracy 0.49 ± 0.02, the reduction by the chatter
+#   filter 0.39 ± 0.03.
+# * **Load KPIs are not.** The share of time in flood is 19 % ± 17 %: it
+#   depends on how the faults of a month happen to fall. One month is not
+#   enough to characterise the load of a plant.
+# * **The number of suppression rules** varies widely (210 ± 163), but the
+#   share of alarms they predict much less (0.09 ± 0.03). The same
+#   regularities are described by a varying number of overlapping rules.
+#
+# A model card
+# ------------
 
 # [snippet:card]
 card = ak.ModelCard(name="suppression-rules-plant", task="alarm suppression",
@@ -41,3 +75,20 @@ ax.invert_yaxis()
 ax.set_xlim(0, 1)
 plt.tight_layout()
 plt.show()
+
+# %%
+# The card is plain text and travels with the model. Two of its lines cannot
+# be checked by any program: *intended use* ("rules are applied only after
+# review by the safety engineer") and *limitations* ("re-validate after any
+# change of limits"). They are the reason the card exists.
+#
+# The figure summarises the benchmark; the error bars are the standard
+# deviations over the three runs.
+#
+# Take-away
+# ---------
+#
+# * Report results with their spread over several periods or seeds.
+# * Compare methods on the same split of the same data; ``benchmark`` makes
+#   this one line.
+# * Write the card when the model is trained, not when the auditor asks.
