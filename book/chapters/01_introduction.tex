@@ -1,6 +1,6 @@
 \chapter{Alarm management as a data problem}\label{ch:intro}
 \begin{roadmap}
-This chapter explains why alarm systems overload their operators, how the alarm-management lifecycle of the standards turns the problem into a sequence of data-analysis tasks, and how the \code{alarmkit} package supports each of them. It ends with a first session with the package and the roadmap of the book.
+This chapter explains why alarm systems overload their operators, what the standards of alarm management require in each stage of the lifecycle, how the task of the operator orders the methods, and which data-analysis tasks follow. It then introduces the \code{alarmkit} package and ends with a first session and the roadmap of the book.
 \end{roadmap}
 
 \section{Why alarm systems fail}\label{sec:intro:why}
@@ -11,11 +11,43 @@ The consequences are well documented \cite{wang:2016:overview,goel:2017:challeng
 
 The most dangerous moment is the alarm flood. A malfunction propagates through the coupled units of a plant, every deviation crosses some limit, and the operator receives dozens of alarms within minutes, most of which are consequences of the same root cause. The information that would identify the cause is present in the flood, but it is buried in it.
 
-\section{The lifecycle and the data}\label{sec:intro:lifecycle}
+\section{What the standards require}\label{sec:intro:standards}
 
-The alarm-management standards ISA-18.2 and IEC~62682 describe a lifecycle \cite{isa:2016,iec:2014}. A philosophy document sets the rules; every alarm is identified, rationalised (is it needed, what is the consequence of ignoring it, what should the operator do, how fast, how important is it) and documented in the master alarm database; the alarms are designed, implemented and operated; and the system is monitored, maintained, assessed and changed under management of change. The loop never closes for good: the performance of an alarm system decays over time as the plant, its equipment and its people change \cite{dorgo:2021:quality}.
+Alarm management is one of the few fields of process automation in which the industry has agreed on what good looks like. The agreement is written in a small family of documents, and the methods of this book are tools for meeting their requirements; a method that answers no requirement of the lifecycle is a curiosity.
 
-Every stage of the loop needs evidence, and most of the evidence is recorded. The alarm and event log of the control system lists every annunciation with its activation, acknowledgement and return-to-normal times, every shelving and suppression, and every operator action that went through the human--machine interface. The process historian stores the measurements behind the alarms. The master alarm database records the intended configuration. The analysis of these data is the subject of this book. \Cref{fig:intro:tasks} arranges its tasks along the lifecycle.
+The first of them, the EEMUA~191 guide, appeared in 1999 as the answer of the British process industry to the Milford Haven explosion and is now in its third edition \cite{eemua:2013}. It gave the field its definition of an alarm and its benchmarks: the average and peak alarm rates an operator can handle, and the five performance levels from overloaded to predictive. ISA-18.2 turned the guidance into a standard built around a lifecycle \cite{isa:2016}, and IEC~62682 made it international \cite{iec:2014}. NAMUR NA~102 gives the view of the German-speaking process industry \cite{namur:na102}, and API RP~1167 applies the lifecycle to pipeline control rooms \cite{api:1167}. Three neighbouring standards set the context. IEC~61511 places the alarm among the layers of protection, between the basic control system and the safety instrumented system: an alarm with a defined operator response may be credited as a protection layer, but only if the operator can be relied on to respond, which an overloaded alarm system makes impossible \cite{iec:61511}. ISA-101 governs the displays on which alarms appear \cite{isa:101}, and IEC~62264, known as ISA-95, the hierarchy of sites, areas, units and equipment to which every alarm belongs \cite{iec:62264}.
+
+All of these documents start from the same definition. An alarm is an audible or visible means of indicating to the operator an equipment malfunction, a process deviation or an abnormal condition that requires a timely response \cite{isa:2016}. Each part of the sentence is a test that data can apply. An annunciation that is never followed by any action did not require a response. An alarm that clears within seconds left no time for one. An alarm that always follows another indicated nothing new. EEMUA~191 spells the tests out as the properties of a good alarm: relevant, unique, timely, prioritised, understandable, diagnostic, advisory and focusing \cite{eemua:2013}.
+
+\begin{table}[htbp]\centering\small
+\caption[The alarm management lifecycle]{The stages of the alarm management lifecycle of ISA-18.2 and IEC~62682, and what the data contribute to each.}\label{tab:intro:lifecycle}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Purpose & Contribution of the data \\\midrule
+A\enspace Philosophy & rules, roles, priorities and performance targets & targets against which the log is measured (\cref{ch:kpi}) \\
+B\enspace Identification & find the conditions that need an alarm & informative limits from process data (\cref{ch:design}) \\
+C\enspace Rationalisation & justify, prioritise and document every alarm & evidence for the review: load, chatter, redundancy, response (\cref{ch:operator}) \\
+D\enspace Detailed design & limits, deadbands, delays, suppression logic, displays & delay-timers, suppression rules, display design (\cref{ch:nuisance,ch:design,ch:patterns,ch:operator}) \\
+E\enspace Implementation & install, test, train & validated and documented models (\cref{ch:operation}) \\
+F\enspace Operation & the alarm system in use: response, shelving & flood recognition, prediction, diagnosis, recommended actions (\cref{ch:floods,ch:pred,ch:operator}) \\
+G\enspace Maintenance & repair and replacement, alarms out of service & stale and standing alarms (\cref{ch:nuisance}) \\
+H\enspace Monitoring and assessment & compare performance with the targets, find the problem alarms & performance metrics, bad actors, drift monitoring (\cref{ch:kpi,ch:operation}) \\
+I\enspace Management of change & authorised, documented changes & audit of the configuration, before--after comparison (\cref{ch:data,ch:kpi}) \\
+J\enspace Audit & periodic review of the whole process & all of the above, repeated \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The lifecycle has ten stages (\cref{tab:intro:lifecycle}). The philosophy document sets the rules. Every alarm is identified and then rationalised: is it needed, what happens if it is ignored, what should the operator do, how fast, and how important is it. The answers are recorded in the master alarm database. The alarms are designed in detail, implemented and operated; the system is maintained, monitored and assessed; and nothing changes without management of change. The loop never closes for good, because the performance of an alarm system decays as the plant, its equipment and its people change \cite{dorgo:2021:quality}. The standards say what each stage must achieve and leave the methods open. Monitoring must find the alarms that chatter, but the standard does not say how to measure chatter; rationalisation must remove redundant alarms, but nothing says how to find them among ten thousand tags. The chapters of this book fill these places.
+
+\section{The operator in the loop}\label{sec:intro:operator}
+
+The standards regulate the alarm system; the reason for the regulation is the person in front of it. The response of an operator to an abnormal situation has three steps: the deviation must be detected, its cause diagnosed, and the corrective action taken, all within the time the process allows before the consequence occurs \cite{isa:2016}. Endsley's theory of situation awareness describes the same steps from the side of cognition as three levels: the perception of the elements of the situation, the comprehension of what they mean together, and the projection of how the situation will develop \cite{endsley:1995:sa}.
+
+The three levels order the methods of this book better than any technical classification. Perception fails when the alarms are too many, and the remedies are the measurement of load, the removal of nuisance alarms and the design of alarms that are raised only when they mean something (\cref{ch:kpi,ch:nuisance,ch:design}). Comprehension fails when the operator cannot see which of thirty alarms is the cause and which are consequences, and the remedies are the analysis of correlation and propagation, the temporal patterns that explain a fault, and the recognition of a flood as an instance of a known scenario (\cref{ch:corr,ch:patterns,ch:floods}). Projection is the question of what comes next and what to do about it, which is answered by prediction, fault isolation and the recorded experience of other operators (\cref{ch:pred,ch:operator}). The vision of the Operator~4.0, the operator whose abilities are extended by such tools, was one of the motivations of the research collected here \cite{dorgo:2018:operator40}.
+
+\section{The tasks and the data}\label{sec:intro:lifecycle}
+
+Every stage of the lifecycle needs evidence, and most of the evidence is recorded. The alarm and event log of the control system lists every annunciation with its activation, acknowledgement and return-to-normal times, every shelving and suppression, and every operator action that went through the human--machine interface. The process historian stores the measurements behind the alarms. The master alarm database records the intended configuration. \Cref{fig:intro:tasks} arranges the analysis tasks in the order in which they build on each other, and \cref{tab:intro:tasks} states for each task the question it answers.
 
 \begin{figure}[htbp]\centering
 \begin{adjustbox}{max width=\linewidth}
@@ -49,7 +81,30 @@ Every stage of the loop needs evidence, and most of the evidence is recorded. Th
 \label{fig:intro:tasks}
 \end{figure}
 
+\begin{table}[htbp]\centering\small
+\caption[The tasks of data-driven alarm management]{The tasks of data-driven alarm management: the question each of them answers, the level of situation awareness it serves, and the families of methods treated in the book.}\label{tab:intro:tasks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task & Question & Serves & Methods \\\midrule
+Measure (\cref{ch:kpi}) & How far is the system from the targets, and which alarms are responsible? & perception & load metrics, EEMUA levels, bad actors, seven categories of indicators \\
+Clean (\cref{ch:nuisance}) & Which annunciations carry no information? & perception & chatter index, run-length and duration filters, delay-timers \\
+Design (\cref{ch:design}) & Where should a limit be so that the alarm identifies a fault? & perception & FAR, MAR and delay analysis, decision trees, multivariate and state-based alarms \\
+Relate (\cref{ch:corr}) & Which alarms belong together, and in which direction does a disturbance travel? & comprehension & similarity measures, clustering, propagation networks, transfer entropy \\
+Explain (\cref{ch:patterns}) & How does a malfunction unfold in time, and which alarms are predictable? & comprehension & multi-temporal sequence mining, suppression rules, grammar compression \\
+Recognise (\cref{ch:floods}) & Has this flood happened before? & comprehension & flood detection, sequence alignment, clustering, early classification \\
+Predict (\cref{ch:pred}) & What comes next? & projection & Markov models, alignment-based progression, event trees, predictive alarms, recurrent networks \\
+Support (\cref{ch:operator}) & What is the cause, what did others do, and where should it be shown? & projection & fault isolation, embedding analysis, action recommendation, display design, rationalisation worksheet \\
+Operate (\cref{ch:operation}) & Can the model be trusted tomorrow? & all & validation in time, model cards, drift monitoring, online assistant \\\bottomrule
+\end{tabularx}
+\end{table}
+
 The tasks build on each other. Measurement tells where the problems are and whether a change helped. Nuisance alarms must be removed before anything else, because they dominate every statistic computed on a raw log. Well-designed alarms carry information about faults; correlated alarms and the propagation paths of malfunctions show which alarms say the same thing; temporal patterns turn into suppression rules; past floods become a library that recognises a new flood; predictive models warn before the alarm; and classifiers and recommenders support the diagnosis. Finally, models that run in a plant must be validated, documented, monitored and kept honest.
+
+\section{How the chapters are built}\label{sec:intro:reading}
+
+Each chapter opens with a card that places its task in the lifecycle: the stage, what the standards ask there, the question the chapter answers, the data it needs and the result it delivers. The methods then follow one pattern. The idea of a method is stated in a sentence and shown on an example small enough to be computed by hand; the mechanism follows, with only as much notation as the example needs; then the parameters and how to choose them; then what the method returns and how its output is read; and finally when the method is the right choice and when it is not. A table at the end of the chapter compares the methods on these points.
+
+The numbers and figures of a chapter come from example scripts of the package. Under every listing, a line names the script and links to its page in the example gallery and to a notebook that runs it. The gallery page tells the same story from the side of the practitioner, step by step, with the interpretation of every result, and links back to the section of the book that explains the method. A reader can therefore start from either side: from the theory and run the example, or from an example that resembles the problem at hand and follow the link to the theory.
 
 \section{The package}\label{sec:intro:package}
 

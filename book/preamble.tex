@@ -49,6 +49,7 @@
 \usepackage{titlesec,titletoc}
 \usepackage{fancyhdr,emptypage}
 \usepackage{needspace}
+\usepackage{xstring}
 \usepackage{makeidx}
 \input{cover/brand}
 \usepackage[colorlinks=true,linktoc=page,linkcolor=fcbrand,citecolor=fcgreen!80!black,urlcolor=fcbrand]{hyperref}
@@ -235,7 +236,29 @@
 % \pysnippet{examples/01_basics/plot_02_maximum_matching.py}{matching}
 %   -> code between "# [snippet:fit]" and "# [/snippet:fit]" in that script
 % a listing never starts with fewer than four lines at the foot of a page
-\newcommand{\pysnippet}[2]{\Needspace{5\baselineskip}\lstinputlisting[linerange=#2-#2]{../#1}}
+\newcommand{\pysnippet}[2]{\Needspace{5\baselineskip}\lstinputlisting[linerange=#2-#2]{../#1}\snippetlink{#1}}
+% link from a snippet to the page of its example in the gallery and to its notebook in Colab
+\newcommand{\fcdocs}{https://complexsystemsintelligence.github.io/alarmkit}
+\newcommand{\fccolab}{https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples}
+\newcommand{\snippetlink}[1]{%
+  \StrBehind{#1}{examples/}[\fcexname]\StrBefore{\fcexname}{.py}[\fcexname]%
+  \par\nopagebreak\vspace{-0.45\baselineskip}%
+  {\raggedleft\scriptsize\color{fcgray}Example \texttt{\detokenize\expandafter{\fcexname}}:
+   \href{\fcdocs/auto_examples/\fcexname.html}{gallery}\enspace$\cdot$\enspace
+   \href{\fccolab/\fcexname.ipynb}{Colab}\par}\vspace{0.25\baselineskip}}
+% task card at the head of a chapter: where the task stands in the alarm management lifecycle
+% \taskcard{lifecycle stage}{what the standards ask}{question}{input}{result}
+\newcommand{\taskcard}[5]{%
+  \par\medskip\noindent{\small
+  \begin{tabularx}{\linewidth}{@{}>{\fcbold\color{fcbrand}\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Lifecycle stage & #1 \\\addlinespace[2pt]
+  The standards ask & #2 \\\addlinespace[2pt]
+  Question & #3 \\\addlinespace[2pt]
+  Input & #4 \\\addlinespace[2pt]
+  Result & #5 \\
+  \bottomrule
+  \end{tabularx}}\par\medskip}
 % \pyfile{examples/...py} -> whole script (used in the example appendix)
 \newcommand{\pyfile}[1]{\Needspace{5\baselineskip}\lstinputlisting{../#1}}
 \AtBeginEnvironment{lstlisting}{\Needspace{5\baselineskip}}

@@ -1,11 +1,37 @@
 \chapter{Alarm data: logs, configuration, hierarchy and benchmarks}\label{ch:data}
 \begin{roadmap}
-Every method of the book works on three kinds of data: the alarm and event log, the master alarm database and the plant hierarchy, with the process data behind them where available. This chapter describes their structure and the data structures of the package that hold them, then introduces the two data sets used throughout the book: the simulated benchmark plant, whose faults are known, and the real log of an alkylation plant.
+Every method of the book works on three kinds of data: the alarm and event log, the master alarm database and the plant hierarchy, with the process data behind them where available. This chapter describes their structure and the data structures of the package that hold them, then introduces the data sets used throughout the book: the simulated benchmark plant, whose faults are known, the real log of an alkylation plant, and the public benchmarks of the literature.
 \end{roadmap}
+
+\taskcard{All stages; the master alarm database is the product of rationalisation (C) and the reference of management of change (I)}
+{An alarm and event record of every state change; a master alarm database with the rationalised attributes of every alarm; periodic comparison of the running configuration with it}
+{What do the control system and the alarm documentation record, and how must the records be shaped before any analysis?}
+{Alarm and event journal, process historian, master alarm database, plant hierarchy}
+{\code{AlarmLog}, \code{MasterAlarmDatabase}, \code{PlantHierarchy} and \code{EpisodeSet} objects; two benchmark data sets}
 
 \section{The alarm and event log}\label{sec:data:log}
 
 A control system records every alarm transition in its alarm and event (A\&E) journal: the alarm becomes active, the operator acknowledges it, it returns to normal, it is shelved or suppressed and later released. The journal also records operator actions taken through the console and system events. Table 2.1 of Dörgő's thesis lists the attributes found in industrial journals \cite{dorgo:2021:thesis}: the tag, the alarm type or condition (\ev{LL}, \ev{LO}, \ev{HI}, \ev{HH} and their variants), the actual limit, the activation and return-to-normal time stamps, the description, the event type, the priority, the shelving and suppression flags and, for parameter changes, the old and new values.
+
+Behind these records is the state model of an alarm that the standards define \cite{isa:2016}. An alarm is normal until the process condition becomes true. It then becomes active and unacknowledged, and it is annunciated: it sounds and flashes. The acknowledgement of the operator silences it, and the return of the process to normal, beyond the deadband, clears it; when the process returns before the acknowledgement, the alarm passes through the state of an unacknowledged return to normal instead (\cref{fig:data:states}). Three further states take an alarm away from the operator without clearing its cause. A \emph{shelved} alarm is hidden by the operator for a limited time; an alarm \emph{suppressed by design} is hidden by logic, for example while its unit is shut down; and an alarm \emph{out of service} is disabled for maintenance. Each transition is a row of the journal, and each of the three hiding states must be authorised and visible, which is why the performance indicators of \cref{ch:kpi} count them.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=9mm and 25mm, every node/.style={font=\small}]
+  \node[data, text width=26mm] (n) {normal};
+  \node[result, right=of n, text width=30mm] (u) {active,\\ unacknowledged};
+  \node[block, right=of u, text width=30mm] (a) {active,\\ acknowledged};
+  \node[block, below=of u, text width=30mm] (r) {returned to normal,\\ unacknowledged};
+  \node[note, below=of a, text width=30mm] (h) {shelved $\cdot$ suppressed by design $\cdot$ out of service};
+  \draw[arrow] (n) -- node[above, font=\scriptsize]{condition true} (u);
+  \draw[arrow] (u) -- node[above, font=\scriptsize]{acknowledge} (a);
+  \draw[arrow] (u) -- node[right, font=\scriptsize]{return} (r);
+  \draw[arrow] (r) -| node[below, pos=0.25, font=\scriptsize]{acknowledge} (n);
+  \draw[arrow] (a.north) -- ++(0,5mm) -| node[above, pos=0.25, font=\scriptsize]{return to normal} (n.north);
+  \draw[arrow, dashed] (a) -- (h);
+\end{tikzpicture}
+\caption[States of an alarm]{The states of an alarm and the transitions that the journal records. The three hiding states (dashed) can be entered from any state and remove the alarm from the operator's list without clearing its cause.}
+\label{fig:data:states}
+\end{figure}
 
 The package represents a log as a sequence of \emph{annunciations}. An annunciation is an event $e=\langle s, t^s, t^e\rangle$: an alarm \emph{state} $s=\langle v, a\rangle$ --- a tag $v$ with a condition $a$, written as \code{TI-101.HI} --- that is active from $t^s$ to $t^e$. The log $\Lg=\{e_1,\dots,e_N\}$ is ordered by activation time. Operator actions and system events are annunciations without an end. The \code{AlarmLog} class holds the log as a pandas table with the canonical columns \code{alarm}, \code{tag}, \code{condition}, \code{start}, \code{end}, \code{priority} and \code{kind} (\code{"alarm"}, \code{"warning"}, \code{"action"} or \code{"event"}); any other column --- acknowledgement time, console, unit, trace, ground-truth fault --- is kept.
 
@@ -66,7 +92,7 @@ Four weeks contain 175 faults and some 33{,}000 alarm annunciations. \Cref{fig:0
 
 \exf{01_data/plot_02_plant_simulator_1}[A fault of the benchmark plant]{A stuck coolant valve (fault 3, shaded) in the benchmark plant: the reactor temperature with its \ev{HI} and \ev{HH} limits (top), and the alarms raised in the same hour, coloured by production unit (bottom).}
 
-The sunburst of \cref{fig:01_data/plot_02_plant_simulator_2} distributes the annunciations over the hierarchy. The feed tank dominates, because its flow alarms follow every change of throughput; the reboiler follows, whose temperature alarms react to the setpoint changes of the operators, and the compressor, whose motor-current alarm chatters during surges even after a part of its annunciations was shelved --- problems that \cref{ch:nuisance,ch:design} will solve.
+The numbers already contain a diagnosis. Six faults a day cannot explain twelve hundred annunciations a day; most of the load of this plant has other causes. The sunburst of \cref{fig:01_data/plot_02_plant_simulator_2} shows them by distributing the annunciations over the hierarchy. Three tags dominate: the feed flow, whose alarms follow every change of throughput; the column bottom temperature, whose alarms react to the setpoint changes of the operators; and the motor current of the compressor, whose alarm chatters during surges. None of the three is related to a fault, and \cref{ch:nuisance,ch:design} remove them one by one.
 
 \exf[0.62\textwidth]{01_data/plot_02_plant_simulator_2}[The alarm load over the plant hierarchy]{The alarm load of four weeks over the plant hierarchy: areas (inner ring), production units and tags (outer ring).}
 
