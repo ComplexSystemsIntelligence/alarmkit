@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "alarmkit"
-version = "1.0"
+version = "1.0.1"
 description = "Data-driven alarm management in Python: KPIs, nuisance-alarm reduction, alarm design, correlation and causality, temporal patterns and suppression rules, alarm floods, prediction, fault diagnosis, operator support and MLOps, scikit-learn compatible."
 readme = "README.md"
 license = "MIT"

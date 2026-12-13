@@ -4,7 +4,7 @@ Measure, clean, design, analyse, predict and operate industrial alarm systems
 with scikit-learn compatible tools. See https://complexsystemsintelligence.github.io/alarmkit.
 """
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 
 from . import (  # noqa: E402
     causality,

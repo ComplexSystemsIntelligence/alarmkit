@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-13)
+
+Same content as 1.0; released again so that the Zenodo archive and the DOI are created.
+
 ## 1.0 (2026-12-12) — first release
 
 * Data model: `AlarmLog` (annunciation intervals with priority, console, unit, acknowledgement, event kind; built from tables, DCS transition journals, process time series or sequences), `Episode` and `EpisodeSet`; master alarm database with audit; ISA-18.2 priority matrix; ISA-95 `PlantHierarchy`.
