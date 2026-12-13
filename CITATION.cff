@@ -5,6 +5,7 @@ title: "alarmkit: data-driven alarm management in Python"
 version: "1.0.1"
 date-released: 2026-12-13
 license: MIT
+doi: "10.5281/zenodo.25150501"
 repository-code: "https://github.com/ComplexSystemsIntelligence/alarmkit"
 url: "https://complexsystemsintelligence.github.io/alarmkit"
 authors:

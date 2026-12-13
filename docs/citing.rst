@@ -6,7 +6,7 @@ the original publications of the methods you use — every docstring and every
 chapter of the book lists them.
 
    G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in
-   Python*, version 1.0, 2026.
+   Python*, version 1.0.1, 2026. https://doi.org/10.5281/zenodo.25150501
 
 Most methods of the package come from
 

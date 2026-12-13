@@ -5,6 +5,8 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/alarmkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/alarmkit/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/alarmkit)
 [![book](https://img.shields.io/badge/book-PDF-D55E00)](https://complexsystemsintelligence.github.io/alarmkit/alarmkit-book.pdf)
+[![PyPI](https://img.shields.io/pypi/v/alarmkit.svg)](https://pypi.org/project/alarmkit/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25150501.svg)](https://doi.org/10.5281/zenodo.25150501)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/alarmkit/blob/main/LICENSE)
 
 **alarmkit** covers the alarm management lifecycle of ISA-18.2 / IEC 62682 with
@@ -99,7 +101,7 @@ in place and never applies a rule on its own.
 Please cite the toolbox together with the original publications of the methods
 you use (see `CITATION.cff`; every docstring and every chapter of the book lists them):
 
-> G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in Python*, version 1.0.1, 2026.
+> G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in Python*, version 1.0.1, 2026. https://doi.org/10.5281/zenodo.25150501
 >
 > G. Dörgő, *Machine learning techniques for alarm management*, PhD thesis, University of Pannonia, Veszprém, 2021.
 
