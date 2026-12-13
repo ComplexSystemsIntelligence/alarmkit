@@ -108,28 +108,28 @@ A predictive alarm is a new alarm and must meet the requirements of every other 
 The predictors of the previous sections treat every alarm as a symbol without properties. For a Markov model, the high and the high-high alarm of the same temperature are as different as two alarms from opposite ends of the plant, and what was learned about one says nothing about the other. Their memory is also fixed: whatever happened more than $m$ events ago is forgotten, however important. A recurrent neural network removes both limitations. It learns a representation in which similar alarms are close to each other, and it carries a memory along the sequence whose content it learns to manage. Dörgő, Pigler and Abonyi trained such a network to read the alarm sequence of a fault and to name the fault \cite{dorgo:2018:rnn}. The network has three layers (\cref{fig:pred:lstm}), and each of them has a meaning that can be inspected afterwards.
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[x=27mm, y=13mm, every node/.style={font=\small}]
+\begin{tikzpicture}[x=31mm, y=13mm, every node/.style={font=\small}]
   \foreach \k/\al in {1/R.T.HI, 2/R.CWT.HI, 3/R.T.HH, 4/R.P.HI}{
     \node[data, minimum width=20mm] (a\k) at (\k,0) {\code{\al}};
-    \node[block, minimum width=20mm] (e\k) at (\k,1) {$\mathbf{x}_\k=\mathbf{E}\T\mathbf{o}_\k$};
+    \node[block, minimum width=20mm] (e\k) at (\k,1) {$\mathbf{x}_\k=\mathbf{E}\T\mathbf{u}_\k$};
     \node[result, minimum width=20mm] (l\k) at (\k,2.1) {LSTM cell};
     \draw[arrow] (a\k) -- (e\k);
     \draw[arrow] (e\k) -- (l\k);}
   \foreach \k/\n in {1/2, 2/3, 3/4}{
-    \draw[arrow] (l\k) -- node[above, font=\scriptsize]{$\mathbf{h}_\k,\mathbf{c}_\k$} (l\n);}
+    \draw[arrow] (l\k) -- node[above, font=\tiny]{$\mathbf{h}_\k,\mathbf{c}_\k$} (l\n);}
   \node[block, minimum width=20mm] (sm) at (4,3.2) {softmax};
   \node[data, minimum width=20mm] (out) at (4,4.2) {$P(\text{fault}\mid\text{sequence})$};
   \draw[arrow] (l4) -- node[right, font=\scriptsize]{$\mathbf{h}_4$} (sm);
   \draw[arrow] (sm) -- (out);
-  \node[note, anchor=east] at (0.55,0) {alarms};
-  \node[note, anchor=east] at (0.55,1) {embedding};
-  \node[note, anchor=east] at (0.55,2.1) {memory};
+  \node[note, anchor=east] at (0.6,0) {alarms};
+  \node[note, anchor=east] at (0.6,1) {embedding};
+  \node[note, anchor=east] at (0.6,2.1) {memory};
 \end{tikzpicture}
 \caption[Architecture of the recurrent classifier]{The recurrent classifier unrolled along a sequence of four alarms. Every alarm is mapped to its embedding vector; the same LSTM cell reads the vectors one after the other and passes its activity $\mathbf{h}$ and cell state $\mathbf{c}$ on; the softmax layer turns the last activity into the probabilities of the faults.}
 \label{fig:pred:lstm}
 \end{figure}
 
-The first layer is the embedding. An alarm enters the network as a one-hot vector $\mathbf{o}_t$, a vector with as many elements as there are alarms and a single one at the place of the alarm. The embedding matrix $\mathbf{E}$ has one row of $n_e$ numbers for every alarm, and $\mathbf{x}_t=\mathbf{E}\T\mathbf{o}_t$ simply selects the row of the alarm. The rows are parameters and are learned with the rest of the network. Because the following layers see an alarm only through its $n_e$ numbers, two alarms that should lead to the same conclusion are pushed towards similar rows during training, and the trained embedding is a map of the alarms by their diagnostic meaning. With a few dimensions, four in the original work, the map can be analysed, which \cref{sec:operator:embedding} does.
+The first layer is the embedding. An alarm enters the network as a one-hot vector $\mathbf{u}_t$, a vector with as many elements as there are alarms and a single one at the place of the alarm. The embedding matrix $\mathbf{E}$ has one row of $n_e$ numbers for every alarm, and $\mathbf{x}_t=\mathbf{E}\T\mathbf{u}_t$ simply selects the row of the alarm. The rows are parameters and are learned with the rest of the network. Because the following layers see an alarm only through its $n_e$ numbers, two alarms that should lead to the same conclusion are pushed towards similar rows during training, and the trained embedding is a map of the alarms by their diagnostic meaning. With a few dimensions, four in the original work, the map can be analysed, which \cref{sec:operator:embedding} does.
 
 The second layer is the memory. A recurrent layer keeps a vector of activities $\mathbf{h}_t$ and updates it at every element of the sequence from the element and from its own previous value; the same weights are used at every step, so a sequence of any length can be read. In the simplest recurrent layer the new activity is a squashed linear function of the two inputs. Such a layer forgets quickly, and it is hard to train, because the error signal that must travel back along the sequence is multiplied by the same matrix at every step and shrinks or explodes. The long short-term memory cell of Hochreiter and Schmidhuber solves this with a second vector, the cell state $\mathbf{c}_t$, that is changed only by element-wise gates \cite{hochreiter:1997:lstm}. With $\mathbf{z}_t=[\mathbf{h}_{t-1},\mathbf{x}_t]$, the logistic function $\sigma$ and element-wise products $\odot$,
 \begin{align}
@@ -148,7 +148,7 @@ P(y=k\mid s_1,\dots,s_T)=\frac{\exp(\mathbf{v}_k\T\mathbf{h}_T+c_k)}{\sum_{l}\ex
 \end{equation}
 one for every fault. The same network predicts the next alarm when the classes are the alarms themselves and the sequence is cut at its last alarms.
 
-Training adjusts all parameters together so that the probability of the true class is high. The loss is the cross-entropy, the mean of $-\ln P(y_n\mid\text{sequence}_n)$ over the training sequences; it is zero for a perfect and confident classifier, $\ln K$ for $K$ equally likely classes, and it punishes confident errors heavily. Its gradient is computed by running the chain rule backwards through the unrolled network of \cref{fig:pred:lstm}, from the softmax through every cell to the embedding, which is called backpropagation through time. The parameters are then moved against the gradient in small steps, one for every batch of sequences, with the Adam rule, which scales the step of every parameter by the recent size of its gradients (\cref{alg:pred:lstm}). A network of this kind has more than enough parameters to memorise a few hundred sequences, so the training must be stopped in time: a share of the training sequences is held out, the loss on it is computed after every pass, and the parameters of the pass with the lowest validation loss are kept.
+Training adjusts all parameters together so that the probability of the true class is high. The loss is the cross-entropy, the mean over the training sequences of $-\ln P(y\mid s_1,\dots,s_T)$ for the true class $y$; it is zero for a perfect and confident classifier, $\ln K$ for $K$ equally likely classes, and it punishes confident errors heavily. Its gradient is computed by running the chain rule backwards through the unrolled network of \cref{fig:pred:lstm}, from the softmax through every cell to the embedding, which is called backpropagation through time. The parameters are then moved against the gradient in small steps, one for every batch of sequences, with the Adam rule, which scales the step of every parameter by the recent size of its gradients (\cref{alg:pred:lstm}). A network of this kind has more than enough parameters to memorise a few hundred sequences, so the training must be stopped in time: a share of the training sequences is held out, the loss on it is computed after every pass, and the parameters of the pass with the lowest validation loss are kept.
 
 \begin{algobox}{Training the recurrent classifier}{pred:lstm}
 \begin{algorithm}[H]

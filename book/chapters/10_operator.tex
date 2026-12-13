@@ -3,9 +3,27 @@
 The alarm system exists for the operator, who has to find out what is wrong and what to do about it. This chapter turns the methods of the previous chapters to that purpose: it isolates faults from the first alarms they raise, reads what the recurrent network learned about the alarms, maps the actions that operators take in response to alarms and recommends them in new situations, proposes operator displays that keep each scenario on one screen, and finally hands the alarm engineer a rationalisation worksheet that ranks the alarms to review.
 \end{roadmap}
 
+\taskcard{Operation (F): detect, diagnose, respond; rationalisation (C): cause, consequence and corrective action of every alarm; detailed design of the HMI (D, ISA-101)}
+{Every alarm has a defined operator response and enough time to carry it out; displays support the tasks of the operator, abnormal situations included; alarms are reviewed against documented criteria}
+{What is wrong, what did experienced operators do about it, where does the operator find what the scenario needs, and which alarms should the rationalisation team review first?}
+{Alarm log with labelled fault episodes; operator actions in the log; a trained sequence model; the master alarm database}
+{Probable fault after the first alarms; a map of the diagnostic value of the alarms; alarm-to-action links and suggested actions; scenario-based display groups; a ranked rationalisation worksheet}
+
+\section{The tasks of the operator and what data can add}\label{sec:operator:tasks}
+
+The standards describe the response of the operator to an alarm as a sequence of three steps: detect that something is wrong, diagnose what it is, and respond with the corrective action \cite{isa:2016,eemua:2013}. They also say what the alarm system owes the operator at each step: an alarm that can be noticed, an alarm message and a documented cause that support the diagnosis, a documented action, and enough time. The documentation is written during rationalisation, by people who know the process, before the alarm has ever been raised. The alarm log shows afterwards what happened in practice: which alarms announced which fault, in what order, what the operators did, and how the displays served them. This chapter uses that evidence at each of the three steps and then returns it to where the documentation is written. The sections follow the steps: diagnosis from the first alarms; the diagnostic value of the single alarms; the responses of the operators; the displays on which detection, diagnosis and response take place; and the worksheet for the review.
+
+Everything in this chapter is decision support, and the same condition applies throughout. A suggestion is useful to an operator if it comes early, if it says how much experience it rests on, and if it can be checked against the process. The methods are chosen with this in mind: they are simple enough for their answers to be traced.
+
 \section{Isolating faults from the first alarms}\label{sec:operator:isolation}
 
-Fault isolation from alarms is a classification problem in which time matters: the sooner the fault is named, the more time is left to act. It is the alarm-based member of the family of process-history-based diagnostic methods \cite{venkat:2003:review}, and the experiments with recurrent networks showed that the first few alarms carry most of the information \cite{dorgo:2018:rnn}. \code{AlarmFaultClassifier} takes the first $k$ alarms of a sequence, represents them as a bag of alarms or as a bag of alarms and ordered alarm pairs (n-grams), and trains any scikit-learn classifier on the result, by default a random forest.
+Fault isolation from alarms is a classification problem in which time matters: the sooner the fault is named, the more time is left to act. It is the alarm-based member of the family of process-history-based diagnostic methods \cite{venkat:2003:review}, and the experiments with recurrent networks showed that the first few alarms carry most of the information \cite{dorgo:2018:rnn}.
+
+A classifier needs a fixed-length description of a sequence of varying length, and three descriptions cover the practical range. The bag of alarms is a vector with one element per alarm that is one if the alarm occurs among the first $k$ alarms of the sequence and zero otherwise; it keeps what was raised and forgets the order. The n-gram representation adds one element for every ordered pair of consecutive alarms, so it knows that the temperature alarm came directly before the pressure alarm, at the price of many more and much rarer features. The third description lists the first $k$ distinct alarms by position. On any of them, \code{AlarmFaultClassifier} trains a scikit-learn classifier, by default a random forest: several hundred decision trees, each grown on a random resample of the training sequences and allowed to choose its splits among a random subset of the features, voting together. A forest needs no scaling and little tuning, copes with many irrelevant features, and reports how much each alarm contributed to its splits.
+
+\begin{apibox}{AlarmFaultClassifier(representation="bag", first\_k=None, estimator=None, k=3)}
+\code{representation}: \code{"bag"}, \code{"ngram"} or \code{"first"}. \code{first\_k}: use only the first alarms of each sequence; train one classifier per value to see how early the fault can be named. \code{estimator}: any scikit-learn classifier in place of the forest. After \code{fit(episodes, labels)}: \code{predict}, \code{predict\_proba}, \code{score}, and \code{feature\_importance()} for the alarms the classifier relies on.
+\end{apibox}
 
 \pysnippet{examples/09_operator/plot_02_early_isolation.py}{early}
 
@@ -17,11 +35,21 @@ For the operator, the number of alarms translates into time. In the benchmark pl
 
 \section{What the recurrent network learned}\label{sec:operator:embedding}
 
-The LSTM classifier of \cref{sec:pred:lstm} is accurate, but its value for alarm management lies in its parameters. The embedding layer maps every alarm to a vector, and alarms that play a similar role in the classification end up close to each other. Dörgő, Pigler and Abonyi analysed the embedding by principal component analysis \cite{dorgo:2018:rnn}: the score of an alarm on the first components places it in the map of the alarm system, and Hotelling's $T^2$ of the scores measures how far it lies from the centre, that is, how much it contributes to the classification. The activities of the LSTM units, collected at the end of the sequences, show how well the faults are separated and how many units the network really uses. \code{EmbeddingAnalysis} computes all three.
+The LSTM classifier of \cref{sec:pred:lstm} is accurate, but its value for alarm management lies in its parameters. The embedding layer maps every alarm to a vector of $n_e$ numbers, and \cref{sec:pred:lstm} explained why alarms that play a similar role in the classification end up close to each other. Two further properties of the training make the map readable. An alarm that occurs in the sequences of every fault receives gradients that pull its vector in all directions, and it stays near the centre. An alarm that occurs with one fault only is pushed consistently in one direction, away from the others. The distance of an alarm from the centre therefore measures how much the alarm says about the fault.
+
+Dörgő, Pigler and Abonyi analysed the embedding by principal component analysis \cite{dorgo:2018:rnn}. The rows of the centred embedding matrix are projected on the directions $\mathbf{p}_1,\mathbf{p}_2,\dots$ of largest variance, which gives every alarm $i$ the scores $t_{ij}=\mathbf{e}_i\T\mathbf{p}_j$ and a place on a two-dimensional map, and Hotelling's statistic
+\begin{equation}
+T^2_i=\sum_{j}\frac{t_{ij}^2}{\lambda_j},
+\end{equation}
+with the variances $\lambda_j$ of the scores, measures the distance of the alarm from the centre in units of the spread of each direction, as it measured the distance of a process sample from normal operation in \cref{sec:design:multivariate}. The same analysis applies to the activities of the LSTM units at the end of the sequences. There every point is a sequence; sequences of the same fault should form a cloud, clouds that overlap are faults the network confuses, and the number of eigenvalues that are not small is the number of units the network really uses. \code{EmbeddingAnalysis} computes all three results.
+
+\begin{apibox}{EmbeddingAnalysis(model)}
+\code{model}: a fitted \code{LSTMSequenceClassifier}. \code{embedding\_pca(n\_components=2)}: scores and $T^2$ of every alarm, sorted by $T^2$. \code{activity\_pca(X, labels)}: scores of the sequences on the principal components of the activities, and all eigenvalues. \code{similarity()}: similarity of the alarms from the distances of their embedding vectors; \code{linkage()}: their hierarchical clustering.
+\end{apibox}
 
 \pysnippet{examples/09_operator/plot_01_embedding.py}{embedding}
 
-The alarms with the largest $T^2$ are the mixer high temperature, the column bottom low level, the low-low suction pressure of the compressor and the high coolant temperature (\cref{fig:09_operator/plot_01_embedding_1}); each of them is the characteristic first or second alarm of one fault. Alarms near the origin, raised by many faults alike, carry little information about which fault is active, and they are the natural candidates for a lower priority or for suppression during floods. The activities of the units separate most faults into distinct clouds already in the first two principal components, and the eigenvalues of the activities fall below a sixth of the largest after the fifth component: a network with half of its sixteen units would probably do the same job.
+The alarms with the largest $T^2$ are the mixer high temperature, the column bottom low level, the low-low suction pressure of the compressor and the high coolant temperature (\cref{fig:09_operator/plot_01_embedding_1}); each of them is the characteristic first or second alarm of one fault. Alarms near the origin, raised by many faults alike, carry little information about which fault is active, and they are the natural candidates for a lower priority or for suppression during floods. The reading has a limit that should be stated with it: the embedding measures the value of an alarm for telling these faults apart, and an alarm near the origin may still be the only announcement of a hazard that was not among the training faults. The map is evidence for the rationalisation team and decides nothing alone. The activities of the units separate most faults into distinct clouds already in the first two principal components, and the eigenvalues of the activities fall below a sixth of the largest after the fifth component: a network with half of its sixteen units would probably do the same job.
 
 \exf{09_operator/plot_01_embedding_1}[Embedding of alarms and activities of the LSTM]{Scores of the alarm embedding on the first two principal components, the alarms with the largest $T^2$ labelled (left), and the first two principal components of the LSTM activities at the end of the test sequences, coloured by fault (right).}
 
@@ -31,7 +59,11 @@ The distances of the embedding vectors define a similarity of alarms that reflec
 
 \section{Learning from the actions of the operators}\label{sec:operator:actions}
 
-Most alarm logs also record what the operators did: setpoint changes, mode switches, valves opened manually. These events show which alarms require a response and which response experienced operators chose \cite{dorgo:2018:operator40}. Bántay et al.\ mined the sequences of alarms and actions of the alkylation plant as a process and drew the map of which alarms lead to which actions \cite{bantay:2022:processmining}. \code{process\_map} builds the map with the transition counts and dependencies of \cref{sec:corr:network}, for alarms and actions together.
+Most alarm logs also record what the operators did: setpoint changes, mode switches, valves opened manually. These events show which alarms require a response and which response experienced operators chose \cite{dorgo:2018:operator40}. Bántay et al.\ mined the sequences of alarms and actions of the alkylation plant as a process and drew the map of which alarms lead to which actions \cite{bantay:2022:processmining}. \code{process\_map} builds the map for alarms and actions together. Every event is linked to the events that follow it within a window, the links are counted, and the dependency measure of heuristic process mining,
+\begin{equation}
+\operatorname{dep}(a,b)=\frac{|a\to b|-|b\to a|}{|a\to b|+|b\to a|+1},
+\end{equation}
+tells an order from a coincidence: it is close to one when $b$ follows $a$ often and $a$ almost never follows $b$, and close to zero when the two simply occur near each other in either order. An alarm that is followed by the same action with a high count and a high dependency has, in effect, a response.
 
 \pysnippet{examples/09_operator/plot_03_operator_actions.py}{map}
 
@@ -39,7 +71,15 @@ The strongest links are clear and few (\cref{fig:09_operator/plot_03_operator_ac
 
 \exf[0.75\textwidth]{09_operator/plot_03_operator_actions_1}[Alarms and the actions that answer them]{The strongest links between alarms (left) and the operator actions that follow them within five minutes (right) in the alkylation plant. Line width is proportional to the number of cases.}
 
-\code{ActionRecommender} turns the history into suggestions. For every recorded action, the alarms of the preceding window form its context, and a naive Bayes model estimates the probability of each action given the current alarms. Asked with the alarms of the last fifteen minutes, it returns the actions that operators took in similar situations, together with the number of past cases behind each suggestion.
+\code{ActionRecommender} turns the history into suggestions. For every recorded action, the alarms of the preceding window form its context, and a naive Bayes model estimates the probability of each action given the current alarms. Bayes' rule turns the question around: the probability of action $u$ given the set $A$ of recent alarms is proportional to how often $u$ was taken at all, times how typical the present alarms are of the situations in which it was taken,
+\begin{equation}
+P(u\mid A)\;\propto\;P(u)\prod_{a\in A}P(a\mid u)\prod_{a\notin A}\bigl(1-P(a\mid u)\bigr),\qquad P(a\mid u)=\frac{N(a,u)+\alpha}{N(u)+2\alpha},
+\end{equation}
+where $N(u)$ is the number of times the action was taken, $N(a,u)$ the number of those cases with alarm $a$ in the context, and $\alpha$ a small constant that keeps a combination never seen before from getting a probability of zero. The model is called naive because it treats the alarms as independent given the action. They are not, and the probabilities are therefore too extreme, but the ranking of the actions is usually sound, every factor is a count that can be shown, and the model can be estimated from a few cases per action. Asked with the alarms of the last fifteen minutes, it returns the actions that operators took in similar situations, together with the number of past cases behind each suggestion.
+
+\begin{apibox}{ActionRecommender(window="15min", alpha=0.5)}
+\code{window}: how far back the alarms count as the context of an action; it should cover the usual time between an alarm and its response. \code{alpha}: the smoothing constant. \code{fit(log)} on a log with actions; \code{recommend(recent\_alarms, k)} returns the $k$ most probable actions with their probability and the number of past cases; \code{contexts(log)} returns the contexts and actions for evaluation. \code{process\_map(log, window, min\_count)} returns the edges with their count and dependency and the graph.
+\end{apibox}
 
 \pysnippet{examples/09_operator/plot_03_operator_actions.py}{recommend}
 
@@ -47,13 +87,21 @@ Trained on the first 70 percent of the alkylation log, the recommender lists the
 
 \section{Displays that follow the scenarios}\label{sec:operator:hmi}
 
-What the operator can do about a scenario also depends on where its alarms and controls are shown. Displays are usually drawn unit by unit from the piping and instrumentation diagrams, while malfunctions do not respect unit boundaries. Bántay and Abonyi made the grouping principle of the ISA-101 standard measurable \cite{bantay:2024:hmi}: the typical scenarios, or workflows, are the frequent sequences of alarms and operator actions; a workflow should need as few displays as possible; and a display must not exceed what an operator can oversee. In the network whose nodes are the events and whose edges are the transitions between them, good displays are communities: for each display the weight $V_{ext}$ of the transitions that leave or enter it should be small compared with the weight $V_{int}$ of the transitions inside, and the sum of the ratios $V_{ext}/V_{int}$ over the displays is the coefficient to minimise.
+What the operator can do about a scenario also depends on where its alarms and controls are shown. Displays are usually drawn unit by unit from the piping and instrumentation diagrams, while malfunctions do not respect unit boundaries. Bántay and Abonyi made the grouping principle of the ISA-101 standard measurable \cite{bantay:2024:hmi}: the typical scenarios, or workflows, are the frequent sequences of alarms and operator actions; a workflow should need as few displays as possible; and a display must not exceed what an operator can oversee. In the network whose nodes are the events and whose edges are the transitions between them, weighted by how often they occur, good displays are communities: groups of events with many transitions inside and few across their borders. For a display $d$ let $V_{int}(d)$ be the weight of the transitions between its events and $V_{ext}(d)$ the weight of those that leave or enter it. The community coefficient of a layout,
+\begin{equation}
+\Phi=\sum_{d}\frac{V_{ext}(d)}{V_{int}(d)},
+\end{equation}
+is small when the operator following a scenario rarely has to change display, and the design problem is to minimise it under the constraint that no display holds more events than an operator can oversee. Three plainer measures go with it: the share of all transitions that stay inside a display, the number of displays a workflow needs, and the number of display changes it causes.
 
 \pysnippet{examples/09_operator/plot_05_display_design.py}{workflows}
 
 In the benchmark plant, with one display per production unit and the operator commands on a display of their own, twenty of the twenty-two workflows of at least three events need two displays, and the operator changes display three times on average while following one of them.
 
-\code{DisplayDesigner} proposes displays from the data. It partitions the transition network by modularity, divides the communities that exceed the size limit again, and merges the ones that are too small into their most connected neighbour.
+\code{DisplayDesigner} proposes displays from the data. It partitions the transition network by maximising its modularity, a measure of how many more transitions fall inside the groups than would be expected if the transitions were placed at random; the Louvain algorithm finds such a partition by moving events between groups as long as the modularity grows. Communities that exceed the size limit are partitioned again, and those that are too small are merged into the display they are most strongly connected to.
+
+\begin{apibox}{DisplayDesigner(max\_events=12, min\_events=2, min\_count=1, resolution=1.0, random\_state=0)}
+\code{max\_events}: the largest number of events on one display. \code{min\_events}: smaller groups are merged. \code{min\_count}: transitions seen fewer times are ignored. \code{resolution}: larger values give more and smaller displays. After \code{fit(traces)}: \code{display\_of\_}, \code{displays\_} with the internal and external weight and the ratio of every display, \code{coefficient\_}; \code{compare(existing, workflows)} sets an existing layout against the proposed one. \code{workflow\_displays(workflows, layout)} counts the displays and changes of every workflow, and \code{display\_coefficient(graph, layout)} evaluates any layout.
+\end{apibox}
 
 \pysnippet{examples/09_operator/plot_05_display_design.py}{design}
 
@@ -63,10 +111,34 @@ With at most twelve events per display, seven displays replace the twelve; the s
 
 \section{The rationalisation worksheet}\label{sec:operator:rationalisation}
 
-Rationalisation is the review of every alarm against the requirements of the alarm philosophy: is there a defined response, is the priority right, is the limit right, is the alarm a duplicate \cite{isa:2016,hollifield:2011}. It is done by a team around a table, alarm by alarm, and the data should tell the team where to start. \code{rationalization\_worksheet} collects the evidence of the previous chapters in one table: the share of the load, the chatter index, the share of fleeting annunciations, the longest duration, the share of annunciations followed by an action, the most similar alarm if the similarity exceeds a threshold, the configuration of the master alarm database, concrete suggestions, and a review score that orders the alarms.
+Rationalisation is the review of every alarm against the requirements of the alarm philosophy: is there a defined response, is the priority right, is the limit right, is the alarm a duplicate \cite{isa:2016,hollifield:2011}. It is done by a team around a table, alarm by alarm, and the data should tell the team where to start. \code{rationalization\_worksheet} collects the evidence of the previous chapters in one table: the share of the load, the chatter index, the share of fleeting annunciations, the longest duration, the share of annunciations followed by an action, the most similar alarm if the similarity exceeds a threshold, the configuration of the master alarm database, concrete suggestions, and a review score that orders the alarms. The suggestions are rules applied to these columns, each traceable to its chapter: a chatter index above the cut-off suggests a deadband or an off-delay (\cref{ch:nuisance}), a majority of fleeting annunciations an on-delay, a duration beyond a day a stale alarm, a similarity above the threshold a redundant pair (\cref{ch:corr}), a frequent alarm almost never followed by an action a missing response, and an alarm absent from the master alarm database an alarm that was never rationalised. The review score adds up ten times the share of the load, the chatter index relative to its cut-off, limited to three, and one point each for redundancy and staleness. It is a deliberately plain sum whose only purpose is the order of the agenda, and the weights can be argued with.
+
+\begin{apibox}{rationalization\_worksheet(log, mad=None, similarity\_threshold=0.8, chatter\_cutoff=0.05, stale\_hours=24.0, action\_window="60s", tau=1200.0)}
+\code{mad}: the master alarm database; with it the worksheet shows the priority and flags alarms that are not in it or were never raised. The thresholds are those of the suggestions. \code{action\_window}: an annunciation counts as answered if an operator action follows within this time. Returns one row per alarm, sorted by \code{review\_score}.
+\end{apibox}
 
 \pysnippet{examples/09_operator/plot_04_rationalization.py}{worksheet}
 
 On the non-rationalised benchmark plant the worksheet puts the low feed flow alarm first: it causes 29 percent of all annunciations on its own (\cref{fig:09_operator/plot_04_rationalization_1}). The compressor current alarm follows with the suggestion to add a deadband or an off-delay, the low compressor current and the low-low suction pressure are flagged as redundant with a similarity of 0.90, and the decanter temperature alarm, active for 130 hours at a stretch, is flagged as stale. These are the artefacts configured into the simulator, found without knowing them in advance; on a real plant the same table is the agenda of the first rationalisation meeting.
 
 \exf[0.7\textwidth]{09_operator/plot_04_rationalization_1}[Review order of the alarms]{Review score of the alarms of the non-rationalised benchmark plant: the order in which the rationalisation team should review them.}
+
+\section{Choosing and combining the tools}\label{sec:operator:choosing}
+
+The tools of this chapter answer different questions and need different data (\cref{tab:operator:methods}), and the data decide what can be done. Fault isolation and the analysis of the network need episodes whose cause is known. A simulator provides them without effort; a plant provides them only if incidents are recorded with their times and causes, and a library of a few dozen labelled episodes is a realistic first goal. The process map and the recommender need operator actions in the log, which most modern control systems record. The display design needs alarms and actions in common traces. The worksheet needs only the alarm log, and gains from the master alarm database.
+
+The results differ in how directly they may be used. The worksheet and the display proposal go to people who review them at a table, and an imperfect suggestion costs a few minutes of a meeting. A fault named on the operator's screen during an upset, or a recommended action, acts in real time on a safety-related task. For these the conditions of \cref{sec:pred:choosing} apply with more force: tested on later data, shown with the cases behind them, silent when the situation is unlike the past, and never a substitute for the documented response.
+
+\begin{table}[htbp]\centering\small
+\caption[Operator-support tools]{The operator-support tools of this chapter: what they need, what they return, and who uses the result.}\label{tab:operator:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Tool & Needs & Returns & Used by \\\midrule
+\code{AlarmFaultClassifier} & labelled fault episodes & probable fault after $k$ alarms; important alarms & operator (suggestion); engineer (how early can each fault be named) \\
+\code{EmbeddingAnalysis} & a trained LSTM classifier & map and $T^2$ of the alarms; separation of the faults & engineer: priorities, candidates for suppression \\
+\code{process\_map} & alarms and actions & alarm-to-action links with count and dependency & engineer: documented and missing responses \\
+\code{ActionRecommender} & alarms and actions & probable actions with past cases & operator (suggestion); training of new operators \\
+\code{DisplayDesigner} & traces of alarms and actions & display groups; comparison with a layout & HMI designer \\
+\code{rationalization\_worksheet} & alarm log; master alarm database & evidence, suggestions and review order per alarm & rationalisation team \\\bottomrule
+\end{tabularx}
+\end{table}
