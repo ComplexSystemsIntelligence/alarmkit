@@ -3,6 +3,12 @@
 What makes a good alarm system, and how can it be measured? This chapter presents the seven categories of data-based metrics of Dörgő et al.\ \cite{dorgo:2021:quality}, computes the load-based metrics of the standards and the diagnostic metrics that point to the problematic alarms, and shows on a before--after comparison why the alarm rate alone is a poor judge of quality.
 \end{roadmap}
 
+\taskcard{Monitoring and assessment (H); the targets come from the philosophy (A), the findings go to rationalisation (C)}
+{Continuous monitoring of the alarm system against documented performance targets; identification of the alarms that cause the deviations; periodic assessment}
+{How far is the alarm system from its targets, which alarms are responsible, and did a change help?}
+{Alarm and event log with operator positions; optionally operator actions and the master alarm database}
+{Load metrics with their targets, the EEMUA performance level, the ranked list of bad actors, indicators of quality}
+
 \section{Seven questions, seven categories}\label{sec:kpi:categories}
 
 The standards list many performance indicators, and plants report a selection of them in daily or monthly alarm reports. Dörgő and co-authors grouped the indicators by the question they answer \cite{dorgo:2021:quality}. \emph{Load-based} metrics ask whether the operator is overloaded: alarm rates per operator position and time unit, peaks, the time spent in floods, the share of the most frequent alarms and the priority distribution. \emph{Diagnostic} metrics ask which alarms cause the problems: the list of bad actors, chattering, fleeting and stale alarms, shelved and out-of-service alarms. \emph{Deployment} metrics follow a rationalisation project: the share of alarms rationalised, documented and prioritised. \emph{Scaling} metrics normalise other metrics per operator position, per tag or per time unit. \emph{Audit} metrics count unauthorised changes and suppressions; ISA-18.2 moved them out of the performance monitoring in its 2016 edition, but they remain useful. \emph{Design} metrics --- false and missed alarm rates, detection delay --- judge alarm limits and need ground truth, which is why academia uses them much more than industry. Finally the \emph{operator's perspective} asks whether the alarms are useful to the people who receive them: are they acted upon, how fast are they acknowledged, how often do the operators change the configured parameters.
@@ -13,13 +19,33 @@ The first two categories dominate industrial practice, and they share a weakness
 
 The load of an operator is counted in annunciated alarms per operator position: alarms that were shelved or suppressed did not reach the operator and are not counted. ISA-18.2 regards about one alarm per ten minutes (six per hour, 150 per day) as very likely to be acceptable and two per ten minutes as the maximum manageable; it targets less than one percent of ten-minute periods with more than ten alarms, at most ten alarms in any ten minutes, less than one percent of the time in flood, and a share of at most five percent for the ten most frequent alarms \cite{isa:2016}. The thesis traces how the recommended time unit moved from ten minutes to an hour, then to a day, and back to ten minutes and an hour in 2016: an operator can perform extraordinarily for a short time, like a sprinter, but not for a whole shift \cite{dorgo:2021:thesis}. The averages therefore have to be read together with the peaks.
 
+The definitions behind the numbers are simple, but they must be fixed before two reports can be compared. Let $n_k$ be the number of alarms annunciated at one operator position in the $k$-th of $K$ consecutive windows of length $w$. The average rate is $\bar n=\frac1K\sum_k n_k$ and the peak rate $\max_k n_k$. An \emph{alarm flood} begins when more than ten alarms are annunciated within ten minutes and ends when the rate has fallen below five alarms in ten minutes; the share of time in flood is the total length of the floods divided by the length of the period. The share of the ten most frequent alarms is $\sum_{i\le 10}c_{(i)}/\sum_i c_i$ with the counts $c_{(1)}\ge c_{(2)}\ge\dots$ of the alarms. An alarm is \emph{stale} when it stays active for more than twenty-four hours. \Cref{tab:kpi:targets} collects the targets.
+
+\begin{table}[htbp]\centering\small
+\caption[Load metrics and their targets]{Load metrics of ISA-18.2 per operator position, what each of them reveals, and the usual first remedy when the target is missed.}\label{tab:kpi:targets}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Metric & Target & A missed target points to \\\midrule
+alarms per day & about 150, at most 300 & background load: nuisance alarms and limits that do not fit the operation (\cref{ch:nuisance,ch:design}) \\
+alarms per hour & about 6, at most 12 & the same, on the scale of a shift \\
+alarms per 10 minutes & about 1, at most 2 & the same, on the scale of one response \\
+share of 10-minute windows with more than 10 alarms & below 1\,\% & floods: correlated and consequential alarms (\cref{ch:corr,ch:patterns,ch:floods}) \\
+most alarms in 10 minutes & at most 10 & the worst flood; its analysis shows what to suppress \\
+share of time in flood & below 1\,\% & frequent upsets or one chattering alarm that keeps the rate high \\
+share of the ten most frequent alarms & 1 to 5\,\% & a few bad actors; the cheapest problem to fix \\
+chattering and fleeting alarms & none & missing deadbands and delays (\cref{ch:nuisance}) \\
+stale alarms & fewer than 5 & alarms without a response, equipment out of service \\
+priorities (low, medium, high) & about 80, 15, 5\,\% & priorities assigned without a consistent rule \\\bottomrule
+\end{tabularx}
+\end{table}
+
 \pysnippet{examples/02_kpi/plot_01_load_metrics.py}{load}
 
 The benchmark plant is far from the targets: on its busier console about 2.8 alarms are annunciated per ten minutes on average and 405 per day, the peak is 22 alarms in ten minutes, the plant spends 13 percent of its time in alarm floods and the ten most frequent alarms cause 78 percent of the load. \Cref{fig:02_kpi/plot_01_load_metrics_1} shows a week of the alarm rate of the two consoles.
 
 \exf{02_kpi/plot_01_load_metrics_1}[Alarm rate of the two consoles]{Annunciated alarms per ten minutes on the two consoles of the benchmark plant during one week, with the flood threshold (dashed) and the ISA-18.2 target of one alarm per ten minutes (dotted).}
 
-A single average says little: a high rate can mean an upset that the alarm system reports correctly, or a badly designed system in a quiet plant. The EEMUA guide therefore plots the average alarm rate per ten minutes against the peak and divides the plane into regions from \emph{overloaded} through \emph{reactive}, \emph{stable} and \emph{robust} to \emph{predictive} \cite{eemua:2013}. The package uses an approximation of the published chart whose boundaries can be replaced by the site's own. Both consoles of the benchmark plant are \emph{reactive} (\cref{fig:02_kpi/plot_01_load_metrics_2}).
+A single average says little: a high rate can mean an upset that the alarm system reports correctly, or a badly designed system in a quiet plant. The EEMUA guide therefore plots the average alarm rate per ten minutes against the peak and divides the plane into regions from \emph{overloaded} through \emph{reactive}, \emph{stable} and \emph{robust} to \emph{predictive} \cite{eemua:2013}. The regions describe how the operators experience the system. In an overloaded system alarms are continuously too many and are ignored; in a reactive system the operators cope in steady operation but lose the overview in every upset; a stable system gives usable alarms in most upsets; a robust system stays useful in all of them; and in a predictive system alarms come early enough to prevent the upset. The package uses an approximation of the published chart whose boundaries can be replaced by the site's own. Both consoles of the benchmark plant are \emph{reactive} (\cref{fig:02_kpi/plot_01_load_metrics_2}).
 
 \pysnippet{examples/02_kpi/plot_01_load_metrics.py}{eemua}
 
@@ -29,11 +55,13 @@ A single average says little: a high rate can mean an upset that the alarm syste
 
 A few alarms usually produce most of the load. ISA-18.2 notes that ten to twenty alarms often cause twenty to eighty percent of the annunciations, and the literature reports cases where a single tag produced more than half of them \cite{izadi:2009:introduction}. The list of these \emph{bad actors}, drawn as a Pareto chart (\cref{fig:02_kpi/plot_02_bad_actors_1}), is the most effective tool of everyday alarm management: every week, the top of the list is reviewed and fixed.
 
+The ranking is a diagnosis only when it is read with the names of the alarms. A high and a low alarm of the same variable among the bad actors point to limits that do not fit the way the plant is operated; an alarm with many activations and many shelvings points to chattering; a group of alarms with similar counts points to one cause raising several alarms. Each of these readings leads to a different chapter of this book.
+
 \pysnippet{examples/02_kpi/plot_02_bad_actors.py}{pareto}
 
 \exf[0.85\textwidth]{02_kpi/plot_02_bad_actors_1}[Bad actors of the benchmark plant]{The ten most frequent annunciated alarms of the benchmark plant (bars) and their cumulative share of the load (line).}
 
-In the benchmark plant the low and high fresh-feed flow alarms lead the list: they follow every change of throughput, because their limits were set for the normal operating mode. The chattering motor-current alarm of the compressor comes third even though nearly nine tenths of its activations were shelved by the operator, and the reboiler temperature alarms follow the setpoint changes of the column. The high-density alarm plot (HDAP) of Kondaveeti et al.\ \cite{kondaveeti:2012:graphical} adds time to the ranking: it colours, for every bad actor, the number of activations per time bin (\cref{fig:02_kpi/plot_02_bad_actors_2}). Alarms that are active all the time, alarms that appear in bursts and alarms that come together are told apart at a glance.
+In the benchmark plant the low and high fresh-feed flow alarms lead the list: they follow every change of throughput, because their limits were set for the normal operating mode. The chattering motor-current alarm of the compressor comes third even though nearly nine tenths of its activations were shelved by the operator, and the reboiler temperature alarms follow the setpoint changes of the column. The high-density alarm plot (HDAP) of Kondaveeti et al.\ \cite{kondaveeti:2012:graphical} adds time to the ranking: it colours, for every bad actor, the number of activations per time bin (\cref{fig:02_kpi/plot_02_bad_actors_2}). The plot is read by its patterns. A horizontal band that never fades is an alarm that is raised whatever happens in the plant, a nuisance alarm. A vertical stripe that crosses many rows is a period in which many alarms came together, a flood. Rows that light up in the same bins are alarms that say the same thing.
 
 \exf{02_kpi/plot_02_bad_actors_2}[High-density alarm plot]{High-density alarm plot of the twenty most frequent alarms of the benchmark plant in four-hour bins (logarithmic colour scale).}
 
@@ -66,6 +94,27 @@ The plant-wide annunciations fell by 11 percent, the average and peak rates bare
 \exf{02_kpi/plot_03_quality_vs_quantity_1}[Before and after rationalisation]{The same plant before and after the rationalisation of three alarms: the EEMUA chart barely changes (left), the distribution of annunciation durations does (right).}
 
 The lesson of the thesis is that alarm-system performance is multi-objective. A single metric, once it becomes a target, stops being a good measure (Goodhart's law), and a load target can be met by removing exactly the alarms that carry information. The informativeness and actionability of the alarms have to be part of every assessment, and the next chapters give the tools to measure them.
+
+\section{Choosing and reading the indicators}\label{sec:kpi:choosing}
+
+Which indicators belong in a regular report depends on what the log contains and on what the plant wants to decide (\cref{tab:kpi:methods}). The load metrics need only activation times and are the entry point everywhere. The diagnostic metrics need return-to-normal times as well, because chatter, fleeting and stale alarms are defined by durations. The operator's perspective needs the actions of the operators in the log, and the design metrics need to know when the process was abnormal, which only a simulator or a carefully annotated history provides.
+
+Three rules guard against the usual misreadings. Averages are compared with averages and peaks with peaks, never one with the other. A change is judged on indicators from at least two categories, because any single one can be improved without improving the alarm system. And every indicator is computed over a period long enough to contain the normal variety of operation; a month is the usual choice of the standards, and \cref{sec:operation:benchmark} shows how much even monthly figures vary.
+
+\begin{table}[htbp]\centering\small
+\caption[Indicators: what they need and what they tell]{The indicator families of this chapter: the data they need, the functions that compute them, and how the result is used.}\label{tab:kpi:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Family & Needs & Functions & Use \\\midrule
+Load & activation times, operator positions & \code{load\_metrics}, \code{isa\_benchmark}, \code{eemua\_level} & state of the system against the targets; trend over months \\
+Bad actors & activation times & \code{top\_bad\_actors}, \code{plot\_pareto}, \code{plot\_hdap} & weekly work list of the alarms to fix \\
+Nuisance & activation and return times & \code{chatter\_index}, \code{fleeting\_alarms}, \code{stale\_alarms} & candidates for deadbands, delays and removal \\
+Priority & priorities & \code{priority\_distribution} & whether priority still discriminates \\
+Operator & operator actions, acknowledgements & \code{actionability}, \code{response\_times} & whether alarms are answered; lower bound only \\
+Design & known abnormal periods & \code{far\_mar}, the design rows of \code{KPIReport} & quality of limits; research and simulation \\
+All & two periods & \code{KPIReport}, \code{compare\_logs} & before--after assessment of a change \\\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{summarybox}{Measuring alarm systems}
 \begin{itemize}

@@ -1,18 +1,28 @@
 """
-Quality versus quantity: before and after rationalisation
-=========================================================
+Quality versus quantity: a rationalisation that the alarm rate does not see
+===========================================================================
 
-The same plant is simulated twice with the same faults and operating history:
-once with the alarm configuration of a non-rationalised system (a chattering
-motor-current alarm, a standing decanter alarm, a redundant temperature
-pair) and once after rationalisation. The seven categories of metrics show
-where the change is visible — and where a pure load metric hides it.
+An alarm system is usually judged by its alarm rate. This example shows why
+that is not enough, with a controlled experiment that no real plant can run:
+the *same* four weeks, with the same faults, operating modes and operators,
+are simulated twice. In the first run three alarms are badly designed (one
+chatters, one stands for days, one duplicates another); in the second run
+exactly these three are rationalised and nothing else changes.
+
+The question: which performance indicators notice the improvement?
 """
 
 import matplotlib.pyplot as plt
 
 import alarmkit as ak
 from alarmkit.viz import plot_durations, plot_eemua
+
+# %%
+# Before and after
+# ----------------
+#
+# ``compare_logs`` computes the indicators of all seven categories for the two
+# logs and their relative change.
 
 # [snippet:twins]
 before = ak.datasets.load_plant(days=28, nuisance=True)
@@ -25,10 +35,44 @@ print(cmp[cmp["metric"].isin(rows)].round(3).to_string(index=False))
 # [/snippet:twins]
 
 # %%
+# Read the table in two halves.
+#
+# **The indicators that every alarm report contains barely move.** The number
+# of annunciations falls by 11 %, the average rate by 10 %, the peak from 36
+# to 35. The share of the ten most frequent alarms, the top bad actor and the
+# EEMUA level (*reactive*) are unchanged. A manager who looked only at these
+# lines would conclude that the project achieved little.
+#
+# **The indicators of quality change completely.** The chattering alarm is
+# gone, the seven stale annunciations are gone, and the operators no longer
+# shelve anything (337 shelving actions in four weeks before, none after). The
+# share of time above the flood threshold falls from 59 % to 19 %, because the
+# chattering alarm no longer lifts the plant-wide rate over it. The share of
+# alarms that are followed by an operator action rises by a fifth.
+#
 # Two charts that tell different stories
 # --------------------------------------
+#
+# The EEMUA chart on the left is the usual summary of an alarm system; the
+# distribution of annunciation durations on the right is rarely plotted.
+
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
 plot_eemua({"before": before.log, "after": after.log}, ax=axes[0])
 plot_durations({"before": before.log, "after": after.log}, ax=axes[1])
 fig.tight_layout()
 plt.show()
+
+# %%
+# On the EEMUA chart the two systems are neighbours. The duration histogram
+# shows what really changed: the tall bar of annunciations that lasted a few
+# seconds, alarms that cleared before anyone could have reacted, has
+# disappeared.
+#
+# .. rubric:: Take-away
+#
+# Rationalisation improves the *quality* of alarms, and quality is visible in
+# chatter, stale alarms, shelving, durations and actionability, not in the
+# count. A load target can even be met by deleting informative alarms. An
+# assessment needs indicators from several categories, and the same holds for
+# the methods of the later chapters: each of them should be judged by what the
+# operator gains, not by how many alarms it removes.
