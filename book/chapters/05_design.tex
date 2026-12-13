@@ -3,13 +3,23 @@
 A good alarm is raised when, and only when, the operator has something to do. This chapter treats the design of alarms from three directions: the trade-off between false alarms, missed alarms and detection delay of a single limit with deadbands and delay-timers; limits chosen by a decision tree so that the alarms identify faults; and alarms that look at many variables at once or follow the operating mode.
 \end{roadmap}
 
+\taskcard{Identification (B) and detailed design (D); the result enters rationalisation (C)}
+{Every alarm indicates an abnormal condition that requires a response; limits leave the operator enough time to respond; deadbands and delays suit the signal; alarms that depend on the operating state are designed as such}
+{Where should a limit be, and with which deadband and delay, so that the alarm is raised when something is wrong and identifies what it is?}
+{Process data with known normal and abnormal periods, from a simulator, from tests, or from annotated history}
+{Limits, deadbands and delay-timers with their false alarm rate, missed alarm rate and detection delay; the set of variables worth alarming}
+
 \section{False alarms, missed alarms and delay}\label{sec:design:far}
 
 Process variables are noisy, and their values in normal and abnormal operation overlap. Let $q(x)$ and $p(x)$ be the densities of a variable $x$ in normal and in abnormal operation and $\xtp$ the trip point of a high alarm. The false alarm rate and the missed alarm rate are
 \begin{equation}
 \FAR=\int_{\xtp}^{\infty} q(x)\,dx,\qquad \MAR=\int_{-\infty}^{\xtp} p(x)\,dx ,
 \end{equation}
-and moving the limit trades one for the other \cite{xu:2012:far}. The receiver operating characteristic draws the whole trade-off. The example takes the reactor temperature of the benchmark plant in normal operation and while the coolant valve is stuck (fault 3).
+and moving the limit trades one for the other \cite{xu:2012:far}. The receiver operating characteristic draws the whole trade-off.
+
+A numerical example fixes the ideas. Let the variable be normally distributed with unit variance, with mean $0$ in normal operation and mean $2$ during the fault, and let the limit be halfway, at $1$. Then $\FAR=\MAR=1-\Phi(1)=0.159$: one sample in six raises a false alarm, and one faulty sample in six is missed. Moving the limit to $1.5$ gives $\FAR=0.067$ and $\MAR=0.309$; moving it to $0.5$ gives the mirror image. No position of the limit makes both rates small, because the two distributions overlap; the limit only chooses which error to prefer. The choice belongs to the rationalisation: where a missed alarm has severe consequences the limit moves towards the normal region and the false alarms are accepted, and where the consequence is minor the limit moves away.
+
+The example of the package takes the reactor temperature of the benchmark plant in normal operation and while the coolant valve is stuck (fault 3).
 
 \pysnippet{examples/04_design/plot_01_far_mar.py}{data}
 
@@ -21,7 +31,13 @@ Deadbands and delay-timers change the trade-off. Adnan, Izadi and Chen modelled 
 \begin{equation}
 \EDD=\sum_{k=1}^{n} p^{-k}\quad\text{samples}.
 \end{equation}
+In the numerical example, the probability of an exceedance is $0.159$ in normal and $0.841$ in abnormal operation. A two-sample on-delay raises the alarm only after two consecutive exceedances, so the false alarm rate falls to $0.159^2=0.025$, a sixfold improvement. The price has two parts. During the fault the alarm is now active only while the last two samples both exceeded the limit, so the missed alarm rate rises to $1-0.841^2=0.293$; and the expected detection delay grows from $1/0.841=1.2$ to $1/0.841+1/0.841^2=2.6$ samples. An off-delay of two samples does the opposite: it holds the alarm through single returns, which lowers the missed alarm rate to $0.025$ and raises the false alarm rate to $0.293$. On-delays buy fewer false alarms with delay and missed alarms; off-delays buy fewer missed alarms, and less chatter, with false alarm time. Good designs combine a short on-delay with a longer off-delay.
+
 The function \code{markov\_performance} solves the chain for any combination; \code{evaluate\_alarm} estimates the probabilities from recorded data, and \code{design\_alarm} searches a grid of limits, deadbands and delays for the lowest weighted cost.
+
+\begin{apibox}{design\_alarm(normal, abnormal, limits=None, deadbands=(0,), on\_delays=(1,), off\_delays=(1,), weights=(1, 1, 0), max\_far=None, max\_edd=None)}
+\code{normal}, \code{abnormal}: samples of the variable in the two conditions. \code{limits}, \code{deadbands}, \code{on\_delays}, \code{off\_delays}: the grid to search, delays in samples. \code{weights}: the weights of the false alarm rate, the missed alarm rate and the expected detection delay in the cost; they encode the consequences and are the only subjective input. \code{max\_far}, \code{max\_edd}: hard constraints, for example the detection delay that the process safety time allows. The result is a table of all settings sorted by cost, to be read as a list of candidates and not as a single optimum.
+\end{apibox}
 
 \pysnippet{examples/04_design/plot_01_far_mar.py}{markov}
 
@@ -41,11 +57,31 @@ The design above judges each alarm alone. An operator, however, reads alarms tog
 
 A binary decision tree splits the data by tests $x_k\le\kappa$, choosing at every node the variable and the threshold that most increase the purity of the classes (Gini index or entropy). Every test is an alarm limit: the variable $x_k$ is alarmed, and the side of the split that holds fewer normal samples is the alarm side. Variables that the tree does not use need no alarm for fault identification, and the tree itself is the rule that turns the alarms into a diagnosis. The variables to alarm and their limits are chosen in one step.
 
+A split is chosen by its impurity. For a node with class shares $\pi_c$, the Gini index is $1-\sum_c\pi_c^2$: zero when the node contains one class, large when the classes are mixed. Take ten samples, five normal and five of a fault, and a temperature that exceeds $160$ in four of the faulty samples and in none of the normal ones. Before the split the Gini index is $1-0.5^2-0.5^2=0.5$. The test at $160$ sends four faulty samples to one side, with index $0$, and five normal and one faulty sample to the other, with index $1-(5/6)^2-(1/6)^2=0.28$; the weighted average is $0.17$. The tree compares this gain with that of every other variable and threshold, takes the best one, and repeats the search in each of the two parts. The limit at $160$ was not set by a percentile of normal data but chosen because it is where the fault becomes distinguishable (\cref{alg:design:tree}).
+
+\begin{algobox}{Alarm limits from a decision tree}{design:tree}
+\begin{algorithm}[H]
+\KwIn{process data $\mX$, fault labels, horizon $h$, tree depth}
+\KwOut{alarm limits and the fault-identification tree}
+\ForEach{fault occurrence}{one training sample: maxima and minima of all variables in the $h$ samples after the onset}
+add windows of length $h$ from normal operation as samples of the class \emph{normal}\;
+grow a classification tree on the samples\;
+\ForEach{split $x_k\le\kappa$ of the tree}{the side with fewer normal samples is the alarm side\; create the alarm $x_k$.\textsc{hi} (or \textsc{lo}) with limit $\kappa$}
+online: feed the maxima and minima of a sliding window of length $h$ to the tree\;
+\end{algorithm}
+\end{algobox}
+
 The input of the tree matters. Training on every sample of the process data gives a large, unstable tree, because during a fault some variables are already abnormal and others not yet. The thesis therefore trains on the extrema: every fault occurrence becomes one sample with the maxima and minima of all variables over a horizon after the onset, and normal operation contributes windows of the same length. Online, the extrema over a sliding window of the same length feed the tree.
+
+\begin{apibox}{AlarmLimitTree(max\_depth=5, min\_samples\_leaf=1, max\_leaf\_nodes=None, criterion="gini", class\_weight=None, normal\_label=0)}
+\code{max\_depth}: the longest rule, and the most alarms an operator must combine to name a fault; five or six is the limit of what can be read. \code{min\_samples\_leaf}: the fewest fault occurrences a rule may rest on; raise it when faults are rare. \code{class\_weight="balanced"} when normal samples outnumber the faults. After \code{fit}: \code{alarm\_limits\_} lists the limits with the number of training samples behind each, \code{n\_alarms\_} their number, \code{tree\_} the underlying scikit-learn tree; \code{identify(X, window)} runs the tree online.
+\end{apibox}
+
+The horizon $h$ is the main design choice. A short horizon gives limits that respond to the first symptoms and identify fast faults early; slow faults are then invisible. A long horizon sees every fault but places the limits at the extremes reached late in the fault, when the operator has less time left.
 
 \pysnippet{examples/04_design/plot_02_decision_tree_limits.py}{train}
 
-On four weeks of the benchmark plant, a tree of depth six classifies the extrema of the first ten minutes after each onset with 92 percent ten-fold cross-validated accuracy, using seventeen limits on ten variables (\cref{fig:04_design/plot_02_decision_tree_limits_1}). The two slowly developing faults, the fouling of the reboiler and of the cooler, are hardly visible in ten minutes and are classified as normal; most of the remaining faults are recognised with few errors.
+On four weeks of the benchmark plant, a tree of depth six classifies the extrema of the first ten minutes after each onset with 92 percent ten-fold cross-validated accuracy, using seventeen limits on ten variables (\cref{fig:04_design/plot_02_decision_tree_limits_1}). The two slowly developing faults, the fouling of the reboiler and of the cooler, are hardly visible in ten minutes and are classified as normal; most of the remaining faults are recognised with few errors. The table of limits deserves as much attention as the accuracy. The first split, the reactor temperature at 161.0, coincides with the configured high limit of 161.03, which confirms that limit from the side of the faults. The coolant supply temperature appears four times with thresholds between 38.9 and 46.1: one variable needs a low, a lower and a high alarm to separate three faults. Sixteen of the twenty-six measured variables do not appear at all; for the identification of these eleven faults they need no alarm.
 
 \exf{04_design/plot_02_decision_tree_limits_1}[The alarm-design tree]{The upper three levels of the decision tree trained on the extrema of the first ten minutes after the faults. Every split is an alarm limit; every path from the root is an alarm-based rule that identifies a fault.}
 
@@ -59,7 +95,17 @@ In normal operation the tree names a fault in only 0.4 percent of the samples. D
 
 \section{Multivariate and state-based alarms}\label{sec:design:multivariate}
 
-Univariate limits handle two situations badly. When variables are coupled, the normal operating region is not a box, and a fault may move the process out of it without any single variable crossing its limit. A multivariate alarm on the principal components of normal data, Hotelling's $T^2$ in the model space and the squared prediction error $Q$ in the residual space, watches the correlation structure as well \cite{kondaveeti:2009:multivariate}. \code{PCAAlarm} fits the model on normal operation, sets the control limits of both statistics at a chosen confidence, and returns the annunciations of the two alarms with delay-timers if needed.
+Univariate limits handle two situations badly. When variables are coupled, the normal operating region is not a box, and a fault may move the process out of it without any single variable crossing its limit. A multivariate alarm on the principal components of normal data, Hotelling's $T^2$ in the model space and the squared prediction error $Q$ in the residual space, watches the correlation structure as well \cite{kondaveeti:2009:multivariate}. Let $\mathbf{x}$ be a scaled sample, $\mathbf{P}$ the loadings of the first $k$ principal components of normal data and $\boldsymbol{\Lambda}$ the diagonal matrix of their variances. The scores are $\mathbf{t}=\mathbf{P}\T\mathbf{x}$, and
+\begin{equation}
+T^2=\mathbf{t}\T\boldsymbol{\Lambda}^{-1}\mathbf{t},\qquad Q=\norm{\mathbf{x}-\mathbf{P}\mathbf{t}}^2 .
+\end{equation}
+$T^2$ is the distance of the sample from the centre of normal operation, measured along the directions in which the plant normally moves; it is large when the usual pattern of variation is exaggerated, as in a large load change. $Q$ is the distance from the model plane; it is large when the pattern itself is broken, for example when a temperature rises without the pressure that always accompanied it. Sensor faults and local equipment faults appear in $Q$ first. Two alarms replace dozens, and the contributions of the variables to the statistic tell the operator where to look.
+
+\code{PCAAlarm} fits the model on normal operation, sets the control limits of both statistics at a chosen confidence, and returns the annunciations of the two alarms with delay-timers if needed.
+
+\begin{apibox}{PCAAlarm(n\_components=0.9, alpha=0.99)}
+\code{n\_components}: number of components, or the share of variance to keep; too few components move normal variation into $Q$ and raise false alarms, too many hide faults in the model. \code{alpha}: confidence level of the control limits; the false alarm rate on normal data is about $1-\alpha$ per statistic if the training data cover all normal operation. After \code{fit}: \code{k\_}, \code{t2\_limit\_}, \code{q\_limit\_}; \code{statistics(X)} returns both statistics, \code{predict(X)} the alarm.
+\end{apibox}
 
 \pysnippet{examples/04_design/plot_03_multivariate_and_modes.py}{pca}
 
@@ -72,6 +118,26 @@ When the plant changes its operating point, fixed limits that were set for one m
 \pysnippet{examples/04_design/plot_03_multivariate_and_modes.py}{modes}
 
 For the four throughput-sensitive variables of the feed tank and the mixer, the fixed limits raised 9{,}869 annunciations in four weeks, almost all of them at mode changes; the mode-based limits raise 21, which belong to the faults of the feed valve. This is the configuration that the benchmark plant uses with \code{state\_based=True}.
+
+\section{Choosing a design method}\label{sec:design:choosing}
+
+The methods of this chapter answer different questions and need different data (\cref{tab:design:methods}). The analysis of a single limit is the tool of rationalisation: one alarm is on the table, and the team wants to know what a change of its limit, deadband or delay would cost. It needs samples of the variable in normal operation and in the abnormal condition the alarm is meant to detect. The decision tree is the tool of identification: it looks at all variables and all faults together and proposes which variables to alarm. It needs labelled occurrences of the faults, which in practice means a dynamic simulator or a well-kept incident history. The multivariate alarm needs only normal data and detects what nobody anticipated, but it does not say what the problem is. Mode-based limits need the operating mode as a signal and are the remedy wherever the bad-actor list shows high and low alarms of the same variable.
+
+Whatever the method, its output is a proposal. A limit found by an algorithm must still leave the operator the time to respond, must have a defined response, and must pass the rationalisation of \cref{sec:operator:rationalisation}.
+
+\begin{table}[htbp]\centering\small
+\caption[Methods of alarm design]{The design methods of this chapter: the data they need, what they return, and when to choose them.}\label{tab:design:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Needs & Returns & Choose when \\\midrule
+\code{roc\_table}, \code{optimal\_limit} & normal and abnormal samples of one variable & FAR and MAR for every limit & reviewing one existing limit \\
+\code{design\_alarm} (Markov) & the same & FAR, MAR and delay for limits, deadbands and timers & adding a deadband or timer to one alarm \\
+\code{filter\_signal} & the same & a smoothed signal & the nuisance is measurement noise \\
+\code{AlarmLimitTree} & process data with labelled fault occurrences & variables to alarm, limits, a readable identification rule & designing the alarms of a unit for a list of known faults \\
+\code{PCAAlarm} & normal process data & two alarms on $T^2$ and $Q$ & coupled variables; faults not known in advance \\
+\code{ModeBasedLimits} & normal data with the operating mode & limits per mode & alarms that follow throughput or grade changes \\\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{summarybox}{Designing alarms}
 \begin{itemize}
