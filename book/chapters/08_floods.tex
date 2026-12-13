@@ -3,23 +3,77 @@
 In an alarm flood the operator receives more alarms than can be read, and the alarm system fails when it is most needed. This chapter detects floods, compares them by local sequence alignment, clusters the floods of a history into recurring types with a common pattern, and classifies a new flood, from its first alarms and with a way to say that it is of a type never seen before.
 \end{roadmap}
 
+\taskcard{Monitoring and assessment (H): flood statistics; operation (F): support of the operator during a flood; rationalisation (C) of the alarms that make up the recurring floods}
+{Alarm floods occur in less than one percent of the time; recurring floods are analysed and designed out; the operator is able to recognise the situation during an upset}
+{When was the operator flooded, which floods are the same situation returning, and which known situation does the flood that is building up now resemble?}
+{Cleaned alarm log; for supervised classification, floods labelled with their root cause}
+{List of floods with size and first alarm; recurring flood types with their common alarm pattern; a classifier that names the type of a new flood from its first alarms, or reports it as unknown}
+
+\section{What a flood is and why it is analysed as a whole}\label{sec:floods:why}
+
+The earlier chapters treated the alarm system alarm by alarm and pair by pair. A flood has to be treated as a whole. During a flood the operator cannot read the alarms one by one; investigations of major accidents report hundreds of alarms in the minutes that mattered, and operators who stopped looking at the alarm list \cite{hollifield:2011,eemua:2013}. What the operator needs in this situation is recognition: an answer to whether this has been seen before, what it was, and what was done. In the terms of \cref{sec:intro:operator}, a flood destroys perception and comprehension at once, and the methods of this chapter try to restore comprehension from the pattern of the alarms where perception of the single alarms is no longer possible.
+
+Three questions structure the work, and each has its method. Detection finds the floods in the log and is a matter of definition. Comparison needs a measure of how similar two floods are, and the choice of this measure, set against sequence, is the central decision of the chapter. Grouping and recognition, clustering the floods of the past and classifying the flood of the present, are standard machine learning once the similarity is defined.
+
 \section{Detecting floods}\label{sec:floods:detect}
 
-ISA-18.2 and EEMUA 191 define a flood by the alarm rate: it starts when more than ten alarms are annunciated in ten minutes for one operator and ends when the rate falls below five \cite{isa:2016,eemua:2013}. \code{detect\_floods} implements this definition with a trailing window evaluated on a fine time grid, so a flood is not cut by the boundaries of fixed ten-minute intervals, and it reports the first alarm of every flood. \code{flood\_episodes} turns each flood into an episode: the sequence of the alarms it contains, optionally with every alarm only at its first occurrence, and labelled with the fault that was active.
+ISA-18.2 and EEMUA 191 define a flood by the alarm rate: it starts when more than ten alarms are annunciated in ten minutes for one operator and ends when the rate falls below five \cite{isa:2016,eemua:2013}. \code{detect\_floods} implements this definition with a trailing window evaluated on a fine time grid, so a flood is not cut by the boundaries of fixed ten-minute intervals, and it reports the first alarm of every flood. The second threshold gives the definition hysteresis, for the same reason a deadband is given to an alarm: without it a rate that hovers around ten would produce a series of short floods. \code{flood\_episodes} turns each flood into an episode: the sequence of the alarms it contains, optionally with every alarm only at its first occurrence, and labelled with the fault that was active. Keeping only first occurrences is the usual choice for comparison, because the repetitions of a chattering alarm say nothing about the cause and would dominate every similarity.
+
+\begin{apibox}{detect\_floods(log, threshold=10, window="10min", end\_threshold=None, resolution="1min")}
+\code{threshold}, \code{window}: a flood starts when the number of annunciations in the trailing \code{window} reaches \code{threshold}; the defaults are those of the standards, for one operator, so the log of a console with several operators should be divided by operator position first. \code{end\_threshold}: the rate below which the flood ends, half of the threshold by default. \code{resolution}: the time grid on which the trailing window is evaluated. Returns one row per flood with its start, end, number of annunciations (\code{n\_alarms}), number of different alarms (\code{n\_unique}), peak rate and first alarm.
+\end{apibox}
 
 \pysnippet{examples/07_floods/plot_01_flood_detection.py}{detect}
 
-After the chattering filter, four weeks of the benchmark plant contain 100 floods. An average flood contains forty annunciations of nine different alarms, the largest more than three hundred, and the peak rate reaches 33 alarms in ten minutes (\cref{fig:07_floods/plot_01_flood_detection_1}). Most floods have a fault behind them; the rest are caused by large changes of throughput, which move many variables at once. A flood of the second kind is a design problem for state-based alarming (\cref{sec:design:multivariate}), a flood of the first kind a diagnostic problem for the methods below.
+After the chattering filter, four weeks of the benchmark plant contain 100 floods. An average flood contains forty annunciations of nine different alarms, the largest more than three hundred, and the peak rate reaches 33 alarms in ten minutes (\cref{fig:07_floods/plot_01_flood_detection_1}). Most floods have a fault behind them; the rest are caused by large changes of throughput, which move many variables at once. A flood of the second kind is a design problem for state-based alarming (\cref{sec:design:multivariate}), a flood of the first kind a diagnostic problem for the methods below. The table of floods is itself a result for the monitoring report: the share of time in flood is a key indicator of \cref{ch:kpi}, and the list of first alarms shows where the floods enter the alarm system.
 
 \exf{07_floods/plot_01_flood_detection_1}[Alarm floods in three days]{Alarm rate in three days of the benchmark plant. Shaded intervals are the detected floods.}
 
-\section{Comparing floods by sequence alignment}\label{sec:floods:align}
+\section{Measuring the similarity of two floods}\label{sec:floods:align}
 
-Two floods caused by the same fault raise similar alarms in a similar order, but rarely the same ones in exactly the same order: an alarm may be missing because the variable stayed just inside its limit, another may be inserted by an unrelated disturbance, and two alarms raised almost together may swap. Cheng, Izadi and Chen therefore compared floods with the Smith--Waterman local alignment of bioinformatics \cite{cheng:2013:sw}. The algorithm fills a matrix of partial scores,
+Two floods caused by the same fault raise similar alarms in a similar order, but rarely the same ones in exactly the same order: an alarm may be missing because the variable stayed just inside its limit, another may be inserted by an unrelated disturbance, and two alarms raised almost together may swap. A similarity measure for floods must tolerate these differences, and the measures differ in what else they ignore.
+
+The simplest measure ignores the order altogether. The Jaccard similarity of two floods is the number of alarms they share divided by the number of alarms that occur in at least one of them. The frequency-weighted variant of Ahmed et al.\ describes each flood by the counts of its alarms, weights every alarm by the logarithm of the inverse of the share of floods it occurs in, and takes the cosine of the angle between the weighted vectors \cite{ahmed:2013:floods}. The weighting comes from text retrieval, where a word that occurs in every document says nothing about any of them; an alarm that takes part in every flood is such a word.
+
+Cheng, Izadi and Chen compared the sequences themselves, with the Smith--Waterman local alignment of bioinformatics \cite{cheng:2013:sw}. An alignment writes two sequences under each other and may leave gaps in either. Every matched pair of equal alarms earns a score $\mu>0$, every pair of different alarms costs a mismatch penalty, and every gap costs $\delta$. The score of the best alignment of any two segments of the sequences is found by dynamic programming. Let $H_{ij}$ be the best score of an alignment that ends at alarm $i$ of the first flood and alarm $j$ of the second. Then
 \begin{equation}
-H_{ij}=\max\bigl(0,\;H_{i-1,j-1}+s(a_i,b_j),\;H_{i-1,j}-\delta,\;H_{i,j-1}-\delta\bigr),
+H_{ij}=\max\bigl(0,\;H_{i-1,j-1}+s(a_i,b_j),\;H_{i-1,j}-\delta,\;H_{i,j-1}-\delta\bigr),\qquad H_{i0}=H_{0j}=0,
 \end{equation}
-with a positive score for a match, a negative one for a mismatch and a gap penalty $\delta$; the largest entry is the score of the best local alignment, and the path that leads to it pairs the common alarms. The time-weighted variant multiplies the scores by a factor that decreases with the difference of the times since the start of the two floods, so that alarms matched far apart in time count less. The normalised similarity divides the score by the score of the shorter flood aligned with itself.
+where the three non-zero options continue the alignment by a pair, by a gap in the second sequence and by a gap in the first. The zero makes the alignment local: a stretch that would bring the score below zero is dropped, and the alignment starts afresh. This is what makes the method fit floods, which share a core but begin and end differently. The largest entry of the matrix is the score, and tracing back from it the choices that produced it gives the matched pairs (\cref{alg:floods:sw}).
+
+A small case shows the mechanics. Let the first flood be $(a,b,c,d)$ and the second $(x,a,c,d)$, with $\mu=1$, a mismatch penalty of $0.6$ and $\delta=0.4$, the defaults of the package (\cref{tab:floods:sw}). The alarm $a$ matches at once and gives 1. The alarm $b$ of the first flood has no partner; skipping it costs 0.4 and leaves 0.6. Then $c$ matches, $1.6$, and $d$ matches, $2.6$. The alignment pairs three alarms and leaves one gap, and the leading $x$ of the second flood costs nothing, because the alignment is local. The normalised similarity divides the score by the length of the shorter flood, here $2.6/4=0.65$; the Jaccard similarity of the same floods is $3/5=0.6$. The two measures part when the order differs: the floods $(a,b,c,d)$ and $(d,c,b,a)$ have a Jaccard similarity of one and an alignment similarity of $0.25$.
+
+\begin{table}[htbp]\centering\small
+\caption[Smith--Waterman matrix of two short floods]{The matrix $H$ of the local alignment of the floods $(a,b,c,d)$, in the rows, and $(x,a,c,d)$, in the columns. The entries in bold are the path of the best alignment.}\label{tab:floods:sw}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & $x$ & $a$ & $c$ & $d$ \\\midrule
+ & 0 & 0 & 0 & 0 & 0 \\
+$a$ & 0 & 0 & \textbf{1.0} & 0.6 & 0.2 \\
+$b$ & 0 & 0 & \textbf{0.6} & 0.4 & 0 \\
+$c$ & 0 & 0 & 0.2 & \textbf{1.6} & 1.2 \\
+$d$ & 0 & 0 & 0 & 1.2 & \textbf{2.6} \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{algobox}{Local alignment of two alarm sequences}{floods:sw}
+\begin{algorithm}[H]
+\KwIn{sequences $a_1,\dots,a_n$ and $b_1,\dots,b_m$; match score $\mu$, mismatch penalty $\nu$, gap penalty $\delta$}
+\KwOut{score and matched pairs}
+$H_{i0}\leftarrow0$, $H_{0j}\leftarrow0$\;
+\For{$i=1$ \KwTo $n$}{\For{$j=1$ \KwTo $m$}{
+  $s\leftarrow\mu$ if $a_i=b_j$, else $-\nu$\;
+  $H_{ij}\leftarrow\max(0,\ H_{i-1,j-1}+s,\ H_{i-1,j}-\delta,\ H_{i,j-1}-\delta)$}}
+$(i,j)\leftarrow$ position of the largest entry; score $\leftarrow H_{ij}$\;
+\While{$H_{ij}>0$}{step to the neighbour that produced $H_{ij}$; record the pair $(i,j)$ for a diagonal step, a gap otherwise}
+\end{algorithm}
+\end{algobox}
+
+The three scores decide what counts as similar. A small gap penalty lets the alignment jump over inserted alarms and suits plants in which unrelated alarms mix into every flood; a mismatch penalty larger than twice the gap penalty, as in the defaults, makes the algorithm prefer two gaps to pairing different alarms, which is right for alarms, where a mismatch has no meaning of partial similarity. The time-weighted variant multiplies the match score by $\exp(-|t_i-t_j|/\tau)$, where $t_i$ and $t_j$ are the times of the two alarms since the start of their floods, so that the same alarm counts fully only if it arrives at a similar stage \cite{cheng:2013:sw}. It distinguishes faults that raise the same alarms at different speeds, and it separates floods of the same fault when the speed varies with the size of the disturbance.
+
+\begin{apibox}{similarity\_matrix(X, Y=None, method="sw", time\_scale=300.0, max\_len=60, match=1.0, mismatch=-0.6, gap=-0.4)}
+\code{method}: \code{"jaccard"} (sets of alarms), \code{"tfidf"} (frequency-weighted counts), \code{"sw"} (alignment, normalised by the shorter flood) or \code{"tsw"} (time-weighted alignment). \code{time\_scale}: the constant $\tau$ in seconds. \code{max\_len}: floods are cut to their first alarms; the beginning carries most of the information about the cause, and the cost of the alignment grows with the product of the lengths. \code{smith\_waterman(a, b)} returns the score of one pair and \code{align(a, b)} the score with the matched pairs.
+\end{apibox}
 
 \pysnippet{examples/07_floods/plot_01_flood_detection.py}{align}
 
@@ -29,11 +83,15 @@ Two floods of the stuck coolant valve share the reactor temperature, pressure an
 
 \section{Clustering floods into recurring types}\label{sec:floods:cluster}
 
-A history of floods contains a few recurring types. Finding them gives the alarm engineer a list of situations to address, from the most frequent down, and gives the operator a library of known floods. \code{FloodClusterer} computes the pairwise similarity of the floods with the Jaccard coefficient of their alarm sets, the Smith--Waterman similarity or its time-weighted variant, and clusters them hierarchically; the pattern of each cluster is the sequence of alarms that most of its members share, in their typical order \cite{lai:2017:pattern}.
+A history of floods contains a few recurring types. Finding them gives the alarm engineer a list of situations to address, from the most frequent down, and gives the operator a library of known floods. \code{FloodClusterer} computes the pairwise similarity of the floods with one of the four measures and clusters them hierarchically, as \cref{sec:corr:similarity} did with alarms: every flood starts as its own cluster, the two most similar clusters are merged again and again, and the tree is cut where the average similarity of the merged clusters would fall below a threshold. The pattern of each cluster is the sequence of alarms that most of its members share, in their typical order \cite{lai:2017:pattern}: every member is aligned with the medoid, the member most similar to all the others, and the alarms of the medoid that are matched in at least half of the members form the pattern.
+
+\begin{apibox}{FloodClusterer(method="sw", n\_clusters=None, distance\_threshold=0.6, linkage="average", time\_scale=300.0, max\_len=60)}
+\code{method}: the similarity. \code{distance\_threshold}: the tree is cut at this distance, one minus the similarity; a larger value gives fewer and looser clusters. \code{n\_clusters}: a fixed number of clusters instead of the threshold. After \code{fit}: \code{labels\_}, \code{similarity\_}, \code{linkage\_} for the dendrogram, and \code{patterns\_}, the common pattern of every cluster. \code{consensus\_pattern(episodes, min\_fraction=0.5)} computes the pattern of any group of floods.
+\end{apibox}
 
 \pysnippet{examples/07_floods/plot_02_flood_clustering.py}{cluster}
 
-On the 100 floods the three similarities give different clusterings (\cref{fig:07_floods/plot_02_flood_clustering_1}). Compared with the faults behind the floods, the Jaccard similarity reaches an adjusted Rand index of 0.87, the Smith--Waterman similarity 0.73, and the time-weighted similarity only 0.25, because it splits floods of the same fault that unfold at different speeds into 49 small clusters. In this plant the faults raise distinctive sets of alarms and the order adds little; where several faults raise the same alarms in a different order, as in the plants studied by Lai et al., alignment is the better choice. The cluster patterns are readable descriptions: the compressor trip appears as its low suction pressure, low recycle flow and low motor current alarms, the reflux pump trip as the condenser, column and decanter alarms it raises.
+On the 83 floods that have a fault behind them the three similarities give different clusterings (\cref{fig:07_floods/plot_02_flood_clustering_1}). Compared with the faults behind the floods, the Jaccard similarity reaches an adjusted Rand index of 0.87, the Smith--Waterman similarity 0.73, and the time-weighted similarity only 0.25, because it splits floods of the same fault that unfold at different speeds into 49 small clusters. In this plant the faults raise distinctive sets of alarms and the order adds little; where several faults raise the same alarms in a different order, as in the plants studied by Lai et al., alignment is the better choice. In a plant the causes are not known, and the agreement cannot be computed; the clustering is then judged by its patterns, and the threshold is set so that each cluster has a pattern the process engineers recognise as one situation. The cluster patterns are readable descriptions: the compressor trip appears as its low suction pressure, low recycle flow and low motor current alarms, the reflux pump trip as the condenser, column and decanter alarms it raises.
 
 Frequent itemsets give a view of the floods that needs no clustering: the sets of alarms that occur together in many floods \cite{hu:2018:itemsets}.
 
@@ -41,11 +99,15 @@ Frequent itemsets give a view of the floods that needs no clustering: the sets o
 
 The high separator level, the high and low column bottom levels and the low decanter level occur together in a quarter of all floods: the level wave of a feed disturbance, already met among the suppression rules, is the most common ingredient of the floods of this plant.
 
-\exf{07_floods/plot_02_flood_clustering_1}[Clustering of floods]{Smith--Waterman similarity of the 100 floods (left) and the dendrogram of their clustering (right).}
+\exf{07_floods/plot_02_flood_clustering_1}[Clustering of floods]{Smith--Waterman similarity of the 83 fault-related floods (left) and the dendrogram of their clustering (right).}
 
 \section{Classifying a new flood early}\label{sec:floods:classify}
 
-Once the types are known, a new flood can be classified by its nearest neighbours in the library. \code{FloodClassifier} is a scikit-learn classifier on episodes with the same three similarities. The operator gains most if the class is known early, while the flood is still building up; \code{EarlyFloodClassifier} classifies the flood from its first $k$ alarms and reports the accuracy as a function of $k$ \cite{lai:2017:online}.
+Once the types are known, a new flood can be classified by its nearest neighbours in the library. \code{FloodClassifier} is a scikit-learn classifier on episodes with the same four similarities. It finds the $k$ most similar floods of the library and returns the label most of them carry. The method needs no training beyond storing the library, it works with a handful of examples per class, and its answer comes with its justification: the past floods it was based on can be shown to the operator, with their dates and with what was done.
+
+\begin{apibox}{FloodClassifier(method="sw", n\_neighbors=3, unknown\_threshold=None, time\_scale=300.0, max\_len=60)}
+\code{n\_neighbors}: the number of neighbours that vote; one when the library has only a few floods per class. \code{unknown\_threshold}: when the best similarity is below this value the flood is reported as \code{"unknown"}. \code{fit(episodes, labels)}, \code{predict}, \code{predict\_proba} and \code{score} follow scikit-learn; \code{kneighbors} returns the most similar floods of the library. \code{EarlyFloodClassifier(classifier)} wraps a classifier, cuts the floods to their first alarms and reports with \code{accuracy\_curve} the accuracy as a function of the number of alarms seen.
+\end{apibox} The operator gains most if the class is known early, while the flood is still building up; \code{EarlyFloodClassifier} classifies the flood from its first $k$ alarms and reports the accuracy as a function of $k$ \cite{lai:2017:online}.
 
 \pysnippet{examples/07_floods/plot_03_flood_classification.py}{classify}
 
@@ -60,3 +122,23 @@ A classifier trained on a history knows only the faults of that history. A new f
 When the floods of the stuck coolant valve are removed from the library, a Jaccard similarity threshold of 0.4 flags 71 percent of the floods of this fault as unknown and 9 percent of the known floods; at 0.5 every flood of the new fault is flagged, but so are a quarter of the known ones. A false unknown costs the operator little, since the flood is simply handled without a suggestion, so the higher threshold is the safer setting.
 
 The nearest-neighbour classifiers of this chapter are transparent and need few examples. Classifiers that learn the representation of the flood, such as the convolutional-kernel method of Manca et al.\ \cite{manca:2024:casim}, are a recent alternative developed on the public Tennessee-Eastman floods \cite{manca:2020:tep}; they are outside the scope of the package, but its readers of the public data sets make a comparison on the same data possible.
+
+\section{Choosing a similarity and reading the result}\label{sec:floods:choosing}
+
+The four similarities form a ladder of what they take into account (\cref{tab:floods:methods}), and more is not better. The benchmark plant showed it: its faults raise different sets of alarms, the sets are enough, and the order and the timing add noise where they vary between occurrences of the same fault. Alignment earns its cost where different causes raise largely the same alarms, in a compact unit with few measurements or within one section of a plant, and where the first alarms must decide before the sets have filled up. A sound procedure is to compute the set-based and the alignment similarity on the same labelled floods and to compare their accuracy as in \cref{sec:floods:classify}; where no labels exist, to compare how recognisable the cluster patterns are.
+
+The results of this chapter are read by two audiences. The alarm engineer reads the clusters as a list of work: the largest cluster is the flood that returns most often, its pattern names the alarms to rationalise or to suppress with the rules of \cref{ch:patterns}, and its first alarms show where a first-out indication helps. The operator reads the classifier, and for the operator its errors are not symmetric. A wrong name given with confidence leads astray; no name leaves the operator where the alarm list alone would have left them. This is why the unknown threshold matters more than the last percent of accuracy, and why the classifier should show its neighbours and not only its verdict.
+
+Floods are also the place where the limits of alarm data are met. A flood whose cause raises no distinctive alarm cannot be named from alarms, however good the similarity; the faults of \cref{sec:patterns:faults} with few and uncertain sequences are of this kind, and \cref{ch:operator} adds the process measurements for them.
+
+\begin{table}[htbp]\centering\small
+\caption[Similarity measures of floods]{The similarity measures of floods: what they use, what they ignore, and when to choose them.}\label{tab:floods:methods}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Uses & Ignores & Choose when \\\midrule
+\code{"jaccard"} & which alarms occurred & counts, order, timing & causes raise different alarms; robust default; first choice for clustering \\
+\code{"tfidf"} & counts, weighted by rarity & order, timing & a few alarms take part in almost every flood \\
+\code{"sw"} & order of first occurrences & timing & causes share alarms but differ in order; classification from the first alarms \\
+\code{"tsw"} & order and time since the start & nothing & the speed of the upset distinguishes the causes and is reproducible \\\bottomrule
+\end{tabularx}
+\end{table}

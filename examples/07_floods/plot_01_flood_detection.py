@@ -1,11 +1,21 @@
 """
-Detecting and comparing alarm floods
-====================================
+When was the operator flooded, and are two floods the same?
+===========================================================
 
-A flood starts when ten alarms are annunciated within ten minutes and ends
-when the rate falls below five. Two floods with the same root cause raise
-similar alarms in a similar order; the Smith–Waterman local alignment finds
-the common part even when alarms are missing, inserted or swapped.
+An operator can handle about one alarm in ten minutes over a shift, and a
+burst of a few more for a short time. ISA-18.2 and EEMUA 191 draw the line at
+**ten alarms in ten minutes**: from there on it is a *flood*, alarms are
+missed, and the alarm system no longer supports the operator. The flood ends
+when the rate falls below five.
+
+This example
+
+1. finds the floods of four weeks and looks at their size,
+2. compares two floods of the same fault alarm by alarm, with the
+   Smith–Waterman alignment.
+
+The alignment is the basis of the next two examples, so it is worth seeing on
+one pair before it is applied to thousands.
 """
 
 import matplotlib.pyplot as plt
@@ -15,6 +25,16 @@ from alarmkit.viz import PALETTE, plot_alarm_rate, plot_alignment
 
 res = ak.datasets.load_plant(days=28, state_based=True)
 log = ak.ChatterFilter().fit_transform(res.log)
+
+# %%
+# Detecting the floods
+# --------------------
+#
+# The chattering alarms are filtered first; a single chattering alarm can
+# produce ten annunciations in ten minutes without any upset in the plant.
+# ``flood_episodes`` turns every flood into a sequence of alarms.
+# ``unique=True`` keeps each alarm at its first occurrence only, and ``label``
+# attaches the fault that was active (0: none).
 
 # [snippet:detect]
 floods = ak.detect_floods(log, threshold=10, window="10min")
@@ -32,8 +52,27 @@ for _, f in floods[(floods.start >= "2025-03-17") & (floods.start < "2025-03-20"
 fig.tight_layout()
 
 # %%
+# There are **100 floods in 28 days**, more than three a day. An average flood
+# has 40 annunciations of 9 different alarms; the largest has 318
+# annunciations of 23 alarms. The difference between annunciations and
+# different alarms is repetition: in a flood the same alarms return again and
+# again.
+#
+# In the figure the shaded intervals are floods. Between them the rate is
+# close to zero. The plant is quiet most of the time and overwhelmed for short
+# periods; an average alarm rate hides this completely.
+#
+# Of the 100 floods, 83 have a fault behind them. The other 17 (label 0) come
+# from load changes: nothing is broken, but many variables move at once.
+#
 # Aligning two floods of the same fault
 # -------------------------------------
+#
+# Two floods of fault 3 (the reactor coolant valve stuck closed) are compared.
+# ``align`` looks for the best matching stretch of the two sequences. A match
+# scores +1, a skipped alarm costs 0.4, and pairing two different alarms costs
+# 0.6.
+
 # [snippet:align]
 same = [i for i, e in enumerate(eps) if e.label == 3]
 a, b = eps[same[0]].states, eps[same[1]].states
@@ -44,3 +83,31 @@ print("alignment score", score, "normalised similarity", round(score / min(len(a
 plot_alignment(a, b, pairs, names=("flood 1 (fault 3)", "flood 2 (fault 3)"))
 plt.tight_layout()
 plt.show()
+
+# %%
+# Read the two printed sequences. Both contain the reactor core of the fault:
+# ``R.T.HI``, ``R.CWT.HI``, ``R.T.HH``, ``R.P.HI``, then the cooler and
+# separator temperatures. But the first flood begins with a compressor
+# pressure alarm and has a feed tank alarm in the middle; the second begins
+# with four compressor and column alarms that the first does not have, and two
+# of its alarms arrive in swapped order.
+#
+# The figure shows what the alignment does with this: the lines connect the
+# matched alarms, and the unmatched ones are skipped. The score is 4.8;
+# divided by the length of the shorter flood (11) the similarity is **0.44**.
+#
+# A similarity of 0.44 for two floods of the *same* fault is a sobering
+# number, and a realistic one. The same fault at a different load, with a
+# different disturbance in the background, gives a visibly different flood.
+# Any method that recognises floods must live with this variation.
+#
+# Take-away
+# ---------
+#
+# * Count floods and time in flood, not only the average alarm rate.
+# * Compare floods on first occurrences; repetitions carry no information
+#   about the cause.
+# * Even identical causes give floods that agree only in part. Whether the
+#   agreement is enough to recognise the cause is tested in
+#   :ref:`flood classification
+#   <sphx_glr_auto_examples_07_floods_plot_03_flood_classification.py>`.
