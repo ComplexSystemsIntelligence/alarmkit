@@ -1,0 +1,6 @@
+﻿alarmkit.datasets.PLANT\_FAULTS
+===============================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autodata:: PLANT_FAULTS

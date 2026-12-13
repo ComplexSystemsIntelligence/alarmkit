@@ -1,0 +1,12 @@
+﻿alarmkit.causality.transfer\_entropy
+====================================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: transfer_entropy
+
+.. include:: alarmkit.causality.transfer_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,140 @@
+
+
+.. _sphx_glr_auto_examples_06_patterns:
+
+Temporal patterns and suppression
+---------------------------------
+
+The examples of Chapter 7 of the book, `Mining temporal patterns and suppressing predictable alarms <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm is an interval: it starts, lasts and ends. Two alarms can therefore be related in more ways than &quot;before&quot; and &quot;after&quot;. Multi-temporal sequence mining keeps four relations between an earlier-starting alarm and a later one:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_01_multitemporal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_01_multitemporal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What follows what, and how? Multi-temporal sequences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If the times of the faults are known, from a simulator as here or from the incident records of a plant, they can be put into the log as events. The frequent sequences that start with a fault event then describe its consequences, and two questions can be answered with numbers:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_02_fault_characterization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_02_fault_characterization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What does each fault do to the alarm system?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If the separator level alarm follows the reactor level alarm nine times out of ten, the tenth-to-be announcement tells the operator nothing new. A suppression rule is a frequent sequence whose last step has a high transition confidence:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_03_suppression_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_03_suppression_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms can be predicted, and safely suppressed?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The benchmark plant has 85 configured alarms; a refinery has tens of thousands. Mining all of them at once is slow, and it finds sequences between alarms that have nothing in common except being frequent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_04_hierarchical_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_04_hierarchical`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From areas to alarms: mining along the plant hierarchy</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A text compressor works by finding what repeats. The same idea finds the recurring patterns of an alarm log, with almost no parameters.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_05_compression_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_05_compression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding recurring patterns by compression</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Process mining draws a map of a log: events are nodes, &quot;directly follows&quot; relations are arrows. For a whole alarm and event log the map is a hairball, because the log mixes every situation the plant has been in.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_06_log_partition_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_06_log_partition`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">One readable process model per scenario</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_patterns/plot_01_multitemporal
+   /auto_examples/06_patterns/plot_02_fault_characterization
+   /auto_examples/06_patterns/plot_03_suppression_rules
+   /auto_examples/06_patterns/plot_04_hierarchical
+   /auto_examples/06_patterns/plot_05_compression
+   /auto_examples/06_patterns/plot_06_log_partition
+

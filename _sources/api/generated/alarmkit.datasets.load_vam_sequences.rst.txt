@@ -1,0 +1,12 @@
+﻿alarmkit.datasets.load\_vam\_sequences
+======================================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autofunction:: load_vam_sequences
+
+.. include:: alarmkit.datasets.load_vam_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

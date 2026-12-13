@@ -1,0 +1,12 @@
+﻿alarmkit.operator.process\_model\_metrics
+=========================================
+
+.. currentmodule:: alarmkit.operator
+
+.. autofunction:: process_model_metrics
+
+.. include:: alarmkit.operator.process_model_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

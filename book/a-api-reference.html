@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x14-86000A"></a>API reference</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The public objects of the package, module by module, with their call
+signatures and the first sentence of their documentation. The complete
+reference with all parameters, attributes and examples is part of the online
+documentation.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-A-1"><span class="titlemark">A.1   </span> <a id="x14-87000A.1"></a>Alarm logs and episodes: <span class="ec-lmtt-10x-x-109">alarmkit.log</span></h3>
+<!-- l. 7 --><p class="noindent">
+<a id="x14-87001r1"></a></p> <!-- l. 8 --><div class="longtable"> <table class="longtable" id="TBL-72"><colgroup id="TBL-72-1g"><col id="TBL-72-1"/><col id="TBL-72-2"/></colgroup>
+<tr id="TBL-72-1-"><td class="td01" colspan="2" id="TBL-72-1-1" style="text-align:left;"></td></tr><tr id="TBL-72-2-"><td class="td01" id="TBL-72-2-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-72-2-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-72-3-"><td class="td01" colspan="2" id="TBL-72-3-1" style="text-align:left;"></td></tr><tr id="TBL-72-5-"><td class="td01" id="TBL-72-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-72-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-72-14-"><td class="td01" id="TBL-72-14-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10">AlarmLog
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-72-14-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmr-10">An
+  alarm
+  and
+  event
+  (A&amp;E)
+  log.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-72-15-"><td class="td01" id="TBL-72-15-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">Episode
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-72-15-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  trace
+  or
+  an
+  alarm
+  flood:
+  states
+  with
+  activation
+  (and
+  end)
+  times.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-72-16-"><td class="td01" id="TBL-72-16-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10">EpisodeSet
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-72-16-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A
+  collection
+  of
+  Episode
+  objects
+  (traces,
+  floods,
+  fault
+  scenarios).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-72-17-"><td class="td01" id="TBL-72-17-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10">to_timedelta
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-72-17-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">Convert
+  a
+  window
+  specification
+  to
+  a
+  pandas.Timedelta.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-72-18-"><td class="td01" id="TBL-72-18-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">CANONICAL_COLUMNS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-72-18-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-72-11-"><td class="td01" colspan="2" id="TBL-72-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-2"><span class="titlemark">A.2   </span> <a id="x14-88000A.2"></a>Master alarm database and plant hierarchy: <span class="ec-lmtt-10x-x-109">alarmkit.config</span></h3>
+<!-- l. 17 --><p class="noindent">
+<a id="x14-88001r2"></a></p> <!-- l. 18 --><div class="longtable"> <table class="longtable" id="TBL-73"><colgroup id="TBL-73-1g"><col id="TBL-73-1"/><col id="TBL-73-2"/></colgroup>
+<tr id="TBL-73-1-"><td class="td01" colspan="2" id="TBL-73-1-1" style="text-align:left;"></td></tr><tr id="TBL-73-2-"><td class="td01" id="TBL-73-2-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-73-2-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-73-3-"><td class="td01" colspan="2" id="TBL-73-3-1" style="text-align:left;"></td></tr><tr id="TBL-73-5-"><td class="td01" id="TBL-73-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-73-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-73-14-"><td class="td01" id="TBL-73-14-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10">MasterAlarmDatabase
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-73-14-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Rationalised
+  alarm
+  definitions
+  (the
+  alarm
+  philosophy
+  in
+  table
+  form).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-73-15-"><td class="td01" id="TBL-73-15-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10">PlantHierarchy
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-73-15-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">ISA-95
+  style
+  hierarchy
+  of
+  the
+  plant
+  (area</span>
+<!-- l. 20 --><math display="inline"><mo>→</mo></math>
+<span class="ec-lmr-10">production
+  unit</span>
+<!-- l. 20 --><math display="inline"><mo>→</mo></math>
+<span class="ec-lmr-10">unit</span>
+<!-- l. 20 --><math display="inline"><mo>→</mo></math>
+<span class="ec-lmr-10">tag).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-73-16-"><td class="td01" id="TBL-73-16-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10">priority_from_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-73-16-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">Priority
+  from
+  consequence
+  severity
+  and
+  allowable
+  response
+  time.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-73-17-"><td class="td01" id="TBL-73-17-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10">ISA_PRIORITY_MATRIX
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-73-17-2" style="text-align:left;"> <!-- l. 22 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-73-11-"><td class="td01" colspan="2" id="TBL-73-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-3"><span class="titlemark">A.3   </span> <a id="x14-89000A.3"></a>Benchmark data: <span class="ec-lmtt-10x-x-109">alarmkit.datasets</span></h3>
+<!-- l. 26 --><p class="noindent">
+<a id="x14-89001r3"></a></p> <!-- l. 27 --><div class="longtable"> <table class="longtable" id="TBL-74"><colgroup id="TBL-74-1g"><col id="TBL-74-1"/><col id="TBL-74-2"/></colgroup>
+<tr id="TBL-74-1-"><td class="td01" colspan="2" id="TBL-74-1-1" style="text-align:left;"></td></tr><tr id="TBL-74-2-"><td class="td01" id="TBL-74-2-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-74-2-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-74-3-"><td class="td01" colspan="2" id="TBL-74-3-1" style="text-align:left;"></td></tr><tr id="TBL-74-5-"><td class="td01" id="TBL-74-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-74-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-74-14-"><td class="td01" id="TBL-74-14-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">PlantSimulator
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-74-14-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">Reaction–separation–purification
+  plant
+  with
+  alarms
+  and
+  an
+  operator
+  model.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-15-"><td class="td01" id="TBL-74-15-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">SimulationResult
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-74-15-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Output
+  of
+  PlantSimulator.run.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-16-"><td class="td01" id="TBL-74-16-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">PLANT_FAULTS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-74-16-2" style="text-align:left;"> <!-- l. 30 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-17-"><td class="td01" id="TBL-74-17-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">PLANT_VARIABLES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-74-17-2" style="text-align:left;"> <!-- l. 31 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-18-"><td class="td01" id="TBL-74-18-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">load_alkylation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-18-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  and
+  operator-action
+  log
+  of
+  an
+  industrial
+  HF
+  alkylation
+  plant.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-19-"><td class="td01" id="TBL-74-19-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">load_tep_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-19-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">Read
+  the
+  Tennessee-Eastman-Process
+  alarm
+  management
+  dataset.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-20-"><td class="td01" id="TBL-74-20-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10">load_vam_floods
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-20-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Read
+  the
+  VAM
+  alarm-flood
+  sequence
+  dataset
+  (Chen
+  &amp;
+  Hu,
+  IEEE
+  DataPort,
+  doi:10.21227/031m-r471).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-21-"><td class="td01" id="TBL-74-21-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10">load_swat
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-21-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Read
+  the
+  SWaT
+  testbed
+  data
+  and
+  turn
+  it
+  into
+  an
+  alarm
+  log
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-22-"><td class="td01" id="TBL-74-22-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10">make_alarm_sequences
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-22-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Labelled
+  alarm
+  sequences
+  from
+  fault
+  templates
+  (quick
+  tests
+  and
+  didactic
+  examples).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-23-"><td class="td01" id="TBL-74-23-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10">load_plant
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-23-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Simulate
+  (and
+  cache)
+  the
+  benchmark
+  plant
+  of
+  PlantSimulator.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-74-24-"><td class="td01" id="TBL-74-24-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10">load_vam_sequences
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-74-24-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  sequences
+  of
+  the
+  vinyl-acetate
+  benchmark
+  of
+  Dörgő,
+  Pigler
+  &amp;
+  Abonyi
+  (J.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-74-11-"><td class="td01" colspan="2" id="TBL-74-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-4"><span class="titlemark">A.4   </span> <a id="x14-90000A.4"></a>Performance metrics: <span class="ec-lmtt-10x-x-109">alarmkit.kpi</span></h3>
+<!-- l. 42 --><p class="noindent">
+<a id="x14-90001r4"></a></p> <!-- l. 43 --><div class="longtable"> <table class="longtable" id="TBL-75"><colgroup id="TBL-75-1g"><col id="TBL-75-1"/><col id="TBL-75-2"/></colgroup>
+<tr id="TBL-75-1-"><td class="td01" colspan="2" id="TBL-75-1-1" style="text-align:left;"></td></tr><tr id="TBL-75-2-"><td class="td01" id="TBL-75-2-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-75-2-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-75-3-"><td class="td01" colspan="2" id="TBL-75-3-1" style="text-align:left;"></td></tr><tr id="TBL-75-5-"><td class="td01" id="TBL-75-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-75-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-75-14-"><td class="td01" id="TBL-75-14-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-10">annunciated
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-14-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  that
+  reached
+  the
+  operator:
+  alarms
+  and
+  warnings
+  that
+  were
+  not
+  shelved
+  or
+  suppressed.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-15-"><td class="td01" id="TBL-75-15-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-10">alarm_rate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-15-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Annunciated
+  alarms
+  per
+  time
+  bin
+  (per
+  column
+  value
+  with
+  by,
+  e.g.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-16-"><td class="td01" id="TBL-75-16-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-10">load_metrics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-16-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Load-based
+  metrics
+  of
+  ISA-18.2
+  /
+  EEMUA
+  191.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-17-"><td class="td01" id="TBL-75-17-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-10">top_bad_actors
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-17-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">The
+  most
+  frequent
+  annunciated
+  alarms
+  with
+  their
+  share
+  of
+  the
+  total
+  load.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-18-"><td class="td01" id="TBL-75-18-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10">priority_distribution
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-18-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  annunciated
+  alarms
+  by
+  priority
+  (target</span>
+<!-- l. 48 --><math display="inline"><mo>≈</mo></math>
+<span class="ec-lmr-10">80/15/5
+  %
+  low/medium/high).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-19-"><td class="td01" id="TBL-75-19-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10">run_lengths
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-19-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Run
+  lengths
+  (s)
+  per
+  alarm:
+  times
+  between
+  consecutive
+  activations
+  of
+  the
+  same
+  state.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-20-"><td class="td01" id="TBL-75-20-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">chatter_index
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-20-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Chatter
+  index</span>
+<!-- l. 50 --><math display="inline"><mi>ψ</mi></math>
+<span class="ec-lmr-10">of
+  each
+  alarm
+  (Kondaveeti
+  et
+  al.,
+  2013;
+  thesis
+  app.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-21-"><td class="td01" id="TBL-75-21-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">chattering_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-21-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  whose
+  chatter
+  index
+  exceeds
+  cutoff
+  (default
+  3
+  alarms/min).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-22-"><td class="td01" id="TBL-75-22-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">fleeting_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-22-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  annunciations
+  shorter
+  than
+  max_duration
+  seconds,
+  per
+  alarm.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-23-"><td class="td01" id="TBL-75-23-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10">stale_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-23-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Annunciations
+  that
+  stayed
+  active
+  longer
+  than
+  threshold
+  (default
+  24
+  h).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-24-"><td class="td01" id="TBL-75-24-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10">standing_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-24-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-10">Number
+  of
+  alarms
+  standing
+  (active)
+  in
+  each
+  bin
+  —
+  the
+  operator’s
+  background
+  load.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-25-"><td class="td01" id="TBL-75-25-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10">duration_statistics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-25-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Distribution
+  summary
+  of
+  annunciation
+  durations
+  (s):
+  quantiles
+  and
+  share
+  below
+  10/60/200
+  s.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-26-"><td class="td01" id="TBL-75-26-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">eemua_level
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-26-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Performance
+  level
+  of
+  an
+  alarm
+  system
+  on
+  the
+  EEMUA
+  191
+  chart.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-27-"><td class="td01" id="TBL-75-27-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">EEMUA_LEVELS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-75-27-2" style="text-align:left;"> <!-- l. 57 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-28-"><td class="td01" id="TBL-75-28-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">ISA_TARGETS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-75-28-2" style="text-align:left;"> <!-- l. 58 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-29-"><td class="td01" id="TBL-75-29-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">isa_benchmark
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-29-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Compare
+  the
+  log
+  with
+  the
+  ISA-18.2
+  performance
+  targets.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-30-"><td class="td01" id="TBL-75-30-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">KPIReport
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-75-30-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">All
+  seven
+  categories
+  of
+  alarm-system
+  metrics
+  for
+  one
+  log.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-31-"><td class="td01" id="TBL-75-31-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">daily_kpis
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-31-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Load
+  and
+  diagnostic
+  KPIs
+  per
+  day
+  (or
+  other
+  period):
+  the
+  input
+  of
+  drift
+  monitoring.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-75-32-"><td class="td01" id="TBL-75-32-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">alarms_per_window
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-75-32-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Number
+  of
+  annunciated
+  alarms
+  in
+  the
+  trailing
+  window
+  at
+  each
+  activation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-75-11-"><td class="td01" colspan="2" id="TBL-75-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-5"><span class="titlemark">A.5   </span> <a id="x14-91000A.5"></a>Cleaning and features: <span class="ec-lmtt-10x-x-109">alarmkit.preprocessing</span></h3>
+<!-- l. 66 --><p class="noindent">
+<a id="x14-91001r5"></a></p> <!-- l. 67 --><div class="longtable"> <table class="longtable" id="TBL-76"><colgroup id="TBL-76-1g"><col id="TBL-76-1"/><col id="TBL-76-2"/></colgroup>
+<tr id="TBL-76-1-"><td class="td01" colspan="2" id="TBL-76-1-1" style="text-align:left;"></td></tr><tr id="TBL-76-2-"><td class="td01" id="TBL-76-2-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-76-2-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-76-3-"><td class="td01" colspan="2" id="TBL-76-3-1" style="text-align:left;"></td></tr><tr id="TBL-76-5-"><td class="td01" id="TBL-76-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-76-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-76-14-"><td class="td01" id="TBL-76-14-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">ChatterFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-14-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Remove
+  chattering
+  annunciations.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-15-"><td class="td01" id="TBL-76-15-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">DurationFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-15-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Drop
+  fleeting
+  and
+  long-standing
+  annunciations
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-16-"><td class="td01" id="TBL-76-16-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">DelayTimerFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-16-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Apply
+  on-
+  and
+  off-delay
+  timers
+  to
+  a
+  recorded
+  log
+  (what-if
+  analysis).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-17-"><td class="td01" id="TBL-76-17-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">TraceSegmenter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-17-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Add
+  a
+  trace
+  column:
+  event
+  chains
+  separated
+  by
+  quiet
+  periods
+  longer
+  than
+  gap.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-18-"><td class="td01" id="TBL-76-18-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-10">FloodSegmenter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-18-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Add
+  a
+  flood
+  column
+  with
+  the
+  index
+  of
+  the
+  alarm
+  flood
+  (NaN
+  outside
+  floods).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-19-"><td class="td01" id="TBL-76-19-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">Deduplicator
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-19-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Remove
+  repeated
+  activations
+  of
+  the
+  same
+  alarm
+  within
+  window
+  seconds.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-20-"><td class="td01" id="TBL-76-20-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">BagOfAlarms
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-20-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Counts
+  (or
+  presence)
+  of
+  states
+  in
+  each
+  episode
+  —
+  the
+  "fingerprint"
+  of
+  a
+  fault.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-21-"><td class="td01" id="TBL-76-21-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">SequenceVectorizer
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-21-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">n-grams
+  of
+  consecutive
+  states
+  (order-aware
+  fingerprint
+  of
+  an
+  episode).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-22-"><td class="td01" id="TBL-76-22-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-10">FirstAlarmsEncoder
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-22-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">One-hot
+  encoding
+  of
+  the
+  first
+  k
+  distinct
+  states
+  (first-out
+  alarms)
+  of
+  each
+  episode.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-23-"><td class="td01" id="TBL-76-23-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">EpisodeFeatures
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-23-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Descriptive
+  features
+  of
+  episodes:
+  size,
+  timing
+  and
+  alarm
+  co-activation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-24-"><td class="td01" id="TBL-76-24-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-10">MaxMinWindowFeatures
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-24-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Rolling
+  maxima
+  and
+  minima
+  of
+  process
+  variables
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-25-"><td class="td01" id="TBL-76-25-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-10">RollingFeatures
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-76-25-2" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">Trailing-window
+  statistics
+  of
+  process
+  variables
+  (mean,
+  std,
+  min,
+  max,
+  slope,
+  last).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-76-26-"><td class="td01" id="TBL-76-26-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-10">extrema_dataset
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-76-26-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Training
+  set
+  of
+  the
+  "max–min"
+  alarm
+  design
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-76-11-"><td class="td01" colspan="2" id="TBL-76-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-6"><span class="titlemark">A.6   </span> <a id="x14-92000A.6"></a>Alarm design: <span class="ec-lmtt-10x-x-109">alarmkit.design</span></h3>
+<!-- l. 84 --><p class="noindent">
+<a id="x14-92001r6"></a></p> <!-- l. 85 --><div class="longtable"> <table class="longtable" id="TBL-77"><colgroup id="TBL-77-1g"><col id="TBL-77-1"/><col id="TBL-77-2"/></colgroup>
+<tr id="TBL-77-1-"><td class="td01" colspan="2" id="TBL-77-1-1" style="text-align:left;"></td></tr><tr id="TBL-77-2-"><td class="td01" id="TBL-77-2-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-77-2-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-77-3-"><td class="td01" colspan="2" id="TBL-77-3-1" style="text-align:left;"></td></tr><tr id="TBL-77-5-"><td class="td01" id="TBL-77-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-77-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-77-14-"><td class="td01" id="TBL-77-14-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10">far_mar
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-14-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">Empirical
+  false
+  and
+  missed
+  alarm
+  rate
+  of
+  a
+  plain
+  limit.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-15-"><td class="td01" id="TBL-77-15-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">roc_table
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-15-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">FAR
+  and
+  MAR
+  over
+  a
+  range
+  of
+  limits
+  (the
+  ROC
+  curve
+  of
+  an
+  alarm).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-16-"><td class="td01" id="TBL-77-16-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">optimal_limit
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-16-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Limit
+  minimising
+  weight
+  *
+  FAR
+  +
+  (1
+  -
+  weight)
+  *
+  MAR.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-17-"><td class="td01" id="TBL-77-17-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">markov_performance
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-17-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">FAR,
+  MAR
+  and
+  EDD
+  of
+  an
+  alarm
+  with
+  deadband
+  and
+  delay-timers
+  (Markov
+  chain).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-18-"><td class="td01" id="TBL-77-18-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-10">evaluate_alarm
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-18-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">FAR,
+  MAR
+  and
+  EDD
+  of
+  one
+  alarm
+  configuration
+  from
+  recorded
+  data.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-19-"><td class="td01" id="TBL-77-19-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-10">design_alarm
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-19-2" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">Grid
+  search
+  of
+  limit,
+  deadband
+  and
+  delay-timers.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-20-"><td class="td01" id="TBL-77-20-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-10">detection_delays
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-20-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Delay
+  from
+  each
+  fault
+  onset
+  to
+  the
+  first
+  alarm
+  (of
+  alarms)
+  within
+  horizon.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-21-"><td class="td01" id="TBL-77-21-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-10">filter_signal
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-77-21-2" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">Causal
+  filter
+  of
+  a
+  process
+  signal
+  before
+  the
+  alarm
+  limit
+  is
+  applied.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-22-"><td class="td01" id="TBL-77-22-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-10">AlarmLimitTree
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-77-22-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Informative
+  alarm
+  limits
+  from
+  a
+  decision
+  tree
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-23-"><td class="td01" id="TBL-77-23-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-10">PCAAlarm
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-77-23-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">PCA-based
+  multivariate
+  alarm
+  on
+  Hotelling’s
+  T^2
+  and
+  the
+  Q
+  (SPE)
+  statistic.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-77-24-"><td class="td01" id="TBL-77-24-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-10">ModeBasedLimits
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-77-24-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">State-based
+  (mode-dependent)
+  alarm
+  limits.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-77-11-"><td class="td01" colspan="2" id="TBL-77-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-7"><span class="titlemark">A.7   </span> <a id="x14-93000A.7"></a>Correlated alarms: <span class="ec-lmtt-10x-x-109">alarmkit.correlation</span></h3>
+<!-- l. 100 --><p class="noindent">
+<a id="x14-93001r7"></a></p> <!-- l. 101 --><div class="longtable"> <table class="longtable" id="TBL-78"><colgroup id="TBL-78-1g"><col id="TBL-78-1"/><col id="TBL-78-2"/></colgroup>
+<tr id="TBL-78-1-"><td class="td01" colspan="2" id="TBL-78-1-1" style="text-align:left;"></td></tr><tr id="TBL-78-2-"><td class="td01" id="TBL-78-2-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-78-2-2" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-78-3-"><td class="td01" colspan="2" id="TBL-78-3-1" style="text-align:left;"></td></tr><tr id="TBL-78-5-"><td class="td01" id="TBL-78-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-78-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-78-14-"><td class="td01" id="TBL-78-14-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-10">binary_similarity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-14-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">Pairwise
+  similarity
+  of
+  the
+  columns
+  of
+  a
+  binary
+  matrix.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-15-"><td class="td01" id="TBL-78-15-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">alarm_similarity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-15-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Similarity
+  of
+  alarms
+  from
+  their
+  binary
+  sequences
+  on
+  a
+  time
+  grid.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-16-"><td class="td01" id="TBL-78-16-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-10">lagged_correlation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-16-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Cross-correlation
+  of
+  the
+  activation
+  sequences
+  of
+  a
+  and
+  b
+  over
+  lags.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-17-"><td class="td01" id="TBL-78-17-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-10">correlation_delays
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-17-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">Best
+  lag
+  and
+  correlation
+  for
+  every
+  pair
+  of
+  alarms
+  (long
+  table).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-18-"><td class="td01" id="TBL-78-18-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-10">ascm_order
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-18-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Order
+  of
+  the
+  alarms
+  that
+  brings
+  similar
+  alarms
+  next
+  to
+  each
+  other
+  (for
+  the
+  ASCM
+  plot).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-19-"><td class="td01" id="TBL-78-19-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">AlarmClusterer
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-78-19-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Groups
+  of
+  correlated
+  alarms
+  (hierarchical
+  clustering
+  of
+  the
+  similarity
+  matrix).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-20-"><td class="td01" id="TBL-78-20-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-10">redundant_pairs
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-20-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">Pairs
+  of
+  alarms
+  whose
+  similarity
+  exceeds
+  threshold
+  (candidates
+  for
+  removal
+  or
+  grouping).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-21-"><td class="td01" id="TBL-78-21-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-10">first_out_alarms
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-78-21-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">How
+  often
+  each
+  alarm
+  is
+  the
+  first
+  of
+  an
+  episode
+  (first-out
+  alarm),
+  overall
+  and
+  per
+  label.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-22-"><td class="td01" id="TBL-78-22-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-10">SIMILARITY_MEASURES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-78-22-2" style="text-align:left;"> <!-- l. 110 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-78-23-"><td class="td01" id="TBL-78-23-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-10">AlarmEmbedding
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-78-23-2" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-10">Unsupervised
+  embedding
+  of
+  alarms
+  from
+  their
+  contexts
+  ("alarm2vec").</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-78-11-"><td class="td01" colspan="2" id="TBL-78-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-8"><span class="titlemark">A.8   </span> <a id="x14-94000A.8"></a>Causality and propagation: <span class="ec-lmtt-10x-x-109">alarmkit.causality</span></h3>
+<!-- l. 115 --><p class="noindent">
+<a id="x14-94001r8"></a></p> <!-- l. 116 --><div class="longtable"> <table class="longtable" id="TBL-79"><colgroup id="TBL-79-1g"><col id="TBL-79-1"/><col id="TBL-79-2"/></colgroup>
+<tr id="TBL-79-1-"><td class="td01" colspan="2" id="TBL-79-1-1" style="text-align:left;"></td></tr><tr id="TBL-79-2-"><td class="td01" id="TBL-79-2-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-79-2-2" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-79-3-"><td class="td01" colspan="2" id="TBL-79-3-1" style="text-align:left;"></td></tr><tr id="TBL-79-5-"><td class="td01" id="TBL-79-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-79-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-79-14-"><td class="td01" id="TBL-79-14-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmtt-10">follow_counts
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-14-2" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-10">Counts
+  of
+  ordered
+  pairs
+  a</span>
+<!-- l. 117 --><math display="inline"><mo>⇒</mo></math>
+<span class="ec-lmr-10">b:
+  b
+  is
+  activated
+  after
+  a
+  within
+  window.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-15-"><td class="td01" id="TBL-79-15-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-10">dependency
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-15-2" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-10">Dependency
+  measure
+  of
+  heuristic
+  process
+  mining
+  (thesis
+  eq.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-16-"><td class="td01" id="TBL-79-16-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmtt-10">directionality
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-16-2" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-10">Difference
+  of
+  the
+  transition
+  confidences
+  in
+  the
+  two
+  directions
+  (thesis
+  eq.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-17-"><td class="td01" id="TBL-79-17-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtt-10">PropagationNetwork
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-79-17-2" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Directed
+  network
+  of
+  how
+  alarms
+  (or
+  plant
+  units)
+  follow
+  each
+  other.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-18-"><td class="td01" id="TBL-79-18-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">transfer_entropy
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-18-2" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Transfer
+  entropy
+  from
+  binary
+  sequence
+  x
+  to
+  y
+  in
+  bits.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-19-"><td class="td01" id="TBL-79-19-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-10">transfer_entropy_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-19-2" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Transfer
+  entropy
+  between
+  all
+  pairs
+  of
+  alarms
+  (long
+  table).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-20-"><td class="td01" id="TBL-79-20-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-10">granger_causality
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-20-2" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">Does
+  the
+  past
+  of
+  x
+  improve
+  the
+  linear
+  prediction
+  of
+  y?
+  (Granger
+  causality.)</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-21-"><td class="td01" id="TBL-79-21-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-10">granger_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-79-21-2" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Pairwise
+  Granger
+  causality
+  of
+  process
+  variables.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-79-11-"><td class="td01" colspan="2" id="TBL-79-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-9"><span class="titlemark">A.9   </span> <a id="x14-95000A.9"></a>Temporal patterns and suppression: <span class="ec-lmtt-10x-x-109">alarmkit.patterns</span></h3>
+<!-- l. 128 --><p class="noindent">
+<a id="x14-95001r9"></a></p> <!-- l. 129 --><div class="longtable"> <table class="longtable" id="TBL-80"><colgroup id="TBL-80-1g"><col id="TBL-80-1"/><col id="TBL-80-2"/></colgroup>
+<tr id="TBL-80-1-"><td class="td01" colspan="2" id="TBL-80-1-1" style="text-align:left;"></td></tr><tr id="TBL-80-2-"><td class="td01" id="TBL-80-2-1" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-80-2-2" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-80-3-"><td class="td01" colspan="2" id="TBL-80-3-1" style="text-align:left;"></td></tr><tr id="TBL-80-5-"><td class="td01" id="TBL-80-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-80-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-80-14-"><td class="td01" id="TBL-80-14-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmtt-10">RELATIONS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-80-14-2" style="text-align:left;"> <!-- l. 130 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-15-"><td class="td01" id="TBL-80-15-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10">relation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-15-2" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">Temporal
+  predicate
+  of
+  two
+  events
+  with
+  st1
+  &lt;=
+  st2
+  (times
+  in
+  seconds),
+  or
+  None.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-16-"><td class="td01" id="TBL-80-16-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmtt-10">MultiTemporalMiner
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-80-16-2" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">Frequent
+  multi-temporal
+  patterns
+  of
+  alarm
+  (and
+  action/fault)
+  events.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-17-"><td class="td01" id="TBL-80-17-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmtt-10">HierarchicalTemporalMiner
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-80-17-2" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">Multi-temporal
+  mining
+  over
+  the
+  levels
+  of
+  the
+  plant
+  hierarchy
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-18-"><td class="td01" id="TBL-80-18-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmtt-10">SuppressionRules
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-80-18-2" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  suppression
+  rules
+  from
+  multi-temporal
+  patterns
+  (thesis,
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-19-"><td class="td01" id="TBL-80-19-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-10">add_fault_events
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-19-2" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Insert
+  the
+  known
+  faults
+  as
+  events
+  (kind="event")
+  so
+  that
+  patterns
+  can
+  start
+  with
+  them.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-20-"><td class="td01" id="TBL-80-20-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-10">compress
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-20-2" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-10">Grammar-based
+  (Re-Pair)
+  compression
+  of
+  alarm
+  sequences.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-21-"><td class="td01" id="TBL-80-21-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-10">run_length_compress
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-21-2" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-10">Remove
+  immediate
+  repetitions:
+  a
+  a
+  b
+  b
+  b
+  a</span>
+<!-- l. 137 --><math display="inline"><mo>→</mo></math>
+<span class="ec-lmr-10">a
+  b
+  a.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-22-"><td class="td01" id="TBL-80-22-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-10">characteristic_patterns
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-22-2" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Characteristic
+  sub-sequences
+  found
+  by
+  compress,
+  with
+  their
+  frequency.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-23-"><td class="td01" id="TBL-80-23-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">pattern_string
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-23-2" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">("a",
+  "b",
+  "c"),
+  ("B",
+  "O")</span>
+<!-- l. 139 --><math display="inline"><mo>→</mo></math>
+<span class="ec-lmr-10">"a
+  -B-&gt;
+  b
+  -O-&gt;
+  c".</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-24-"><td class="td01" id="TBL-80-24-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtt-10">partition_log
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-24-2" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-10">Partition
+  a
+  log
+  into
+  sub-logs
+  by
+  its
+  frequent
+  patterns
+  (Bántay
+  &amp;
+  Abonyi,
+  2023).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-25-"><td class="td01" id="TBL-80-25-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmtt-10">transition_times
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-25-2" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-10">Delays
+  between
+  the
+  activations
+  of
+  source
+  and
+  the
+  next
+  activation
+  of
+  target.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-80-11-"><td class="td01" colspan="2" id="TBL-80-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-10"><span class="titlemark">A.10   </span> <a id="x14-96000A.10"></a>Alarm floods: <span class="ec-lmtt-10x-x-109">alarmkit.floods</span></h3>
+<!-- l. 145 --><p class="noindent">
+<a id="x14-96001r10"></a></p> <!-- l. 146 --><div class="longtable"> <table class="longtable" id="TBL-81"><colgroup id="TBL-81-1g"><col id="TBL-81-1"/><col id="TBL-81-2"/></colgroup>
+<tr id="TBL-81-1-"><td class="td01" colspan="2" id="TBL-81-1-1" style="text-align:left;"></td></tr><tr id="TBL-81-2-"><td class="td01" id="TBL-81-2-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-81-2-2" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-81-3-"><td class="td01" colspan="2" id="TBL-81-3-1" style="text-align:left;"></td></tr><tr id="TBL-81-5-"><td class="td01" id="TBL-81-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-81-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-81-14-"><td class="td01" id="TBL-81-14-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmtt-10">detect_floods
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-14-2" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  floods
+  of
+  an
+  alarm
+  log
+  (ISA-18.2
+  definition).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-15-"><td class="td01" id="TBL-81-15-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmtt-10">flood_episodes
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-15-2" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-10">The
+  annunciations
+  of
+  each
+  flood
+  as
+  an
+  EpisodeSet.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-16-"><td class="td01" id="TBL-81-16-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmtt-10">smith_waterman
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-16-2" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">Local
+  alignment
+  score
+  of
+  two
+  alarm
+  sequences.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-17-"><td class="td01" id="TBL-81-17-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmtt-10">align
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-17-2" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-10">Local
+  alignment
+  with
+  traceback.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-18-"><td class="td01" id="TBL-81-18-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmtt-10">similarity_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-18-2" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-10">Pairwise
+  similarity
+  of
+  floods
+  (or
+  any
+  episodes)
+  in
+  [0,1].</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-19-"><td class="td01" id="TBL-81-19-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmtt-10">FloodClusterer
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-19-2" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-10">Hierarchical
+  clustering
+  of
+  floods
+  on
+  alignment
+  similarity.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-20-"><td class="td01" id="TBL-81-20-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-10">FloodClassifier
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-20-2" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-10">Nearest-neighbour
+  flood
+  classifier
+  with
+  an
+  "unknown"
+  option
+  (open-set).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-21-"><td class="td01" id="TBL-81-21-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmtt-10">EarlyFloodClassifier
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-21-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Classify
+  a
+  flood
+  while
+  it
+  is
+  still
+  developing.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-22-"><td class="td01" id="TBL-81-22-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-10">flood_itemsets
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-22-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">Frequent
+  sets
+  of
+  alarms
+  that
+  annunciate
+  together
+  in
+  floods
+  (Apriori).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-23-"><td class="td01" id="TBL-81-23-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmtt-10">consensus_pattern
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-23-2" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  that
+  a
+  group
+  of
+  floods
+  share,
+  in
+  their
+  typical
+  order.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-81-11-"><td class="td01" colspan="2" id="TBL-81-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-11"><span class="titlemark">A.11   </span> <a id="x14-97000A.11"></a>Prediction: <span class="ec-lmtt-10x-x-109">alarmkit.prediction</span></h3>
+<!-- l. 160 --><p class="noindent">
+<a id="x14-97001r11"></a></p> <!-- l. 161 --><div class="longtable"> <table class="longtable" id="TBL-82"><colgroup id="TBL-82-1g"><col id="TBL-82-1"/><col id="TBL-82-2"/></colgroup>
+<tr id="TBL-82-1-"><td class="td01" colspan="2" id="TBL-82-1-1" style="text-align:left;"></td></tr><tr id="TBL-82-2-"><td class="td01" id="TBL-82-2-1" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-82-2-2" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-82-3-"><td class="td01" colspan="2" id="TBL-82-3-1" style="text-align:left;"></td></tr><tr id="TBL-82-5-"><td class="td01" id="TBL-82-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-82-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-82-14-"><td class="td01" id="TBL-82-14-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmtt-10">next_event_dataset
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-14-2" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">All
+  (prefix,
+  next
+  state)
+  pairs
+  of
+  a
+  collection
+  of
+  sequences.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-15-"><td class="td01" id="TBL-82-15-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-10">NextAlarmPredictor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-82-15-2" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Variable-order
+  Markov
+  model
+  of
+  alarm
+  sequences.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-16-"><td class="td01" id="TBL-82-16-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-10">ProgressionPredictor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-82-16-2" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-10">Predict
+  how
+  an
+  alarm
+  sequence
+  continues
+  by
+  alignment
+  to
+  past
+  episodes.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-17-"><td class="td01" id="TBL-82-17-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-10">AlarmForecaster
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-82-17-2" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-10">Probability
+  that
+  an
+  alarm
+  will
+  be
+  raised
+  within
+  a
+  horizon,
+  from
+  process
+  data.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-18-"><td class="td01" id="TBL-82-18-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmtt-10">LSTMSequenceClassifier
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-82-18-2" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-10">Embedding
+  +
+  LSTM
+  +
+  softmax
+  classifier
+  of
+  alarm
+  sequences,
+  in
+  numpy.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-19-"><td class="td01" id="TBL-82-19-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmtt-10">top_k_accuracy
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-19-2" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  cases
+  whose
+  true
+  class
+  is
+  among
+  the
+  k
+  most
+  probable
+  predictions.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-20-"><td class="td01" id="TBL-82-20-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmtt-10">predict_sequence
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-20-2" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmr-10">Roll
+  a
+  next-event
+  model
+  forward:
+  the
+  most
+  probable
+  continuation
+  of
+  prefix.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-21-"><td class="td01" id="TBL-82-21-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-10">event_tree
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-21-2" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-10">Tree
+  of
+  the
+  probable
+  continuations
+  of
+  a
+  sequence
+  (Abonyi
+  et
+  al.,
+  Complexity
+  2021).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-22-"><td class="td01" id="TBL-82-22-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmtt-10">sequence_similarity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-22-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Similarity
+  of
+  a
+  predicted
+  and
+  an
+  actual
+  sequence:
+  1</span>
+<!-- l. 170 --><math display="inline"><mo>−</mo></math>
+<span class="ec-lmr-10">normalised
+  edit
+  distance.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-23-"><td class="td01" id="TBL-82-23-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-10">sequence_metrics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-23-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">Scores
+  of
+  predicted
+  against
+  actual
+  continuations
+  (Abonyi
+  et
+  al.,
+  2021).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-82-11-"><td class="td01" colspan="2" id="TBL-82-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-12"><span class="titlemark">A.12   </span> <a id="x14-98000A.12"></a>Fault diagnosis: <span class="ec-lmtt-10x-x-109">alarmkit.diagnosis</span></h3>
+<!-- l. 175 --><p class="noindent">
+<a id="x14-98001r12"></a></p> <!-- l. 176 --><div class="longtable"> <table class="longtable" id="TBL-83"><colgroup id="TBL-83-1g"><col id="TBL-83-1"/><col id="TBL-83-2"/></colgroup>
+<tr id="TBL-83-1-"><td class="td01" colspan="2" id="TBL-83-1-1" style="text-align:left;"></td></tr><tr id="TBL-83-2-"><td class="td01" id="TBL-83-2-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-83-2-2" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-83-3-"><td class="td01" colspan="2" id="TBL-83-3-1" style="text-align:left;"></td></tr><tr id="TBL-83-5-"><td class="td01" id="TBL-83-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-83-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-83-14-"><td class="td01" id="TBL-83-14-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-10">AlarmFaultClassifier
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-83-14-2" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-10">Fault
+  isolation
+  from
+  alarm
+  episodes
+  with
+  any
+  scikit-learn
+  classifier.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-15-"><td class="td01" id="TBL-83-15-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-10">fault_signatures
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-15-2" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  that
+  appear
+  in
+  at
+  least
+  min_share
+  of
+  the
+  episodes
+  of
+  each
+  fault.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-16-"><td class="td01" id="TBL-83-16-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-10">fault_similarity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-16-2" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-10">Jaccard
+  similarity
+  of
+  the
+  alarm
+  sets
+  of
+  the
+  faults
+  (thesis
+  eq.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-17-"><td class="td01" id="TBL-83-17-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">first_alarm_types
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-17-2" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">Number
+  of
+  different
+  first
+  alarms
+  after
+  each
+  fault
+  (thesis
+  Table
+  4.7)
+  and
+  the
+  most
+  common
+  one.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-18-"><td class="td01" id="TBL-83-18-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-10">fault_complexity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-18-2" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-10">Characterise
+  faults
+  by
+  the
+  frequent
+  sequences
+  that
+  follow
+  them
+  (thesis
+  Table
+  4.4,
+  Fig.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-19-"><td class="td01" id="TBL-83-19-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-10">EmbeddingAnalysis
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-83-19-2" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-10">Analysis
+  of
+  a
+  trained
+  alarmkit.prediction.LSTMSequenceClassifier
+  (thesis
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-20-"><td class="td01" id="TBL-83-20-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-10">alarm_importance
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-20-2" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-10">Drop
+  in
+  accuracy
+  when
+  an
+  alarm
+  is
+  removed
+  from
+  all
+  episodes
+  (model-agnostic
+  importance).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-83-11-"><td class="td01" colspan="2" id="TBL-83-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-13"><span class="titlemark">A.13   </span> <a id="x14-99000A.13"></a>Operator support: <span class="ec-lmtt-10x-x-109">alarmkit.operator</span></h3>
+<!-- l. 187 --><p class="noindent">
+<a id="x14-99001r13"></a></p> <!-- l. 188 --><div class="longtable"> <table class="longtable" id="TBL-84"><colgroup id="TBL-84-1g"><col id="TBL-84-1"/><col id="TBL-84-2"/></colgroup>
+<tr id="TBL-84-1-"><td class="td01" colspan="2" id="TBL-84-1-1" style="text-align:left;"></td></tr><tr id="TBL-84-2-"><td class="td01" id="TBL-84-2-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-84-2-2" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-84-3-"><td class="td01" colspan="2" id="TBL-84-3-1" style="text-align:left;"></td></tr><tr id="TBL-84-5-"><td class="td01" id="TBL-84-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-84-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-84-14-"><td class="td01" id="TBL-84-14-1" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmtt-10">actionability
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-14-2" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  alarms
+  followed
+  by
+  an
+  operator
+  action
+  within
+  window
+  (thesis
+  ch.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-15-"><td class="td01" id="TBL-84-15-1" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmtt-10">response_times
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-15-2" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmr-10">Acknowledgement
+  delay
+  and
+  time
+  to
+  return
+  to
+  normal
+  of
+  each
+  annunciation
+  (s).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-16-"><td class="td01" id="TBL-84-16-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmtt-10">operator_load
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-16-2" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmr-10">Annunciated
+  alarms
+  per
+  operator
+  position
+  and
+  time
+  bin.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-17-"><td class="td01" id="TBL-84-17-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmtt-10">process_map
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-17-2" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-10">Directly-follows
+  map
+  of
+  alarms
+  and
+  operator
+  actions
+  (heuristic
+  process
+  mining).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-18-"><td class="td01" id="TBL-84-18-1" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmtt-10">ActionRecommender
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-84-18-2" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmr-10">Recommend
+  operator
+  actions
+  from
+  the
+  alarms
+  of
+  the
+  recent
+  past.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-19-"><td class="td01" id="TBL-84-19-1" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmtt-10">handover_summary
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-19-2" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmr-10">Facts
+  of
+  a
+  shift
+  for
+  the
+  handover:
+  load,
+  top
+  alarms,
+  floods,
+  standing
+  alarms,
+  actions.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-20-"><td class="td01" id="TBL-84-20-1" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtt-10">process_model_metrics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-20-2" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmr-10">Structural
+  measures
+  of
+  a
+  process
+  map:
+  is
+  it
+  a
+  readable
+  model
+  or
+  a
+  "spaghetti"?</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-84-11-"><td class="td01" colspan="2" id="TBL-84-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-14"><span class="titlemark">A.14   </span> <a id="x14-100000A.14"></a>Operator displays: <span class="ec-lmtt-10x-x-109">alarmkit.hmi</span></h3>
+<!-- l. 199 --><p class="noindent">
+<a id="x14-100001r14"></a></p> <!-- l. 200 --><div class="longtable"> <table class="longtable" id="TBL-85"><colgroup id="TBL-85-1g"><col id="TBL-85-1"/><col id="TBL-85-2"/></colgroup>
+<tr id="TBL-85-1-"><td class="td01" colspan="2" id="TBL-85-1-1" style="text-align:left;"></td></tr><tr id="TBL-85-2-"><td class="td01" id="TBL-85-2-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-85-2-2" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-85-3-"><td class="td01" colspan="2" id="TBL-85-3-1" style="text-align:left;"></td></tr><tr id="TBL-85-5-"><td class="td01" id="TBL-85-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-85-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-85-14-"><td class="td01" id="TBL-85-14-1" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmtt-10">transition_graph
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-85-14-2" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmr-10">Directed
+  graph
+  of
+  the
+  directly-follows
+  transitions
+  of
+  a
+  set
+  of
+  sequences
+  (edge
+  attribute
+  count).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-85-15-"><td class="td01" id="TBL-85-15-1" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmtt-10">workflow_displays
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-85-15-2" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmr-10">Number
+  of
+  displays
+  the
+  operator
+  must
+  open
+  to
+  follow
+  each
+  workflow.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-85-16-"><td class="td01" id="TBL-85-16-1" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmtt-10">display_coefficient
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-85-16-2" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmr-10">Community
+  coefficient
+  of
+  a
+  display
+  assignment:
+  \sum_i
+  V_{ext}(D_i)/V_{int}(D_i).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-85-17-"><td class="td01" id="TBL-85-17-1" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmtt-10">DisplayDesigner
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-85-17-2" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-10">Propose
+  operator
+  displays
+  from
+  the
+  event
+  scenarios
+  of
+  a
+  log.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-85-11-"><td class="td01" colspan="2" id="TBL-85-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-15"><span class="titlemark">A.15   </span> <a id="x14-101000A.15"></a>Rationalisation: <span class="ec-lmtt-10x-x-109">alarmkit.rationalization</span></h3>
+<!-- l. 208 --><p class="noindent">
+<a id="x14-101001r15"></a></p> <!-- l. 209 --><div class="longtable"> <table class="longtable" id="TBL-86"><colgroup id="TBL-86-1g"><col id="TBL-86-1"/><col id="TBL-86-2"/></colgroup>
+<tr id="TBL-86-1-"><td class="td01" colspan="2" id="TBL-86-1-1" style="text-align:left;"></td></tr><tr id="TBL-86-2-"><td class="td01" id="TBL-86-2-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-86-2-2" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-86-3-"><td class="td01" colspan="2" id="TBL-86-3-1" style="text-align:left;"></td></tr><tr id="TBL-86-5-"><td class="td01" id="TBL-86-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-86-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-86-14-"><td class="td01" id="TBL-86-14-1" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmtt-10">rationalization_worksheet
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-14-2" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmr-10">One
+  row
+  per
+  alarm
+  with
+  the
+  evidence
+  and
+  suggested
+  review
+  actions.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-15-"><td class="td01" id="TBL-86-15-1" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmtt-10">delay_what_if
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-15-2" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmr-10">Annunciations
+  that
+  on/off
+  delay-timers
+  would
+  have
+  removed
+  from
+  the
+  recorded
+  log.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-16-"><td class="td01" id="TBL-86-16-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmtt-10">compare_logs
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-16-2" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-10">KPIs
+  of
+  two
+  periods
+  side
+  by
+  side
+  (e.g.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-86-11-"><td class="td01" colspan="2" id="TBL-86-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-16"><span class="titlemark">A.16   </span> <a id="x14-102000A.16"></a>Operation and MLOps: <span class="ec-lmtt-10x-x-109">alarmkit.mlops</span></h3>
+<!-- l. 216 --><p class="noindent">
+<a id="x14-102001r16"></a></p> <!-- l. 217 --><div class="longtable"> <table class="longtable" id="TBL-87"><colgroup id="TBL-87-1g"><col id="TBL-87-1"/><col id="TBL-87-2"/></colgroup>
+<tr id="TBL-87-1-"><td class="td01" colspan="2" id="TBL-87-1-1" style="text-align:left;"></td></tr><tr id="TBL-87-2-"><td class="td01" id="TBL-87-2-1" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-87-2-2" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-87-3-"><td class="td01" colspan="2" id="TBL-87-3-1" style="text-align:left;"></td></tr><tr id="TBL-87-5-"><td class="td01" id="TBL-87-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-87-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-87-14-"><td class="td01" id="TBL-87-14-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmtt-10">EpisodeSplit
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-87-14-2" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-10">Forward-chaining
+  split
+  of
+  time-ordered
+  episodes.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-15-"><td class="td01" id="TBL-87-15-1" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmtt-10">ModelCard
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-87-15-2" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-10">Documentation
+  of
+  a
+  deployed
+  alarm-management
+  model.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-16-"><td class="td01" id="TBL-87-16-1" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmtt-10">save_model
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-16-2" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmr-10">Save
+  a
+  model
+  (pickle)
+  with
+  its
+  model
+  card
+  (JSON
+  and
+  Markdown)
+  into
+  a
+  directory.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-17-"><td class="td01" id="TBL-87-17-1" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmtt-10">load_model
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-17-2" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmr-10">Load
+  a
+  model
+  saved
+  by
+  save_model;
+  returns
+  (model,
+  card).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-18-"><td class="td01" id="TBL-87-18-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmtt-10">KPIDriftMonitor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-87-18-2" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">Detect
+  a
+  lasting
+  change
+  in
+  alarm
+  KPIs
+  with
+  the
+  Page–Hinkley
+  test.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-19-"><td class="td01" id="TBL-87-19-1" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmtt-10">OnlineAssistant
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-87-19-2" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmr-10">Event-by-event
+  operator
+  support.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-20-"><td class="td01" id="TBL-87-20-1" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmtt-10">benchmark
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-20-2" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmr-10">The
+  standard
+  task
+  suite
+  of
+  alarmkit
+  on
+  one
+  dataset.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-21-"><td class="td01" id="TBL-87-21-1" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmtt-10">time_split
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-21-2" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmr-10">Split
+  a
+  log
+  at
+  the
+  time
+  that
+  leaves
+  fraction
+  of
+  the
+  span
+  in
+  the
+  first
+  part.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-87-11-"><td class="td01" colspan="2" id="TBL-87-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-17"><span class="titlemark">A.17   </span> <a id="x14-103000A.17"></a>Language support: <span class="ec-lmtt-10x-x-109">alarmkit.llm</span></h3>
+<!-- l. 229 --><p class="noindent">
+<a id="x14-103001r17"></a></p> <!-- l. 230 --><div class="longtable"> <table class="longtable" id="TBL-88"><colgroup id="TBL-88-1g"><col id="TBL-88-1"/><col id="TBL-88-2"/></colgroup>
+<tr id="TBL-88-1-"><td class="td01" colspan="2" id="TBL-88-1-1" style="text-align:left;"></td></tr><tr id="TBL-88-2-"><td class="td01" id="TBL-88-2-1" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-88-2-2" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-88-3-"><td class="td01" colspan="2" id="TBL-88-3-1" style="text-align:left;"></td></tr><tr id="TBL-88-5-"><td class="td01" id="TBL-88-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-88-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-88-14-"><td class="td01" id="TBL-88-14-1" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmtt-10">situation_context
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-88-14-2" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmr-10">Collect
+  the
+  evidence
+  about
+  the
+  situation
+  at
+  now
+  (default:
+  end
+  of
+  the
+  log).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-15-"><td class="td01" id="TBL-88-15-1" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmtt-10">build_prompt
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-88-15-2" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmr-10">Instructions
+  +
+  evidence
+  for
+  a
+  language
+  model
+  (the
+  model
+  sees
+  nothing
+  else).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-16-"><td class="td01" id="TBL-88-16-1" style="text-align:left;">
+<!-- l. 233 --><p class="noindent"><span class="ec-lmtt-10">OperatorAssistant
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-88-16-2" style="text-align:left;">
+<!-- l. 233 --><p class="noindent"><span class="ec-lmr-10">Turn
+  alarm
+  evidence
+  into
+  text,
+  with
+  or
+  without
+  a
+  language
+  model.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-17-"><td class="td01" id="TBL-88-17-1" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmtt-10">anthropic_llm
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-88-17-2" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmr-10">A
+  llm(prompt)
+  function
+  that
+  calls
+  Claude
+  through
+  the
+  anthropic
+  SDK.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-88-11-"><td class="td01" colspan="2" id="TBL-88-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-18"><span class="titlemark">A.18   </span> <a id="x14-104000A.18"></a>Figures: <span class="ec-lmtt-10x-x-109">alarmkit.viz</span></h3>
+<!-- l. 238 --><p class="noindent">
+<a id="x14-104001r18"></a></p> <!-- l. 239 --><div class="longtable"> <table class="longtable" id="TBL-89"><colgroup id="TBL-89-1g"><col id="TBL-89-1"/><col id="TBL-89-2"/></colgroup>
+<tr id="TBL-89-1-"><td class="td01" colspan="2" id="TBL-89-1-1" style="text-align:left;"></td></tr><tr id="TBL-89-2-"><td class="td01" id="TBL-89-2-1" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-89-2-2" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-89-3-"><td class="td01" colspan="2" id="TBL-89-3-1" style="text-align:left;"></td></tr><tr id="TBL-89-5-"><td class="td01" id="TBL-89-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-89-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-89-14-"><td class="td01" id="TBL-89-14-1" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmtt-10">PALETTE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-89-14-2" style="text-align:left;"> <!-- l. 240 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-15-"><td class="td01" id="TBL-89-15-1" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmtt-10">BRAND
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-89-15-2" style="text-align:left;"> <!-- l. 241 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-16-"><td class="td01" id="TBL-89-16-1" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmtt-10">plot_timeline
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-16-2" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-10">Gantt
+  chart
+  of
+  annunciations:
+  one
+  row
+  per
+  state,
+  actions
+  as
+  diamonds.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-17-"><td class="td01" id="TBL-89-17-1" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmtt-10">plot_alarm_rate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-17-2" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmr-10">Annunciated
+  alarms
+  per
+  time
+  bin,
+  with
+  the
+  flood
+  threshold
+  and
+  the
+  ISA
+  target.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-18-"><td class="td01" id="TBL-89-18-1" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmtt-10">plot_hdap
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-18-2" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmr-10">High-density
+  alarm
+  plot:
+  activations
+  of
+  the
+  top
+  alarms
+  per
+  time
+  bin
+  (Kondaveeti
+  et
+  al.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-19-"><td class="td01" id="TBL-89-19-1" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmtt-10">plot_pareto
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-19-2" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmr-10">Top
+  bad
+  actors
+  (bars)
+  and
+  their
+  cumulative
+  share
+  of
+  the
+  load
+  (line).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-20-"><td class="td01" id="TBL-89-20-1" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmtt-10">plot_eemua
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-20-2" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmr-10">EEMUA
+  191
+  performance
+  chart:
+  average
+  vs.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-21-"><td class="td01" id="TBL-89-21-1" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmtt-10">plot_priority
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-21-2" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmr-10">Priority
+  distribution
+  of
+  annunciated
+  alarms,
+  one
+  bar
+  per
+  log
+  (target
+  80/15/5
+  %).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-22-"><td class="td01" id="TBL-89-22-1" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmtt-10">plot_run_lengths
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-22-2" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmr-10">Run-length
+  distribution
+  of
+  one
+  alarm
+  and
+  its
+  chatter
+  index.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-23-"><td class="td01" id="TBL-89-23-1" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmtt-10">plot_chatter
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-23-2" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmr-10">Chatter
+  indices
+  of
+  the
+  worst
+  alarms
+  (before
+  and
+  after
+  cleaning).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-24-"><td class="td01" id="TBL-89-24-1" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmtt-10">plot_durations
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-24-2" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmr-10">Distribution
+  of
+  annunciation
+  durations
+  (log
+  scale),
+  one
+  curve
+  per
+  log.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-25-"><td class="td01" id="TBL-89-25-1" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmtt-10">plot_similarity_map
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-25-2" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  similarity
+  colour
+  map
+  (ASCM):
+  the
+  similarity
+  matrix
+  with
+  similar
+  alarms
+  side
+  by
+  side.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-26-"><td class="td01" id="TBL-89-26-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmtt-10">plot_dendrogram
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-26-2" style="text-align:left;"> <!-- l. 252 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-27-"><td class="td01" id="TBL-89-27-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmtt-10">plot_sunburst
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-27-2" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmr-10">Sunburst
+  (nested
+  pie)
+  of
+  the
+  alarm
+  load
+  over
+  the
+  levels
+  of
+  the
+  plant
+  hierarchy.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-28-"><td class="td01" id="TBL-89-28-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmtt-10">plot_network
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-28-2" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmr-10">Directed
+  network
+  (propagation
+  network,
+  process
+  map)
+  with
+  weighted
+  edges.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-29-"><td class="td01" id="TBL-89-29-1" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmtt-10">plot_parallel_sequences
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-29-2" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmr-10">Parallel
+  coordinates
+  of
+  frequent
+  sequences
+  (thesis
+  Fig.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-30-"><td class="td01" id="TBL-89-30-1" style="text-align:left;">
+<!-- l. 256 --><p class="noindent"><span class="ec-lmtt-10">plot_heatmap
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-30-2" style="text-align:left;"> <!-- l. 256 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-31-"><td class="td01" id="TBL-89-31-1" style="text-align:left;">
+<!-- l. 257 --><p class="noindent"><span class="ec-lmtt-10">plot_far_mar
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-31-2" style="text-align:left;">
+<!-- l. 257 --><p class="noindent"><span class="ec-lmr-10">FAR
+  and
+  MAR
+  against
+  the
+  limit
+  (left)
+  and
+  the
+  ROC
+  curve
+  (right).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-32-"><td class="td01" id="TBL-89-32-1" style="text-align:left;">
+<!-- l. 258 --><p class="noindent"><span class="ec-lmtt-10">plot_limits
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-32-2" style="text-align:left;">
+<!-- l. 258 --><p class="noindent"><span class="ec-lmr-10">A
+  process
+  variable
+  with
+  its
+  alarm
+  limits;
+  abnormal
+  periods
+  shaded.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-33-"><td class="td01" id="TBL-89-33-1" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmtt-10">plot_alignment
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-33-2" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-10">Two
+  alarm
+  sequences
+  with
+  the
+  matched
+  positions
+  of
+  their
+  alignment
+  connected.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-34-"><td class="td01" id="TBL-89-34-1" style="text-align:left;">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmtt-10">plot_confusion
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-34-2" style="text-align:left;"> <!-- l. 260 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-35-"><td class="td01" id="TBL-89-35-1" style="text-align:left;">
+<!-- l. 261 --><p class="noindent"><span class="ec-lmtt-10">plot_embedding
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-35-2" style="text-align:left;">
+<!-- l. 261 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  on
+  the
+  first
+  two
+  principal
+  components
+  of
+  the
+  LSTM
+  embedding;
+  the
+  most
+  significant
+  labelled.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-36-"><td class="td01" id="TBL-89-36-1" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmtt-10">plot_suppression
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-36-2" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  the
+  annunciations
+  of
+  each
+  alarm
+  that
+  the
+  rules
+  predicted
+  (thesis
+  Fig.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-37-"><td class="td01" id="TBL-89-37-1" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmtt-10">plot_fault_complexity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-37-2" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmr-10">Faults
+  by
+  the
+  number
+  and
+  the
+  maximal
+  length
+  of
+  their
+  characteristic
+  sequences
+  (thesis
+  Fig.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-38-"><td class="td01" id="TBL-89-38-1" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmtt-10">plot_drift
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-38-2" style="text-align:left;"> <!-- l. 264 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-39-"><td class="td01" id="TBL-89-39-1" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmtt-10">plot_risk
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-39-2" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmr-10">Predicted
+  risk
+  of
+  an
+  alarm
+  over
+  time
+  with
+  the
+  actual
+  activations.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-40-"><td class="td01" id="TBL-89-40-1" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmtt-10">plot_accuracy_curve
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-40-2" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmr-10">Accuracy
+  of
+  early
+  classification
+  against
+  the
+  observed
+  time
+  (or
+  number
+  of
+  alarms).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-41-"><td class="td01" id="TBL-89-41-1" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmtt-10">plot_kpi_dashboard
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-41-2" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmr-10">Four-panel
+  overview:
+  alarm
+  rate,
+  bad
+  actors,
+  EEMUA
+  chart
+  and
+  durations.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-42-"><td class="td01" id="TBL-89-42-1" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmtt-10">plot_process
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-42-2" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmr-10">Map
+  of
+  which
+  alarms
+  (left)
+  are
+  answered
+  by
+  which
+  operator
+  actions
+  (right).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-43-"><td class="td01" id="TBL-89-43-1" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmtt-10">plot_alarm_tree
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-43-2" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmr-10">The
+  alarm-design
+  tree
+  of
+  alarmkit.design.AlarmLimitTree:
+  alarm
+  limits
+  at
+  the
+  splits,
+  faults
+  at
+  the
+  leaves.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-44-"><td class="td01" id="TBL-89-44-1" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmtt-10">plot_event_tree
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-44-2" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmr-10">Event
+  tree
+  of
+  alarmkit.prediction.event_tree:
+  probable
+  continuations
+  of
+  a
+  sequence.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-45-"><td class="td01" id="TBL-89-45-1" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmtt-10">plot_display_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-45-2" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmr-10">Transition
+  counts
+  between
+  events,
+  ordered
+  and
+  framed
+  by
+  display.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-89-11-"><td class="td01" colspan="2" id="TBL-89-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='11-bringing-alarm-analytics-into-operation.html'><small>Previous</small>Bringing alarm analytics into operation</a><a class='next' href='b-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-87000A.1'>A.1 Alarm logs and episodes: alarmkit.log</a></li><li><a href='#x14-88000A.2'>A.2 Master alarm database and plant hierarchy: alarmkit.config</a></li><li><a href='#x14-89000A.3'>A.3 Benchmark data: alarmkit.datasets</a></li><li><a href='#x14-90000A.4'>A.4 Performance metrics: alarmkit.kpi</a></li><li><a href='#x14-91000A.5'>A.5 Cleaning and features: alarmkit.preprocessing</a></li><li><a href='#x14-92000A.6'>A.6 Alarm design: alarmkit.design</a></li><li><a href='#x14-93000A.7'>A.7 Correlated alarms: alarmkit.correlation</a></li><li><a href='#x14-94000A.8'>A.8 Causality and propagation: alarmkit.causality</a></li><li><a href='#x14-95000A.9'>A.9 Temporal patterns and suppression: alarmkit.patterns</a></li><li><a href='#x14-96000A.10'>A.10 Alarm floods: alarmkit.floods</a></li><li><a href='#x14-97000A.11'>A.11 Prediction: alarmkit.prediction</a></li><li><a href='#x14-98000A.12'>A.12 Fault diagnosis: alarmkit.diagnosis</a></li><li><a href='#x14-99000A.13'>A.13 Operator support: alarmkit.operator</a></li><li><a href='#x14-100000A.14'>A.14 Operator displays: alarmkit.hmi</a></li><li><a href='#x14-101000A.15'>A.15 Rationalisation: alarmkit.rationalization</a></li><li><a href='#x14-102000A.16'>A.16 Operation and MLOps: alarmkit.mlops</a></li><li><a href='#x14-103000A.17'>A.17 Language support: alarmkit.llm</a></li><li><a href='#x14-104000A.18'>A.18 Figures: alarmkit.viz</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

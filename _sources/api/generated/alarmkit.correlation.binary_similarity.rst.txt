@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.binary\_similarity
+=======================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: binary_similarity
+
+.. include:: alarmkit.correlation.binary_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

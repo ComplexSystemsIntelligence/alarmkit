@@ -1,0 +1,6 @@
+﻿alarmkit.kpi.EEMUA\_LEVELS
+==========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autodata:: EEMUA_LEVELS

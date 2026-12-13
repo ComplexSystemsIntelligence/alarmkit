@@ -1,0 +1,12 @@
+﻿alarmkit.viz.plot\_embedding
+============================
+
+.. currentmodule:: alarmkit.viz
+
+.. autofunction:: plot_embedding
+
+.. include:: alarmkit.viz.plot_embedding.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

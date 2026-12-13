@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.alarm\_similarity
+======================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: alarm_similarity
+
+.. include:: alarmkit.correlation.alarm_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

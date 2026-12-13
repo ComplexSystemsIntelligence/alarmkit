@@ -1,0 +1,12 @@
+﻿alarmkit.rationalization.rationalization\_worksheet
+===================================================
+
+.. currentmodule:: alarmkit.rationalization
+
+.. autofunction:: rationalization_worksheet
+
+.. include:: alarmkit.rationalization.rationalization_worksheet.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

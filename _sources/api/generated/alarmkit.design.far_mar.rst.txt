@@ -1,0 +1,12 @@
+﻿alarmkit.design.far\_mar
+========================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: far_mar
+
+.. include:: alarmkit.design.far_mar.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

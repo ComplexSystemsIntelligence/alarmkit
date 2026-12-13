@@ -1,0 +1,6 @@
+﻿alarmkit.correlation.SIMILARITY\_MEASURES
+=========================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autodata:: SIMILARITY_MEASURES

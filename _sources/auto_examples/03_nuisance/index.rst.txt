@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_auto_examples_03_nuisance:
+
+Nuisance alarms
+---------------
+
+The examples of Chapter 4 of the book, `Nuisance alarms: chattering, fleeting and standing <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A chattering alarm goes in and out of alarm many times in a short period, usually because a noisy or oscillating variable sits at its limit. No operator can respond to an alarm that clears in seconds and returns in seconds, and for the analyst such an alarm contaminates every statistic of the log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_nuisance/images/thumb/sphx_glr_plot_01_chatter_index_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_nuisance/plot_01_chatter_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chattering alarms: the chatter index and run-length based cleaning</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The duration of an annunciation says a lot about its value. An alarm that clears in a few seconds leaves no time for a response; an alarm that stands for days has stopped meaning anything. The example">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_nuisance/images/thumb/sphx_glr_plot_02_delays_and_durations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_nuisance/plot_02_delays_and_durations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fleeting and standing alarms, and what delay-timers would have done</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_nuisance/plot_01_chatter_index
+   /auto_examples/03_nuisance/plot_02_delays_and_durations
+

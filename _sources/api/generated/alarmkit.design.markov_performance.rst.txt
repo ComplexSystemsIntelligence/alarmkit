@@ -1,0 +1,12 @@
+﻿alarmkit.design.markov\_performance
+===================================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: markov_performance
+
+.. include:: alarmkit.design.markov_performance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

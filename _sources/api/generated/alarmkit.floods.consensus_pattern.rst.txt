@@ -1,0 +1,12 @@
+﻿alarmkit.floods.consensus\_pattern
+==================================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: consensus_pattern
+
+.. include:: alarmkit.floods.consensus_pattern.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

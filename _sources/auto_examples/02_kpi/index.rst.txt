@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_auto_examples_02_kpi:
+
+Measuring alarm-system performance
+----------------------------------
+
+The examples of Chapter 3 of the book, `Measuring alarm-system performance <https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The first question of every alarm assessment is whether the operators can handle what the alarm system sends them. The standards answer it with a handful of load metrics and their targets. This example computes them for the benchmark plant, looks at one week of the alarm rate, and places the two operator consoles on the EEMUA performance chart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_01_load_metrics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_01_load_metrics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Is the operator overloaded? Load metrics and the EEMUA chart</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A few alarms usually produce most of the alarm load. Finding them is the cheapest improvement in alarm management, and it needs nothing but counting. The example ranks the alarms of the benchmark plant (Pareto chart), adds the time dimension to the ranking (high-density alarm plot) and checks whether the priorities still carry information.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_02_bad_actors_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_02_bad_actors`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms cause the load? Bad actors, HDAP and priorities</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm system is usually judged by its alarm rate. This example shows why that is not enough, with a controlled experiment that no real plant can run: the same four weeks, with the same faults, operating modes and operators, are simulated twice. In the first run three alarms are badly designed (one chatters, one stands for days, one duplicates another); in the second run exactly these three are rationalised and nothing else changes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_03_quality_vs_quantity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_03_quality_vs_quantity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Quality versus quantity: a rationalisation that the alarm rate does not see</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The alkylation log is real: four months of alarms and operator actions from a refinery unit. It has activation times only, so durations, chatter and stale alarms cannot be computed, but it has something the simulated plant cannot offer in the same way: the logged actions of real operators. The example measures the load and then asks of every alarm how often an operator action follows it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_04_alkylation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_04_alkylation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A real plant: load and actionability of the alkylation unit</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_kpi/plot_01_load_metrics
+   /auto_examples/02_kpi/plot_02_bad_actors
+   /auto_examples/02_kpi/plot_03_quality_vs_quantity
+   /auto_examples/02_kpi/plot_04_alkylation
+

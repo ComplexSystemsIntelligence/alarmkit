@@ -1,0 +1,6 @@
+﻿alarmkit.log.CANONICAL\_COLUMNS
+===============================
+
+.. currentmodule:: alarmkit.log
+
+.. autodata:: CANONICAL_COLUMNS

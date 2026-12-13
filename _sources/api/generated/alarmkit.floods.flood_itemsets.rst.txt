@@ -1,0 +1,12 @@
+﻿alarmkit.floods.flood\_itemsets
+===============================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: flood_itemsets
+
+.. include:: alarmkit.floods.flood_itemsets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

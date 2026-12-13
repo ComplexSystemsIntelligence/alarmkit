@@ -1,0 +1,12 @@
+﻿alarmkit.diagnosis.fault\_complexity
+====================================
+
+.. currentmodule:: alarmkit.diagnosis
+
+.. autofunction:: fault_complexity
+
+.. include:: alarmkit.diagnosis.fault_complexity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

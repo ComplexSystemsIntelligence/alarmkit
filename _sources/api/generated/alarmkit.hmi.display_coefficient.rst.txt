@@ -1,0 +1,12 @@
+﻿alarmkit.hmi.display\_coefficient
+=================================
+
+.. currentmodule:: alarmkit.hmi
+
+.. autofunction:: display_coefficient
+
+.. include:: alarmkit.hmi.display_coefficient.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

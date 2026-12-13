@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.first\_out\_alarms
+=======================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: first_out_alarms
+
+.. include:: alarmkit.correlation.first_out_alarms.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

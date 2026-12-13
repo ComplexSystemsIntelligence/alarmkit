@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/preface.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/a-api-reference.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/alarmkit/book/bibliography.html</loc></url>
+</urlset>

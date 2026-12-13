@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.top\_bad\_actors
+=============================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: top_bad_actors
+
+.. include:: alarmkit.kpi.top_bad_actors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

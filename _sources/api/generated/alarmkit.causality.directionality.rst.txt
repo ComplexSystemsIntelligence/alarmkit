@@ -1,0 +1,12 @@
+﻿alarmkit.causality.directionality
+=================================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: directionality
+
+.. include:: alarmkit.causality.directionality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

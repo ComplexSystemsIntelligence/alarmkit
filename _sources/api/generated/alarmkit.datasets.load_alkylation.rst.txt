@@ -1,0 +1,12 @@
+﻿alarmkit.datasets.load\_alkylation
+==================================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autofunction:: load_alkylation
+
+.. include:: alarmkit.datasets.load_alkylation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

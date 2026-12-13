@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_04_design:
+
+Designing informative alarms
+----------------------------
+
+The examples of Chapter 5 of the book, `Designing informative alarms <https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every alarm limit is a compromise. Process variables are noisy, and the values they take in normal operation overlap with the values they take during a fault. A limit close to the normal range catches the fault early but raises false alarms; a limit far away is quiet but misses the fault or detects it late. Deadbands and delay-timers move the compromise.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_01_far_mar_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_01_far_mar`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where to put a limit: false alarms, missed alarms and detection delay</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An operator does not read alarms one by one; the combination of a few alarms is the fingerprint of a malfunction. If alarms are to identify faults, their limits should be placed where the faults become distinguishable from normal operation and from each other. That is a classification problem, and a decision tree solves it in a form an operator can read (Dörgő, Palazoglu and Abonyi, 2021).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_02_decision_tree_limits_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_02_decision_tree_limits`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Limits that identify faults: alarm design with a decision tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fixed limits on single variables fail in two typical situations.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_03_multivariate_and_modes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_03_multivariate_and_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond single limits: multivariate alarms and mode-based limits</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_design/plot_01_far_mar
+   /auto_examples/04_design/plot_02_decision_tree_limits
+   /auto_examples/04_design/plot_03_multivariate_and_modes
+

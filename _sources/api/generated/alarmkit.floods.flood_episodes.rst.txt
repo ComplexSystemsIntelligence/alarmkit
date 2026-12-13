@@ -1,0 +1,12 @@
+﻿alarmkit.floods.flood\_episodes
+===============================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: flood_episodes
+
+.. include:: alarmkit.floods.flood_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

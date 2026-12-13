@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.daily\_kpis
+========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: daily_kpis
+
+.. include:: alarmkit.kpi.daily_kpis.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

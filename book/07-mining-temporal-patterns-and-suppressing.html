@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Mining temporal patterns and suppressing predictable
+alarms · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html" />
+<meta property="og:title" content="7 Mining temporal patterns and suppressing predictable
+alarms · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li class='current'><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplespatternsplotlogpartitionpy1"></span><span id="examplespatternsplotlogpartitionpy"></span><span id="examplespatternsplotcompressionpy"></span><span id="examplespatternsplothierarchicalpy"></span><span id="examplespatternsplotsuppressionrulespy1"></span><span id="examplespatternsplotsuppressionrulespy"></span><span id="examplespatternsplotfaultcharacterizationpy1"></span><span id="examplespatternsplotfaultcharacterizationpy"></span><span id="examplespatternsplotmultitemporalpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="mining-temporal-patterns-and-suppressing-predictable-alarms"><span class="titlemark">Chapter 7</span><br/> <a id="x9-410007"></a>Mining temporal patterns and suppressing predictable
+alarms</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Alarms are intervals, not points: they start, last and end, and the order of
+their starts and ends carries the physics of the malfunction. This chapter explains
+how alarm intervals are related in time, how frequent multi-temporal sequences
+are defined, counted and mined, and how their measures are read. It then uses
+the sequences to characterise faults, turns the most reliable ones into
+suppression rules, repeats the mining on the levels of the plant hierarchy,
+compresses whole alarm traces into a grammar of recurring patterns, and uses
+the patterns to partition the log into scenarios with readable process
+models.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-46"><colgroup id="TBL-46-1g"><col id="TBL-46-1"/><col id="TBL-46-2"/></colgroup><tr id="TBL-46-1-"><td class="td01" id="TBL-46-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-46-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Detailed
+  design
+  (D):
+  advanced
+  alarming
+  and
+  designed
+  suppression;
+  operation
+  (F):
+  understanding
+  how
+  an
+  upset
+  unfolds;
+  rationalisation
+  (C):
+  consequential
+  alarms</span> </p></td>
+</tr><tr id="TBL-46-2-"><td class="td01" id="TBL-46-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-46-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Consequential
+  alarms
+  are
+  identified;
+  suppression
+  is
+  designed,
+  documented
+  and
+  tested,
+  never
+  improvised;
+  the
+  operator
+  sees
+  the
+  alarm
+  that
+  needs
+  the
+  response
+  and
+  not
+  its
+  predictable
+  consequences</span> </p></td>
+</tr><tr id="TBL-46-3-"><td class="td01" id="TBL-46-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-46-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  does
+  a
+  malfunction
+  unfold
+  in
+  time,
+  which
+  sequences
+  of
+  alarms
+  are
+  typical
+  of
+  which
+  fault,
+  and
+  which
+  alarms
+  are
+  so
+  predictable
+  from
+  their
+  predecessors
+  that
+  they
+  tell
+  the
+  operator
+  nothing
+  new?</span> </p></td>
+</tr><tr id="TBL-46-4-"><td class="td01" id="TBL-46-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-46-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Cleaned
+  alarm
+  log
+  with
+  activation
+  and
+  return
+  times;
+  optionally
+  fault
+  events,
+  operator
+  actions
+  and
+  the
+  plant
+  hierarchy</span> </p></td>
+</tr><tr id="TBL-46-5-"><td class="td01" id="TBL-46-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-46-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Frequent
+  multi-temporal
+  sequences
+  with
+  support
+  and
+  confidence;
+  fault
+  signatures;
+  candidate
+  suppression
+  rules
+  with
+  time-outs;
+  characteristic
+  patterns
+  and
+  scenario
+  sub-logs</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-7-1"><span class="titlemark">7.1   </span> <a id="x9-420007.1"></a>From co-occurrence to sequences</h3>
+<!-- l. 14 --><p class="noindent">The similarity measures of chapter <a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation">6</a> compress the relation of two alarms into
+one number. A sequence keeps what the number loses. That the high reactor
+temperature and the high reactor pressure are active together in 41 percent of
+their intervals is a fact about the alarm system; that the temperature alarm
+comes first, that the pressure alarm follows while the temperature alarm is still
+active, and that the cooler alarm comes only after both, is a description of what
+happens in the plant. Three uses follow from such descriptions. A sequence that
+follows one fault and no other is the signature of that fault. A sequence
+whose last alarm follows its predecessors almost every time makes that
+alarm predictable, and a predictable alarm is a candidate for suppression.
+And the sequences that recur in the log are the scenarios in which the
+operators work, which later chapters use to recognise floods and to design
+displays.
+</p><!-- l. 16 --><p class="indent">   Sequence mining comes from market-basket analysis, where the question was
+which products are bought after which. Two things are different in alarm data
+and shape everything that follows. Alarms have durations, so two alarms can be
+related in more ways than before and after. And an alarm log is one long
+stream and not a collection of separate baskets, so it must be decided
+what counts as an occurrence and what a frequency is relative to. The
+multi-temporal sequences of Dörgő and Abonyi answer both points [<a id="x9-42001"></a><a id="page.173"></a><a href="#X0-dorgo_2018_hierarchical">22</a>,
+<a id="x9-42002"></a><a href="#X0-dorgo_2018_suppression">46</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-7-2"><span class="titlemark">7.2   </span> <a id="x9-430007.2"></a>Relations between alarm intervals</h3>
+<!-- l. 20 --><p class="noindent">Point-based sequence mining reduces an alarm to its start and loses
+everything that the duration says. Two intervals can stand in thirteen
+qualitative relations in Allen’s interval algebra; for alarms, four of
+them, with the earlier-starting event named first, are enough [<a id="x9-43001"></a><a href="#X0-karoly_2016_multitemporal">47</a>]. Let
+<!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msubsup><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mo>⟩</mo></mrow></math> and
+<!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msubsup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow><mrow><mi>s</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow><mrow><mi>e</mi></mrow></msubsup><mo>⟩</mo></mrow></math> be two
+events with <!-- l. 20 --><math display="inline"><mrow><msubsup><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow><mrow><mi>s</mi></mrow></msubsup><mo>≤</mo><msubsup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow><mrow><mi>s</mi></mrow></msubsup></mrow></math>
+(fig. <a href="#the-four-temporal-relations-of-alarm-intervals">7.1</a>).
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 23 --><p class="noindent" id="the-four-temporal-relations-of-alarm-intervals"><img alt="Figure 7.1" src="main_web4x.svg"/> <a id="x9-43002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1.  </span></span><span class="content"><span class="ec-lmr-10">The  four  temporal  relations  between  an  earlier-starting  event</span>
+<!-- l. 39 --><math display="inline"><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and a later-starting event </span><!-- l. 39 --><math display="inline"><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">.</span>
+</span></figcaption><!-- tex4ht:label?: x9-43002r1  -->
+</figure>
+<!-- l. 43 --><p class="indent">   Each relation says something physical. <span class="ec-lmri-10x-x-109">Equal </span>events start and end together:
+two alarms raised by the same cause at the same moment, usually redundant
+measurements. <span class="ec-lmri-10x-x-109">During </span>means that the second alarm appeared and disappeared
+while the first was active: a disturbance within a disturbance, such as a short
+pressure excursion in the middle of a long temperature deviation. <span class="ec-lmri-10x-x-109">Overlaps </span>means
+that the second alarm started while the first was active and outlived it, which is
+the typical picture of propagation: the upstream variable recovers while the
+downstream one is still disturbed. <span class="ec-lmri-10x-x-109">Before </span>means that the first alarm
+had cleared when the second began, with a gap of at most the window
+<!-- l. 43 --><math display="inline"><mi>ω</mi></math>;
+the connection is weaker, and the window decides how much weaker it
+may be. A tolerance absorbs the timestamp noise of the log, so that
+two alarms raised one scan apart still start together. The example
+<span class="ec-lmtt-10x-x-109">06_patterns/plot_01_multitemporal </span>(<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_01_multitemporal.html" target="_blank" rel="noopener">gallery</a>, <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_01_multitemporal.ipynb" target="_blank" rel="noopener">Colab</a>) works through the
+relations and the measures of the next section on a database of eight
+events.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-3"><span class="titlemark">7.3   </span> <a id="x9-440007.3"></a>Multi-temporal sequences and their measures</h3>
+<!-- l. 47 --><p class="noindent">A multi-temporal sequence is a chain </p><table class="equation"><tr><td>
+<!-- l. 48 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-44001r1"></mstyle><!-- endlabel --><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mspace class="thickpace" width="0.28em"></mspace><mo>=</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>s</mi></mrow><mrow><mn>0</mn></mrow></msub><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></mover><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mover><mo>⋯</mo><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></mover><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∈</mo><mo>{</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">E</mtext></mstyle><mo>,</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">B</mtext></mstyle><mo>,</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">D</mtext></mstyle><mo>,</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">O</mtext></mstyle><mo>}</mo><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 50 --><p class="noindent">of <!-- l. 51 --><math display="inline"><mi>k</mi><mo>+</mo><mn>1</mn></math> states
+connected by <!-- l. 51 --><math display="inline"><mi>k</mi></math>
+relations. A chain of events of the log <span class="ec-lmri-10x-x-109">matches </span>the sequence if the events have the
+states <!-- l. 51 --><math display="inline"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> in
+                                                                     
+
+                                                                     
+this order and every consecutive pair stands in the required relation. The first
+event of a matching chain is its <span class="ec-lmri-10x-x-109">anchor</span>.
+</p><!-- l. 53 --><p class="indent">   Counting matching chains would be misleading, because one activation of
+<!-- l. 53 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>0</mn></mrow></msub></math> may be followed by
+several activations of <!-- l. 53 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and would be counted several times. The measures therefore count anchors. The <span class="ec-lmri-10x-x-109">count</span>
+<!-- l. 53 --><math display="inline"><mrow><mi>c</mi><mo>(</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math> is the number of
+distinct activations of <!-- l. 53 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>0</mn></mrow></msub></math>
+that start at least one matching chain, and the <span class="ec-lmri-10x-x-109">support </span>divides it
+by the number of activations of the most frequent state of the log,
+<!-- l. 53 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>:
+</p><table class="equation"><tr><td>
+<!-- l. 54 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-44002r2"></mstyle><!-- endlabel --><mi>support</mi><!-- nolimits --><mo>(</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi>c</mi><mo>(</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><msub><mrow><mi>N</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac><mo>.</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 56 --><p class="noindent">The <span class="ec-lmri-10x-x-109">transition confidence </span>of the last step is the share of the anchors of the prefix
+that are extended by it, </p><table class="equation"><tr><td>
+<!-- l. 58 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-44003r3"></mstyle><!-- endlabel --><mi>conf</mi><!-- nolimits --><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>∣</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi>c</mi><mo>(</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><mi>c</mi><mo>(</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
+<!-- l. 60 --><p class="noindent">an estimate of the probability that <!-- l. 61 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+follows in relation <!-- l. 61 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+once the prefix has occurred. The <span class="ec-lmri-10x-x-109">confidence </span>of the whole sequence is the product of its
+                                                                     
+
+                                                                     
+transition confidences, the probability that the whole chain unfolds after an activation
+of <!-- l. 61 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>0</mn></mrow></msub></math>.
+The <span class="ec-lmri-10x-x-109">improvement </span>divides the transition confidence by the relative frequency of
+<!-- l. 61 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></math>; like
+the lift of section <a href="06-finding-related-alarms-and-the.html#networks-of-propagation">6.2</a>, it is one when the prefix tells nothing about the last
+state.
+</p><!-- l. 63 --><p class="indent">   The example database of the thesis shows the definitions at work (fig. <a href="#the-example-database">7.2</a>). It has eight
+events: <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub></math> in
+the intervals <!-- l. 63 --><math display="inline"><mo>[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>]</mo></math>
+and <!-- l. 63 --><math display="inline"><mo>[</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>]</mo></math>
+minutes, <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+in <!-- l. 63 --><math display="inline"><mo>[</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>]</mo></math>,
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>]</mo></math> and
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>16</mn><mo>,</mo><mn>18</mn><mo>]</mo></math>,
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></math> in
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>]</mo></math>,
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>4</mn></mrow></msub></math> in
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>5</mn><mo>,</mo><mn>15</mn><mo>]</mo></math> and
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>5</mn></mrow></msub></math> in
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>11</mn><mo>,</mo><mn>14</mn><mo>]</mo></math>. The most frequent state
+is <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math> with three activations,
+so <!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>N</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>. Take the sequence
+<!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><mi>B</mi></mrow></mover><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> with a window of four
+minutes. The first <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+ends at 6 and the second starts at 10, a gap of four minutes: a match. The second
+ends at 15 and the third starts at 16: a match. The third has no successor.
+Two of the three activations are anchors, so the count is 2, the support
+<!-- l. 63 --><math display="inline"><mn>2</mn><mo>∕</mo><mn>3</mn></math>, and the transition
+confidence <!-- l. 63 --><math display="inline"><mn>2</mn><mo>∕</mo><mn>3</mn></math> as well,
+since the prefix <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math> has
+three anchors. Take <!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><mi>O</mi></mrow></mover><msub><mrow><mi>s</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></math>:
+the second <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>]</mo></math>, overlaps
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>5</mn><mo>,</mo><mn>15</mn><mo>]</mo></math>, the first does not;
+count 1, support <!-- l. 63 --><math display="inline"><mn>1</mn><mo>∕</mo><mn>3</mn></math>,
+transition confidence <!-- l. 63 --><math display="inline"><mn>1</mn><mo>∕</mo><mn>2</mn></math>.
+Finally <!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mover class="overset"><mrow><mo>⇒</mo></mrow><mrow><mi>D</mi></mrow></mover><msub><mrow><mi>s</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math>: the
+second <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+                                                                     
+
+                                                                     
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>]</mo></math>, contains
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>5</mn></mrow></msub></math>,
+<!-- l. 63 --><math display="inline"><mo>[</mo><mn>11</mn><mo>,</mo><mn>14</mn><mo>]</mo></math>; count 1 and
+transition confidence <!-- l. 63 --><math display="inline"><mn>1</mn><mo>∕</mo><mn>3</mn></math>.
+For a <span class="ec-lmri-10x-x-109">during </span>relation the package reports as confidence the share
+of the contained state that lies within the containing one, here
+<!-- l. 63 --><math display="inline"><mn>1</mn><mo>∕</mo><mn>1</mn></math>:
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>5</mn></mrow></msub></math> never occurs
+outside <!-- l. 63 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+which is the information a suppression rule needs.
+</p>
+<!-- l. 65 --><pre class="lstinputlisting" id="listing-33"><span class="label"><a id="x9-44004r55"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the example database of the thesis (Table 4.2), times in minutes</span> 
+</span><span class="label"><a id="x9-44005r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">toy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmLog(pd.DataFrame({</span> 
+</span><span class="label"><a id="x9-44006r57"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x9-44007r58"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[1, 2, 2, 5, 5, 10, 11, 16],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[4, 6, 6, 8, 15, 15, 14, 18]}).assign(</span> 
+</span><span class="label"><a id="x9-44008r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">start=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d: pd.to_datetime(d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">end=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d: pd.to_datetime(d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-44009r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.MultiTemporalMiner(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">4</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_support=0.3, min_confidence=0.3, min_count=1, max_length=2).fit(toy)</span> 
+</span><span class="label"><a id="x9-44010r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= m.patterns_[m.patterns_[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 0]</span> 
+</span><span class="label"><a id="x9-44011r62"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">p</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">support</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transition_confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(12)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">06_patterns/plot_01_multitemporal</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_01_multitemporal.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 65 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_01_multitemporal.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 67 --><p class="noindent" id="the-example-database"><img alt="Figure 7.2" class="exfig" src="figures/06_patterns/plot_01_multitemporal_1.png"/> <a id="x9-44014r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">The alarm intervals of the example database of the thesis.</span> </span></figcaption><!-- tex4ht:label?: x9-44014r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_01_multitemporal.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_01_multitemporal.html" target="_blank" rel="noopener">Example <code>plot_01_multitemporal.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-4"><span class="titlemark">7.4   </span> <a id="x9-450007.4"></a>Mining frequent sequences</h3>
+<!-- l. 71 --><p class="noindent">The number of possible sequences grows exponentially with their length: with
+<!-- l. 71 --><math display="inline"><mi>n</mi></math> states and four
+relations there are <!-- l. 71 --><math display="inline"><mrow><mi>n</mi><msup><mrow><mo>(</mo><mn>4</mn><mi>n</mi><mo>)</mo></mrow><mrow><mi>k</mi></mrow></msup></mrow></math>
+sequences of <!-- l. 71 --><math display="inline"><mi>k</mi></math>
+transitions. The search is feasible because the count is anti-monotone: every anchor of
+<!-- l. 71 --><math display="inline"><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi></mrow></msub></math> is also an anchor
+of its prefix <!-- l. 71 --><math display="inline"><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></math>,
+so a sequence cannot be more frequent than its prefix, and the extensions of an
+infrequent sequence need not be examined. This is the Apriori principle of
+frequent itemset mining, applied along the chain (algorithm <a href="#x9-45001r1">7.1</a>). The miner
+keeps, for every frequent sequence, the set of pairs of anchor and last event of its
+matching chains, and extends the chains by the events that follow the last event
+in one of the four relations.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web5x.svg"/><a id="x9-45001r1"></a><a id="x9-45002r3"></a><a id="x9-45003r1"></a><a id="x9-45004r2"></a><a id="x9-45005r3"></a><a id="x9-45006r4"></a><a id="x9-45007r5"></a><a id="x9-45008r6"></a><a id="x9-45009r7"></a><a id="x9-45010r8"></a><a id="x9-45011r9"></a>
+</p><div class="box apibox">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtk-10x-x-109">MultiTemporalMiner(window="10min", min_support=0.1, min_confidence=0.2,
+min_count=2, max_length=5, relations=("E","B","D","O"), tolerance=0,
+max_duration=None, start_states=None, states=None)</span>
+</p><!-- l. 87 --><p class="indent"> <span class="ec-lmtt-10x-x-109">window</span>: the largest gap <!-- l. 87 --><math display="inline"><mi>ω</mi></math>
+of the <span class="ec-lmri-10x-x-109">before </span>relation; the most influential parameter. <span class="ec-lmtt-10x-x-109">min_support</span>, <span class="ec-lmtt-10x-x-109">min_count</span>:
+relative and absolute thresholds on the number of anchors; use <span class="ec-lmtt-10x-x-109">min_count</span>
+alone (<span class="ec-lmtt-10x-x-109">min_support=0</span>) when a few very frequent alarms would otherwise
+hide the rest. <span class="ec-lmtt-10x-x-109">min_confidence</span>: threshold on the confidence of the whole
+sequence. <span class="ec-lmtt-10x-x-109">max_length</span>: the largest number of transitions. <span class="ec-lmtt-10x-x-109">tolerance</span>: seconds
+within which two starts or ends count as equal. <span class="ec-lmtt-10x-x-109">max_duration</span>: clips
+long-standing events, which would otherwise contain everything that follows.
+<span class="ec-lmtt-10x-x-109">start_states</span>: mine only sequences that start with these states, for
+example the fault events. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">patterns_</span>, one row per sequence;
+<span class="ec-lmtt-10x-x-109">instances </span>and <span class="ec-lmtt-10x-x-109">instance_times </span>return the matching chains and their
+durations.
+</p>
+</div>
+<!-- l. 90 --><p class="indent">   The window decides what can be found, and it has a physical meaning: it
+is the longest pause in which the plant is still assumed to be dealing
+with the same disturbance. Too short a window cuts the chains of slow
+faults into pieces; too long a window connects unrelated events, and
+the number of sequences explodes. Starting the sequences at the fault
+events of four weeks of the benchmark plant, the number of frequent
+sequences grows from about 800 with a one-minute window to more than
+6000 with thirty minutes, and it falls quickly as the confidence threshold
+is raised (fig. <a href="#sensitivity-to-window-and-confidence">7.3</a>). The window should be as long as the propagation
+of the slowest relevant fault and no longer; the delay distributions of
+section <a href="#suppression-rules">7.6</a> give a way to measure it. The confidence threshold separates
+the sequences that explain a fault from those that merely happen after
+it.
+</p>
+<!-- l. 92 --><pre class="lstinputlisting" id="listing-34"><span class="label"><a id="x9-45012r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x9-45013r96"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">w</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 2, 5, 10, 20, 30):</span> 
+</span><span class="label"><a id="x9-45014r97"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mw = ak.MultiTemporalMiner(window=f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">w</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_support=0.0, min_count=3, min_confidence=0.2, max_length=3,</span> 
+</span><span class="label"><a id="x9-45015r98"></a></span><span style="color:#000000">                               <span class="ec-lmtt-9">start_states=faults, max_duration=3600).fit(log)</span> 
+</span><span class="label"><a id="x9-45016r99"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">window_min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">w,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_patterns</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">((</span></span><span style="color:#000000"><span class="ec-lmtt-9">mw</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">patterns_</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 0).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x9-45017r100"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">06_patterns/plot_01_multitemporal</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_01_multitemporal.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_01_multitemporal.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 94 --><p class="noindent" id="sensitivity-to-window-and-confidence"><img alt="Figure 7.3" class="exfig" src="figures/06_patterns/plot_01_multitemporal_2.png"/> <a id="x9-45020r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Number of frequent multi-temporal sequences that start with a fault
+event as a function of the window (left) and, for a twenty-minute window, of the
+confidence threshold (right).</span> </span></figcaption><!-- tex4ht:label?: x9-45020r3  -->
+</figure>
+<!-- l. 96 --><p class="indent">   The result of a mining run is a table of hundreds or thousands of sequences,
+and its value depends on how it is read. Sorting by count shows what dominates
+the log, which is usually already known. Sorting by transition confidence at a
+minimum count shows the reliable regularities, the material of suppression rules.
+Filtering by the first state answers what follows a given alarm or fault, and
+filtering by the last state what precedes it. A high transition confidence with a
+low improvement is a warning: the last state is simply frequent, and follows
+everything.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-5"><span class="titlemark">7.5   </span> <a id="x9-460007.5"></a>Characterising faults by their alarm patterns</h3>
+<!-- l. 100 --><p class="noindent">When the anchors are the fault events themselves, the sequences describe what
+each fault does to the alarm system. Dörgő and Abonyi measured the
+complexity of a fault by the number of characteristic sequences it starts and by
+their maximal length [<a id="x9-46001"></a><a id="page.188"></a><a href="#X0-dorgo_2018_hierarchical">22</a>]. A fault with many long sequences is easy to recognise
+but floods the operator; a fault with few short ones is quiet and hard to isolate.
+The maximal confidence adds how reliably the fault produces its best
+sequence: a value of one means that at least one alarm chain follows every
+occurrence.
+</p>
+<!-- l. 102 --><pre class="lstinputlisting" id="listing-35"><span class="label"><a id="x9-46002r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.MultiTemporalMiner(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_support=0.0, min_count=3, min_confidence=0.3, max_length=3,</span> 
+</span><span class="label"><a id="x9-46003r41"></a></span><span style="color:#000000">                          <span class="ec-lmtt-9">start_states=faults, max_duration=3600).fit(log)</span> 
+</span><span class="label"><a id="x9-46004r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cx</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.diagnosis.fault_complexity(m.patterns_, faults)</span> 
+</span><span class="label"><a id="x9-46005r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cx</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                  </span><span class="ec-lmtt-8">06_patterns/plot_02_fault_characterization</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_02_fault_characterization.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 102 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_02_fault_characterization.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 104 --></p><p class="indent">   The faults of the benchmark plant span both ends (fig. <a href="#complexity-and-similarity-of-faults">7.4</a>). The stuck feed
+valve (F1) starts more than 500 sequences of length three, and its feed tank
+high level alarm follows with certainty. The reboiler fouling (F6) and the
+cooler fouling (F9) start fewer than ten sequences, and the best of them
+reach a confidence of only 0.58 and 0.46: these slow faults raise different
+alarms each time, depending on the load and the operating mode at the
+moment they become visible. The step of the coolant supply temperature
+                                                                     
+
+                                                                     
+(F11) starts only four sequences, but they are certain, because the fault
+always enters the alarm system through the same coolant temperature
+alarm.
+</p>
+<!-- l. 106 --><pre class="lstinputlisting" id="listing-36"><span class="label"><a id="x9-46008r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.log.alarms_only().segment(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_events=2)</span> 
+</span><span class="label"><a id="x9-46009r71"></a></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.log.to_frame()</span> 
+</span><span class="label"><a id="x9-46010r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">labels</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x9-46011r73"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">traces:</span> 
+</span><span class="label"><a id="x9-46012r74"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lab = df[(df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= e.times[0]) &amp; (df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&lt;= e.times[-1]) &amp; (df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!= 0)][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x9-46013r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">labels.append(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mode</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0)</span> 
+</span><span class="label"><a id="x9-46014r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fault_traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= traces.with_labels(labels).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mask</span></span><span style="color:#000000"><span class="ec-lmtt-9">=[</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!= 0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels])</span> 
+</span><span class="label"><a id="x9-46015r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sim</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.diagnosis.fault_similarity(fault_traces, min_share=0.3)</span> 
+</span><span class="label"><a id="x9-46016r78"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">diagnosis</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">first_alarm_types</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fault_traces</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                  </span><span class="ec-lmtt-8">06_patterns/plot_02_fault_characterization</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_02_fault_characterization.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 106 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_02_fault_characterization.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 108 --></p><p class="indent">   The Jaccard similarity of the alarm sets of the fault traces shows which faults
+an operator may confuse. Most pairs share less than a fifth of their alarms, but
+the reboiler fouling and the stuck-open decanter valve share 60 percent, because
+both end in the same column temperature and level alarms, and the stuck
+preheater and the high coolant supply temperature share 40 percent through the
+reactor temperature alarms. For such pairs the set of alarms is not enough; the
+order of the first alarms must tell them apart, and chapter <a href="10-supporting-the-operator.html#supporting-the-operator">10</a> returns to this
+question with classifiers. The table of first alarms printed by the example makes
+the same point from the other side: only the reflux pump trip always starts
+with the same alarm, and the cooler fouling starts with five different
+ones.
+</p>
+<figure class="figure">
+<!-- l. 110 --><p class="noindent" id="complexity-and-similarity-of-faults"><img alt="Figure 7.4" class="exfig" src="figures/06_patterns/plot_02_fault_characterization_1.png"/> <a id="x9-46019r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Complexity of the faults: number of characteristic sequences and their
+maximal length (left, logarithmic horizontal axis). Jaccard similarity of the alarm
+sets of the fault traces (right).</span> </span></figcaption><!-- tex4ht:label?: x9-46019r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_02_fault_characterization.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_02_fault_characterization.html" target="_blank" rel="noopener">Example <code>plot_02_fault_characterization.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-6"><span class="titlemark">7.6   </span> <a id="x9-470007.6"></a>Suppression rules</h3>
+<!-- l. 114 --><p class="noindent">A sequence with a transition confidence close to one makes its last
+alarm predictable: whenever the prefix has occurred, the consequent
+follows. Such an alarm carries no new information for the operator, and
+the thesis proposed to suppress it dynamically while the prefix is
+active [<a id="x9-47001"></a><a id="page.192"></a><a href="#X0-dorgo_2018_suppression">46</a>]. The transition confidence is the conditional probability
+<!-- l. 114 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>∣</mo><msub><mrow><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math>, so a
+rule is a small Bayes classifier that predicts the next alarm from the chain before
+it, and the threshold on the confidence is the certainty demanded of the
+prediction. Two properties make the scheme safe by construction. Only an
+annunciation that completes the chain of a rule is marked, so an alarm that
+arrives without its usual predecessors is always shown. And the rule suppresses
+the consequence, never the first alarm of the chain, which is the one closest to the
+cause.
+</p><!-- l. 116 --><p class="indent"> <span class="ec-lmtt-10x-x-109">SuppressionRules </span>mines the sequences on a training period, keeps those
+whose transition confidence and count exceed thresholds, and marks the
+annunciations of a new log that the rules predict. With <span class="ec-lmtt-10x-x-109">exclude_repeats </span>the
+trivial rules of an alarm predicting its own repetition are dropped; they would
+hide a chattering alarm instead of fixing it.
+</p>
+<div class="box apibox">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtk-10x-x-109">SuppressionRules(min_confidence=0.8, min_count=3, min_length=1,
+exclude=None, exclude_repeats=True, miner=None)</span>
+</p><!-- l. 119 --><p class="indent"> <span class="ec-lmtt-10x-x-109">min_confidence</span>: threshold on the transition confidence; 0.8 in the thesis,
+higher where a wrongly hidden alarm would be costly. <span class="ec-lmtt-10x-x-109">min_count</span>: the number of
+past cases a rule must rest on. <span class="ec-lmtt-10x-x-109">min_length</span>: 1 allows rules with a single
+antecedent; 2 demands two predecessors and gives fewer, more specific rules.
+<span class="ec-lmtt-10x-x-109">exclude</span>: alarms that must never be suppressed, such as all priority-1
+alarms and every alarm credited in a safety analysis. <span class="ec-lmtt-10x-x-109">miner</span>: the configured
+<span class="ec-lmtt-10x-x-109">MultiTemporalMiner</span>. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">rules_ </span>with a <span class="ec-lmtt-10x-x-109">review </span>column; <span class="ec-lmtt-10x-x-109">apply(log)</span>
+marks the predicted annunciations, <span class="ec-lmtt-10x-x-109">report(log) </span>summarises them per alarm,
+<span class="ec-lmtt-10x-x-109">approve(ids) </span>records the review, and <span class="ec-lmtt-10x-x-109">apply(log, approved_only=True) </span>uses
+only the approved rules.
+                                                                     
+
+                                                                     
+</p>
+</div>
+<!-- l. 122 --><pre class="lstinputlisting" id="listing-37"><span class="label"><a id="x9-47002r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">miner</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.MultiTemporalMiner(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">5</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_support=0.02, min_confidence=0.0, max_length=3, max_duration=3600)</span> 
+</span><span class="label"><a id="x9-47003r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.SuppressionRules(min_confidence=0.8, min_count=5, miner=miner).fit(train)</span> 
+</span><span class="label"><a id="x9-47004r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules_</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rules</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">examples:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-47005r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules_</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">antecedent</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">relation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">consequent</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x9-47006r49"></a></span><span style="color:#000000">                                                                   </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transition_confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x9-47007r50"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-47008r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rules.report(test)</span> 
+</span><span class="label"><a id="x9-47009r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(10)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-47010r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">marked</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rules.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">apply</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x9-47011r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suppressible</span></span><span style="color:#008662"> <span class="ec-lmtt-9">share of the test annunciations:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">marked</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suppressed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">06_patterns/plot_03_suppression_rules</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_03_suppression_rules.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 122 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_03_suppression_rules.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 124 --></p><p class="indent">   Trained on the first half of four weeks, nineteen rules pass a transition
+confidence of 0.8. The strongest describe the level wave of a feed disturbance:
+repeated reactor high level alarms predict the separator high level with a
+confidence of 0.87, and once the separator alarm has come as well, the
+column bottom high level follows with 0.98. On the second half the rules
+mark 6 percent of the annunciations as suppressible, with very different
+shares by alarm (fig. <a href="#suppressible-annunciations">7.5</a>): more than half of the column bottom level
+alarms and 40 percent of the separator level alarms are predicted by
+earlier alarms of the same wave, while less than a tenth of the compressor
+current alarms are. The test period is the honest measure. A rule is learned
+from the past, and what counts is how often its prediction came true on
+data it has not seen; the share of 6 percent is modest because the rules
+were asked to be right four times out of five and to rest on at least five
+cases.
+</p>
+<figure class="figure">
+<!-- l. 126 --><p class="noindent" id="suppressible-annunciations"><img alt="Figure 7.5" class="exfig" src="figures/06_patterns/plot_03_suppression_rules_1.png"/> <a id="x9-47014r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">Share of the annunciations of each alarm in the test period that the
+suppression rules predict.</span> </span></figcaption><!-- tex4ht:label?: x9-47014r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_03_suppression_rules.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_03_suppression_rules.html" target="_blank" rel="noopener">Example <code>plot_03_suppression_rules.py</code> in the gallery</a></p></figure>
+<!-- l. 128 --><p class="indent">   A rule also needs a time-out: how long should the consequent be
+expected after the antecedent? The distribution of the delays between
+two alarms answers this, and it shows how fast the malfunction spreads
+[<a id="x9-47015"></a><a id="page.196"></a><a href="#X0-dorgo_2018_suppression">46</a>].
+</p>
+<!-- l. 130 --><pre class="lstinputlisting" id="listing-38"><span class="label"><a id="x9-47016r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.patterns.transition_times(train,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-47017r82"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transitions</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">followed:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">attrs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">followed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2),</span> 
+</span><span class="label"><a id="x9-47018r83"></a></span><span style="color:#000000">      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">median"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d.median(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">95 %:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d.quantile(0.95),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-47019r84"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lognormal</span></span><span style="color:#008662"> <span class="ec-lmtt-9">fit: mu ="</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">attrs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mu</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma</span></span><span style="color:#008662"> <span class="ec-lmtt-9">="</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">attrs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">06_patterns/plot_03_suppression_rules</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_03_suppression_rules.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 130 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_03_suppression_rules.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 132 --></p><p class="indent">   The separator level alarm follows 99 percent of the reactor level alarms within
+half an hour, half of them within two minutes and 95 percent within eleven
+(fig. <a href="#delay-between-two-alarms-of-a-rule">7.6</a>). The distribution is strongly right-skewed and close to lognormal, which
+is typical of propagation times; its upper quantile is the natural time-out of the
+rule.
+</p>
+<figure class="figure">
+<!-- l. 134 --><p class="noindent" id="delay-between-two-alarms-of-a-rule"><img alt="Figure 7.6" class="exfig" src="figures/06_patterns/plot_03_suppression_rules_2.png"/> <a id="x9-47022r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.6. </span></span><span class="content"><span class="ec-lmr-10">Distribution of the delay between the reactor high level alarm and
+the following separator high level alarm; the dashed line is the 95th percentile.</span> </span></figcaption><!-- tex4ht:label?: x9-47022r6  -->
+</figure>
+<!-- l. 136 --><p class="indent">   Suppression changes what the operator sees and is a change to a
+safety-related system. The package never removes an annunciation; <span class="ec-lmtt-10x-x-109">apply </span>marks
+it, and the rules are meant to be reviewed one by one by the engineer responsible
+for the alarm system, documented in the master alarm database and tested
+against the process safety requirements before they are switched on. The
+standards call the result designed suppression and require that the operator can
+always see what is suppressed and why [<a id="x9-47023"></a><a id="page.199"></a><a href="#X0-isa_2016">5</a>]. Chapter <a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation">11</a> shows how the rules are
+versioned and monitored.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-7"><span class="titlemark">7.7   </span> <a id="x9-480007.7"></a>Patterns on the levels of the plant hierarchy</h3>
+<!-- l. 140 --><p class="noindent">Mining on the level of individual alarms splits one physical event into many
+variants that differ only in which tag happened to cross its limit first. In a plant
+with thousands of tags it also finds sequences between alarms that have nothing
+to do with each other beyond being frequent. Mining on the levels of the
+ISA-95 hierarchy first, and descending only into the frequent patterns,
+finds the general structure before the details and uses the structure to
+discipline the details [<a id="x9-48001"></a><a href="#X0-dorgo_2018_hierarchical">22</a>]. <span class="ec-lmtt-10x-x-109">HierarchicalTemporalMiner </span>renames the
+alarms to their area or production unit, mines there, and repeats the
+mining on the next level with the constraint that the image of every
+pattern one level up, each state replaced by its parent, must be frequent
+there.
+</p>
+<div class="box apibox">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmtk-10x-x-109">HierarchicalTemporalMiner(hierarchy, levels=("punit","alarm"),
+window="60s", min_support=0.01, min_confidence=0.01, min_count=5,
+max_length=4)</span>
+</p><!-- l. 143 --><p class="indent"> <span class="ec-lmtt-10x-x-109">hierarchy</span>: the <span class="ec-lmtt-10x-x-109">PlantHierarchy</span>. <span class="ec-lmtt-10x-x-109">levels</span>: from the top down; <span class="ec-lmtt-10x-x-109">"tag" </span>and
+<span class="ec-lmtt-10x-x-109">"alarm" </span>are allowed as the lowest levels. The other parameters are those of the
+miner and apply on every level. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">patterns_</span>, a dictionary from level to
+pattern table; <span class="ec-lmtt-10x-x-109">crossings(lower, upper) </span>lists the patterns of the lower level
+whose consecutive states belong to different parents, the points where a
+malfunction passes from one unit to the next.
+</p>
+</div>
+<!-- l. 146 --><pre class="lstinputlisting" id="listing-39"><span class="label"><a id="x9-48002r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.HierarchicalTemporalMiner(res.hierarchy, levels=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">area</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">punit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x9-48003r42"></a></span><span style="color:#000000">                                  <span class="ec-lmtt-9">min_count=10, min_support=0.0, min_confidence=0.02, max_length=3,</span> 
+</span><span class="label"><a id="x9-48004r43"></a></span><span style="color:#000000">                                  <span class="ec-lmtt-9">max_duration=3600).fit(log)</span> 
+</span><span class="label"><a id="x9-48005r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">flat</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.MultiTemporalMiner(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_count=10, min_support=0.0, min_confidence=0.02, max_length=3,</span> 
+</span><span class="label"><a id="x9-48006r45"></a></span><span style="color:#000000">                             <span class="ec-lmtt-9">max_duration=3600).fit(log)</span> 
+</span><span class="label"><a id="x9-48007r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lev, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hm.patterns_.items():</span> 
+</span><span class="label"><a id="x9-48008r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">lev</span></span><span style="color:#008662"><span class="ec-lmtt-9">:6</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{int((p[’k’] &gt; 0).sum()):5d} patterns"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-48009r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">flat</span></span><span style="color:#008662">  <span class="ec-lmtt-9">: {int((flat.patterns_[’k’] &gt; 0).sum()):5d} patterns on the alarm level without the hierarchy"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-48010r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cross</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hm.crossings(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">punit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-48011r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cross</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">from_parent</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">to_parent</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transition_confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span> 
+<span class="label"><a id="x9-48012r51"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">.to_string(index=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">06_patterns/plot_04_hierarchical</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_04_hierarchical.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 146 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_04_hierarchical.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 148 --></p><p class="indent">   On the benchmark plant, 648 sequences are frequent on the level of areas and
+1656 on the level of production units; the constrained search finds 1154 sequences
+on the level of alarms, fewer than the 1413 of the unconstrained flat search,
+because alarm combinations that do not refine a frequent unit-level pattern are
+not explored. The most informative patterns are those that cross unit
+boundaries: a low reflux of the condenser is followed by a high decanter level
+and by a low top composition of the column with a confidence of 0.94
+(fig. <a href="#hierarchical-patterns">7.7</a>). The crossings are read as a list of interfaces: each names the alarm
+through which a disturbance leaves one unit and the alarm through which it
+enters the next, which is where a first-out indication or a suppression rule
+belongs.
+</p>
+<figure class="figure">
+<!-- l. 150 --><p class="noindent" id="hierarchical-patterns"><img alt="Figure 7.7" class="exfig" src="figures/06_patterns/plot_04_hierarchical_1.png"/> <a id="x9-48015r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.7. </span></span><span class="content"><span class="ec-lmr-10">Frequent four-step sequences on the level of production units. Each
+line is a sequence; its width is proportional to the support.</span> </span></figcaption><!-- tex4ht:label?: x9-48015r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_04_hierarchical.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_04_hierarchical.html" target="_blank" rel="noopener">Example <code>plot_04_hierarchical.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-8"><span class="titlemark">7.8   </span> <a id="x9-490007.8"></a>Compressing alarm traces into a grammar</h3>
+<!-- l. 154 --><p class="noindent">Patterns of fixed length miss the structure of longer traces. Bántay et
+al. compressed whole alarm and action traces with a grammar: the most frequent
+pair of adjacent symbols is replaced by a new symbol, and the replacement
+is repeated until no pair is frequent enough [<a id="x9-49001"></a><a id="page.203"></a><a href="#X0-bantay_2023_compression">48</a>]. Take the three traces
+<!-- l. 154 --><math display="inline"><mi>abcab</mi></math>,
+<!-- l. 154 --><math display="inline"><mi>abcd</mi></math> and
+<!-- l. 154 --><math display="inline"><mi>cab</mi></math>. The pair
+<!-- l. 154 --><math display="inline"><mi>ab</mi></math> occurs four times
+and becomes <!-- l. 154 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub></math>,
+which gives <!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>c</mi><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>,
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>cd</mi></mrow></math> and
+<!-- l. 154 --><math display="inline"><mrow><mi>c</mi><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>. Now the pair
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>c</mi></mrow></math> occurs twice
+and becomes <!-- l. 154 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></math>:
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>,
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>d</mi></mrow></math>,
+<!-- l. 154 --><math display="inline"><mrow><mi>c</mi><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>.
+No pair occurs twice any more. The grammar has two rules,
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>→</mo><mi>ab</mi></mrow></math> and
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><mi>abc</mi></mrow></math>, the
+twelve symbols of the traces became six, and the rules are the recurring building
+blocks of the traces. The method has one parameter, the number of times a pair
+must occur, and it needs no window, no relations and no thresholds on
+confidence. The rules of the grammar are the characteristic patterns of the log, of
+any length, and the compressed traces are shorter sequences on which every later
+method runs faster.
+</p>
+<!-- l. 156 --><pre class="lstinputlisting" id="listing-40"><span class="label"><a id="x9-49002r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= alk.episodes(by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">trace</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_events=2)</span> 
+</span><span class="label"><a id="x9-49003r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.patterns.characteristic_patterns(traces, min_count=20)</span> 
+</span><span class="label"><a id="x9-49004r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">traces</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cp</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">characteristic</span></span><span style="color:#008662"> <span class="ec-lmtt-9">patterns"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-49005r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cp</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(10)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">assign</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pattern</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d: d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">map</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">&gt; "</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-49006r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">comp</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">grammar = ak.patterns.compress(traces, min_count=20)</span> 
+</span><span class="label"><a id="x9-49007r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">raw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">patterns</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">run_length_compress</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">traces.sequences)</span> 
+</span><span class="label"><a id="x9-49008r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">symbols</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">raw,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">comp))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">06_patterns/plot_05_compression</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_05_compression.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 156 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_05_compression.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 158 --></p><p class="indent">   The 2726 traces of the alkylation plant, alarms and operator actions together,
+give 115 characteristic patterns, and the grammar shortens the traces from
+27,165 to 18,924 symbols after run-length encoding. The most frequent pattern is
+an alarm pair, A309 followed by A330, that appears in almost three hundred
+traces in either order; the others are routines of the operators, such as the
+actions O1084 and O1085 that follow each other in more than two hundred
+traces (fig. <a href="#characteristic-patterns-of-the-alkylation-plant">7.8</a>). A routine that runs the same way hundreds of times
+is a candidate for an operating procedure or for automation, and the
+alarm pair is the same pair that led the list of unanswered alarms in
+section <a href="03-measuring-alarm-system-performance.html#the-operators-perspective">3.4</a>: two alarms that always come together and are almost never acted
+on.
+</p>
+<figure class="figure">
+<!-- l. 160 --><p class="noindent" id="characteristic-patterns-of-the-alkylation-plant"><img alt="Figure 7.8" class="exfig" src="figures/06_patterns/plot_05_compression_1.png"/> <a id="x9-49011r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8. </span></span><span class="content"><span class="ec-lmr-10">The most frequent characteristic patterns of the alkylation plant and
+the share of all events they explain.</span> </span></figcaption><!-- tex4ht:label?: x9-49011r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_05_compression.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_05_compression.html" target="_blank" rel="noopener">Example <code>plot_05_compression.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-9"><span class="titlemark">7.9   </span> <a id="x9-500007.9"></a>Partitioning the log by its patterns</h3>
+<!-- l. 164 --><p class="noindent">A process model mined from a whole alarm and event log is unreadable, because
+the log mixes every scenario of the plant. Bántay and Abonyi proposed to let
+the frequent patterns divide it [<a id="x9-50001"></a><a id="page.207"></a><a href="#X0-bantay_2023_partition">49</a>]: the traces that contain the same frequent
+itemset or sequence describe the same scenario, and their sub-log, after the
+events that are rare in it are removed, gives a small model of that scenario.
+<span class="ec-lmtt-10x-x-109">partition_log </span>builds the sub-logs from the characteristic patterns of
+the grammar or from any list of patterns, and <span class="ec-lmtt-10x-x-109">process_model_metrics</span>
+measures the models with the indicators of the paper, among them the
+definitive index, the share of event pairs that occur together in at least one
+trace.
+</p>
+<!-- l. 166 --><pre class="lstinputlisting" id="listing-41"><span class="label"><a id="x9-50002r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">parts = ak.patterns.partition_log(traces, min_count=40, top=8, min_event_share=0.3)</span> 
+</span><span class="label"><a id="x9-50003r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">06_patterns/plot_06_log_partition</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_06_log_partition.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 166 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_06_log_partition.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 168 --></p><p class="indent">   The eight most frequent patterns of the alkylation plant select sub-logs of 200
+to 500 traces. Some are operator routines with a handful of actions and hundreds
+of variants in their order; the sub-log of the alarm pair A309 and A330 contains
+286 traces in only six variants.
+</p>
+<!-- l. 170 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x9-50006r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">whole</span></span><span style="color:#008662"> <span class="ec-lmtt-9">log"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">process_model_metrics(process_map(traces, min_count=5), traces)}</span> 
+</span><span class="label"><a id="x9-50007r59"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, sub</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">parts.items():</span> 
+</span><span class="label"><a id="x9-50008r60"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows[name] = process_model_metrics(process_map(ak.EpisodeSet.from_sequences(sub), min_count=5), sub)</span> 
+</span><span class="label"><a id="x9-50009r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">metrics</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows).T</span> 
+</span><span class="label"><a id="x9-50010r62"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">metrics</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">06_patterns/plot_06_log_partition</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/06_patterns/plot_06_log_partition.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 170 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_06_log_partition.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 172 --></p><p class="indent">   The process map of the whole log has 224 events and 630 transitions, and
+only 18 percent of its event pairs ever meet in a trace: it is a union of
+                                                                     
+
+                                                                     
+unrelated scenarios. The models of the sub-logs have two to ten events,
+and their definitive index is one (fig. <a href="#process-models-of-the-whole-log-and-of-its-sublogs">7.9</a>). Each of them can be drawn,
+read and discussed with the operators, which is the purpose of a process
+model.
+</p>
+<figure class="figure">
+<!-- l. 174 --><p class="noindent" id="process-models-of-the-whole-log-and-of-its-sublogs"><img alt="Figure 7.9" class="exfig" src="figures/06_patterns/plot_06_log_partition_1.png"/> <a id="x9-50013r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.9. </span></span><span class="content"><span class="ec-lmr-10">Size of the process model and definitive index of the whole alkylation
+log and of the sub-logs defined by its eight most frequent patterns.</span> </span></figcaption><!-- tex4ht:label?: x9-50013r9  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/06_patterns/plot_06_log_partition.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_patterns/plot_06_log_partition.html" target="_blank" rel="noopener">Example <code>plot_06_log_partition.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-10"><span class="titlemark">7.10   </span> <a id="x9-510007.10"></a>Choosing a pattern method</h3>
+<!-- l. 178 --><p class="noindent">The methods of this chapter differ in what they assume about the data and in
+what they return (table <a href="#pattern-methods">7.1</a>). Multi-temporal mining needs return-to-normal
+times and rewards them with relations that have physical meaning; it is the
+method for plants whose logs are complete and whose questions concern specific
+faults or specific alarms. It has the most parameters, and the window
+must be chosen with knowledge of the process. Hierarchical mining is the
+same method made usable for large plants. Grammar compression needs
+only the order of events, has one parameter, and works on logs with
+activation times only, such as the alkylation log; it gives patterns of any
+length but says nothing about durations or overlaps. The partition is a
+way of using patterns, whatever their source, to obtain readable process
+models.
+</p><!-- l. 180 --><p class="indent">   A practical sequence of work is to compress first, because it costs nothing and
+shows what recurs; to mine multi-temporal sequences around the patterns and
+faults of interest; and to turn into suppression rules only those sequences that
+survive a test on later data and a review by the people responsible for the
+plant.
+</p>
+<div class="table">
+<!-- l. 182 --><p class="indent"> </p><figure class="float" id="x9-51001r1"><span id="pattern-methods"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.1. </span></span><span class="content"><span class="ec-lmr-10">The pattern methods of this chapter: what they need, what they return,
+and when to choose them.</span> </span></figcaption><!-- tex4ht:label?: x9-51001r1  -->
+<table class="tabular" id="TBL-49"><colgroup id="TBL-49-1g"><col id="TBL-49-1"/><col id="TBL-49-2"/><col id="TBL-49-3"/><col id="TBL-49-4"/></colgroup><tr id="TBL-49-1-"><td class="td01" id="TBL-49-1-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Method</span> </p></td><td class="td11" id="TBL-49-1-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Needs</span> </p></td><td class="td11" id="TBL-49-1-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Returns</span> </p></td><td class="td10" id="TBL-49-1-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-49-2-"><td class="td01" id="TBL-49-2-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">MultiTemporalMiner</span> </p></td><td class="td11" id="TBL-49-2-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">activation
+  and
+  return
+  times;
+  a
+  window</span> </p></td><td class="td11" id="TBL-49-2-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">sequences
+  with
+  relations,
+  support,
+  confidence</span> </p></td><td class="td10" id="TBL-49-2-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">explaining
+  faults;
+  preparing
+  suppression
+  rules</span> </p></td>
+</tr><tr id="TBL-49-3-"><td class="td01" id="TBL-49-3-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">fault_complexity</span><span class="ec-lmr-9">,
+</span><span class="ec-lmtt-9">fault_similarity</span> </p></td><td class="td11" id="TBL-49-3-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">fault
+  events
+  in
+  the
+  log</span> </p></td><td class="td11" id="TBL-49-3-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">number,
+  length
+  and
+  confidence
+  of
+  sequences
+  per
+  fault;
+  overlap
+  of
+  faults</span> </p></td><td class="td10" id="TBL-49-3-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">judging
+  which
+  faults
+  the
+  alarms
+  can
+  identify</span> </p> </td>
+</tr><tr id="TBL-49-4-"><td class="td01" id="TBL-49-4-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">SuppressionRules</span> </p></td><td class="td11" id="TBL-49-4-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">training
+  and
+  test
+  period</span> </p></td><td class="td11" id="TBL-49-4-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">rules
+  with
+  confidence
+  and
+  count;
+  predicted
+  annunciations</span> </p></td><td class="td10" id="TBL-49-4-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">reducing
+  consequential
+  alarms
+  under
+  review</span></p></td>
+</tr><tr id="TBL-49-5-"><td class="td01" id="TBL-49-5-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">transition_times</span> </p></td><td class="td11" id="TBL-49-5-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">two
+  alarms</span> </p></td><td class="td11" id="TBL-49-5-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">distribution
+  of
+  their
+  delay</span> </p></td><td class="td10" id="TBL-49-5-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">choosing
+  windows
+  and
+  time-outs</span> </p> </td>
+</tr><tr id="TBL-49-6-"><td class="td01" id="TBL-49-6-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">HierarchicalTemporalMiner</span> </p></td><td class="td11" id="TBL-49-6-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">plant
+  hierarchy</span> </p></td><td class="td11" id="TBL-49-6-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">patterns
+  per
+  level;
+  unit
+  crossings</span> </p></td><td class="td10" id="TBL-49-6-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">large
+  plants;
+  tracing
+  spill-over
+  between
+  units</span> </p></td>
+</tr><tr id="TBL-49-7-"><td class="td01" id="TBL-49-7-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">compress</span><span class="ec-lmr-9">,
+</span><span class="ec-lmtt-9">characteristic_patterns</span> </p></td><td class="td11" id="TBL-49-7-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">order
+  of
+  events
+  only</span> </p></td><td class="td11" id="TBL-49-7-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">grammar
+  rules
+  of
+  any
+  length;
+  compressed
+  traces</span> </p></td><td class="td10" id="TBL-49-7-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">logs
+  without
+  durations;
+  first
+  look;
+  input
+  of
+  prediction</span> </p> </td>
+</tr><tr id="TBL-49-8-"><td class="td01" id="TBL-49-8-1" style="text-align:left;"><!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">partition_log</span> </p></td><td class="td11" id="TBL-49-8-2" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">traces
+  and
+  patterns</span> </p></td><td class="td11" id="TBL-49-8-3" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">sub-logs
+  and
+  their
+  process
+  models</span> </p></td><td class="td10" id="TBL-49-8-4" style="text-align:left;"> <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">making
+  process
+  maps
+  readable</span> </p> </td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-finding-related-alarms-and-the.html'><small>Previous</small>Finding related alarms and the paths of propagation</a><a class='next' href='08-detecting-comparing-and-classifying-alarm.html'><small>Next</small>Detecting, comparing and classifying alarm floods</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-420007.1'>7.1 From co-occurrence to sequences</a></li><li><a href='#x9-430007.2'>7.2 Relations between alarm intervals</a></li><li><a href='#x9-440007.3'>7.3 Multi-temporal sequences and their measures</a></li><li><a href='#x9-450007.4'>7.4 Mining frequent sequences</a></li><li><a href='#x9-460007.5'>7.5 Characterising faults by their alarm patterns</a></li><li><a href='#x9-470007.6'>7.6 Suppression rules</a></li><li><a href='#x9-480007.7'>7.7 Patterns on the levels of the plant hierarchy</a></li><li><a href='#x9-490007.8'>7.8 Compressing alarm traces into a grammar</a></li><li><a href='#x9-500007.9'>7.9 Partitioning the log by its patterns</a></li><li><a href='#x9-510007.10'>7.10 Choosing a pattern method</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

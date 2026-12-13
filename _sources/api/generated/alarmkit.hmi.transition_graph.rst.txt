@@ -1,0 +1,12 @@
+﻿alarmkit.hmi.transition\_graph
+==============================
+
+.. currentmodule:: alarmkit.hmi
+
+.. autofunction:: transition_graph
+
+.. include:: alarmkit.hmi.transition_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

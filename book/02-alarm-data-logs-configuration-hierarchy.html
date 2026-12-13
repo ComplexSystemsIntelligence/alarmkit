@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Alarm data: logs, configuration, hierarchy and benchmarks · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html" />
+<meta property="og:title" content="2 Alarm data: logs, configuration, hierarchy and benchmarks · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator support and display design, and the operation of the models, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li class='current'><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesdataplotalarmlogpy3"></span><span id="examplesdataplotplantsimulatorpy1"></span><span id="examplesdataplotplantsimulatorpy"></span><span id="examplesdataplotalarmlogpy2"></span><span id="examplesdataplotalarmlogpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="alarm-data-logs-configuration-hierarchy-and-benchmarks"><span class="titlemark">Chapter 2</span><br/> <a id="x4-110002"></a>Alarm data: logs, configuration, hierarchy and benchmarks</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the book works on three kinds of data: the alarm and event
+log, the master alarm database and the plant hierarchy, with the process data
+behind them where available. This chapter describes their structure and the data
+structures of the package that hold them, then introduces the data sets used
+throughout the book: the simulated benchmark plant, whose faults are known,
+the real log of an alkylation plant, and the public benchmarks of the
+literature.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-13"><colgroup id="TBL-13-1g"><col id="TBL-13-1"/><col id="TBL-13-2"/></colgroup><tr id="TBL-13-1-"><td class="td01" id="TBL-13-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-13-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">All
+  stages;
+  the
+  master
+  alarm
+  database
+  is
+  the
+  product
+  of
+  rationalisation
+  (C)
+  and
+  the
+  reference
+  of
+  management
+  of
+  change
+  (I)</span> </p></td>
+</tr><tr id="TBL-13-2-"><td class="td01" id="TBL-13-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-13-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">An
+  alarm
+  and
+  event
+  record
+  of
+  every
+  state
+  change;
+  a
+  master
+  alarm
+  database
+  with
+  the
+  rationalised
+  attributes
+  of
+  every
+  alarm;
+  periodic
+  comparison
+  of
+  the
+  running
+  configuration
+  with
+  it</span> </p></td>
+</tr><tr id="TBL-13-3-"><td class="td01" id="TBL-13-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-13-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  do
+  the
+  control
+  system
+  and
+  the
+  alarm
+  documentation
+  record,
+  and
+  how
+  must
+  the
+  records
+  be
+  shaped
+  before
+  any
+  analysis?</span> </p></td>
+</tr><tr id="TBL-13-4-"><td class="td01" id="TBL-13-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-13-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  and
+  event
+  journal,
+  process
+  historian,
+  master
+  alarm
+  database,
+  plant
+  hierarchy</span> </p></td>
+</tr><tr id="TBL-13-5-"><td class="td01" id="TBL-13-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-13-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">AlarmLog</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">MasterAlarmDatabase</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">PlantHierarchy
+ </span><span class="ec-lmr-10">and
+  </span><span class="ec-lmtt-10">EpisodeSet
+ </span><span class="ec-lmr-10">objects;
+  two
+  benchmark
+  data
+  sets</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-2-1"><span class="titlemark">2.1   </span> <a id="x4-120002.1"></a>The alarm and event log</h3>
+<!-- l. 14 --><p class="noindent">A control system records every alarm transition in its alarm and event (A&amp;E)
+journal: the alarm becomes active, the operator acknowledges it, it returns to
+normal, it is shelved or suppressed and later released. The journal also records
+operator actions taken through the console and system events. Table 2.1 of
+Dörgő’s thesis lists the attributes found in industrial journals [<a id="x4-12001"></a><a id="page.35"></a><a href="#X0-dorgo_2021_thesis">1</a>]: the tag, the
+alarm type or condition (<span class="ec-lmss-10x-x-109">LL</span>, <span class="ec-lmss-10x-x-109">LO</span>, <span class="ec-lmss-10x-x-109">HI</span>, <span class="ec-lmss-10x-x-109">HH </span>and their variants), the actual limit, the
+activation and return-to-normal time stamps, the description, the event type, the
+priority, the shelving and suppression flags and, for parameter changes, the old
+and new values.
+</p><!-- l. 16 --><p class="indent">   Behind these records is the state model of an alarm that the standards define
+[<a id="x4-12002"></a><a href="#X0-isa_2016">5</a>]. An alarm is normal until the process condition becomes true. It then becomes
+active and unacknowledged, and it is annunciated: it sounds and flashes. The
+acknowledgement of the operator silences it, and the return of the process
+to normal, beyond the deadband, clears it; when the process returns
+before the acknowledgement, the alarm passes through the state of an
+unacknowledged return to normal instead (fig. <a href="#states-of-an-alarm">2.1</a>). Three further states take an
+alarm away from the operator without clearing its cause. A <span class="ec-lmri-10x-x-109">shelved </span>alarm
+is hidden by the operator for a limited time; an alarm <span class="ec-lmri-10x-x-109">suppressed by
+design </span>is hidden by logic, for example while its unit is shut down; and an
+alarm <span class="ec-lmri-10x-x-109">out of service </span>is disabled for maintenance. Each transition is a row
+of the journal, and each of the three hiding states must be authorised
+and visible, which is why the performance indicators of chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a> count
+them.
+</p>
+<figure class="figure">
+<!-- l. 19 --><p class="noindent" id="states-of-an-alarm"><img alt="Figure 2.1" src="main_web1x.svg"/>
+<a id="x4-12003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">The states of an alarm and the transitions that the journal records.
+The three hiding states (dashed) can be entered from any state and remove the
+alarm from the operator’s list without clearing its cause.</span>
+</span></figcaption><!-- tex4ht:label?: x4-12003r1  -->
+</figure>
+<!-- l. 36 --><p class="indent">   The package represents a log as a sequence of <span class="ec-lmri-10x-x-109">annunciations</span>. An annunciation is an
+event <!-- l. 36 --><math display="inline"><mrow><mi>e</mi><mo>=</mo><mo>⟨</mo><mi>s</mi><mo>,</mo><msup><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msup><mo>,</mo><msup><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msup><mo>⟩</mo></mrow></math>: an alarm
+<span class="ec-lmri-10x-x-109">state </span><!-- l. 36 --><math display="inline"><mi>s</mi><mo>=</mo><mo>⟨</mo><mi>v</mi><mo>,</mo><mi>a</mi><mo>⟩</mo></math> — a tag
+<!-- l. 36 --><math display="inline"><mi>v</mi></math> with a condition
+<!-- l. 36 --><math display="inline"><mi>a</mi></math>, written as <span class="ec-lmtt-10x-x-109">TI-101.HI</span>
+— that is active from <!-- l. 36 --><math display="inline"><msup><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msup></math>
+to <!-- l. 36 --><math display="inline"><msup><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msup></math>. The
+log <!-- l. 36 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle><mo>=</mo><mo>{</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>N</mi></mrow></msub><mo>}</mo></mrow></math>
+is ordered by activation time. Operator actions and system events are
+annunciations without an end. The <span class="ec-lmtt-10x-x-109">AlarmLog </span>class holds the log as a pandas
+table with the canonical columns <span class="ec-lmtt-10x-x-109">alarm</span>, <span class="ec-lmtt-10x-x-109">tag</span>, <span class="ec-lmtt-10x-x-109">condition</span>, <span class="ec-lmtt-10x-x-109">start</span>, <span class="ec-lmtt-10x-x-109">end</span>, <span class="ec-lmtt-10x-x-109">priority</span>
+and <span class="ec-lmtt-10x-x-109">kind </span>(<span class="ec-lmtt-10x-x-109">"alarm"</span>, <span class="ec-lmtt-10x-x-109">"warning"</span>, <span class="ec-lmtt-10x-x-109">"action" </span>or <span class="ec-lmtt-10x-x-109">"event"</span>); any other column
+— acknowledgement time, console, unit, trace, ground-truth fault — is
+kept.
+</p>
+<!-- l. 38 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x4-12004r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Timestamp(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-05-01</span></span><span style="color:#008662"> <span class="ec-lmtt-9">08:00"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-12005r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">events</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({</span> 
+</span><span class="label"><a id="x4-12006r43"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tag</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">       <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">TI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-101</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-205</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">TI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-101</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-310</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-205</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FV</span></span><span style="color:#008662"><span class="ec-lmtt-9">-101</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-12007r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">condition</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000">     </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LO</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000">     </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000">     </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HH</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000">     </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LO</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000">     </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-12008r45"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t0 + pd.to_timedelta([5, 40, 190, 195, 240, 270], unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-12009r46"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">   <span class="ec-lmtt-9">t0 + pd.to_timedelta([90, 120, 200, 540, 360,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-12010r47"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">priority</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[3, 2, 3, 1, 2,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-12011r48"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">action</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-12012r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x4-12013r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmLog(events)</span> 
+</span><span class="label"><a id="x4-12014r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-12015r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">durations</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">01_data/plot_01_alarm_log</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_01_alarm_log.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 38 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_01_alarm_log.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 40 --></p><p class="indent">   Many control systems export one row per transition rather than one row per
+annunciation. <span class="ec-lmtt-10x-x-109">AlarmLog.from_transitions </span>pairs the activation of an alarm with
+its next return to normal, attaches the acknowledgement time, and turns action
+rows into action events.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-12018r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dcs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({</span> 
+</span><span class="label"><a id="x4-12019r73"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t0 + pd.to_timedelta([5, 20, 90, 190, 200], unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-12020r74"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">TI</span></span><span style="color:#008662"><span class="ec-lmtt-9">-101.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* 5,</span> 
+</span><span class="label"><a id="x4-12021r75"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">event</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ALM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ACK</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RTN</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ALM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RTN</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-12022r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x4-12023r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">AlarmLog</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">from_transitions</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dcs</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ack</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">01_data/plot_01_alarm_log</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_01_alarm_log.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_01_alarm_log.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   Three derived representations recur in the book. The binary matrix
+<!-- l. 44 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mrow><mi>T</mi><mo>×</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle><mo>|</mo></mrow></msup></mrow></math>
+marks, on a regular time grid, the bins in which each state is active (or
+                                                                     
+
+                                                                     
+activated); it feeds correlation and causality analysis. Counts per bin give alarm
+rates. Traces — chains of events separated by quiet periods longer than a gap —
+cut the log into episodes that sequence methods can work on; alarm floods are
+another kind of episode (chapter <a href="08-detecting-comparing-and-classifying-alarm.html#detecting-comparing-and-classifying-alarm-floods">8</a>). The timeline of fig. <a href="#a-small-alarm-log-as-a-timeline">2.2</a> shows the log
+of the listings, which is small enough to follow every step by eye. An
+<span class="ec-lmtt-10x-x-109">EpisodeSet </span>holds episodes as sequences of states with their times and optional
+labels.
+</p>
+<!-- l. 46 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x4-12026r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= log.alarms_only().to_binary(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mode=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">active</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">time x state, 1 while active</span> 
+</span><span class="label"><a id="x4-12027r99"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-12028r100"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= log.segment(gap=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">chains separated by quiet periods</span> 
+</span><span class="label"><a id="x4-12029r101"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">traces.sequences)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">01_data/plot_01_alarm_log</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_01_alarm_log.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 46 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_01_alarm_log.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 48 --><p class="noindent" id="a-small-alarm-log-as-a-timeline"><img alt="Figure 2.2" class="exfig" src="figures/01_data/plot_01_alarm_log_1.png"/> <a id="x4-12032r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">The small alarm log of the listings as a timeline: one row per state,
+bars from activation to return to normal, coloured by priority; the diamond is an
+operator action.</span> </span></figcaption><!-- tex4ht:label?: x4-12032r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_01_alarm_log.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_data/plot_01_alarm_log.html" target="_blank" rel="noopener">Example <code>plot_01_alarm_log.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-2-2"><span class="titlemark">2.2   </span> <a id="x4-130002.2"></a>Configuration and hierarchy</h3>
+<!-- l. 52 --><p class="noindent">The master alarm database (MAD) is the rationalised definition of every alarm:
+tag, condition, limit, deadband, on- and off-delay, priority, the consequence of
+ignoring the alarm, the corrective action and the allowable response time. The
+<span class="ec-lmtt-10x-x-109">MasterAlarmDatabase </span>class holds it as a table. Its <span class="ec-lmtt-10x-x-109">apply </span>method runs the
+configuration on process data — limit checking with deadband hysteresis and
+delay-timers, exactly as a control system would — and returns the alarm log that
+the configuration would have raised. Its <span class="ec-lmtt-10x-x-109">audit </span>method compares it with
+the configuration found in the control system and lists every deviating
+attribute; the daily number of deviations is the enforcement metric of
+section <a href="03-measuring-alarm-system-performance.html#the-operators-perspective">3.4</a>.
+</p><!-- l. 54 --><p class="indent">   Priorities follow from the severity of the consequence and the time available
+to respond. The function <span class="ec-lmtt-10x-x-109">priority_from_matrix </span>implements the usual
+ISA-18.2 style matrix: a severe consequence with less than ten minutes to
+respond is priority 1, a minor consequence is priority 3 whatever the
+time.
+</p><!-- l. 56 --><p class="indent">   Alarms of a large plant only make sense in their place. The ISA-95 standard
+organises a site into areas, production units, units and the sensors and actuators
+of the units [<a id="x4-13001"></a><a id="page.42"></a><a href="#X0-dorgo_2018_hierarchical">22</a>]. A <span class="ec-lmtt-10x-x-109">PlantHierarchy </span>maps every tag to its ancestors, rolls a log
+up to any level (replacing each alarm by its production unit, for example) and
+annotates a log with the level columns. Chapters <a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation">6</a> and <a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms">7</a> use it to analyse how
+malfunctions spread from unit to unit.
+   
+</p>
+<h3 class="sectionHead" id="sec-2-3"><span class="titlemark">2.3   </span> <a id="x4-140002.3"></a>The benchmark plant</h3>
+<!-- l. 60 --><p class="noindent">Research on alarm management suffers from the lack of reproducible data:
+industrial logs are confidential, and they never say which alarms were caused by
+which fault. Dörgő extended the vinyl-acetate simulator of Chen et al. [<a id="x4-14001"></a><a href="#X0-chen_2003_vac">23</a>] for
+this purpose in MATLAB; the package follows the same idea in Python, with a
+model reduced to deviation-variable dynamics so that weeks of operation run in
+                                                                     
+
+                                                                     
+seconds.
+</p><!-- l. 62 --><p class="indent">   The simulated plant has three areas (table <a href="#faults-of-the-benchmark-plant">2.1</a>). In the reaction area a feed
+tank, a mixer that joins the fresh feed with the gas recycle, a preheater and an
+exothermic reactor with a coolant loop; in the separation area a cooler, a flash
+separator and a recycle compressor; in the purification area a distillation column
+with reboiler, condenser and a decanter. Twenty-six variables are measured every
+five seconds and eleven PI loops keep levels, temperatures, flows and pressures at
+their setpoints. The plant switches between low, normal and high throughput,
+the operators change setpoints from time to time, and the recycle compressor
+occasionally surges.
+</p>
+<div class="table">
+<!-- l. 64 --><p class="indent"> </p><figure class="float" id="x4-14002r1"><span id="faults-of-the-benchmark-plant"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Faults of the benchmark plant.</span> </span></figcaption><!-- tex4ht:label?: x4-14002r1  -->
+<table class="tabular" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/><col id="TBL-16-4"/></colgroup><tr id="TBL-16-1-"><td class="td01" id="TBL-16-1-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">Id  </span></td><td class="td11" id="TBL-16-1-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Fault</span> </p></td><td class="td11" id="TBL-16-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Type                   </span></td><td class="td10" id="TBL-16-1-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Operator action           </span></td>
+</tr><tr id="TBL-16-2-"><td class="td01" id="TBL-16-2-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-16-2-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">feed
+  valve
+  stuck
+  closed</span> </p></td><td class="td11" id="TBL-16-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck valve            </span></td><td class="td10" id="TBL-16-2-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.FEED_BYPASS      </span></td>
+</tr><tr id="TBL-16-3-"><td class="td01" id="TBL-16-3-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td><td class="td11" id="TBL-16-3-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">preheater
+  duty
+  stuck
+  high</span> </p></td><td class="td11" id="TBL-16-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck actuator       </span></td><td class="td10" id="TBL-16-3-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.PH_MANUAL        </span></td>
+</tr><tr id="TBL-16-4-"><td class="td01" id="TBL-16-4-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3  </span></td><td class="td11" id="TBL-16-4-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">reactor
+  coolant
+  valve
+  stuck
+  closed</span> </p></td><td class="td11" id="TBL-16-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck valve            </span></td><td class="td10" id="TBL-16-4-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.COOLANT_BYPASS   </span></td>
+</tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td11" id="TBL-16-5-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">separator
+  liquid
+  valve
+  stuck
+  closed</span> </p></td><td class="td11" id="TBL-16-5-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck valve            </span></td><td class="td10" id="TBL-16-5-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.SP_DRAIN         </span></td>
+</tr><tr id="TBL-16-6-"><td class="td01" id="TBL-16-6-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5  </span></td><td class="td11" id="TBL-16-6-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">compressor
+  trip</span> </p></td><td class="td11" id="TBL-16-6-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck actuator       </span></td><td class="td10" id="TBL-16-6-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.K_RESTART        </span></td>
+</tr><tr id="TBL-16-7-"><td class="td01" id="TBL-16-7-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">6  </span></td><td class="td11" id="TBL-16-7-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">reboiler
+  fouling</span> </p></td><td class="td11" id="TBL-16-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">slow drift              </span></td><td class="td10" id="TBL-16-7-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.REBOILER_SWITCH  </span></td>
+</tr><tr id="TBL-16-8-"><td class="td01" id="TBL-16-8-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7  </span></td><td class="td11" id="TBL-16-8-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">reflux
+  pump
+  trip</span> </p></td><td class="td11" id="TBL-16-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck actuator       </span></td><td class="td10" id="TBL-16-8-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.REFLUX_SPARE_PUMP</span></td>
+</tr><tr id="TBL-16-9-"><td class="td01" id="TBL-16-9-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8  </span></td><td class="td11" id="TBL-16-9-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">reactor
+  temperature
+  sensor
+  bias</span> </p></td><td class="td11" id="TBL-16-9-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">sensor fault           </span></td><td class="td10" id="TBL-16-9-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.RT_SENSOR_CHECK  </span></td>
+</tr><tr id="TBL-16-10-"><td class="td01" id="TBL-16-10-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">9  </span></td><td class="td11" id="TBL-16-10-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">cooler
+  fouling</span> </p></td><td class="td11" id="TBL-16-10-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">slow drift              </span></td><td class="td10" id="TBL-16-10-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.COOLER_CLEAN     </span></td>
+</tr><tr id="TBL-16-11-"><td class="td01" id="TBL-16-11-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">10  </span></td><td class="td11" id="TBL-16-11-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">decanter
+  valve
+  stuck
+  open</span> </p></td><td class="td11" id="TBL-16-11-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">stuck valve            </span></td><td class="td10" id="TBL-16-11-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.DC_MANUAL        </span></td>
+</tr><tr id="TBL-16-12-"><td class="td01" id="TBL-16-12-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">11  </span></td><td class="td11" id="TBL-16-12-2" style="text-align:left;"> <!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">coolant
+  supply
+  temperature
+  high</span> </p></td><td class="td11" id="TBL-16-12-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">utility disturbance  </span></td><td class="td10" id="TBL-16-12-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">OP.UTILITY_CALL     </span></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 83 --><p class="indent">   Faults arrive at random, on average every three hours, and last from a few
+minutes to an hour. The alarm limits come from a fault-free reference
+day, as in the thesis: each variable has a <span class="ec-lmss-10x-x-109">HI </span>and a <span class="ec-lmss-10x-x-109">LO </span>limit outside the
+range seen in normal operation, and the six critical variables also have
+<span class="ec-lmss-10x-x-109">HH </span>and <span class="ec-lmss-10x-x-109">LL </span>limits, with deadbands and two-sample delay-timers. Three
+artefacts of a non-rationalised system are configured on purpose: the
+motor-current alarm of the compressor has no deadband and chatters
+whenever the compressor surges, the decanter temperature alarm sits
+below the high-throughput operating point and stands for days, and the
+separator temperature alarm duplicates the cooler outlet alarm. With
+<span class="ec-lmtt-10x-x-109">nuisance=False </span>the same plant runs with these three alarms rationalised,
+and with <span class="ec-lmtt-10x-x-109">state_based=True </span>the throughput-sensitive flow alarms use
+mode-dependent limits.
+</p><!-- l. 85 --><p class="indent">   The simulated operator acknowledges most alarms within a minute or two,
+shelves the chattering alarm for half an hour when it activates three times within
+five minutes, and recognises three faults out of four, taking the corrective
+action of table <a href="#faults-of-the-benchmark-plant">2.1</a>, which ends the fault. Every annunciation carries
+the fault that was active when it was raised (<span class="ec-lmtt-10x-x-109">fault_id</span>, 0 for normal
+operation), the console of the operator, the area and the production
+unit.
+</p>
+<!-- l. 87 --><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x4-14003r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=28)</span>            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">cached PlantSimulator(days=28, random_state=0).run()</span> 
+</span><span class="label"><a id="x4-14004r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-14005r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">shape</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">samples</span></span><span style="color:#008662"> <span class="ec-lmtt-9">x variables;"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">faults</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">faults</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">surges</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">compressor</span></span><span style="color:#008662"> <span class="ec-lmtt-9">surges"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-14006r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">faults</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">value_counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-14007r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mad</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-14008r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">hierarchy</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">01_data/plot_02_plant_simulator</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_02_plant_simulator.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 87 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_02_plant_simulator.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 89 --></p><p class="indent">   Four weeks contain 175 faults and some 33,000 alarm annunciations.
+Figure <a href="#a-fault-of-the-benchmark-plant">2.3</a> follows one fault — the reactor coolant valve stuck closed — through
+the reactor temperature and the alarm log: the temperature crosses its <span class="ec-lmss-10x-x-109">HI </span>and
+<span class="ec-lmss-10x-x-109">HH </span>limits, the alarms spread to the reactor pressure, the cooler, the separator
+and the compressor, and three minutes after the onset the operator opens the
+coolant bypass, which ends the fault.
+</p>
+<!-- l. 91 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x4-14011r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.faults[res.faults[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">== 3].iloc[0]</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">reactor coolant valve stuck closed</span> 
+</span><span class="label"><a id="x4-14012r67"></a></span><span style="color:#000000"><span class="ec-lmtt-9">win</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.X.loc[f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- ak.to_timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">20</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ ak.to_timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">40</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x4-14013r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lim</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.mad.limits()[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x4-14014r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plt.subplots(2, 1, figsize=(9, 5.5), height_ratios=[1, 1.4])</span> 
+</span><span class="label"><a id="x4-14015r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_limits</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">win</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lim[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HH</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lim[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HH</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]},</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels=res.labels, ax=axes[0],</span> 
+</span><span class="label"><a id="x4-14016r71"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Reactor</span></span><span style="color:#008662"> <span class="ec-lmtt-9">temperature, fault 3 shaded"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-14017r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_timeline</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">start=win.index[0], end=win.index[-1], ax=axes[1], color_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">punit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">01_data/plot_02_plant_simulator</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_02_plant_simulator.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 91 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_02_plant_simulator.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 93 --><p class="noindent" id="a-fault-of-the-benchmark-plant"><img alt="Figure 2.3" class="exfig" src="figures/01_data/plot_02_plant_simulator_1.png"/> <a id="x4-14020r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.3. </span></span><span class="content"><span class="ec-lmr-10">A stuck coolant valve (fault 3, shaded) in the benchmark plant: the
+reactor temperature with its </span><span class="ec-lmss-10">HI </span><span class="ec-lmr-10">and </span><span class="ec-lmss-10">HH </span><span class="ec-lmr-10">limits (top), and the alarms raised in the
+same hour, coloured by production unit (bottom).</span> </span></figcaption><!-- tex4ht:label?: x4-14020r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_02_plant_simulator.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_data/plot_02_plant_simulator.html" target="_blank" rel="noopener">Example <code>plot_02_plant_simulator.py</code> in the gallery</a></p></figure>
+<!-- l. 95 --><p class="indent">   The numbers already contain a diagnosis. Six faults a day cannot explain
+twelve hundred annunciations a day; most of the load of this plant has other
+causes. The sunburst of fig. <a href="#the-alarm-load-over-the-plant-hierarchy">2.4</a> shows them by distributing the annunciations
+over the hierarchy. Three tags dominate: the feed flow, whose alarms follow
+every change of throughput; the column bottom temperature, whose
+alarms react to the setpoint changes of the operators; and the motor
+current of the compressor, whose alarm chatters during surges. None of the
+three is related to a fault, and chapters <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a> and <a href="05-designing-informative-alarms.html#designing-informative-alarms">5</a> remove them one by
+one.
+</p>
+<figure class="figure">
+<!-- l. 97 --><p class="noindent" id="the-alarm-load-over-the-plant-hierarchy"><img alt="Figure 2.4" class="exfig" src="figures/01_data/plot_02_plant_simulator_2.png"/> <a id="x4-14021r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.4. </span></span><span class="content"><span class="ec-lmr-10">The alarm load of four weeks over the plant hierarchy: areas (inner
+ring), production units and tags (outer ring).</span> </span></figcaption><!-- tex4ht:label?: x4-14021r4  -->
+</figure>
+<h3 class="sectionHead" id="sec-2-4"><span class="titlemark">2.4   </span> <a id="x4-150002.4"></a>The alkylation-plant log</h3>
+<!-- l. 101 --><p class="noindent">The second data set is real. The anonymised alarm and operator-action log of the
+hydrofluoric-acid alkylation plant of an oil refinery was published with the
+network-based visualisation of frequent sequences of Bántay and Abonyi [<a id="x4-15001"></a><a id="page.53"></a><a href="#X0-bantay_2024_nbvfs">19</a>];
+the same plant is the case study of the before–after comparison in Dörgő’s
+thesis. It contains 28,536 events from September to December 2020: 6,252 alarm
+activations of codes 100–499, written <span class="ec-lmss-10x-x-109">A300</span>, and 22,284 operator actions of codes
+above 1000, written <span class="ec-lmss-10x-x-109">O1084</span>, grouped into 3,956 traces. It has activation times
+only, so it shows what the methods can do with the most common kind of
+industrial log.
+</p><!-- l. 103 --><p class="indent">   The two data sets complement each other, and the book uses each where it
+can teach something. The benchmark plant has everything: process data,
+return-to-normal times, the true faults and a documented configuration, so
+methods can be checked against the truth. The alkylation log has none of these,
+but it has what no simulator provides, the behaviour of real operators over four
+months. It carries the chapters on compression, log partition, next-event
+prediction and operator actions, and it is the reminder that a method which
+needs return times, labels or process data cannot be applied to most logs as they
+come.
+</p>
+<!-- l. 105 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x4-15002r120"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alk</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_alkylation()</span> 
+</span><span class="label"><a id="x4-15003r121"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alk</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-15004r122"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">01_data/plot_01_alarm_log</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/01_data/plot_01_alarm_log.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 105 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/01_data/plot_01_alarm_log.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><h3 class="sectionHead" id="sec-2-5"><span class="titlemark">2.5   </span> <a id="x4-160002.5"></a>Public benchmarks</h3>
+<!-- l. 109 --><p class="noindent">A third bundled data set is the benchmark of the recurrent network of chapter <a href="09-predicting-alarms.html#predicting-alarms">9</a>:
+                                                                     
+
+                                                                     
+the 2200 alarm sequences that follow eleven controller faults of the simulated
+vinyl-acetate process, published with the paper of Dörgő, Pigler and Abonyi
+[<a id="x4-16001"></a><a href="#X0-dorgo_2018_rnn">24</a>]. <span class="ec-lmtt-10x-x-109">load_vam_sequences </span>returns them as a labelled <span class="ec-lmtt-10x-x-109">EpisodeSet </span>in the three
+encodings of the paper (alarms only, alarms and warnings, and with the normal
+range as an event), with or without the temporal predicates between the
+events.
+</p><!-- l. 111 --><p class="indent">   Two public alarm datasets complement the bundled data; they cannot be
+redistributed and must be downloaded by the user. The Tennessee-Eastman-Process
+alarm management dataset of Manca [<a id="x4-16002"></a><a id="page.54"></a><a href="#X0-manca_2020_tep">20</a>, <a id="x4-16003"></a><a href="#X0-manca_2021_subsequences">25</a>] contains process and alarm
+data of repeated, labelled abnormal situations; <span class="ec-lmtt-10x-x-109">load_tep_alarms </span>reads
+its alarm transitions into an <span class="ec-lmtt-10x-x-109">AlarmLog </span>with the scenario as label. The
+vinyl-acetate-monomer alarm flood dataset of Chen and Hu [<a id="x4-16004"></a><a href="#X0-chen_vam">21</a>] contains alarm
+floods with their root causes; <span class="ec-lmtt-10x-x-109">load_vam_floods </span>reads it into an <span class="ec-lmtt-10x-x-109">EpisodeSet</span>.
+The Secure Water Treatment testbed [<a id="x4-16005"></a><a href="#X0-goh_2016_swat">26</a>], used in the thesis to show
+how multi-temporal sequences describe the operation of a tank, is read
+by <span class="ec-lmtt-10x-x-109">load_swat</span>, which turns sensor quantiles and actuator switches into
+events.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-alarm-management-as-a-data.html'><small>Previous</small>Alarm management as a data problem</a><a class='next' href='03-measuring-alarm-system-performance.html'><small>Next</small>Measuring alarm-system performance</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-120002.1'>2.1 The alarm and event log</a></li><li><a href='#x4-130002.2'>2.2 Configuration and hierarchy</a></li><li><a href='#x4-140002.3'>2.3 The benchmark plant</a></li><li><a href='#x4-150002.4'>2.4 The alkylation-plant log</a></li><li><a href='#x4-160002.5'>2.5 Public benchmarks</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

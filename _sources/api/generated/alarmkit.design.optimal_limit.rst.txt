@@ -1,0 +1,12 @@
+﻿alarmkit.design.optimal\_limit
+==============================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: optimal_limit
+
+.. include:: alarmkit.design.optimal_limit.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

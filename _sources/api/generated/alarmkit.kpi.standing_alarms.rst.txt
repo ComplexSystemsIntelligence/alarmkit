@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.standing\_alarms
+=============================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: standing_alarms
+
+.. include:: alarmkit.kpi.standing_alarms.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

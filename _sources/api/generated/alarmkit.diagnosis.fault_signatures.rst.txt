@@ -1,0 +1,12 @@
+﻿alarmkit.diagnosis.fault\_signatures
+====================================
+
+.. currentmodule:: alarmkit.diagnosis
+
+.. autofunction:: fault_signatures
+
+.. include:: alarmkit.diagnosis.fault_signatures.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

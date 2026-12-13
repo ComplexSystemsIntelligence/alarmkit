@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_auto_examples_09_operator:
+
+Diagnosis and the operator
+--------------------------
+
+The examples of Chapter 10 of the book, `Supporting the operator <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A trained network is more than a classifier. Its first layer, the embedding, holds one short vector per alarm (here four numbers), and these vectors were shaped by training:">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_01_embedding_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_01_embedding`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What did the recurrent network learn about the alarms?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After a fault the alarms arrive one by one, and every alarm takes time. How many alarms are needed before the fault can be named?">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_02_early_isolation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_02_early_isolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How early can a fault be named?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The standards require a defined operator response for every alarm. The log of a plant that records operator actions shows what the response is in practice.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_03_operator_actions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_03_operator_actions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What do the operators do when an alarm comes?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rationalisation is the review of every alarm: does it need a response, is the limit right, is the priority right, is it a duplicate? A team does this around a table, and a plant has thousands of alarms. The log can set the agenda.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_04_rationalization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_04_rationalization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where should the rationalisation team start?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Operator displays are usually drawn unit by unit: a display for the reactor, one for the column, and so on. Upsets do not stay within a unit. When a scenario runs across three units, the operator pages between three displays while handling it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_05_display_design_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_05_display_design`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Do the displays fit the scenarios?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/09_operator/plot_01_embedding
+   /auto_examples/09_operator/plot_02_early_isolation
+   /auto_examples/09_operator/plot_03_operator_actions
+   /auto_examples/09_operator/plot_04_rationalization
+   /auto_examples/09_operator/plot_05_display_design
+

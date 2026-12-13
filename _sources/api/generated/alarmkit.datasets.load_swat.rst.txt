@@ -1,0 +1,12 @@
+﻿alarmkit.datasets.load\_swat
+============================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autofunction:: load_swat
+
+.. include:: alarmkit.datasets.load_swat.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

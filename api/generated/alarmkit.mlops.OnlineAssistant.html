@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>alarmkit.mlops.OnlineAssistant &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/alarmkit.mlops.OnlineAssistant';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="alarmkit.mlops.save_model" href="alarmkit.mlops.save_model.html" />
+    <link rel="prev" title="alarmkit.mlops.KPIDriftMonitor" href="alarmkit.mlops.KPIDriftMonitor.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../log.html">Alarm logs and episodes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.log.AlarmLog.html">alarmkit.log.AlarmLog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.log.Episode.html">alarmkit.log.Episode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.log.EpisodeSet.html">alarmkit.log.EpisodeSet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.log.to_timedelta.html">alarmkit.log.to_timedelta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.log.CANONICAL_COLUMNS.html">alarmkit.log.CANONICAL_COLUMNS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../config.html">Configuration and hierarchy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.config.MasterAlarmDatabase.html">alarmkit.config.MasterAlarmDatabase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.config.PlantHierarchy.html">alarmkit.config.PlantHierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.config.priority_from_matrix.html">alarmkit.config.priority_from_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.config.ISA_PRIORITY_MATRIX.html">alarmkit.config.ISA_PRIORITY_MATRIX</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../datasets.html">Data sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.PlantSimulator.html">alarmkit.datasets.PlantSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.SimulationResult.html">alarmkit.datasets.SimulationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_alkylation.html">alarmkit.datasets.load_alkylation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_tep_alarms.html">alarmkit.datasets.load_tep_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_vam_floods.html">alarmkit.datasets.load_vam_floods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_swat.html">alarmkit.datasets.load_swat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.make_alarm_sequences.html">alarmkit.datasets.make_alarm_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_plant.html">alarmkit.datasets.load_plant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.load_vam_sequences.html">alarmkit.datasets.load_vam_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.PLANT_FAULTS.html">alarmkit.datasets.PLANT_FAULTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.datasets.PLANT_VARIABLES.html">alarmkit.datasets.PLANT_VARIABLES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../kpi.html">Performance metrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.KPIReport.html">alarmkit.kpi.KPIReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.annunciated.html">alarmkit.kpi.annunciated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.alarm_rate.html">alarmkit.kpi.alarm_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.load_metrics.html">alarmkit.kpi.load_metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.top_bad_actors.html">alarmkit.kpi.top_bad_actors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.priority_distribution.html">alarmkit.kpi.priority_distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.run_lengths.html">alarmkit.kpi.run_lengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.chatter_index.html">alarmkit.kpi.chatter_index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.chattering_alarms.html">alarmkit.kpi.chattering_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.fleeting_alarms.html">alarmkit.kpi.fleeting_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.stale_alarms.html">alarmkit.kpi.stale_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.standing_alarms.html">alarmkit.kpi.standing_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.duration_statistics.html">alarmkit.kpi.duration_statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.eemua_level.html">alarmkit.kpi.eemua_level</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.isa_benchmark.html">alarmkit.kpi.isa_benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.daily_kpis.html">alarmkit.kpi.daily_kpis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.alarms_per_window.html">alarmkit.kpi.alarms_per_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.EEMUA_LEVELS.html">alarmkit.kpi.EEMUA_LEVELS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.kpi.ISA_TARGETS.html">alarmkit.kpi.ISA_TARGETS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../preprocessing.html">Cleaning and features</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.ChatterFilter.html">alarmkit.preprocessing.ChatterFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.DurationFilter.html">alarmkit.preprocessing.DurationFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.DelayTimerFilter.html">alarmkit.preprocessing.DelayTimerFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.TraceSegmenter.html">alarmkit.preprocessing.TraceSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.FloodSegmenter.html">alarmkit.preprocessing.FloodSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.Deduplicator.html">alarmkit.preprocessing.Deduplicator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.BagOfAlarms.html">alarmkit.preprocessing.BagOfAlarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.SequenceVectorizer.html">alarmkit.preprocessing.SequenceVectorizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.FirstAlarmsEncoder.html">alarmkit.preprocessing.FirstAlarmsEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.EpisodeFeatures.html">alarmkit.preprocessing.EpisodeFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.MaxMinWindowFeatures.html">alarmkit.preprocessing.MaxMinWindowFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.RollingFeatures.html">alarmkit.preprocessing.RollingFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.preprocessing.extrema_dataset.html">alarmkit.preprocessing.extrema_dataset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../design.html">Alarm design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.AlarmLimitTree.html">alarmkit.design.AlarmLimitTree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.PCAAlarm.html">alarmkit.design.PCAAlarm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.ModeBasedLimits.html">alarmkit.design.ModeBasedLimits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.far_mar.html">alarmkit.design.far_mar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.roc_table.html">alarmkit.design.roc_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.optimal_limit.html">alarmkit.design.optimal_limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.markov_performance.html">alarmkit.design.markov_performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.evaluate_alarm.html">alarmkit.design.evaluate_alarm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.design_alarm.html">alarmkit.design.design_alarm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.detection_delays.html">alarmkit.design.detection_delays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.design.filter_signal.html">alarmkit.design.filter_signal</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../correlation.html">Correlated alarms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.AlarmClusterer.html">alarmkit.correlation.AlarmClusterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.AlarmEmbedding.html">alarmkit.correlation.AlarmEmbedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.binary_similarity.html">alarmkit.correlation.binary_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.alarm_similarity.html">alarmkit.correlation.alarm_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.lagged_correlation.html">alarmkit.correlation.lagged_correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.correlation_delays.html">alarmkit.correlation.correlation_delays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.ascm_order.html">alarmkit.correlation.ascm_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.redundant_pairs.html">alarmkit.correlation.redundant_pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.first_out_alarms.html">alarmkit.correlation.first_out_alarms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.correlation.SIMILARITY_MEASURES.html">alarmkit.correlation.SIMILARITY_MEASURES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causality.html">Causality and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.PropagationNetwork.html">alarmkit.causality.PropagationNetwork</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.follow_counts.html">alarmkit.causality.follow_counts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.dependency.html">alarmkit.causality.dependency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.directionality.html">alarmkit.causality.directionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.transfer_entropy.html">alarmkit.causality.transfer_entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.transfer_entropy_matrix.html">alarmkit.causality.transfer_entropy_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.granger_causality.html">alarmkit.causality.granger_causality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.causality.granger_matrix.html">alarmkit.causality.granger_matrix</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../patterns.html">Temporal patterns and suppression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.MultiTemporalMiner.html">alarmkit.patterns.MultiTemporalMiner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.HierarchicalTemporalMiner.html">alarmkit.patterns.HierarchicalTemporalMiner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.SuppressionRules.html">alarmkit.patterns.SuppressionRules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.relation.html">alarmkit.patterns.relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.add_fault_events.html">alarmkit.patterns.add_fault_events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.compress.html">alarmkit.patterns.compress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.run_length_compress.html">alarmkit.patterns.run_length_compress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.characteristic_patterns.html">alarmkit.patterns.characteristic_patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.pattern_string.html">alarmkit.patterns.pattern_string</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.partition_log.html">alarmkit.patterns.partition_log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.transition_times.html">alarmkit.patterns.transition_times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.patterns.RELATIONS.html">alarmkit.patterns.RELATIONS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../floods.html">Alarm floods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.FloodClusterer.html">alarmkit.floods.FloodClusterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.FloodClassifier.html">alarmkit.floods.FloodClassifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.EarlyFloodClassifier.html">alarmkit.floods.EarlyFloodClassifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.detect_floods.html">alarmkit.floods.detect_floods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.flood_episodes.html">alarmkit.floods.flood_episodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.smith_waterman.html">alarmkit.floods.smith_waterman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.align.html">alarmkit.floods.align</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.similarity_matrix.html">alarmkit.floods.similarity_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.flood_itemsets.html">alarmkit.floods.flood_itemsets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.floods.consensus_pattern.html">alarmkit.floods.consensus_pattern</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../prediction.html">Prediction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.NextAlarmPredictor.html">alarmkit.prediction.NextAlarmPredictor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.ProgressionPredictor.html">alarmkit.prediction.ProgressionPredictor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.AlarmForecaster.html">alarmkit.prediction.AlarmForecaster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.LSTMSequenceClassifier.html">alarmkit.prediction.LSTMSequenceClassifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.next_event_dataset.html">alarmkit.prediction.next_event_dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.top_k_accuracy.html">alarmkit.prediction.top_k_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.predict_sequence.html">alarmkit.prediction.predict_sequence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.event_tree.html">alarmkit.prediction.event_tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.sequence_similarity.html">alarmkit.prediction.sequence_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.prediction.sequence_metrics.html">alarmkit.prediction.sequence_metrics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../diagnosis.html">Fault diagnosis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.AlarmFaultClassifier.html">alarmkit.diagnosis.AlarmFaultClassifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.EmbeddingAnalysis.html">alarmkit.diagnosis.EmbeddingAnalysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.fault_signatures.html">alarmkit.diagnosis.fault_signatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.fault_similarity.html">alarmkit.diagnosis.fault_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.first_alarm_types.html">alarmkit.diagnosis.first_alarm_types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.fault_complexity.html">alarmkit.diagnosis.fault_complexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.diagnosis.alarm_importance.html">alarmkit.diagnosis.alarm_importance</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../operator.html">Operator support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.ActionRecommender.html">alarmkit.operator.ActionRecommender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.actionability.html">alarmkit.operator.actionability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.response_times.html">alarmkit.operator.response_times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.operator_load.html">alarmkit.operator.operator_load</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.process_map.html">alarmkit.operator.process_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.handover_summary.html">alarmkit.operator.handover_summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.operator.process_model_metrics.html">alarmkit.operator.process_model_metrics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../hmi.html">Operator displays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.hmi.DisplayDesigner.html">alarmkit.hmi.DisplayDesigner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.hmi.transition_graph.html">alarmkit.hmi.transition_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.hmi.workflow_displays.html">alarmkit.hmi.workflow_displays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.hmi.display_coefficient.html">alarmkit.hmi.display_coefficient</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../rationalization.html">Rationalisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.rationalization.rationalization_worksheet.html">alarmkit.rationalization.rationalization_worksheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.rationalization.delay_what_if.html">alarmkit.rationalization.delay_what_if</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.rationalization.compare_logs.html">alarmkit.rationalization.compare_logs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../mlops.html">Operation and MLOps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.EpisodeSplit.html">alarmkit.mlops.EpisodeSplit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.ModelCard.html">alarmkit.mlops.ModelCard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.KPIDriftMonitor.html">alarmkit.mlops.KPIDriftMonitor</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">alarmkit.mlops.OnlineAssistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.save_model.html">alarmkit.mlops.save_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.load_model.html">alarmkit.mlops.load_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.benchmark.html">alarmkit.mlops.benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.mlops.time_split.html">alarmkit.mlops.time_split</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../llm.html">Language models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.llm.OperatorAssistant.html">alarmkit.llm.OperatorAssistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.llm.situation_context.html">alarmkit.llm.situation_context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.llm.build_prompt.html">alarmkit.llm.build_prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.llm.anthropic_llm.html">alarmkit.llm.anthropic_llm</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../viz.html">Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_timeline.html">alarmkit.viz.plot_timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_alarm_rate.html">alarmkit.viz.plot_alarm_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_hdap.html">alarmkit.viz.plot_hdap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_pareto.html">alarmkit.viz.plot_pareto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_eemua.html">alarmkit.viz.plot_eemua</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_priority.html">alarmkit.viz.plot_priority</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_run_lengths.html">alarmkit.viz.plot_run_lengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_chatter.html">alarmkit.viz.plot_chatter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_durations.html">alarmkit.viz.plot_durations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_similarity_map.html">alarmkit.viz.plot_similarity_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_dendrogram.html">alarmkit.viz.plot_dendrogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_sunburst.html">alarmkit.viz.plot_sunburst</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_network.html">alarmkit.viz.plot_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_parallel_sequences.html">alarmkit.viz.plot_parallel_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_heatmap.html">alarmkit.viz.plot_heatmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_far_mar.html">alarmkit.viz.plot_far_mar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_limits.html">alarmkit.viz.plot_limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_alignment.html">alarmkit.viz.plot_alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_confusion.html">alarmkit.viz.plot_confusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_embedding.html">alarmkit.viz.plot_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_suppression.html">alarmkit.viz.plot_suppression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_fault_complexity.html">alarmkit.viz.plot_fault_complexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_drift.html">alarmkit.viz.plot_drift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_risk.html">alarmkit.viz.plot_risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_accuracy_curve.html">alarmkit.viz.plot_accuracy_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_kpi_dashboard.html">alarmkit.viz.plot_kpi_dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_process.html">alarmkit.viz.plot_process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_alarm_tree.html">alarmkit.viz.plot_alarm_tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_event_tree.html">alarmkit.viz.plot_event_tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.plot_display_matrix.html">alarmkit.viz.plot_display_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.PALETTE.html">alarmkit.viz.PALETTE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alarmkit.viz.BRAND.html">alarmkit.viz.BRAND</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../mlops.html" class="nav-link">Operation and MLOps</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">alarmkit.mlops.OnlineAssistant</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="alarmkit-mlops-onlineassistant">
+<h1>alarmkit.mlops.OnlineAssistant<a class="headerlink" href="#alarmkit-mlops-onlineassistant" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="alarmkit.mlops.OnlineAssistant">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">alarmkit.mlops.</span></span><span class="sig-name descname"><span class="pre">OnlineAssistant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flood_classifier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recommender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flood_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'10min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/alarmkit/mlops.html#OnlineAssistant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#alarmkit.mlops.OnlineAssistant" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Event-by-event operator support.</p>
+<p>For every incoming event the assistant updates the set of active alarms
+and the recent history and returns its annotations: whether a suppression
+rule predicted the alarm, whether a flood is in progress and which
+historical flood it resembles, the expected next alarms, and the actions
+that operators took in similar situations.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>rules</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuppressionRules</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd></dd>
+<dt><strong>predictor</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NextAlarmPredictor</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">ProgressionPredictor</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd></dd>
+<dt><strong>flood_classifier</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FloodClassifier</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd></dd>
+<dt><strong>recommender</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ActionRecommender</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd></dd>
+<dt><strong>flood_threshold</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd></dd>
+<dt><strong>window</strong><span class="classifier">time-like</span></dt><dd><p>Flood window and memory of the recent history.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="alarmkit.mlops.OnlineAssistant.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/alarmkit/mlops.html#OnlineAssistant.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#alarmkit.mlops.OnlineAssistant.run" title="Link to this definition">#</a></dt>
+<dd><p>Process a whole log (replay) and return one row of annotations per event.</p>
+</dd></dl>
+
+</dd></dl>
+
+<div class="clearer"></div></section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="alarmkit.mlops.KPIDriftMonitor.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">alarmkit.mlops.KPIDriftMonitor</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="alarmkit.mlops.save_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">alarmkit.mlops.save_model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alarmkit.mlops.OnlineAssistant"><code class="docutils literal notranslate"><span class="pre">OnlineAssistant</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alarmkit.mlops.OnlineAssistant.run"><code class="docutils literal notranslate"><span class="pre">OnlineAssistant.run()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/alarmkit.mlops.OnlineAssistant.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+﻿alarmkit.mlops.save\_model
+==========================
+
+.. currentmodule:: alarmkit.mlops
+
+.. autofunction:: save_model
+
+.. include:: alarmkit.mlops.save_model.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

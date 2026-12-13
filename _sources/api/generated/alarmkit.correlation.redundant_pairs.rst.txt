@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.redundant\_pairs
+=====================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: redundant_pairs
+
+.. include:: alarmkit.correlation.redundant_pairs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

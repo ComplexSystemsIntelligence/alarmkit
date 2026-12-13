@@ -1,0 +1,12 @@
+﻿alarmkit.prediction.sequence\_metrics
+=====================================
+
+.. currentmodule:: alarmkit.prediction
+
+.. autofunction:: sequence_metrics
+
+.. include:: alarmkit.prediction.sequence_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

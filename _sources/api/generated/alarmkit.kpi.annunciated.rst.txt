@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.annunciated
+========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: annunciated
+
+.. include:: alarmkit.kpi.annunciated.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

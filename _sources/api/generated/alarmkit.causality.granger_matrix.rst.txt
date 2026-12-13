@@ -1,0 +1,12 @@
+﻿alarmkit.causality.granger\_matrix
+==================================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: granger_matrix
+
+.. include:: alarmkit.causality.granger_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

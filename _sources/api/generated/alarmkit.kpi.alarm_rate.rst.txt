@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.alarm\_rate
+========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: alarm_rate
+
+.. include:: alarmkit.kpi.alarm_rate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

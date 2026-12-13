@@ -1,0 +1,12 @@
+﻿alarmkit.datasets.make\_alarm\_sequences
+========================================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autofunction:: make_alarm_sequences
+
+.. include:: alarmkit.datasets.make_alarm_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿alarmkit.datasets.load\_vam\_floods
+===================================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autofunction:: load_vam_floods
+
+.. include:: alarmkit.datasets.load_vam_floods.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

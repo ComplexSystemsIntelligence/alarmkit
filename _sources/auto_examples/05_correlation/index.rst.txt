@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_05_correlation:
+
+Correlation, causality and propagation
+--------------------------------------
+
+The examples of Chapter 6 of the book, `Finding related alarms and the paths of propagation <https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two alarms that are always active together tell the operator the same thing twice. Finding such alarms is the first step of rationalisation, and it needs only the alarm log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_01_similarity_map_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_01_similarity_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms belong together? Similarity maps, clusters and embeddings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Similarity is symmetric: it says that two alarms belong together, not which one comes first. Propagation has a direction. If alarms of the cooler are regularly followed by alarms of the separator, and rarely the other way round, the disturbance travels from the cooler to the separator.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_02_propagation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_02_propagation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where do disturbances travel? The propagation network of production units</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If alarm B regularly follows alarm A, does A cause B, or do both follow a third event? Counting transitions cannot tell. Transfer entropy asks a sharper question: does knowing the past of A reduce the uncertainty about the next value of B beyond what the past of B itself already tells?">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_03_transfer_entropy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_03_transfer_entropy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cause or coincidence? Transfer entropy and Granger causality</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_correlation/plot_01_similarity_map
+   /auto_examples/05_correlation/plot_02_propagation
+   /auto_examples/05_correlation/plot_03_transfer_entropy
+

@@ -1,0 +1,12 @@
+﻿alarmkit.prediction.next\_event\_dataset
+========================================
+
+.. currentmodule:: alarmkit.prediction
+
+.. autofunction:: next_event_dataset
+
+.. include:: alarmkit.prediction.next_event_dataset.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

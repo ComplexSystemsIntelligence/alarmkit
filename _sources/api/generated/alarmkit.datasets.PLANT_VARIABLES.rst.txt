@@ -1,0 +1,6 @@
+﻿alarmkit.datasets.PLANT\_VARIABLES
+==================================
+
+.. currentmodule:: alarmkit.datasets
+
+.. autodata:: PLANT_VARIABLES

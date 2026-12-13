@@ -1,0 +1,12 @@
+﻿alarmkit.operator.handover\_summary
+===================================
+
+.. currentmodule:: alarmkit.operator
+
+.. autofunction:: handover_summary
+
+.. include:: alarmkit.operator.handover_summary.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

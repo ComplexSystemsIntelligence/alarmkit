@@ -1,0 +1,12 @@
+﻿alarmkit.design.roc\_table
+==========================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: roc_table
+
+.. include:: alarmkit.design.roc_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿alarmkit.design.evaluate\_alarm
+===============================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: evaluate_alarm
+
+.. include:: alarmkit.design.evaluate_alarm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

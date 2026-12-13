@@ -1,0 +1,12 @@
+﻿alarmkit.mlops.benchmark
+========================
+
+.. currentmodule:: alarmkit.mlops
+
+.. autofunction:: benchmark
+
+.. include:: alarmkit.mlops.benchmark.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
