@@ -1,12 +1,17 @@
 """
-Hierarchical sequence mining
-============================
+From areas to alarms: mining along the plant hierarchy
+======================================================
 
-In a large plant, alarms of distant units co-occur by chance and flood the
-miner with spurious patterns. Mining top-down along the ISA-95 hierarchy keeps
-a pattern of sensors only when the same pattern of their production units is
-frequent; the spill-over between units becomes visible at the top, the
-sensors that carry it at the bottom (thesis ch. 5).
+The benchmark plant has 85 configured alarms; a refinery has tens of
+thousands. Mining all of them at once is slow, and it finds sequences between
+alarms that have nothing in common except being frequent.
+
+The plant hierarchy (area > production unit > tag > alarm) offers a way out.
+Rename every alarm to its area and mine: a handful of states, quick, and the
+result shows how disturbances travel between areas. Then mine the production
+units, keeping only patterns whose area-level image was frequent, and so on
+down to the alarms. A pattern of alarms survives only if the units they belong
+to are related as well.
 """
 
 import matplotlib.pyplot as plt
@@ -17,6 +22,13 @@ from alarmkit.viz import plot_parallel_sequences
 res = ak.datasets.load_plant(days=28, state_based=True)
 log = ak.DurationFilter(min_duration=10, max_duration="2h").fit_transform(ak.ChatterFilter().fit_transform(res.log))
 log = log.alarms_only()
+
+# %%
+# Three levels and a flat run for comparison
+# ------------------------------------------
+#
+# Short and very long alarms are removed first. ``crossings`` then lists the
+# alarm-level patterns whose steps lie in different production units.
 
 # [snippet:hier]
 hm = ak.HierarchicalTemporalMiner(res.hierarchy, levels=("area", "punit", "alarm"), window="60s",
@@ -34,3 +46,25 @@ print(cross.head(8)[["pattern", "from_parent", "to_parent", "transition_confiden
 plot_parallel_sequences(hm.patterns_["punit"], max_k=3, top=60)
 plt.tight_layout()
 plt.show()
+
+# %%
+# The constrained search returns 1154 alarm-level patterns against 1413 of the
+# flat search with the same thresholds. The 259 missing ones are frequent
+# alarm combinations whose units are *not* related at the level above:
+# coincidences of busy alarms.
+#
+# The crossings are the most useful output. The first one says: a low reflux
+# flow (condenser) overlaps a high decanter level, which overlaps a low top
+# composition of the column, with confidence 0.94. Three units, one
+# disturbance, and the alarm through which it leaves each unit is named.
+#
+# In the figure each line is a unit-level sequence, read from left to right;
+# thick bundles are the main routes of disturbances through the plant.
+#
+# Take-away
+# ---------
+#
+# * Mine top-down when the plant is large; the upper levels are cheap and
+#   already answer "where do upsets spread?".
+# * Use the crossings to place first-out indications and to find the alarm
+#   that should stay when the downstream ones are suppressed.

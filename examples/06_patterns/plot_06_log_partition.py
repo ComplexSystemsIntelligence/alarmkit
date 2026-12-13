@@ -1,10 +1,19 @@
 """
-Partitioning a log by its frequent patterns
-===========================================
+One readable process model per scenario
+=======================================
 
-The process model of a whole alarm and event log mixes every scenario of the
-plant. The traces that contain the same frequent pattern describe one
-scenario; their sub-log gives a small process model (Bántay and Abonyi, 2023).
+Process mining draws a map of a log: events are nodes, "directly follows"
+relations are arrows. For a whole alarm and event log the map is a hairball,
+because the log mixes every situation the plant has been in.
+
+The remedy is to divide the log by its frequent patterns. All traces that
+contain the same pattern belong to one scenario; within their sub-log the
+events that are rare are dropped, and the map of what remains is small.
+
+Two measures say whether a map is readable: its **size** (events and
+transitions) and the **definitive index**, the share of event pairs of the
+model that occur together in at least one trace. A low index means the model
+glues together events that never meet.
 """
 
 import matplotlib.pyplot as plt
@@ -17,14 +26,27 @@ from alarmkit.viz import PALETTE
 alk = ak.datasets.load_alkylation()
 traces = alk.episodes(by="trace", min_events=2)
 
+# %%
+# Sub-logs of the eight most frequent patterns
+# --------------------------------------------
+#
+# ``min_event_share=0.3`` keeps, in each sub-log, the events present in at
+# least 30 % of its traces.
+
 # [snippet:partition]
 table, parts = ak.patterns.partition_log(traces, min_count=40, top=8, min_event_share=0.3)
 print(table.round(3).to_string(index=False))
 # [/snippet:partition]
 
 # %%
+# The number of *variants* (distinct traces) tells the scenarios apart. The
+# alarm pair A309/A330 has 286 traces in only 6 variants: a rigid, automatic
+# sequence. The routine O1084 > O1085 has 483 traces in 386 variants: the
+# operators perform the same few actions in almost any order and number.
+#
 # The process models of the sub-logs
 # ----------------------------------
+
 # [snippet:models]
 rows = {"whole log": process_model_metrics(process_map(traces, min_count=5), traces)}
 for name, sub in parts.items():
@@ -43,3 +65,17 @@ for ax, col, lab in zip(axes, ("events", "transitions", "definitive_index"),
 axes[0].set_yticks(range(len(m)), m.index, fontsize=7)
 fig.tight_layout()
 plt.show()
+
+# %%
+# The whole log gives a model of 224 events and 630 transitions with a
+# definitive index of 0.18: four out of five event pairs shown on the same map
+# never occur in the same trace. Every sub-log gives a model of two to ten
+# events with an index of 1.0.
+#
+# Take-away
+# ---------
+#
+# * Do not mine a process model from a whole log. Partition first.
+# * Each sub-log model is small enough to be reviewed with the operators, and
+#   it is the unit on which displays are designed
+#   (:ref:`display design <sphx_glr_auto_examples_09_operator_plot_05_display_design.py>`).

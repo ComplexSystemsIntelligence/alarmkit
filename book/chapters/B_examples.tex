@@ -17,10 +17,10 @@ Folder \code{examples/02\_kpi/}. The methods are described in \cref{ch:kpi}.
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_load\_metrics.py} & Load-based metrics & \ref{fig:02_kpi/plot_01_load_metrics_1} \\[2pt]
-\code{plot\_02\_bad\_actors.py} & Bad actors, high-density alarm plot and priorities & \ref{fig:02_kpi/plot_02_bad_actors_1} \\[2pt]
-\code{plot\_03\_quality\_vs\_quantity.py} & Quality versus quantity: before and after rationalisation & \ref{fig:02_kpi/plot_03_quality_vs_quantity_1} \\[2pt]
-\code{plot\_04\_alkylation.py} & The industrial alkylation log & \ref{fig:02_kpi/plot_04_alkylation_1} \\[2pt]
+\code{plot\_01\_load\_metrics.py} & Is the operator overloaded? Load metrics and the EEMUA chart & \ref{fig:02_kpi/plot_01_load_metrics_1} \\[2pt]
+\code{plot\_02\_bad\_actors.py} & Which alarms cause the load? Bad actors, HDAP and priorities & \ref{fig:02_kpi/plot_02_bad_actors_1} \\[2pt]
+\code{plot\_03\_quality\_vs\_quantity.py} & Quality versus quantity: a rationalisation that the alarm rate does not see & \ref{fig:02_kpi/plot_03_quality_vs_quantity_1} \\[2pt]
+\code{plot\_04\_alkylation.py} & A real plant: load and actionability of the alkylation unit & \ref{fig:02_kpi/plot_04_alkylation_1} \\[2pt]
 \end{longtable}}
 
 \section{Nuisance alarms}
@@ -28,8 +28,8 @@ Folder \code{examples/03\_nuisance/}. The methods are described in \cref{ch:nuis
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_chatter\_index.py} & Chattering alarms and the chatter index & \ref{fig:03_nuisance/plot_01_chatter_index_1} \\[2pt]
-\code{plot\_02\_delays\_and\_durations.py} & Delay-timers, durations and standing alarms & \ref{fig:03_nuisance/plot_02_delays_and_durations_1} \\[2pt]
+\code{plot\_01\_chatter\_index.py} & Chattering alarms: the chatter index and run-length based cleaning & \ref{fig:03_nuisance/plot_01_chatter_index_1} \\[2pt]
+\code{plot\_02\_delays\_and\_durations.py} & Fleeting and standing alarms, and what delay-timers would have done & \ref{fig:03_nuisance/plot_02_delays_and_durations_1} \\[2pt]
 \end{longtable}}
 
 \section{Designing informative alarms}
@@ -37,9 +37,9 @@ Folder \code{examples/04\_design/}. The methods are described in \cref{ch:design
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_far\_mar.py} & False alarms, missed alarms and detection delay & \ref{fig:04_design/plot_01_far_mar_1} \\[2pt]
-\code{plot\_02\_decision\_tree\_limits.py} & Informative alarm limits from a decision tree & \ref{fig:04_design/plot_02_decision_tree_limits_1} \\[2pt]
-\code{plot\_03\_multivariate\_and\_modes.py} & Multivariate and state-based alarms & \ref{fig:04_design/plot_03_multivariate_and_modes_1} \\[2pt]
+\code{plot\_01\_far\_mar.py} & Where to put a limit: false alarms, missed alarms and detection delay & \ref{fig:04_design/plot_01_far_mar_1} \\[2pt]
+\code{plot\_02\_decision\_tree\_limits.py} & Limits that identify faults: alarm design with a decision tree & \ref{fig:04_design/plot_02_decision_tree_limits_1} \\[2pt]
+\code{plot\_03\_multivariate\_and\_modes.py} & Beyond single limits: multivariate alarms and mode-based limits & \ref{fig:04_design/plot_03_multivariate_and_modes_1} \\[2pt]
 \end{longtable}}
 
 \section{Correlation, causality and propagation}
@@ -47,9 +47,9 @@ Folder \code{examples/05\_correlation/}. The methods are described in \cref{ch:c
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
 \toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_similarity\_map.py} & Correlated and redundant alarms & \ref{fig:05_correlation/plot_01_similarity_map_1} \\[2pt]
-\code{plot\_02\_propagation.py} & How malfunctions spread: the propagation network & \ref{fig:05_correlation/plot_02_propagation_1} \\[2pt]
-\code{plot\_03\_transfer\_entropy.py} & Transfer entropy of binary alarm sequences & \ref{fig:05_correlation/plot_03_transfer_entropy_1} \\[2pt]
+\code{plot\_01\_similarity\_map.py} & Which alarms belong together? Similarity maps, clusters and embeddings & \ref{fig:05_correlation/plot_01_similarity_map_1} \\[2pt]
+\code{plot\_02\_propagation.py} & Where do disturbances travel? The propagation network of production units & \ref{fig:05_correlation/plot_02_propagation_1} \\[2pt]
+\code{plot\_03\_transfer\_entropy.py} & Cause or coincidence? Transfer entropy and Granger causality & \ref{fig:05_correlation/plot_03_transfer_entropy_1} \\[2pt]
 \end{longtable}}
 
 \section{Temporal patterns and suppression}

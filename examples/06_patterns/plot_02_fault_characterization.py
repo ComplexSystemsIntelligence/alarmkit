@@ -1,11 +1,16 @@
 """
-Characterising faults by the sequences that follow them
-=======================================================
+What does each fault do to the alarm system?
+============================================
 
-With the faults inserted into the log as events, the frequent sequences that
-start with a fault describe its consequences. Faults followed by many and
-long sequences are hard to diagnose and spill over the plant; faults with
-similar alarm sets are hard to tell apart (thesis ch. 4.3.5).
+If the times of the faults are known, from a simulator as here or from the
+incident records of a plant, they can be put into the log as events. The
+frequent sequences that start with a fault event then describe its
+consequences, and two questions can be answered with numbers:
+
+* **How complex is a fault?** The number of sequences it starts and their
+  length say how much the operator has to take in.
+* **Which faults look alike?** Faults whose traces contain the same alarms
+  are hard to tell apart from the alarm list.
 """
 
 import matplotlib.pyplot as plt
@@ -17,6 +22,13 @@ res = ak.datasets.load_plant(days=28, state_based=True)
 log = ak.patterns.add_fault_events(ak.ChatterFilter().fit_transform(res.log).alarms_only(), res.faults)
 faults = [f"F{i}" for i in range(1, 12)]
 
+# %%
+# Complexity of the faults
+# ------------------------
+#
+# ``fault_complexity`` counts, for every fault, the sequences that start with
+# it, their maximal length and the highest confidence among them.
+
 # [snippet:complexity]
 m = ak.MultiTemporalMiner(window="10min", min_support=0.0, min_count=3, min_confidence=0.3, max_length=3,
                           start_states=faults, max_duration=3600).fit(log)
@@ -25,8 +37,28 @@ print(cx.round(3).to_string(index=False))
 # [/snippet:complexity]
 
 # %%
-# Similar faults and first alarms
-# -------------------------------
+# The eleven faults behave very differently.
+#
+# * **F1** (stuck feed valve) starts more than 500 sequences and its first
+#   alarm is certain (confidence 1.0). It is impossible to miss and easy to
+#   recognise, but it buries the operator in alarms.
+# * **F6** and **F9** (reboiler and cooler fouling) start fewer than ten
+#   sequences, and the best of them has a confidence of about 0.5. These slow
+#   faults show up through different alarms on different occasions. No fixed
+#   alarm pattern identifies them; they need trend-based detection
+#   (:ref:`limit design <sphx_glr_auto_examples_04_design_plot_02_limit_tree.py>`).
+# * **F11** (coolant supply temperature) starts only four sequences, but with
+#   confidence 1.0: few alarms, always the same. This is what a well-designed
+#   alarm response looks like.
+#
+# Which faults can be confused, and how do they begin?
+# ----------------------------------------------------
+#
+# The log is cut into traces (alarms less than 60 s apart), each trace gets
+# the fault that was active, and ``fault_similarity`` compares the alarm sets
+# of the faults. ``first_alarm_types`` lists how many different alarms open
+# the traces of each fault.
+
 # [snippet:similarity]
 traces = res.log.alarms_only().segment("60s", min_events=2)
 df = res.log.to_frame()
@@ -43,3 +75,23 @@ plot_fault_complexity(cx, ax=axes[0])
 plot_heatmap(sim, ax=axes[1], vmin=0, vmax=1, annotate=True, fmt="{:.2f}", label="Jaccard similarity of alarm sets")
 fig.tight_layout()
 plt.show()
+
+# %%
+# In the heat map most cells are light: the faults raise different alarms. The
+# dark off-diagonal cells are the pairs an operator may confuse, such as the
+# reboiler fouling and the stuck decanter valve (0.60), which both end in the
+# same column alarms. For these the *order* of the first alarms has to decide;
+# see :ref:`early fault isolation
+# <sphx_glr_auto_examples_09_operator_plot_02_early_isolation.py>`.
+#
+# The table of first alarms adds a caution about first-out logic: only one
+# fault always begins with the same alarm. "The first alarm names the cause"
+# holds for few faults.
+#
+# Take-away
+# ---------
+#
+# * Faults with many certain sequences need **suppression** of the
+#   consequences; faults with few uncertain ones need **better detection**.
+# * A fault pair with similar alarm sets needs a distinguishing alarm or a
+#   sequence-based classifier.
