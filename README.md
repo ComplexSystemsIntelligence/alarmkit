@@ -19,6 +19,8 @@ validation, model cards, drift monitoring, an online assistant and
 evidence-grounded explanations by language models. Every model is a scikit-learn
 estimator.
 
+How does alarmkit compare with other packages for alarm management? See [choosing a package](https://complexsystemsintelligence.github.io/alarmkit/choosing.html).
+
 The package collects the alarm-management research of the Complex Systems
 Monitoring group of the University of Pannonia — in particular the PhD thesis of
 Gyula Dörgő, *Machine learning techniques for alarm management* (2021), and the

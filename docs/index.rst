@@ -38,6 +38,7 @@ reproduces every figure of the :doc:`companion book <book>`.
    auto_examples/index
    api/index
    book
+   choosing
    citing
    changelog
 

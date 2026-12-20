@@ -56,6 +56,10 @@ Documentation = "https://complexsystemsintelligence.github.io/alarmkit"
 Repository = "https://github.com/ComplexSystemsIntelligence/alarmkit"
 Issues = "https://github.com/ComplexSystemsIntelligence/alarmkit/issues"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/alarmkit/alarmkit-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/alarmkit/book/"
+Citation = "https://complexsystemsintelligence.github.io/alarmkit/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.25150501"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/alarmkit/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/alarmkit"]
