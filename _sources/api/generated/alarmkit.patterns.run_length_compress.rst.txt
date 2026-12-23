@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.run\_length\_compress
+=======================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: run_length_compress
+
+.. include:: alarmkit.patterns.run_length_compress.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

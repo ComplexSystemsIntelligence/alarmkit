@@ -1,0 +1,12 @@
+﻿alarmkit.diagnosis.alarm\_importance
+====================================
+
+.. currentmodule:: alarmkit.diagnosis
+
+.. autofunction:: alarm_importance
+
+.. include:: alarmkit.diagnosis.alarm_importance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

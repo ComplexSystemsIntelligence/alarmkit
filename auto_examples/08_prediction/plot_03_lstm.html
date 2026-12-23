@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="description" content="The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms after a fault, one by one, and returns the probability of each fault. It has three layers:">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alarmkit · Complex Systems Intelligence">
+<meta property="og:title" content="A recurrent network that reads alarm sequences — alarmkit">
+<meta property="og:description" content="The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms after a fault, one by one, and returns the probability of each fault. It has three layers:">
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.md">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/_static/banner.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html#page","url":"https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html","headline":"A recurrent network that reads alarm sequences","description":"The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms after a fault, one by one, and returns the probability of each fault. It has three layers:","inLanguage":"en","isPartOf":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#website"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}},"isAccessibleForFree":true},{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software","@type":["SoftwareSourceCode","SoftwareApplication"],"name":"alarmkit","url":"https://complexsystemsintelligence.github.io/alarmkit/"}]}</script>
+    <title>A recurrent network that reads alarm sequences &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/08_prediction/plot_03_lstm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The recurrent network on its original benchmark" href="plot_04_vam_benchmark.html" />
+    <link rel="prev" title="Can an alarm be announced before it is raised?" href="plot_02_predictive_alarms.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01_data/index.html">Alarm data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01_data/plot_01_alarm_log.html">The alarm log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01_data/plot_02_plant_simulator.html">The benchmark plant</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02_kpi/index.html">Measuring alarm-system performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02_kpi/plot_01_load_metrics.html">Is the operator overloaded? Load metrics and the EEMUA chart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kpi/plot_02_bad_actors.html">Which alarms cause the load? Bad actors, HDAP and priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kpi/plot_03_quality_vs_quantity.html">Quality versus quantity: a rationalisation that the alarm rate does not see</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_kpi/plot_04_alkylation.html">A real plant: load and actionability of the alkylation unit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03_nuisance/index.html">Nuisance alarms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03_nuisance/plot_01_chatter_index.html">Chattering alarms: the chatter index and run-length based cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_nuisance/plot_02_delays_and_durations.html">Fleeting and standing alarms, and what delay-timers would have done</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04_design/index.html">Designing informative alarms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04_design/plot_01_far_mar.html">Where to put a limit: false alarms, missed alarms and detection delay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_design/plot_02_decision_tree_limits.html">Limits that identify faults: alarm design with a decision tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_design/plot_03_multivariate_and_modes.html">Beyond single limits: multivariate alarms and mode-based limits</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05_correlation/index.html">Correlation, causality and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05_correlation/plot_01_similarity_map.html">Which alarms belong together? Similarity maps, clusters and embeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_correlation/plot_02_propagation.html">Where do disturbances travel? The propagation network of production units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_correlation/plot_03_transfer_entropy.html">Cause or coincidence? Transfer entropy and Granger causality</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06_patterns/index.html">Temporal patterns and suppression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_01_multitemporal.html">What follows what, and how? Multi-temporal sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_02_fault_characterization.html">What does each fault do to the alarm system?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_03_suppression_rules.html">Which alarms can be predicted, and safely suppressed?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_04_hierarchical.html">From areas to alarms: mining along the plant hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_05_compression.html">Finding recurring patterns by compression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_patterns/plot_06_log_partition.html">One readable process model per scenario</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07_floods/index.html">Alarm floods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07_floods/plot_01_flood_detection.html">When was the operator flooded, and are two floods the same?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_floods/plot_02_flood_clustering.html">Which floods keep coming back? Clustering floods into types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07_floods/plot_03_flood_classification.html">What is this flood? Early and open-set classification</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Predicting alarms</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_01_next_alarm.html">What comes next? Predicting the next event of a sequence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_02_predictive_alarms.html">Can an alarm be announced before it is raised?</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">A recurrent network that reads alarm sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_04_vam_benchmark.html">The recurrent network on its original benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_05_event_tree.html">From the next event to scenarios: roll-outs and event trees</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09_operator/index.html">Diagnosis and the operator</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09_operator/plot_01_embedding.html">What did the recurrent network learn about the alarms?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_operator/plot_02_early_isolation.html">How early can a fault be named?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_operator/plot_03_operator_actions.html">What do the operators do when an alarm comes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_operator/plot_04_rationalization.html">Where should the rationalisation team start?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09_operator/plot_05_display_design.html">Do the displays fit the scenarios?</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10_operation/index.html">From analysis to operation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10_operation/plot_01_drift.html">Has the alarm system changed? Detecting drift in daily KPIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10_operation/plot_02_online_assistant.html">All models together: an online assistant and its explanations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10_operation/plot_03_benchmark.html">How good is a method, and how sure are we? A benchmark and model cards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10_operation/plot_04_pipeline.html">From the log to a saved model: pipelines, honest validation, hand-over</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Gallery of examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Predicting alarms</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">A recurrent network that reads alarm sequences</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-08-prediction-plot-03-lstm-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code or to run this example in your browser via Binder.</p>
+</div>
+<section class="sphx-glr-example-title" id="a-recurrent-network-that-reads-alarm-sequences">
+<span id="sphx-glr-auto-examples-08-prediction-plot-03-lstm-py"></span><h1>A recurrent network that reads alarm sequences<a class="headerlink" href="#a-recurrent-network-that-reads-alarm-sequences" title="Link to this heading">#</a></h1>
+<p>The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms
+after a fault, one by one, and returns the probability of each fault. It has
+three layers:</p>
+<ol class="arabic simple">
+<li><p><strong>Embedding.</strong> Every alarm is replaced by a short vector of numbers (here
+four). The vectors are learned; alarms that point to the same faults end
+up with similar vectors.</p></li>
+<li><p><strong>LSTM.</strong> A memory of 16 units is updated at every alarm. Gates, learned
+as well, decide for every unit how much of the new alarm is written into
+it and how much of its old content is kept. This lets the network keep an
+early alarm in mind while unrelated alarms pass.</p></li>
+<li><p><strong>Softmax.</strong> The state of the memory after the last alarm is turned into
+one probability per fault.</p></li>
+</ol>
+<p>The example trains the network, shows how to read its training curves and its
+errors, and then asks it for its opinion after every single alarm of a
+sequence, which shows both what it has learned and where its confidence must
+not be trusted.</p>
+<p>The package implements the network in numpy; no deep-learning framework is
+needed.</p>
+<div class="admonition-in-the-book admonition">
+<p class="admonition-title">In the book</p>
+<p>The method, its parameters and the reading of the results are explained in Chapter 9,
+<em>Predicting alarms</em>, of the <a class="reference external" href="https://complexsystemsintelligence.github.io/alarmkit/book/">companion book</a>:</p>
+<ul class="simple">
+<li><p>Section 9.5, <a class="reference external" href="https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-5">A recurrent network that reads alarm sequences</a></p></li>
+<li><p>Section 9.6, <a class="reference external" href="https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#sec-9-6">Training the network and reading its results</a></p></li>
+</ul>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">alarmkit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ak</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">alarmkit</span><span class="nn">.</span><span class="nn">viz</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.BRAND.html#alarmkit.viz.BRAND" title="alarmkit.viz.BRAND"><span class="n">BRAND</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.PALETTE.html#alarmkit.viz.PALETTE" title="alarmkit.viz.PALETTE"><span class="n">PALETTE</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-function reference internal" href="../../api/generated/alarmkit.viz.plot_confusion.html#alarmkit.viz.plot_confusion" title="alarmkit.viz.plot_confusion"><span class="n">plot_confusion</span></a><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">fault_sequences</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">15min</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;The alarms of the first 15 minutes after each fault onset, labelled with the fault.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">log</span> <span class="o">=</span> <span class="n">ak</span><span class="o">.</span><span class="n">ChatterFilter</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">seqs</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">faults</span><span class="o">.</span><span class="n">iterrows</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">start</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">start</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">start</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">&lt;</span><span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">start</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">ak</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">horizon</span><span class="p">)</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">2</span><span class="p">:</span><span class="w">
+</span>            <span class="n">seqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">alarm</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault_id</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">ak</span><span class="o">.</span><span class="n">EpisodeSet</span><span class="o">.</span><span class="n">from_sequences</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<section id="training">
+<h2>Training<a class="headerlink" href="#training" title="Link to this heading">#</a></h2>
+<p>The training sequences are the alarms of the first 15 minutes after each of
+the 320 faults of eight simulated weeks; the test sequences come from a
+different four-week simulation (168 faults). The network reads the first six
+alarms (<code class="docutils literal notranslate"><span class="pre">max_len=6</span></code>).</p>
+<p>The network has about 1750 parameters and sees 256 training sequences (20 %
+are held out for validation), so it could learn them by heart.
+<code class="docutils literal notranslate"><span class="pre">validation_fraction</span></code> and <code class="docutils literal notranslate"><span class="pre">patience</span></code> prevent this: training stops when
+the loss on the held-out sequences has not improved for 25 epochs, and the
+best parameters are restored. A random forest on the <em>set</em> of the first six
+alarms is trained for comparison.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">train</span> <span class="o">=</span> <span class="n">fault_sequences</span><span class="p">(</span><a class="sphx-glr-backref-module-alarmkit-datasets sphx-glr-backref-type-py-function reference internal" href="../../api/generated/alarmkit.datasets.load_plant.html#alarmkit.datasets.load_plant" title="alarmkit.datasets.load_plant"><span class="n">ak</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_plant</span></a><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">state_based</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">test</span> <span class="o">=</span> <span class="n">fault_sequences</span><span class="p">(</span><a class="sphx-glr-backref-module-alarmkit-datasets sphx-glr-backref-type-py-function reference internal" href="../../api/generated/alarmkit.datasets.load_plant.html#alarmkit.datasets.load_plant" title="alarmkit.datasets.load_plant"><span class="n">ak</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_plant</span></a><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">state_based</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">lstm</span> <span class="o">=</span> <span class="n">ak</span><span class="o">.</span><span class="n">LSTMSequenceClassifier</span><span class="p">(</span><span class="n">embedding_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">n_units</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">max_len</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span><span class="w">
+</span>                                 <span class="n">validation_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">patience</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">lstm</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">train</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">training and</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">test sequences</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">LSTM accuracy:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lstm</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">rf</span> <span class="o">=</span> <span class="n">ak</span><span class="o">.</span><span class="n">AlarmFaultClassifier</span><span class="p">(</span><span class="n">first_k</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">train</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">bag of the first 6 alarms + random forest:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rf</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">h</span> <span class="o">=</span> <span class="n">lstm</span><span class="o">.</span><span class="n">history_</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">epoch</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">loss</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.BRAND.html#alarmkit.viz.BRAND" title="alarmkit.viz.BRAND"><span class="n">BRAND</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">training</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="s2">&quot;</span><span class="s2">val_loss</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">h</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">epoch</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">val_loss</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.PALETTE.html#alarmkit.viz.PALETTE" title="alarmkit.viz.PALETTE"><span class="n">PALETTE</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">validation</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">epoch</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">cross-entropy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-function reference internal" href="../../api/generated/alarmkit.viz.plot_confusion.html#alarmkit.viz.plot_confusion" title="alarmkit.viz.plot_confusion"><span class="n">plot_confusion</span></a><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">lstm</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_03_lstm_001.png" srcset="../../_images/sphx_glr_plot_03_lstm_001.png" alt="plot 03 lstm" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>320 training and 168 test sequences
+LSTM accuracy: 0.911
+bag of the first 6 alarms + random forest: 0.923
+</pre></div>
+</div>
+<p><strong>The training curves (left).</strong> Both losses start near 2.4, which is ln(11):
+the loss of a model that considers the eleven faults equally likely. The
+training loss falls fast and keeps falling. The validation loss follows for
+about ten epochs, flattens, has its minimum at epoch 56 and then <em>rises</em>
+while the training loss still improves. From that point the network
+memorises training sequences instead of learning what distinguishes the
+faults. Training stops at epoch 81 and the parameters of epoch 56 are kept.</p>
+<p><strong>The confusion matrix (right).</strong> 91 % of the test faults are classified
+correctly. Nine faults are recognised almost perfectly. Nearly all errors
+are in one cell: reboiler fouling (6) taken for cooler fouling (9). These
+are the two slow faults that have no stable alarm pattern (<a class="reference internal" href="../06_patterns/plot_02_fault_characterization.html#sphx-glr-auto-examples-06-patterns-plot-02-fault-characterization-py"><span class="std std-ref">fault
+characterisation</span></a>).
+The classifier cannot separate what the alarms do not separate.</p>
+<p><strong>The baseline.</strong> The random forest, which ignores the order of the alarms,
+reaches 92 %. On this plant the order carries no extra information, and the
+simpler model is just as good. Always make this comparison.</p>
+</section>
+<section id="what-does-the-network-believe-after-each-alarm">
+<h2>What does the network believe after each alarm?<a class="headerlink" href="#what-does-the-network-believe-after-each-alarm" title="Link to this heading">#</a></h2>
+<p>A sequence of fault 3 (reactor coolant valve stuck closed) is shown to the
+network one alarm at a time.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">test</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">R.T.HI</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">R.CWT.HI</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">R.T.HH</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">R.P.HI</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">names</span> <span class="o">=</span> <span class="n">ak</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">PlantSimulator</span><span class="o">.</span><span class="n">fault_table</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fault_id</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">fault</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">belief</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html#numpy.vstack" title="numpy.vstack"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span></a><span class="p">(</span><span class="p">[</span><span class="n">lstm</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="p">[</span><span class="n">case</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="p">:</span><span class="n">k</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">best</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argmax.html#numpy.argmax" title="numpy.argmax"><span class="n">np</span><span class="o">.</span><span class="n">argmax</span></a><span class="p">(</span><span class="n">belief</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">case</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> -&gt; F</span><span class="si">{</span><span class="n">lstm</span><span class="o">.</span><span class="n">classes_</span><span class="p">[</span><span class="n">best</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="n">lstm</span><span class="o">.</span><span class="n">classes_</span><span class="p">[</span><span class="n">best</span><span class="p">]</span><span class="p">]</span><span class="si">:</span><span class="s2">35s</span><span class="si">}</span><span class="s2"> p = </span><span class="si">{</span><span class="n">belief</span><span class="p">[</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">best</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">by_length</span> <span class="o">=</span> <span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">np</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><span class="n">lstm</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">test</span><span class="p">]</span><span class="p">)</span> <span class="o">==</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">)</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">accuracy after 1..6 alarms:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.round.html#numpy.round" title="numpy.round"><span class="n">np</span><span class="o">.</span><span class="n">round</span></a><span class="p">(</span><span class="n">by_length</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">shown</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="numpy.argsort"><span class="n">np</span><span class="o">.</span><span class="n">argsort</span></a><span class="p">(</span><span class="o">-</span><span class="n">belief</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">,</span> <span class="n">belief</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.PALETTE.html#alarmkit.viz.PALETTE" title="alarmkit.viz.PALETTE"><span class="n">PALETTE</span></a><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">F</span><span class="si">{</span><span class="n">lstm</span><span class="o">.</span><span class="n">classes_</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="n">lstm</span><span class="o">.</span><span class="n">classes_</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">,</span> <span class="n">case</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">predicted probability</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">,</span> <span class="n">by_length</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><a class="sphx-glr-backref-module-alarmkit-viz sphx-glr-backref-type-py-data reference internal" href="../../api/generated/alarmkit.viz.BRAND.html#alarmkit.viz.BRAND" title="alarmkit.viz.BRAND"><span class="n">BRAND</span></a><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">number of alarms seen</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">test accuracy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_03_lstm_002.png" srcset="../../_images/sphx_glr_plot_03_lstm_002.png" alt="plot 03 lstm" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>1  R.T.HI    -&gt; F11 Coolant supply temperature high     p = 0.79
+2  R.CWT.HI  -&gt; F11 Coolant supply temperature high     p = 0.99
+3  R.T.HH    -&gt; F11 Coolant supply temperature high     p = 0.97
+4  R.P.HI    -&gt; F3 Reactor coolant valve stuck closed  p = 0.92
+5  R.X.HI    -&gt; F3 Reactor coolant valve stuck closed  p = 1.00
+6  SP.T.HI   -&gt; F3 Reactor coolant valve stuck closed  p = 1.00
+accuracy after 1..6 alarms: [0.32 0.36 0.5  0.74 0.85 0.91]
+</pre></div>
+</div>
+<p>The printed lines and the left panel tell a small story. After the reactor
+high temperature alarm the network names fault 11 (coolant supply
+temperature high) with a probability of 0.79; after the coolant temperature
+alarm it is 99 % sure. Both faults heat the reactor and raise the same three
+temperature alarms. The fourth alarm, the reactor <strong>pressure</strong>, occurs only
+when the valve is stuck, and the belief flips to fault 3 at once. The
+network has learned which alarm tells the two faults apart, and the figure
+shows it in a form an operator can follow.</p>
+<p>It also shows a weakness. <em>99 % sure and wrong</em> after two alarms: the
+network was trained on six-alarm sequences only and treats a short sequence
+as a complete one. The right panel quantifies this. Shown one alarm, the
+network is right in 32 % of the test cases, with four alarms in 74 %, with
+six in 91 %. A classifier trained specifically on the first alarm reaches 67
+% (<a class="reference internal" href="../09_operator/plot_02_early_isolation.html#sphx-glr-auto-examples-09-operator-plot-02-early-isolation-py"><span class="std std-ref">early isolation</span></a>).</p>
+</section>
+<section id="take-away">
+<h2>Take-away<a class="headerlink" href="#take-away" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Read the validation loss, not the training loss; use early stopping.</p></li>
+<li><p>Read the confusion matrix against the process: errors between faults
+that raise the same alarms cannot be trained away.</p></li>
+<li><p>Compare with an order-free baseline before concluding that a sequence
+model is needed.</p></li>
+<li><p>A softmax probability is not a calibrated confidence, least of all on
+inputs unlike the training data. For early use, train on short sequences.</p></li>
+<li><p>What the network learned about the <em>alarms</em> is analysed in
+<a class="reference internal" href="../09_operator/plot_01_embedding.html#sphx-glr-auto-examples-09-operator-plot-01-embedding-py"><span class="std std-ref">the embedding example</span></a>.</p></li>
+</ul>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 21.042 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-08-prediction-plot-03-lstm-py">
+<div class="binder-badge docutils container">
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/ComplexSystemsIntelligence/alarmkit/main?urlpath=lab/tree/notebooks/auto_examples/08_prediction/plot_03_lstm.ipynb"><img alt="Launch binder" src="../../_images/binder_badge_logo3.svg" style="width: 150px;" />
+</a>
+</div>
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/ede08d32648e7913f98851237b4b7a65/plot_03_lstm.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_03_lstm.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/2362c572f4f42e80a77c3d22cffaaa45/plot_03_lstm.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_03_lstm.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/1dcbf138e4d4478f1028e0ce3172a2bb/plot_03_lstm.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_03_lstm.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_02_predictive_alarms.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Can an alarm be announced before it is raised?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_04_vam_benchmark.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The recurrent network on its original benchmark</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training">Training</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-the-network-believe-after-each-alarm">What does the network believe after each alarm?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#take-away">Take-away</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/auto_examples/08_prediction/plot_03_lstm.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

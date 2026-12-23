@@ -1,0 +1,12 @@
+﻿alarmkit.floods.align
+=====================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: align
+
+.. include:: alarmkit.floods.align.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

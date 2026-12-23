@@ -1,0 +1,12 @@
+﻿alarmkit.diagnosis.fault\_similarity
+====================================
+
+.. currentmodule:: alarmkit.diagnosis
+
+.. autofunction:: fault_similarity
+
+.. include:: alarmkit.diagnosis.fault_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

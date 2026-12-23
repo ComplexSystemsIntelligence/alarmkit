@@ -1,0 +1,12 @@
+﻿alarmkit.prediction.sequence\_similarity
+========================================
+
+.. currentmodule:: alarmkit.prediction
+
+.. autofunction:: sequence_similarity
+
+.. include:: alarmkit.prediction.sequence_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

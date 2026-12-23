@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.alarms\_per\_window
+================================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: alarms_per_window
+
+.. include:: alarmkit.kpi.alarms_per_window.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

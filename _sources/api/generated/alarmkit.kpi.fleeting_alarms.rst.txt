@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.fleeting\_alarms
+=============================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: fleeting_alarms
+
+.. include:: alarmkit.kpi.fleeting_alarms.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

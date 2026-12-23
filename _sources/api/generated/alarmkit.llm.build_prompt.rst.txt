@@ -1,0 +1,12 @@
+﻿alarmkit.llm.build\_prompt
+==========================
+
+.. currentmodule:: alarmkit.llm
+
+.. autofunction:: build_prompt
+
+.. include:: alarmkit.llm.build_prompt.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

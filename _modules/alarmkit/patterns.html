@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alarmkit.patterns &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/alarmkit/patterns';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/_modules/alarmkit/patterns.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">alarmkit.patterns</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for alarmkit.patterns</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Multi-temporal patterns of alarms, hierarchical mining, suppression rules and compression.</span>
+
+<span class="sd">A multi-temporal pattern connects alarm states by temporal predicates</span>
+<span class="sd">(Dörgő &amp; Abonyi, IEEE Access 2018; Károly &amp; Abonyi, SMC 2016)::</span>
+
+<span class="sd">    s0 =R1=&gt; s1 =R2=&gt; s2 ...,   R in {E, B, D, O}</span>
+
+<span class="sd">For an ordered pair of events :math:`e_1, e_2` (:math:`t^s_1\\le t^s_2`):</span>
+
+<span class="sd">* **E** (equal): they start and end together (within ``tolerance``);</span>
+<span class="sd">* **D** (during): :math:`e_2` lies within :math:`e_1` (:math:`t^e_2\\le t^e_1`);</span>
+<span class="sd">* **O** (overlap): :math:`t^s_2 &lt; t^e_1 &lt; t^e_2`;</span>
+<span class="sd">* **B** (before): :math:`0\\le t^s_2-t^e_1\\le w`.</span>
+
+<span class="sd">The *support* of a pattern is the number of distinct activations of its first</span>
+<span class="sd">state that start a matching chain of events, normalised by the count of the</span>
+<span class="sd">most frequent state; the *transition confidence* :math:`P(s_k\\mid\\Phi_{k-1})`</span>
+<span class="sd">is the ratio of the supports of the pattern and its prefix, the</span>
+<span class="sd">*confidence* of the sequence their product along the chain (thesis eqs.</span>
+<span class="sd">4.1–4.7). Patterns whose last transition is highly confident turn into alarm</span>
+<span class="sd">suppression rules: an alarm that is predicted with high confidence by the</span>
+<span class="sd">alarms before it carries little new information for the operator.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.log</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">as_episodes</span><span class="p">,</span> <span class="n">as_sequences</span><span class="p">,</span> <span class="n">to_timedelta</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"RELATIONS"</span><span class="p">,</span> <span class="s2">"relation"</span><span class="p">,</span> <span class="s2">"MultiTemporalMiner"</span><span class="p">,</span> <span class="s2">"HierarchicalTemporalMiner"</span><span class="p">,</span> <span class="s2">"SuppressionRules"</span><span class="p">,</span>
+           <span class="s2">"add_fault_events"</span><span class="p">,</span> <span class="s2">"compress"</span><span class="p">,</span> <span class="s2">"run_length_compress"</span><span class="p">,</span> <span class="s2">"characteristic_patterns"</span><span class="p">,</span> <span class="s2">"pattern_string"</span><span class="p">,</span> <span class="s2">"partition_log"</span><span class="p">,</span>
+           <span class="s2">"transition_times"</span><span class="p">]</span>
+
+<span class="n">RELATIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"E"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="relation">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.relation.html#alarmkit.patterns.relation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">relation</span><span class="p">(</span><span class="n">st1</span><span class="p">,</span> <span class="n">et1</span><span class="p">,</span> <span class="n">st2</span><span class="p">,</span> <span class="n">et2</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Temporal predicate of two events with ``st1 &lt;= st2`` (times in seconds), or ``None``.</span>
+
+<span class="sd">    &gt;&gt;&gt; relation(0, 4, 0, 4, 10), relation(1, 4, 2, 6, 10), relation(0, 10, 2, 6, 10), relation(0, 4, 6, 8, 10)</span>
+<span class="sd">    ('E', 'O', 'D', 'B')</span>
+<span class="sd">    &gt;&gt;&gt; relation(0, 4, 30, 40, 10) is None</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">st2</span> <span class="o">-</span> <span class="n">st1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerance</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">et2</span> <span class="o">-</span> <span class="n">et1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerance</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"E"</span>
+    <span class="k">if</span> <span class="n">st2</span> <span class="o">&lt;</span> <span class="n">et1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"D"</span> <span class="k">if</span> <span class="n">et2</span> <span class="o">&lt;=</span> <span class="n">et1</span> <span class="k">else</span> <span class="s2">"O"</span>
+    <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">st2</span> <span class="o">-</span> <span class="n">et1</span> <span class="o">&lt;=</span> <span class="n">window</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"B"</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="pattern_string">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.pattern_string.html#alarmkit.patterns.pattern_string">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pattern_string</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">relations</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``("a", "b", "c"), ("B", "O")`` → ``"a -B-&gt; b -O-&gt; c"``."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">relations</span><span class="p">,</span> <span class="n">states</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" -</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">-&gt; </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Events</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sorted events with successor lookup (shared by the miners and the rules)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">max_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">AlarmLog</span><span class="p">):</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"warning"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">])]</span>
+            <span class="n">t0</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+            <span class="n">st</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="n">et</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="n">tr</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">if</span> <span class="s2">"trace"</span> <span class="ow">in</span> <span class="n">df</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">],</span> <span class="n">st</span><span class="p">,</span> <span class="n">et</span><span class="p">,</span> <span class="n">tr</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">as_episodes</span><span class="p">(</span><span class="n">data</span><span class="p">)):</span>
+                <span class="n">off</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">offsets</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">ends</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">en</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">((</span><span class="n">e</span><span class="o">.</span><span class="n">ends</span> <span class="o">-</span> <span class="n">e</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">en</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">off</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+                <span class="n">base</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="mf">1e9</span>
+                <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">states</span><span class="p">,</span> <span class="n">off</span><span class="p">,</span> <span class="n">en</span><span class="p">):</span>
+                    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">base</span> <span class="o">+</span> <span class="n">a</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="n">b</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">st</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">et</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">et</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">et</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">et</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_duration</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">et</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">st</span> <span class="o">+</span> <span class="n">max_duration</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">et</span> <span class="o">=</span> <span class="n">et</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trace</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">window</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span> <span class="o">=</span> <span class="n">tolerance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">by_state</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">by_state</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">successors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""(j, relation) for the events that can follow event ``i`` in a pattern."""</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">hi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">et</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="k">continue</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">relation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">st</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">et</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">st</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">et</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="MultiTemporalMiner">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultiTemporalMiner</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Frequent multi-temporal patterns of alarm (and action/fault) events.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    window : time-like</span>
+<span class="sd">        Maximum gap of the *before* predicate (thesis: 20 min for the VAc</span>
+<span class="sd">        simulator, 2 min for the SWaT tank).</span>
+<span class="sd">    min_support : float</span>
+<span class="sd">        Minimum normalised support (thesis: 0.1).</span>
+<span class="sd">    min_confidence : float</span>
+<span class="sd">        Minimum confidence of the sequence (thesis: 0.2).</span>
+<span class="sd">    min_count : int</span>
+<span class="sd">        Minimum absolute support (number of supporting first activations).</span>
+<span class="sd">    max_length : int</span>
+<span class="sd">        Maximum number of transitions :math:`k`.</span>
+<span class="sd">    relations : tuple of str</span>
+<span class="sd">        Predicates to use (default all four).</span>
+<span class="sd">    tolerance : float</span>
+<span class="sd">        Seconds within which two starts/ends count as equal.</span>
+<span class="sd">    max_duration : float, optional</span>
+<span class="sd">        Clip the end of long-standing events (s) so that they do not "contain"</span>
+<span class="sd">        everything that follows.</span>
+<span class="sd">    start_states : list, optional</span>
+<span class="sd">        Mine only patterns that start with these states (e.g. the faults or</span>
+<span class="sd">        ``"NORMAL"``).</span>
+<span class="sd">    states : list, optional</span>
+<span class="sd">        Restrict the alphabet.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    patterns_ : DataFrame</span>
+<span class="sd">        ``pattern``, ``states``, ``relations``, ``k``, ``count``, ``support``,</span>
+<span class="sd">        ``transition_confidence``, ``confidence``, ``improvement``.</span>
+<span class="sd">    state_counts_ : Counter</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({"alarm": ["a", "b", "a", "b", "c"], "start": [0, 5, 100, 104, 300],</span>
+<span class="sd">    ...                    "end": [3, 9, 103, 110, 305]})</span>
+<span class="sd">    &gt;&gt;&gt; m = MultiTemporalMiner(window=10, min_support=0.5, min_confidence=0.5).fit(AlarmLog(df))</span>
+<span class="sd">    &gt;&gt;&gt; m.patterns_.query("k == 1")[["pattern", "count", "confidence"]].values.tolist()</span>
+<span class="sd">    [['a -B-&gt; b', 2, 1.0]]</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"10min"</span><span class="p">,</span> <span class="n">min_support</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">min_confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                 <span class="n">max_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">relations</span><span class="o">=</span><span class="n">RELATIONS</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">max_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">start_states</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">window</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_support</span> <span class="o">=</span> <span class="n">min_support</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span> <span class="o">=</span> <span class="n">min_confidence</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_count</span> <span class="o">=</span> <span class="n">min_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_length</span> <span class="o">=</span> <span class="n">max_length</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relations</span> <span class="o">=</span> <span class="n">relations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span> <span class="o">=</span> <span class="n">tolerance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_duration</span> <span class="o">=</span> <span class="n">max_duration</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_states</span> <span class="o">=</span> <span class="n">start_states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">states</span> <span class="o">=</span> <span class="n">states</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_Events</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">to_timedelta</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_duration</span><span class="p">)</span>
+
+<div class="viewcode-block" id="MultiTemporalMiner.fit">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Mine the patterns of an :class:`AlarmLog` (``trace`` column respected) or an :class:`EpisodeSet`.</span>
+
+<span class="sd">        ``constraint(states, relations) -&gt; bool`` can veto candidate patterns</span>
+<span class="sd">        (used by the hierarchical miner).</span>
+<span class="sd">        """</span>
+        <span class="n">ev</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ev</span> <span class="o">=</span> <span class="n">ev</span>
+        <span class="n">allowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">states</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">states</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">state</span> <span class="k">if</span> <span class="n">allowed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_counts_</span> <span class="o">=</span> <span class="n">counts</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">if</span> <span class="n">counts</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm_</span> <span class="o">=</span> <span class="n">E</span>
+        <span class="n">thr</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_count</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_support</span> <span class="o">*</span> <span class="n">E</span><span class="p">)))</span>
+        <span class="n">F0</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&gt;=</span> <span class="n">thr</span><span class="p">}</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">F0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_states</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">F0</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_states</span><span class="p">)}</span>
+        <span class="n">rels</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relations</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># level 0</span>
+        <span class="n">frontier</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="p">):</span>
+            <span class="n">inst</span> <span class="o">=</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">by_state</span><span class="p">[</span><span class="n">s</span><span class="p">]}</span>
+            <span class="n">frontier</span><span class="p">[((</span><span class="n">s</span><span class="p">,),</span> <span class="p">())]</span> <span class="o">=</span> <span class="n">inst</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_row</span><span class="p">((</span><span class="n">s</span><span class="p">,),</span> <span class="p">(),</span> <span class="n">counts</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">counts</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">counts</span><span class="p">))</span>
+        <span class="n">supp</span> <span class="o">=</span> <span class="p">{((</span><span class="n">s</span><span class="p">,),</span> <span class="p">()):</span> <span class="n">counts</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">}</span>
+        <span class="n">conf</span> <span class="o">=</span> <span class="p">{((</span><span class="n">s</span><span class="p">,),</span> <span class="p">()):</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">}</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">frontier</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_length</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">new</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">),</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">frontier</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">last</span> <span class="ow">in</span> <span class="n">inst</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">successors</span><span class="p">(</span><span class="n">last</span><span class="p">):</span>
+                        <span class="n">s</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">rels</span> <span class="ow">or</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">F0</span><span class="p">:</span>
+                            <span class="k">continue</span>
+                        <span class="n">new</span><span class="p">[(</span><span class="n">states</span> <span class="o">+</span> <span class="p">(</span><span class="n">s</span><span class="p">,),</span> <span class="n">rs</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span><span class="p">,))]</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
+            <span class="n">frontier</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">new</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">states</span><span class="p">,</span> <span class="n">rs</span> <span class="o">=</span> <span class="n">key</span>
+                <span class="k">if</span> <span class="n">constraint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">constraint</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">):</span>
+                    <span class="k">continue</span>
+                <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">inst</span><span class="p">})</span>
+                <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">thr</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">parent</span> <span class="o">=</span> <span class="p">(</span><span class="n">states</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">rs</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                <span class="n">tc</span> <span class="o">=</span> <span class="n">c</span> <span class="o">/</span> <span class="n">supp</span><span class="p">[</span><span class="n">parent</span><span class="p">]</span>
+                <span class="n">cf</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="n">counts</span><span class="p">[</span><span class="n">states</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="k">if</span> <span class="n">rs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"D"</span> <span class="k">else</span> <span class="n">tc</span> <span class="o">*</span> <span class="n">conf</span><span class="p">[</span><span class="n">parent</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">cf</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">supp</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span>
+                <span class="n">conf</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">cf</span>
+                <span class="n">frontier</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">inst</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_row</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">supp</span><span class="p">[</span><span class="n">parent</span><span class="p">],</span> <span class="n">tc</span><span class="p">,</span> <span class="n">cf</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">counts</span><span class="p">))</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"states"</span><span class="p">,</span> <span class="s2">"relations"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">,</span> <span class="s2">"support"</span><span class="p">,</span> <span class="s2">"transition_confidence"</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">,</span>
+                <span class="s2">"improvement"</span><span class="p">,</span> <span class="s2">"first"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"k"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span> \
+            <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_instances</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_row</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">tc</span><span class="p">,</span> <span class="n">cf</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="n">imp</span> <span class="o">=</span> <span class="n">tc</span> <span class="o">/</span> <span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">states</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">/</span> <span class="n">E</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">1.0</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"pattern"</span><span class="p">:</span> <span class="n">pattern_string</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">),</span> <span class="s2">"states"</span><span class="p">:</span> <span class="n">states</span><span class="p">,</span> <span class="s2">"relations"</span><span class="p">:</span> <span class="n">rs</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">rs</span><span class="p">),</span> <span class="s2">"count"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span>
+                <span class="s2">"support"</span><span class="p">:</span> <span class="n">c</span> <span class="o">/</span> <span class="n">E</span><span class="p">,</span> <span class="s2">"transition_confidence"</span><span class="p">:</span> <span class="n">tc</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">:</span> <span class="n">cf</span><span class="p">,</span> <span class="s2">"improvement"</span><span class="p">:</span> <span class="n">imp</span><span class="p">,</span>
+                <span class="s2">"first"</span><span class="p">:</span> <span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"last"</span><span class="p">:</span> <span class="n">states</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]}</span>
+
+<div class="viewcode-block" id="MultiTemporalMiner.instances">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner.instances">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instances</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">relations</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""(first event, last event) index pairs of the chains that match a pattern (in the fitted data)."""</span>
+        <span class="k">return</span> <span class="n">_match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ev</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">states</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">relations</span><span class="p">),</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relations</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="MultiTemporalMiner.instance_times">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner.instance_times">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instance_times</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">relations</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start, end and span (s) of the matching chains — the time distribution of a pattern."""</span>
+        <span class="n">ev</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ev</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">instances</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">relations</span><span class="p">):</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"start"</span><span class="p">:</span> <span class="n">ev</span><span class="o">.</span><span class="n">st</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">ev</span><span class="o">.</span><span class="n">et</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="s2">"span"</span><span class="p">:</span> <span class="n">ev</span><span class="o">.</span><span class="n">st</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-</span> <span class="n">ev</span><span class="o">.</span><span class="n">st</span><span class="p">[</span><span class="n">a</span><span class="p">]})</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultiTemporalMiner.starting_with">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner.starting_with">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">starting_with</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">states</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Patterns whose first state is one of ``states`` (e.g. the fault events)."""</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">states</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span><span class="n">states</span><span class="p">}</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="s2">"first"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">st</span><span class="p">)]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultiTemporalMiner.pair_support">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.MultiTemporalMiner.html#alarmkit.patterns.MultiTemporalMiner.pair_support">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pair_support</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Support of the 1-length patterns summed over the predicates (heat map of Fig. 4.8)."""</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">p</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="o">=</span><span class="n">p</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">])[</span><span class="s2">"support"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">t</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span><span class="n">ev</span><span class="p">:</span> <span class="n">_Events</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">rels</span><span class="p">,</span> <span class="n">allowed</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+    <span class="n">inst</span> <span class="o">=</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">by_state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">states</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[])}</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">states</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">rels</span><span class="p">):</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">last</span> <span class="ow">in</span> <span class="n">inst</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">rr</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">successors</span><span class="p">(</span><span class="n">last</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">rr</span> <span class="o">==</span> <span class="n">r</span> <span class="ow">and</span> <span class="n">ev</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">s</span><span class="p">:</span>
+                    <span class="n">nxt</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
+        <span class="n">inst</span> <span class="o">=</span> <span class="n">nxt</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">inst</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">inst</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="add_fault_events">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.add_fault_events.html#alarmkit.patterns.add_fault_events">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_fault_events</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">faults</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fault"</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"F"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Insert the known faults as events (``kind="event"``) so that patterns can start with them.</span>
+
+<span class="sd">    ``faults`` needs ``start``, ``end`` and an id column ``name + "_id"`` (as</span>
+<span class="sd">    the fault table of :class:`~alarmkit.datasets.PlantSimulator`) or ``name``.</span>
+<span class="sd">    """</span>
+    <span class="n">idc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_id"</span> <span class="k">if</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_id"</span> <span class="ow">in</span> <span class="n">faults</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">[</span><span class="n">idc</span><span class="p">]],</span> <span class="s2">"tag"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">[</span><span class="n">idc</span><span class="p">]],</span>
+                         <span class="s2">"start"</span><span class="p">:</span> <span class="n">faults</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">faults</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"event"</span><span class="p">,</span>
+                         <span class="s2">"condition"</span><span class="p">:</span> <span class="s2">"FAULT"</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">log</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">AlarmLog</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="HierarchicalTemporalMiner">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.HierarchicalTemporalMiner.html#alarmkit.patterns.HierarchicalTemporalMiner">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HierarchicalTemporalMiner</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Multi-temporal mining over the levels of the plant hierarchy (thesis, ch. 5).</span>
+
+<span class="sd">    Mining starts at the top level (e.g. production units). On every lower</span>
+<span class="sd">    level a candidate pattern is kept only if its image one level up (each</span>
+<span class="sd">    state replaced by its parent, same predicates) is frequent there. This</span>
+<span class="sd">    prevents spurious patterns between distant units of a large plant and</span>
+<span class="sd">    shows how a malfunction spills over from unit to unit, and through which</span>
+<span class="sd">    units and sensors.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    hierarchy : PlantHierarchy</span>
+<span class="sd">    levels : list of str</span>
+<span class="sd">        From the top down; ``"tag"`` and ``"alarm"`` are allowed as the lowest levels.</span>
+<span class="sd">    window, min_support, min_confidence, min_count, max_length, max_duration</span>
+<span class="sd">        As in :class:`MultiTemporalMiner` (applied on every level).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    patterns_ : dict</span>
+<span class="sd">        Level → patterns DataFrame.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hierarchy</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="s2">"punit"</span><span class="p">,</span> <span class="s2">"alarm"</span><span class="p">),</span> <span class="n">window</span><span class="o">=</span><span class="s2">"60s"</span><span class="p">,</span> <span class="n">min_support</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
+                 <span class="n">min_confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">max_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+                 <span class="n">max_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">relations</span><span class="o">=</span><span class="n">RELATIONS</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span> <span class="o">=</span> <span class="n">hierarchy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">levels</span> <span class="o">=</span> <span class="n">levels</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">window</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_support</span> <span class="o">=</span> <span class="n">min_support</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span> <span class="o">=</span> <span class="n">min_confidence</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_count</span> <span class="o">=</span> <span class="n">min_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_length</span> <span class="o">=</span> <span class="n">max_length</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_duration</span> <span class="o">=</span> <span class="n">max_duration</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relations</span> <span class="o">=</span> <span class="n">relations</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">miners_</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">prev_level</span><span class="p">,</span> <span class="n">prev_set</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="k">else</span> <span class="n">X</span>
+        <span class="k">for</span> <span class="n">lev</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">base</span> <span class="k">if</span> <span class="n">lev</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="o">.</span><span class="n">roll_up</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">lev</span><span class="p">)</span>
+            <span class="n">constraint</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">prev_set</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">pl</span> <span class="o">=</span> <span class="n">prev_level</span>
+                <span class="n">fs</span> <span class="o">=</span> <span class="n">prev_set</span>
+
+                <span class="k">def</span><span class="w"> </span><span class="nf">constraint</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">rs</span><span class="p">,</span> <span class="n">pl</span><span class="o">=</span><span class="n">pl</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">lev</span><span class="o">=</span><span class="n">lev</span><span class="p">):</span>
+                    <span class="n">up</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="o">.</span><span class="n">up</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">lev</span><span class="p">,</span> <span class="n">pl</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="n">rs</span><span class="p">)</span> <span class="ow">in</span> <span class="n">fs</span>
+
+            <span class="n">m</span> <span class="o">=</span> <span class="n">MultiTemporalMiner</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="n">min_support</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_support</span><span class="p">,</span>
+                                   <span class="n">min_confidence</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_count</span><span class="p">,</span>
+                                   <span class="n">max_length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_length</span><span class="p">,</span> <span class="n">max_duration</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_duration</span><span class="p">,</span>
+                                   <span class="n">relations</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">relations</span><span class="p">)</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="n">constraint</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">miners_</span><span class="p">[</span><span class="n">lev</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="n">lev</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">patterns_</span>
+            <span class="n">prev_level</span> <span class="o">=</span> <span class="n">lev</span>
+            <span class="n">prev_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="s2">"states"</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="s2">"relations"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="HierarchicalTemporalMiner.crossings">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.HierarchicalTemporalMiner.html#alarmkit.patterns.HierarchicalTemporalMiner.crossings">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">crossings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parent_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""1-length patterns of ``level`` whose two states belong to different parents (Tables 5.2–5.3)."""</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">patterns_</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">p</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="o">.</span><span class="n">up</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">level</span><span class="p">,</span> <span class="n">parent_level</span><span class="p">))</span>
+        <span class="n">pb</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="o">.</span><span class="n">up</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">level</span><span class="p">,</span> <span class="n">parent_level</span><span class="p">))</span>
+        <span class="n">p</span><span class="p">[</span><span class="s2">"from_parent"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"to_parent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pa</span><span class="p">,</span> <span class="n">pb</span>
+        <span class="k">return</span> <span class="n">p</span><span class="p">[</span><span class="n">pa</span> <span class="o">!=</span> <span class="n">pb</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"transition_confidence"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SuppressionRules">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.SuppressionRules.html#alarmkit.patterns.SuppressionRules">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SuppressionRules</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Alarm suppression rules from multi-temporal patterns (thesis, ch. 4.3.6).</span>
+
+<span class="sd">    A pattern :math:`\\Phi_{k-1}\\overset{R_k}{\\Rightarrow}s_k` whose transition</span>
+<span class="sd">    confidence exceeds ``min_confidence`` predicts :math:`s_k`; an annunciation</span>
+<span class="sd">    of :math:`s_k` that completes such a chain is *suppressible*. Only</span>
+<span class="sd">    correctly predicted annunciations are suppressed, so an unexpected alarm</span>
+<span class="sd">    is always shown; the rules must still be reviewed by a safety expert</span>
+<span class="sd">    (``review`` column).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    min_confidence : float</span>
+<span class="sd">        Transition-confidence threshold (thesis: 0.8).</span>
+<span class="sd">    min_count : int</span>
+<span class="sd">        Minimum support of a rule.</span>
+<span class="sd">    min_length : int</span>
+<span class="sd">        Minimum number of transitions of the pattern (1 = pairs).</span>
+<span class="sd">    exclude : list, optional</span>
+<span class="sd">        States that must never be suppressed (e.g. priority-1 alarms).</span>
+<span class="sd">    exclude_repeats : bool</span>
+<span class="sd">        Drop rules whose consequent already occurs in the antecedent: the</span>
+<span class="sd">        repetitions of an alarm are the business of chattering filters and</span>
+<span class="sd">        delay-timers, not of suppression rules.</span>
+<span class="sd">    miner : MultiTemporalMiner, optional</span>
+<span class="sd">        Miner used by :meth:`fit` (default settings otherwise).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rules_ : DataFrame</span>
+<span class="sd">        ``rule``, ``antecedent``, ``relation``, ``consequent``,</span>
+<span class="sd">        ``transition_confidence``, ``count``, ``k``, ``review``.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">min_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">exclude_repeats</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">miner</span><span class="p">:</span> <span class="n">MultiTemporalMiner</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span> <span class="o">=</span> <span class="n">min_confidence</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_count</span> <span class="o">=</span> <span class="n">min_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_length</span> <span class="o">=</span> <span class="n">min_length</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exclude</span> <span class="o">=</span> <span class="n">exclude</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exclude_repeats</span> <span class="o">=</span> <span class="n">exclude_repeats</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">miner</span> <span class="o">=</span> <span class="n">miner</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">clone</span>
+
+        <span class="n">m</span> <span class="o">=</span> <span class="n">clone</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">miner</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">miner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">MultiTemporalMiner</span><span class="p">(</span><span class="n">min_confidence</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_patterns</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">patterns_</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_patterns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">patterns</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">miner</span><span class="p">:</span> <span class="n">MultiTemporalMiner</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">patterns</span><span class="p">[(</span><span class="n">patterns</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_length</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">patterns</span><span class="p">[</span><span class="s2">"transition_confidence"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_confidence</span><span class="p">)</span>
+                     <span class="o">&amp;</span> <span class="p">(</span><span class="n">patterns</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_count</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">exclude</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="o">~</span><span class="n">p</span><span class="p">[</span><span class="s2">"last"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">exclude</span><span class="p">))]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">exclude_repeats</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[[</span><span class="n">st</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">st</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">st</span> <span class="ow">in</span> <span class="n">p</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]]]</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()):</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"antecedent"</span><span class="p">:</span> <span class="n">pattern_string</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">states</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">r</span><span class="o">.</span><span class="n">relations</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                         <span class="s2">"relation"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">relations</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"consequent"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"states"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">states</span><span class="p">,</span>
+                         <span class="s2">"relations"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">relations</span><span class="p">,</span> <span class="s2">"transition_confidence"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">transition_confidence</span><span class="p">,</span>
+                         <span class="s2">"count"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">count</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="s2">"review"</span><span class="p">:</span> <span class="s2">"pending"</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rules_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"rule"</span><span class="p">,</span> <span class="s2">"antecedent"</span><span class="p">,</span> <span class="s2">"relation"</span><span class="p">,</span> <span class="s2">"consequent"</span><span class="p">,</span> <span class="s2">"states"</span><span class="p">,</span>
+                                                  <span class="s2">"relations"</span><span class="p">,</span> <span class="s2">"transition_confidence"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="s2">"review"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">miner_</span> <span class="o">=</span> <span class="n">miner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">window_</span> <span class="o">=</span> <span class="n">miner</span><span class="o">.</span><span class="n">window</span> <span class="k">if</span> <span class="n">miner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"10min"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relations_</span> <span class="o">=</span> <span class="n">miner</span><span class="o">.</span><span class="n">relations</span> <span class="k">if</span> <span class="n">miner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">RELATIONS</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="SuppressionRules.apply">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.SuppressionRules.html#alarmkit.patterns.SuppressionRules.apply">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">approved_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Mark the annunciations that the rules predict (column ``suppressed`` and ``rule``)."""</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ev</span> <span class="o">=</span> <span class="n">_Events</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">to_timedelta</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">window_</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(),</span> <span class="mf">0.0</span><span class="p">,</span>
+                     <span class="bp">self</span><span class="o">.</span><span class="n">miner_</span><span class="o">.</span><span class="n">max_duration</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">miner_</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># map event order of _Events back to rows of df (same sort: start, state)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">iat</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">iat</span><span class="p">[</span><span class="n">i</span><span class="p">])))</span>
+        <span class="n">keep_kinds</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"warning"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">])</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span> <span class="k">if</span> <span class="n">keep_kinds</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+        <span class="n">sup</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">rule</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">rules</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rules_</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">approved_only</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"approved"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">last</span> <span class="ow">in</span> <span class="n">_match</span><span class="p">(</span><span class="n">ev</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">states</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">relations</span><span class="p">),</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relations_</span><span class="p">)):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="n">last</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">sup</span><span class="p">[</span><span class="n">row</span><span class="p">]:</span>
+                    <span class="n">sup</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="n">rule</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">rule</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">suppressed</span><span class="o">=</span><span class="n">sup</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="n">rule</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">AlarmLog</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SuppressionRules.report">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.SuppressionRules.html#alarmkit.patterns.SuppressionRules.report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Suppressed and shown annunciations per consequent alarm (Fig. 4.12 of the thesis)."""</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="p">[</span><span class="s2">"consequent"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())]</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"alarm"</span><span class="p">)[</span><span class="s2">"suppressed"</span><span class="p">]</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"total"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="s2">"suppressed"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">sum</span><span class="p">()})</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"suppressed"</span><span class="p">]</span> <span class="o">/</span> <span class="n">out</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"n_rules"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"consequent"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"ratio"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SuppressionRules.approve">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.SuppressionRules.html#alarmkit.patterns.SuppressionRules.approve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">approve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"approved"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Record the expert review of rules (ids)."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">rules_</span><span class="p">[</span><span class="s2">"rule"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rules</span><span class="p">)),</span> <span class="s2">"review"</span><span class="p">]</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+</div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------- compression</span>
+<div class="viewcode-block" id="run_length_compress">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.run_length_compress.html#alarmkit.patterns.run_length_compress">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_length_compress</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Remove immediate repetitions: ``a a b b b a`` → ``a b a``.</span>
+
+<span class="sd">    &gt;&gt;&gt; run_length_compress(list("aabbba"))</span>
+<span class="sd">    ['a', 'b', 'a']</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">out</span> <span class="ow">or</span> <span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">s</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="compress">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.compress.html#alarmkit.patterns.compress">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compress</span><span class="p">(</span><span class="n">sequences</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">max_rules</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span> <span class="n">dedupe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grammar-based (Re-Pair) compression of alarm sequences.</span>
+
+<span class="sd">    The most frequent adjacent pair of symbols in the whole collection is</span>
+<span class="sd">    repeatedly replaced by a new symbol until no pair occurs ``min_count``</span>
+<span class="sd">    times. The rules of the grammar are the characteristic sub-sequences of the</span>
+<span class="sd">    collection; the compressed sequences are short descriptions of each</span>
+<span class="sd">    episode as a chain of such blocks. This parameter-free compression is the</span>
+<span class="sd">    first step of the progression prediction of Bántay et al. (I&amp;ECR 2023).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    compressed : list of list</span>
+<span class="sd">        Sequences over original symbols and rule symbols (``"R0"``, ``"R1"``, ...).</span>
+<span class="sd">    grammar : dict</span>
+<span class="sd">        Rule symbol → expansion (tuple of original symbols).</span>
+<span class="sd">    """</span>
+    <span class="n">seqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">run_length_compress</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="n">dedupe</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">as_sequences</span><span class="p">(</span><span class="n">sequences</span><span class="p">)]</span>
+    <span class="n">grammar</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_rules</span><span class="p">):</span>
+        <span class="n">pc</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">pc</span><span class="p">[(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">pc</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">c</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">min_count</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">sym</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"R</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">grammar</span><span class="p">[</span><span class="n">sym</span><span class="p">]</span> <span class="o">=</span> <span class="n">grammar</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,))</span> <span class="o">+</span> <span class="n">grammar</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="p">(</span><span class="n">b</span><span class="p">,))</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+            <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sym</span><span class="p">)</span>
+                    <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="n">seqs</span> <span class="o">=</span> <span class="n">new</span>
+    <span class="k">return</span> <span class="n">seqs</span><span class="p">,</span> <span class="n">grammar</span></div>
+
+
+
+<div class="viewcode-block" id="characteristic_patterns">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.characteristic_patterns.html#alarmkit.patterns.characteristic_patterns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">characteristic_patterns</span><span class="p">(</span><span class="n">sequences</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Characteristic sub-sequences found by :func:`compress`, with their frequency.</span>
+
+<span class="sd">    Returns a frame with ``symbol``, ``pattern`` (tuple), ``length``,</span>
+<span class="sd">    ``episodes`` (number of sequences that contain it) and ``coverage``</span>
+<span class="sd">    (fraction of all symbols explained by the pattern).</span>
+<span class="sd">    """</span>
+    <span class="n">seqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">run_length_compress</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">as_sequences</span><span class="p">(</span><span class="n">sequences</span><span class="p">)]</span>
+    <span class="n">comp</span><span class="p">,</span> <span class="n">gram</span> <span class="o">=</span> <span class="n">compress</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">1</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">sym</span><span class="p">,</span> <span class="n">exp</span> <span class="ow">in</span> <span class="n">gram</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">n_ep</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">comp</span> <span class="k">if</span> <span class="n">sym</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">occ</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">sym</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">comp</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"symbol"</span><span class="p">:</span> <span class="n">sym</span><span class="p">,</span> <span class="s2">"pattern"</span><span class="p">:</span> <span class="n">exp</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">exp</span><span class="p">),</span> <span class="s2">"episodes"</span><span class="p">:</span> <span class="n">n_ep</span><span class="p">,</span>
+                     <span class="s2">"coverage"</span><span class="p">:</span> <span class="n">occ</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span> <span class="o">/</span> <span class="n">total</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"symbol"</span><span class="p">,</span> <span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="s2">"episodes"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">])</span> \
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_contains</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">pat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""True if ``pat`` occurs in ``seq`` as a contiguous subsequence."""</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pat</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">pat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">first</span> <span class="ow">and</span> <span class="n">seq</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="n">pat</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="partition_log">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.partition_log.html#alarmkit.patterns.partition_log">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">partition_log</span><span class="p">(</span><span class="n">sequences</span><span class="p">,</span> <span class="n">patterns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sequence"</span><span class="p">,</span>
+                  <span class="n">min_event_share</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Partition a log into sub-logs by its frequent patterns (Bántay &amp; Abonyi, 2023).</span>
+
+<span class="sd">    A process model of a whole alarm and event log is a "spaghetti": too many</span>
+<span class="sd">    variants are mixed in it. The traces that contain the same frequent</span>
+<span class="sd">    pattern, however, describe the same operating scenario, and the sub-log</span>
+<span class="sd">    they form gives a small, readable process model. Every pattern defines</span>
+<span class="sd">    one sub-log; a trace may belong to several of them.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sequences : EpisodeSet or list of sequences</span>
+<span class="sd">    patterns : list of sequences or DataFrame, optional</span>
+<span class="sd">        The patterns that define the sub-logs; by default the characteristic</span>
+<span class="sd">        patterns of :func:`characteristic_patterns` with ``min_count``.</span>
+<span class="sd">    top : int, optional</span>
+<span class="sd">        Keep only the ``top`` patterns of the largest sub-logs.</span>
+<span class="sd">    mode : {"sequence", "itemset"}</span>
+<span class="sd">        ``"sequence"``: a trace belongs to the sub-log if it contains the</span>
+<span class="sd">        pattern as a contiguous sequence; ``"itemset"``: if it contains all</span>
+<span class="sd">        events of the pattern, in any order (the key events of the paper).</span>
+<span class="sd">    min_event_share : float</span>
+<span class="sd">        Events that occur in a smaller share of the traces of a sub-log are</span>
+<span class="sd">        removed from it (the infrequent-event filter of the paper), which is</span>
+<span class="sd">        what makes the process model of the sub-log simple.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    (pandas.DataFrame, dict)</span>
+<span class="sd">        The table of the sub-logs (``pattern``, ``length``, ``traces``,</span>
+<span class="sd">        ``share`` of the traces, ``events``, ``distinct_events``,</span>
+<span class="sd">        ``variants``) and a dictionary from the pattern string to the sub-log</span>
+<span class="sd">        (the list of its, possibly filtered, traces).</span>
+
+<span class="sd">    &gt;&gt;&gt; table, parts = partition_log([["a", "b", "c"], ["a", "b"], ["x", "y"], ["x", "y", "a", "b"]], min_count=2)</span>
+<span class="sd">    &gt;&gt;&gt; table[["pattern", "traces"]].values.tolist()</span>
+<span class="sd">    [['a &gt; b', 3], ['x &gt; y', 2]]</span>
+<span class="sd">    """</span>
+    <span class="n">seqs</span> <span class="o">=</span> <span class="p">[</span><span class="n">run_length_compress</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">as_sequences</span><span class="p">(</span><span class="n">sequences</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">patterns</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">patterns</span> <span class="o">=</span> <span class="n">characteristic_patterns</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patterns</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="n">pats</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" &gt; "</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">[</span><span class="s2">"pattern"</span><span class="p">]]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pats</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">]</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">parts</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">pat</span> <span class="ow">in</span> <span class="n">pats</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"itemset"</span><span class="p">:</span>
+            <span class="n">need</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">pat</span><span class="p">)</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span> <span class="k">if</span> <span class="n">need</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">s</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span> <span class="k">if</span> <span class="n">_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">pat</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="p">[</span><span class="n">seqs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">min_event_share</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">sub</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+            <span class="n">keep</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_event_share</span><span class="p">}</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">pat</span><span class="p">)</span>
+            <span class="n">sub</span> <span class="o">=</span> <span class="p">[</span><span class="n">run_length_compress</span><span class="p">([</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">])</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">sub</span><span class="p">]</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="s2">" &gt; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">pat</span><span class="p">))</span>
+        <span class="n">parts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">sub</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"pattern"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">pat</span><span class="p">),</span> <span class="s2">"traces"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="s2">"share"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seqs</span><span class="p">),</span>
+                     <span class="s2">"events"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">sub</span><span class="p">)),</span> <span class="s2">"distinct_events"</span><span class="p">:</span> <span class="nb">len</span><span class="p">({</span><span class="n">a</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sub</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">s</span><span class="p">}),</span>
+                     <span class="s2">"variants"</span><span class="p">:</span> <span class="nb">len</span><span class="p">({</span><span class="nb">tuple</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sub</span><span class="p">})})</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="s2">"traces"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">,</span> <span class="s2">"distinct_events"</span><span class="p">,</span> <span class="s2">"variants"</span><span class="p">])</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"traces"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">top</span><span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">parts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">table</span><span class="p">[</span><span class="s2">"pattern"</span><span class="p">]}</span>
+    <span class="k">return</span> <span class="n">table</span><span class="p">,</span> <span class="n">parts</span></div>
+
+
+
+<div class="viewcode-block" id="transition_times">
+<a class="viewcode-back" href="../../api/generated/alarmkit.patterns.transition_times.html#alarmkit.patterns.transition_times">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transition_times</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"30min"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Delays between the activations of ``source`` and the next activation of ``target``.</span>
+
+<span class="sd">    The distribution of these delays shows how fast a malfunction spreads from</span>
+<span class="sd">    one alarm to the other (thesis ch. 4.3.5); it is typically right-skewed,</span>
+<span class="sd">    close to lognormal, and its upper quantiles are natural time-outs of a</span>
+<span class="sd">    suppression rule ``source → target``. ``attrs`` holds the parameters</span>
+<span class="sd">    ``mu`` and ``sigma`` of the lognormal fit and the share ``followed`` of the</span>
+<span class="sd">    source activations that were followed by the target within the window.</span>
+<span class="sd">    """</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span> <span class="o">==</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">to_timedelta</span><span class="p">(</span><span class="n">window</span><span class="p">)</span><span class="o">.</span><span class="n">to_timedelta64</span><span class="p">()</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="s2">"NaT"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"timedelta64[ns]"</span><span class="p">)</span>
+    <span class="n">d</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="p">[</span><span class="n">ok</span><span class="p">]]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">ok</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">w</span><span class="p">)</span>
+    <span class="n">sec</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> (s)"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">sec</span><span class="p">[</span><span class="n">sec</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">sec</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"followed"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">keep</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+                 <span class="s2">"mu"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+                 <span class="s2">"sigma"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">sec</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

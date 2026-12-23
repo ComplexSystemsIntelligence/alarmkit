@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pandas &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pandas';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/_modules/pandas.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pandas</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for pandas</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="n">__docformat__</span> <span class="o">=</span> <span class="s2">"restructuredtext"</span>
+
+<span class="c1"># Let users know if they're missing any of our hard dependencies</span>
+<span class="c1"># except tzdata (see https://github.com/pandas-dev/pandas/issues/63264)</span>
+<span class="n">_hard_dependencies</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"dateutil"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">_dependency</span> <span class="ow">in</span> <span class="n">_hard_dependencies</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">__import__</span><span class="p">(</span><span class="n">_dependency</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">_e</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Unable to import required dependency </span><span class="si">{</span><span class="n">_dependency</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"Please see the traceback for details."</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">_e</span>
+
+<span class="k">del</span> <span class="n">_hard_dependencies</span><span class="p">,</span> <span class="n">_dependency</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># numpy compat</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pandas.compat</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">is_numpy_dev</span> <span class="k">as</span> <span class="n">_is_numpy_dev</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportUnusedImport] # noqa: F401</span>
+    <span class="p">)</span>
+<span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">_err</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+    <span class="n">_module</span> <span class="o">=</span> <span class="n">_err</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"C extension: </span><span class="si">{</span><span class="n">_module</span><span class="si">}</span><span class="s2"> not built. If you want to import "</span>
+        <span class="s2">"pandas from the source directory, you may need to run "</span>
+        <span class="s2">"'python -m pip install -ve . --no-build-isolation -Ceditable-verbose=true' "</span>
+        <span class="s2">"to build the C extensions first."</span>
+    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">_err</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas._config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">get_option</span><span class="p">,</span>
+    <span class="n">set_option</span><span class="p">,</span>
+    <span class="n">reset_option</span><span class="p">,</span>
+    <span class="n">describe_option</span><span class="p">,</span>
+    <span class="n">option_context</span><span class="p">,</span>
+    <span class="n">options</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># let init-time option registration happen</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas.core.config_init</span>  <span class="c1"># pyright: ignore[reportUnusedImport] # noqa: F401</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.core.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="c1"># dtype</span>
+    <span class="n">ArrowDtype</span><span class="p">,</span>
+    <span class="n">Int8Dtype</span><span class="p">,</span>
+    <span class="n">Int16Dtype</span><span class="p">,</span>
+    <span class="n">Int32Dtype</span><span class="p">,</span>
+    <span class="n">Int64Dtype</span><span class="p">,</span>
+    <span class="n">UInt8Dtype</span><span class="p">,</span>
+    <span class="n">UInt16Dtype</span><span class="p">,</span>
+    <span class="n">UInt32Dtype</span><span class="p">,</span>
+    <span class="n">UInt64Dtype</span><span class="p">,</span>
+    <span class="n">Float32Dtype</span><span class="p">,</span>
+    <span class="n">Float64Dtype</span><span class="p">,</span>
+    <span class="n">CategoricalDtype</span><span class="p">,</span>
+    <span class="n">PeriodDtype</span><span class="p">,</span>
+    <span class="n">IntervalDtype</span><span class="p">,</span>
+    <span class="n">DatetimeTZDtype</span><span class="p">,</span>
+    <span class="n">StringDtype</span><span class="p">,</span>
+    <span class="n">BooleanDtype</span><span class="p">,</span>
+    <span class="c1"># missing</span>
+    <span class="n">NA</span><span class="p">,</span>
+    <span class="n">isna</span><span class="p">,</span>
+    <span class="n">isnull</span><span class="p">,</span>
+    <span class="n">notna</span><span class="p">,</span>
+    <span class="n">notnull</span><span class="p">,</span>
+    <span class="c1"># indexes</span>
+    <span class="n">Index</span><span class="p">,</span>
+    <span class="n">CategoricalIndex</span><span class="p">,</span>
+    <span class="n">RangeIndex</span><span class="p">,</span>
+    <span class="n">MultiIndex</span><span class="p">,</span>
+    <span class="n">IntervalIndex</span><span class="p">,</span>
+    <span class="n">TimedeltaIndex</span><span class="p">,</span>
+    <span class="n">DatetimeIndex</span><span class="p">,</span>
+    <span class="n">PeriodIndex</span><span class="p">,</span>
+    <span class="n">IndexSlice</span><span class="p">,</span>
+    <span class="c1"># tseries</span>
+    <span class="n">NaT</span><span class="p">,</span>
+    <span class="n">Period</span><span class="p">,</span>
+    <span class="n">period_range</span><span class="p">,</span>
+    <span class="n">Timedelta</span><span class="p">,</span>
+    <span class="n">timedelta_range</span><span class="p">,</span>
+    <span class="n">Timestamp</span><span class="p">,</span>
+    <span class="n">date_range</span><span class="p">,</span>
+    <span class="n">bdate_range</span><span class="p">,</span>
+    <span class="n">Interval</span><span class="p">,</span>
+    <span class="n">interval_range</span><span class="p">,</span>
+    <span class="n">DateOffset</span><span class="p">,</span>
+    <span class="c1"># conversion</span>
+    <span class="n">to_numeric</span><span class="p">,</span>
+    <span class="n">to_datetime</span><span class="p">,</span>
+    <span class="n">to_timedelta</span><span class="p">,</span>
+    <span class="c1"># misc</span>
+    <span class="n">Flags</span><span class="p">,</span>
+    <span class="n">Grouper</span><span class="p">,</span>
+    <span class="n">factorize</span><span class="p">,</span>
+    <span class="n">unique</span><span class="p">,</span>
+    <span class="n">NamedAgg</span><span class="p">,</span>
+    <span class="n">NamedFunc</span><span class="p">,</span>
+    <span class="n">array</span><span class="p">,</span>
+    <span class="n">Categorical</span><span class="p">,</span>
+    <span class="n">set_eng_float_format</span><span class="p">,</span>
+    <span class="n">Series</span><span class="p">,</span>
+    <span class="n">DataFrame</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.core.col</span><span class="w"> </span><span class="kn">import</span> <span class="n">col</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.core.dtypes.dtypes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseDtype</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.tseries.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">infer_freq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.tseries</span><span class="w"> </span><span class="kn">import</span> <span class="n">offsets</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.core.computation.api</span><span class="w"> </span><span class="kn">import</span> <span class="nb">eval</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.core.reshape.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">concat</span><span class="p">,</span>
+    <span class="n">lreshape</span><span class="p">,</span>
+    <span class="n">melt</span><span class="p">,</span>
+    <span class="n">wide_to_long</span><span class="p">,</span>
+    <span class="n">merge</span><span class="p">,</span>
+    <span class="n">merge_asof</span><span class="p">,</span>
+    <span class="n">merge_ordered</span><span class="p">,</span>
+    <span class="n">crosstab</span><span class="p">,</span>
+    <span class="n">pivot</span><span class="p">,</span>
+    <span class="n">pivot_table</span><span class="p">,</span>
+    <span class="n">get_dummies</span><span class="p">,</span>
+    <span class="n">from_dummies</span><span class="p">,</span>
+    <span class="n">cut</span><span class="p">,</span>
+    <span class="n">qcut</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span><span class="p">,</span> <span class="n">arrays</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="n">io</span><span class="p">,</span> <span class="n">plotting</span><span class="p">,</span> <span class="n">tseries</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">testing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.util._print_versions</span><span class="w"> </span><span class="kn">import</span> <span class="n">show_versions</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.io.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="c1"># excel</span>
+    <span class="n">ExcelFile</span><span class="p">,</span>
+    <span class="n">ExcelWriter</span><span class="p">,</span>
+    <span class="n">read_excel</span><span class="p">,</span>
+    <span class="c1"># parsers</span>
+    <span class="n">read_csv</span><span class="p">,</span>
+    <span class="n">read_fwf</span><span class="p">,</span>
+    <span class="n">read_table</span><span class="p">,</span>
+    <span class="c1"># pickle</span>
+    <span class="n">read_pickle</span><span class="p">,</span>
+    <span class="n">to_pickle</span><span class="p">,</span>
+    <span class="c1"># pytables</span>
+    <span class="n">HDFStore</span><span class="p">,</span>
+    <span class="n">read_hdf</span><span class="p">,</span>
+    <span class="c1"># sql</span>
+    <span class="n">read_sql</span><span class="p">,</span>
+    <span class="n">read_sql_query</span><span class="p">,</span>
+    <span class="n">read_sql_table</span><span class="p">,</span>
+    <span class="c1"># misc</span>
+    <span class="n">read_clipboard</span><span class="p">,</span>
+    <span class="n">read_parquet</span><span class="p">,</span>
+    <span class="n">read_orc</span><span class="p">,</span>
+    <span class="n">read_feather</span><span class="p">,</span>
+    <span class="n">read_html</span><span class="p">,</span>
+    <span class="n">read_xml</span><span class="p">,</span>
+    <span class="n">read_json</span><span class="p">,</span>
+    <span class="n">read_stata</span><span class="p">,</span>
+    <span class="n">read_sas</span><span class="p">,</span>
+    <span class="n">read_spss</span><span class="p">,</span>
+    <span class="n">read_iceberg</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.io.json._normalize</span><span class="w"> </span><span class="kn">import</span> <span class="n">json_normalize</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas.util._tester</span><span class="w"> </span><span class="kn">import</span> <span class="n">test</span>
+
+<span class="c1"># use the closest tagged version if possible</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas._version_meson</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># pyright: ignore [reportMissingImports]</span>
+    <span class="n">__version__</span><span class="p">,</span>
+    <span class="n">__git_version__</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="c1"># module level doc-string</span>
+<span class="vm">__doc__</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">pandas - a powerful data analysis and manipulation library for Python</span>
+<span class="s2">=====================================================================</span>
+
+<span class="s2">**pandas** is a Python package providing fast, flexible, and expressive data</span>
+<span class="s2">structures designed to make working with "relational" or "labeled" data both</span>
+<span class="s2">easy and intuitive. It aims to be the fundamental high-level building block for</span>
+<span class="s2">doing practical, **real world** data analysis in Python. Additionally, it has</span>
+<span class="s2">the broader goal of becoming **the most powerful and flexible open source data</span>
+<span class="s2">analysis / manipulation tool available in any language**. It is already well on</span>
+<span class="s2">its way toward this goal.</span>
+
+<span class="s2">Main Features</span>
+<span class="s2">-------------</span>
+<span class="s2">Here are just a few of the things that pandas does well:</span>
+
+<span class="s2">  - Easy handling of missing data in floating point as well as non-floating</span>
+<span class="s2">    point data.</span>
+<span class="s2">  - Size mutability: columns can be inserted and deleted from DataFrame and</span>
+<span class="s2">    higher dimensional objects</span>
+<span class="s2">  - Automatic and explicit data alignment: objects can be explicitly aligned</span>
+<span class="s2">    to a set of labels, or the user can simply ignore the labels and let</span>
+<span class="s2">    `Series`, `DataFrame`, etc. automatically align the data for you in</span>
+<span class="s2">    computations.</span>
+<span class="s2">  - Powerful, flexible group by functionality to perform split-apply-combine</span>
+<span class="s2">    operations on data sets, for both aggregating and transforming data.</span>
+<span class="s2">  - Make it easy to convert ragged, differently-indexed data in other Python</span>
+<span class="s2">    and NumPy data structures into DataFrame objects.</span>
+<span class="s2">  - Intelligent label-based slicing, fancy indexing, and subsetting of large</span>
+<span class="s2">    data sets.</span>
+<span class="s2">  - Intuitive merging and joining data sets.</span>
+<span class="s2">  - Flexible reshaping and pivoting of data sets.</span>
+<span class="s2">  - Hierarchical labeling of axes (possible to have multiple labels per tick).</span>
+<span class="s2">  - Robust IO tools for loading data from flat files (CSV and delimited),</span>
+<span class="s2">    Excel files, databases, and saving/loading data from the ultrafast HDF5</span>
+<span class="s2">    format.</span>
+<span class="s2">  - Time series-specific functionality: date range generation and frequency</span>
+<span class="s2">    conversion, moving window statistics, date shifting and lagging.</span>
+<span class="s2">"""</span>
+
+<span class="c1"># Use __all__ to let type checkers know what is part of the public API.</span>
+<span class="c1"># Pandas is not (yet) a py.typed library: the public API is determined</span>
+<span class="c1"># based on the documentation.</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"NA"</span><span class="p">,</span>
+    <span class="s2">"ArrowDtype"</span><span class="p">,</span>
+    <span class="s2">"BooleanDtype"</span><span class="p">,</span>
+    <span class="s2">"Categorical"</span><span class="p">,</span>
+    <span class="s2">"CategoricalDtype"</span><span class="p">,</span>
+    <span class="s2">"CategoricalIndex"</span><span class="p">,</span>
+    <span class="s2">"DataFrame"</span><span class="p">,</span>
+    <span class="s2">"DateOffset"</span><span class="p">,</span>
+    <span class="s2">"DatetimeIndex"</span><span class="p">,</span>
+    <span class="s2">"DatetimeTZDtype"</span><span class="p">,</span>
+    <span class="s2">"ExcelFile"</span><span class="p">,</span>
+    <span class="s2">"ExcelWriter"</span><span class="p">,</span>
+    <span class="s2">"Flags"</span><span class="p">,</span>
+    <span class="s2">"Float32Dtype"</span><span class="p">,</span>
+    <span class="s2">"Float64Dtype"</span><span class="p">,</span>
+    <span class="s2">"Grouper"</span><span class="p">,</span>
+    <span class="s2">"HDFStore"</span><span class="p">,</span>
+    <span class="s2">"Index"</span><span class="p">,</span>
+    <span class="s2">"IndexSlice"</span><span class="p">,</span>
+    <span class="s2">"Int8Dtype"</span><span class="p">,</span>
+    <span class="s2">"Int16Dtype"</span><span class="p">,</span>
+    <span class="s2">"Int32Dtype"</span><span class="p">,</span>
+    <span class="s2">"Int64Dtype"</span><span class="p">,</span>
+    <span class="s2">"Interval"</span><span class="p">,</span>
+    <span class="s2">"IntervalDtype"</span><span class="p">,</span>
+    <span class="s2">"IntervalIndex"</span><span class="p">,</span>
+    <span class="s2">"MultiIndex"</span><span class="p">,</span>
+    <span class="s2">"NaT"</span><span class="p">,</span>
+    <span class="s2">"NamedAgg"</span><span class="p">,</span>
+    <span class="s2">"NamedFunc"</span><span class="p">,</span>
+    <span class="s2">"Period"</span><span class="p">,</span>
+    <span class="s2">"PeriodDtype"</span><span class="p">,</span>
+    <span class="s2">"PeriodIndex"</span><span class="p">,</span>
+    <span class="s2">"RangeIndex"</span><span class="p">,</span>
+    <span class="s2">"Series"</span><span class="p">,</span>
+    <span class="s2">"SparseDtype"</span><span class="p">,</span>
+    <span class="s2">"StringDtype"</span><span class="p">,</span>
+    <span class="s2">"Timedelta"</span><span class="p">,</span>
+    <span class="s2">"TimedeltaIndex"</span><span class="p">,</span>
+    <span class="s2">"Timestamp"</span><span class="p">,</span>
+    <span class="s2">"UInt8Dtype"</span><span class="p">,</span>
+    <span class="s2">"UInt16Dtype"</span><span class="p">,</span>
+    <span class="s2">"UInt32Dtype"</span><span class="p">,</span>
+    <span class="s2">"UInt64Dtype"</span><span class="p">,</span>
+    <span class="s2">"__git_version__"</span><span class="p">,</span>
+    <span class="s2">"__version__"</span><span class="p">,</span>
+    <span class="s2">"api"</span><span class="p">,</span>
+    <span class="s2">"array"</span><span class="p">,</span>
+    <span class="s2">"arrays"</span><span class="p">,</span>
+    <span class="s2">"bdate_range"</span><span class="p">,</span>
+    <span class="s2">"col"</span><span class="p">,</span>
+    <span class="s2">"concat"</span><span class="p">,</span>
+    <span class="s2">"crosstab"</span><span class="p">,</span>
+    <span class="s2">"cut"</span><span class="p">,</span>
+    <span class="s2">"date_range"</span><span class="p">,</span>
+    <span class="s2">"describe_option"</span><span class="p">,</span>
+    <span class="s2">"errors"</span><span class="p">,</span>
+    <span class="s2">"eval"</span><span class="p">,</span>
+    <span class="s2">"factorize"</span><span class="p">,</span>
+    <span class="s2">"from_dummies"</span><span class="p">,</span>
+    <span class="s2">"get_dummies"</span><span class="p">,</span>
+    <span class="s2">"get_option"</span><span class="p">,</span>
+    <span class="s2">"infer_freq"</span><span class="p">,</span>
+    <span class="s2">"interval_range"</span><span class="p">,</span>
+    <span class="s2">"io"</span><span class="p">,</span>
+    <span class="s2">"isna"</span><span class="p">,</span>
+    <span class="s2">"isnull"</span><span class="p">,</span>
+    <span class="s2">"json_normalize"</span><span class="p">,</span>
+    <span class="s2">"lreshape"</span><span class="p">,</span>
+    <span class="s2">"melt"</span><span class="p">,</span>
+    <span class="s2">"merge"</span><span class="p">,</span>
+    <span class="s2">"merge_asof"</span><span class="p">,</span>
+    <span class="s2">"merge_ordered"</span><span class="p">,</span>
+    <span class="s2">"notna"</span><span class="p">,</span>
+    <span class="s2">"notnull"</span><span class="p">,</span>
+    <span class="s2">"offsets"</span><span class="p">,</span>
+    <span class="s2">"option_context"</span><span class="p">,</span>
+    <span class="s2">"options"</span><span class="p">,</span>
+    <span class="s2">"period_range"</span><span class="p">,</span>
+    <span class="s2">"pivot"</span><span class="p">,</span>
+    <span class="s2">"pivot_table"</span><span class="p">,</span>
+    <span class="s2">"plotting"</span><span class="p">,</span>
+    <span class="s2">"qcut"</span><span class="p">,</span>
+    <span class="s2">"read_clipboard"</span><span class="p">,</span>
+    <span class="s2">"read_csv"</span><span class="p">,</span>
+    <span class="s2">"read_excel"</span><span class="p">,</span>
+    <span class="s2">"read_feather"</span><span class="p">,</span>
+    <span class="s2">"read_fwf"</span><span class="p">,</span>
+    <span class="s2">"read_hdf"</span><span class="p">,</span>
+    <span class="s2">"read_html"</span><span class="p">,</span>
+    <span class="s2">"read_iceberg"</span><span class="p">,</span>
+    <span class="s2">"read_json"</span><span class="p">,</span>
+    <span class="s2">"read_orc"</span><span class="p">,</span>
+    <span class="s2">"read_parquet"</span><span class="p">,</span>
+    <span class="s2">"read_pickle"</span><span class="p">,</span>
+    <span class="s2">"read_sas"</span><span class="p">,</span>
+    <span class="s2">"read_spss"</span><span class="p">,</span>
+    <span class="s2">"read_sql"</span><span class="p">,</span>
+    <span class="s2">"read_sql_query"</span><span class="p">,</span>
+    <span class="s2">"read_sql_table"</span><span class="p">,</span>
+    <span class="s2">"read_stata"</span><span class="p">,</span>
+    <span class="s2">"read_table"</span><span class="p">,</span>
+    <span class="s2">"read_xml"</span><span class="p">,</span>
+    <span class="s2">"reset_option"</span><span class="p">,</span>
+    <span class="s2">"set_eng_float_format"</span><span class="p">,</span>
+    <span class="s2">"set_option"</span><span class="p">,</span>
+    <span class="s2">"show_versions"</span><span class="p">,</span>
+    <span class="s2">"test"</span><span class="p">,</span>
+    <span class="s2">"testing"</span><span class="p">,</span>
+    <span class="s2">"timedelta_range"</span><span class="p">,</span>
+    <span class="s2">"to_datetime"</span><span class="p">,</span>
+    <span class="s2">"to_numeric"</span><span class="p">,</span>
+    <span class="s2">"to_pickle"</span><span class="p">,</span>
+    <span class="s2">"to_timedelta"</span><span class="p">,</span>
+    <span class="s2">"tseries"</span><span class="p">,</span>
+    <span class="s2">"unique"</span><span class="p">,</span>
+    <span class="s2">"wide_to_long"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

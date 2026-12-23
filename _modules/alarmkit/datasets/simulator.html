@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alarmkit.datasets.simulator &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/alarmkit/datasets/simulator';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/_modules/alarmkit/datasets/simulator.html" />
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">alarmkit.datasets.simulator</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for alarmkit.datasets.simulator</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A dynamic plant simulator that produces process data, alarms and operator actions.</span>
+
+<span class="sd">The simulated plant is a reaction–separation–purification flowsheet with a</span>
+<span class="sd">gas recycle, in the spirit of the vinyl-acetate benchmark used in Dörgő's</span>
+<span class="sd">thesis, but written in Python and reduced to deviation-variable dynamics so</span>
+<span class="sd">that weeks of operation run in seconds. Every event of the resulting alarm log</span>
+<span class="sd">carries the ground truth (the active fault), so that all supervised alarm</span>
+<span class="sd">management tasks can be scored.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..config</span><span class="w"> </span><span class="kn">import</span> <span class="n">MasterAlarmDatabase</span><span class="p">,</span> <span class="n">PlantHierarchy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..log</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlarmLog</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PlantSimulator"</span><span class="p">,</span> <span class="s2">"SimulationResult"</span><span class="p">,</span> <span class="s2">"PLANT_VARIABLES"</span><span class="p">,</span> <span class="s2">"PLANT_FAULTS"</span><span class="p">]</span>
+
+<span class="c1"># name, description, unit, nominal, scale, tau [s], noise, integrating, area, production unit</span>
+<span class="n">PLANT_VARIABLES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"FT.L"</span><span class="p">,</span> <span class="s2">"Feed tank level"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Feed tank"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"FT.F"</span><span class="p">,</span> <span class="s2">"Fresh feed flow"</span><span class="p">,</span> <span class="s2">"t/h"</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Feed tank"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"MX.F"</span><span class="p">,</span> <span class="s2">"Mixer outlet flow"</span><span class="p">,</span> <span class="s2">"t/h"</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Mixer"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"MX.T"</span><span class="p">,</span> <span class="s2">"Mixer temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">45.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Mixer"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"PH.T"</span><span class="p">,</span> <span class="s2">"Preheater outlet temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Preheater"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"Reactor temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">160.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Reactor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.P"</span><span class="p">,</span> <span class="s2">"Reactor pressure"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Reactor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.L"</span><span class="p">,</span> <span class="s2">"Reactor level"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Reactor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.X"</span><span class="p">,</span> <span class="s2">"Conversion"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">85.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Reactor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.CWT"</span><span class="p">,</span> <span class="s2">"Coolant return temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A100"</span><span class="p">,</span> <span class="s2">"Reactor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CL.T"</span><span class="p">,</span> <span class="s2">"Cooler outlet temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">45.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Cooler"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.L"</span><span class="p">,</span> <span class="s2">"Separator level"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Separator"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.P"</span><span class="p">,</span> <span class="s2">"Separator pressure"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Separator"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.T"</span><span class="p">,</span> <span class="s2">"Separator temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">45.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Separator"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.P"</span><span class="p">,</span> <span class="s2">"Compressor discharge pressure"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Compressor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.T"</span><span class="p">,</span> <span class="s2">"Compressor exit temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Compressor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.I"</span><span class="p">,</span> <span class="s2">"Compressor motor current"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Compressor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"RC.F"</span><span class="p">,</span> <span class="s2">"Gas recycle flow"</span><span class="p">,</span> <span class="s2">"t/h"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">,</span> <span class="s2">"Compressor"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.P"</span><span class="p">,</span> <span class="s2">"Column pressure"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Column"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.TT"</span><span class="p">,</span> <span class="s2">"Column top temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">72.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Column"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.BT"</span><span class="p">,</span> <span class="s2">"Column bottom temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">118.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Reboiler"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.BL"</span><span class="p">,</span> <span class="s2">"Column bottom level"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Reboiler"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.RF"</span><span class="p">,</span> <span class="s2">"Reflux flow"</span><span class="p">,</span> <span class="s2">"t/h"</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Condenser"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.X"</span><span class="p">,</span> <span class="s2">"Product purity"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">99.5</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Column"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"DC.L"</span><span class="p">,</span> <span class="s2">"Decanter level"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Decanter"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"DC.T"</span><span class="p">,</span> <span class="s2">"Decanter temperature"</span><span class="p">,</span> <span class="s2">"degC"</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">,</span> <span class="s2">"Decanter"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">_V</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">]</span>
+<span class="n">_I</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_V</span><span class="p">)}</span>
+
+<span class="c1"># manipulated variables (valve positions / duties): name, controlled variable, Kc, Ki</span>
+<span class="n">_MV</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"FV-101"</span><span class="p">,</span> <span class="s2">"FT.F"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span>   <span class="c1"># 0 feed valve</span>
+    <span class="p">(</span><span class="s2">"LV-101"</span><span class="p">,</span> <span class="s2">"FT.L"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">),</span>  <span class="c1"># 1 tank supply valve</span>
+    <span class="p">(</span><span class="s2">"TV-201"</span><span class="p">,</span> <span class="s2">"PH.T"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">),</span>   <span class="c1"># 2 preheater duty</span>
+    <span class="p">(</span><span class="s2">"TV-301"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">),</span>    <span class="c1"># 3 reactor coolant valve</span>
+    <span class="p">(</span><span class="s2">"LV-301"</span><span class="p">,</span> <span class="s2">"R.L"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">),</span>   <span class="c1"># 4 reactor outlet valve</span>
+    <span class="p">(</span><span class="s2">"LV-401"</span><span class="p">,</span> <span class="s2">"SP.L"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">),</span>  <span class="c1"># 5 separator liquid valve</span>
+    <span class="p">(</span><span class="s2">"SC-501"</span><span class="p">,</span> <span class="s2">"K.P"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span>    <span class="c1"># 6 compressor speed</span>
+    <span class="p">(</span><span class="s2">"TV-601"</span><span class="p">,</span> <span class="s2">"CO.BT"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">),</span>  <span class="c1"># 7 reboiler duty</span>
+    <span class="p">(</span><span class="s2">"LV-601"</span><span class="p">,</span> <span class="s2">"CO.BL"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">),</span> <span class="c1"># 8 bottoms valve</span>
+    <span class="p">(</span><span class="s2">"FV-701"</span><span class="p">,</span> <span class="s2">"CO.RF"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span>  <span class="c1"># 9 reflux pump / valve</span>
+    <span class="p">(</span><span class="s2">"LV-801"</span><span class="p">,</span> <span class="s2">"DC.L"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">),</span>  <span class="c1"># 10 decanter aqueous valve</span>
+<span class="p">]</span>
+<span class="n">_MVI</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_MV</span><span class="p">)}</span>
+
+<span class="c1"># couplings between measured deviations: (target, source, gain)</span>
+<span class="n">_G</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"FT.L"</span><span class="p">,</span> <span class="s2">"FT.F"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"MX.F"</span><span class="p">,</span> <span class="s2">"FT.F"</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="p">(</span><span class="s2">"MX.F"</span><span class="p">,</span> <span class="s2">"RC.F"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"MX.T"</span><span class="p">,</span> <span class="s2">"FT.F"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"MX.T"</span><span class="p">,</span> <span class="s2">"K.T"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"PH.T"</span><span class="p">,</span> <span class="s2">"MX.T"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"PH.T"</span><span class="p">,</span> <span class="s2">"MX.F"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"PH.T"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"R.X"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"R.CWT"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.X"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.X"</span><span class="p">,</span> <span class="s2">"MX.F"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.P"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.P"</span><span class="p">,</span> <span class="s2">"MX.F"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.P"</span><span class="p">,</span> <span class="s2">"SP.P"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.L"</span><span class="p">,</span> <span class="s2">"MX.F"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.CWT"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CL.T"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.T"</span><span class="p">,</span> <span class="s2">"CL.T"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.P"</span><span class="p">,</span> <span class="s2">"SP.T"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SP.P"</span><span class="p">,</span> <span class="s2">"R.P"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.L"</span><span class="p">,</span> <span class="s2">"R.L"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.P"</span><span class="p">,</span> <span class="s2">"SP.P"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.T"</span><span class="p">,</span> <span class="s2">"K.P"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"K.T"</span><span class="p">,</span> <span class="s2">"SP.T"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.I"</span><span class="p">,</span> <span class="s2">"K.P"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"RC.F"</span><span class="p">,</span> <span class="s2">"SP.P"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.P"</span><span class="p">,</span> <span class="s2">"CO.TT"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.TT"</span><span class="p">,</span> <span class="s2">"CO.BT"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.TT"</span><span class="p">,</span> <span class="s2">"CO.RF"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.X"</span><span class="p">,</span> <span class="s2">"CO.TT"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.X"</span><span class="p">,</span> <span class="s2">"CO.RF"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.X"</span><span class="p">,</span> <span class="s2">"CO.BT"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"DC.L"</span><span class="p">,</span> <span class="s2">"CO.TT"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"DC.L"</span><span class="p">,</span> <span class="s2">"CO.RF"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"DC.T"</span><span class="p">,</span> <span class="s2">"CO.TT"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="c1"># effect of manipulated variables on measured deviations: (target, mv, gain)</span>
+<span class="n">_H</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"FT.F"</span><span class="p">,</span> <span class="s2">"FV-101"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"FT.L"</span><span class="p">,</span> <span class="s2">"LV-101"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"PH.T"</span><span class="p">,</span> <span class="s2">"TV-201"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"TV-301"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"R.CWT"</span><span class="p">,</span> <span class="s2">"TV-301"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"R.L"</span><span class="p">,</span> <span class="s2">"LV-301"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"SP.L"</span><span class="p">,</span> <span class="s2">"LV-301"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SP.L"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"K.P"</span><span class="p">,</span> <span class="s2">"SC-501"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SP.P"</span><span class="p">,</span> <span class="s2">"SC-501"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"K.I"</span><span class="p">,</span> <span class="s2">"SC-501"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="s2">"RC.F"</span><span class="p">,</span> <span class="s2">"SC-501"</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.BT"</span><span class="p">,</span> <span class="s2">"TV-601"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.BT"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.TT"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.P"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.BL"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"CO.BL"</span><span class="p">,</span> <span class="s2">"LV-601"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"CO.RF"</span><span class="p">,</span> <span class="s2">"FV-701"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"DC.L"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"DC.L"</span><span class="p">,</span> <span class="s2">"LV-801"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="c1"># id, name, kind, target, value, median duration [min], operator action</span>
+<span class="n">PLANT_FAULTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Feed valve stuck closed"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"FV-101"</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"OP.FEED_BYPASS"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"Preheater duty stuck high"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"TV-201"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"OP.PH_MANUAL"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"Reactor coolant valve stuck closed"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"TV-301"</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"OP.COOLANT_BYPASS"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"Separator liquid valve stuck closed"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"LV-401"</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"OP.SP_DRAIN"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"Compressor trip"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"SC-501"</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"OP.K_RESTART"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"Reboiler fouling"</span><span class="p">,</span> <span class="s2">"ramp"</span><span class="p">,</span> <span class="s2">"CO.BT"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.35</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"OP.REBOILER_SWITCH"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"Reflux pump trip"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"FV-701"</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"OP.REFLUX_SPARE_PUMP"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="s2">"Reactor temperature sensor bias"</span><span class="p">,</span> <span class="s2">"bias"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"OP.RT_SENSOR_CHECK"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="s2">"Cooler fouling"</span><span class="p">,</span> <span class="s2">"ramp"</span><span class="p">,</span> <span class="s2">"CL.T"</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"OP.COOLER_CLEAN"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"Decanter valve stuck open"</span><span class="p">,</span> <span class="s2">"stuck"</span><span class="p">,</span> <span class="s2">"LV-801"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"OP.DC_MANUAL"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="s2">"Coolant supply temperature high"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">,</span> <span class="s2">"R.CWT"</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"OP.UTILITY_CALL"</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">_CRITICAL</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FT.L"</span><span class="p">,</span> <span class="s2">"R.T"</span><span class="p">,</span> <span class="s2">"R.P"</span><span class="p">,</span> <span class="s2">"SP.L"</span><span class="p">,</span> <span class="s2">"K.P"</span><span class="p">,</span> <span class="s2">"CO.BL"</span><span class="p">}</span>
+<span class="n">_CONSOLE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A100"</span><span class="p">:</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"A200"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"A300"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">}</span>
+<span class="n">_CONSEQ</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"FT.L"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Pump cavitation / tank overflow"</span><span class="p">,</span> <span class="s2">"Check supply valve LV-101, switch to manual"</span><span class="p">),</span>
+    <span class="s2">"R.T"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Runaway or quench of the reactor, catalyst damage"</span><span class="p">,</span> <span class="s2">"Check coolant TV-301, reduce feed"</span><span class="p">),</span>
+    <span class="s2">"R.P"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Relief valve lift"</span><span class="p">,</span> <span class="s2">"Reduce feed, check compressor"</span><span class="p">),</span>
+    <span class="s2">"SP.L"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Liquid carry-over to compressor"</span><span class="p">,</span> <span class="s2">"Open LV-401 manually, check column feed"</span><span class="p">),</span>
+    <span class="s2">"K.P"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Loss of gas recycle"</span><span class="p">,</span> <span class="s2">"Restart compressor, check anti-surge"</span><span class="p">),</span>
+    <span class="s2">"CO.BL"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Reboiler dry-out / column flooding"</span><span class="p">,</span> <span class="s2">"Check bottoms valve LV-601"</span><span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="SimulationResult">
+<a class="viewcode-back" href="../../../api/generated/alarmkit.datasets.SimulationResult.html#alarmkit.datasets.SimulationResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulationResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Output of :meth:`PlantSimulator.run`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X : DataFrame</span>
+<span class="sd">        Measured process variables (DatetimeIndex).</span>
+<span class="sd">    log : AlarmLog</span>
+<span class="sd">        Alarms, operator actions and shelving events with ground-truth columns</span>
+<span class="sd">        ``fault_id`` (0 = normal) and ``fault``, the ``console`` (operator</span>
+<span class="sd">        position), ``area`` and ``unit``.</span>
+<span class="sd">    faults : DataFrame</span>
+<span class="sd">        One row per fault: ``fault_id``, ``fault``, ``start``, ``end``,</span>
+<span class="sd">        ``action_time``.</span>
+<span class="sd">    mad : MasterAlarmDatabase</span>
+<span class="sd">        The configuration that raised the alarms.</span>
+<span class="sd">    hierarchy : PlantHierarchy</span>
+<span class="sd">    modes : Series</span>
+<span class="sd">        Operating mode of each sample (``"low"``, ``"normal"``, ``"high"``).</span>
+<span class="sd">    labels : Series</span>
+<span class="sd">        Fault id of each sample (0 = normal).</span>
+<span class="sd">    """</span>
+
+    <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+    <span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span>
+    <span class="n">faults</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+    <span class="n">mad</span><span class="p">:</span> <span class="n">MasterAlarmDatabase</span>
+    <span class="n">hierarchy</span><span class="p">:</span> <span class="n">PlantHierarchy</span>
+    <span class="n">modes</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+    <span class="n">info</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">surges</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fault_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"Normal operation"</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="PlantSimulator">
+<a class="viewcode-back" href="../../../api/generated/alarmkit.datasets.PlantSimulator.html#alarmkit.datasets.PlantSimulator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlantSimulator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reaction–separation–purification plant with alarms and an operator model.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    days : float</span>
+<span class="sd">        Simulated operating time.</span>
+<span class="sd">    dt : float</span>
+<span class="sd">        Sampling time in seconds.</span>
+<span class="sd">    fault_interval : float</span>
+<span class="sd">        Mean time between faults in hours (exponential inter-arrival).</span>
+<span class="sd">    faults : list of int, optional</span>
+<span class="sd">        Fault ids that may occur (default: all eleven, see ``PLANT_FAULTS``).</span>
+<span class="sd">    mode_interval : float</span>
+<span class="sd">        Mean time between operating-mode changes in hours (0 disables modes).</span>
+<span class="sd">    operator_skill : float</span>
+<span class="sd">        Probability that the operator recognises a fault and acts on it.</span>
+<span class="sd">    margin : float</span>
+<span class="sd">        Distance of the HI/LO limits from the extrema of a fault-free reference</span>
+<span class="sd">        day, as a fraction of its range (HH/LL: two ranges).</span>
+<span class="sd">    state_based : bool</span>
+<span class="sd">        Use mode-dependent limits for the throughput-sensitive variables</span>
+<span class="sd">        (``FT.F``, ``MX.F``), as a rationalised system with state-based</span>
+<span class="sd">        alarming would; otherwise their fixed limits raise a burst of</span>
+<span class="sd">        alarms at every mode change.</span>
+<span class="sd">    nuisance : bool</span>
+<span class="sd">        Configure the alarm artefacts of a non-rationalised system: a</span>
+<span class="sd">        chattering alarm (no deadband on a noisy motor current), a standing</span>
+<span class="sd">        alarm (a limit inside the normal range) and a redundant limit pair.</span>
+<span class="sd">    random_state : int</span>
+<span class="sd">        Seed; the same seed always gives the same plant history.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; res = PlantSimulator(days=1, random_state=0).run()</span>
+<span class="sd">    &gt;&gt;&gt; res.X.shape[1], "fault_id" in res.log.columns</span>
+<span class="sd">    (26, True)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">days</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">7.0</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">fault_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">faults</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">mode_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span><span class="p">,</span> <span class="n">operator_skill</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">,</span> <span class="n">nuisance</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                 <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">state_based</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"2025-03-03 06:00"</span><span class="p">,</span>
+                 <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">days</span> <span class="o">=</span> <span class="n">days</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">=</span> <span class="n">margin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_based</span> <span class="o">=</span> <span class="n">state_based</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_interval</span> <span class="o">=</span> <span class="n">fault_interval</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">faults</span> <span class="o">=</span> <span class="n">faults</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mode_interval</span> <span class="o">=</span> <span class="n">mode_interval</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">operator_skill</span> <span class="o">=</span> <span class="n">operator_skill</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nuisance</span> <span class="o">=</span> <span class="n">nuisance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">=</span> <span class="n">random_state</span>
+
+    <span class="c1"># ----------------------------------------------------------------- model</span>
+<div class="viewcode-block" id="PlantSimulator.hierarchy">
+<a class="viewcode-back" href="../../../api/generated/alarmkit.datasets.PlantSimulator.html#alarmkit.datasets.PlantSimulator.hierarchy">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hierarchy</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">PlantHierarchy</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ISA-95 hierarchy: area → production unit → tag."""</span>
+        <span class="k">return</span> <span class="n">PlantHierarchy</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"tag"</span><span class="p">:</span> <span class="n">_V</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">],</span>
+                                            <span class="s2">"punit"</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">]}),</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"punit"</span><span class="p">])</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">variables</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">PLANT_VARIABLES</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">,</span> <span class="s2">"tau"</span><span class="p">,</span>
+                                                      <span class="s2">"noise"</span><span class="p">,</span> <span class="s2">"integrating"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">,</span> <span class="s2">"punit"</span><span class="p">])</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fault_table</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">PLANT_FAULTS</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">,</span> <span class="s2">"fault"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">,</span>
+                                                   <span class="s2">"median_min"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_matrices</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_V</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">_MV</span><span class="p">)</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+        <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">_G</span><span class="p">:</span>
+            <span class="n">G</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">_I</span><span class="p">[</span><span class="n">s</span><span class="p">]]</span> <span class="o">=</span> <span class="n">g</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">_H</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MVI</span><span class="p">:</span>
+                <span class="n">H</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">_MVI</span><span class="p">[</span><span class="n">m</span><span class="p">]]</span> <span class="o">=</span> <span class="n">g</span>
+        <span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">/</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">integ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">a</span><span class="p">[</span><span class="n">integ</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">kint</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">integ</span><span class="p">,</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">/</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">integ</span><span class="p">,</span> <span class="n">kint</span>
+
+    <span class="c1"># ------------------------------------------------------------------ run</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_schedule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">):</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">n_steps</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">faults</span> <span class="ow">or</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">]</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">}</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fault_interval</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1800</span>
+        <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">T</span> <span class="o">-</span> <span class="mi">3600</span><span class="p">:</span>
+            <span class="n">fid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">fid</span><span class="p">]</span>
+            <span class="n">dur</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">)))</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">dur</span>
+            <span class="n">act</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">operator_skill</span><span class="p">:</span>
+                <span class="n">act</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">60</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">4.0</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"ramp"</span> <span class="k">else</span> <span class="mf">15.0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)))</span>
+                <span class="k">if</span> <span class="n">act</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">:</span>
+                    <span class="n">end</span> <span class="o">=</span> <span class="n">act</span> <span class="o">+</span> <span class="mf">60.0</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">act</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"fault_id"</span><span class="p">:</span> <span class="n">fid</span><span class="p">,</span> <span class="s2">"fault"</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"action_time"</span><span class="p">:</span> <span class="n">act</span><span class="p">})</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">end</span> <span class="o">+</span> <span class="mi">1800</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fault_interval</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode_interval</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode_interval</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mode_interval</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+            <span class="n">cur</span> <span class="o">=</span> <span class="s2">"normal"</span>
+            <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">T</span><span class="p">:</span>
+                <span class="n">nxt</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"low"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="o">!=</span> <span class="n">cur</span><span class="p">])</span>
+                <span class="n">modes</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="n">nxt</span><span class="p">))</span>
+                <span class="n">cur</span> <span class="o">=</span> <span class="n">nxt</span>
+                <span class="n">t</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mode_interval</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3600</span>
+        <span class="n">spch</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+        <span class="n">loops</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MV</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"PH.T"</span><span class="p">,</span> <span class="s2">"CO.BT"</span><span class="p">,</span> <span class="s2">"K.P"</span><span class="p">)]</span>
+        <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">T</span><span class="p">:</span>
+            <span class="n">spch</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">loops</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">))))</span>
+            <span class="n">t</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+        <span class="c1"># compressor surge episodes: the motor current oscillates around its limit (chattering)</span>
+        <span class="n">surges</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">T</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">*</span> <span class="mi">60</span>
+            <span class="n">surges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span> <span class="o">+</span> <span class="n">d</span><span class="p">))</span>
+            <span class="n">t</span> <span class="o">+=</span> <span class="n">d</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_surges</span> <span class="o">=</span> <span class="n">surges</span>
+        <span class="k">return</span> <span class="n">t0</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">,</span> <span class="s2">"fault"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"action_time"</span><span class="p">]),</span> <span class="n">modes</span><span class="p">,</span> <span class="n">spch</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_simulate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">,</span> <span class="n">faults</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">spch</span><span class="p">,</span> <span class="n">record_faults</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">surges</span><span class="o">=</span><span class="p">()):</span>
+        <span class="n">G</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">integ</span><span class="p">,</span> <span class="n">kint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_matrices</span><span class="p">()</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_V</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">_MV</span><span class="p">)</span>
+        <span class="n">noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">cv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_I</span><span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MV</span><span class="p">])</span>
+        <span class="n">Kc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MV</span><span class="p">])</span>
+        <span class="n">Ki</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">m</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MV</span><span class="p">])</span>
+        <span class="c1"># controller sign: direct effect of the MV on its CV</span>
+        <span class="n">sign</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">cv</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span><span class="p">)])</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="n">e_prev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="n">sp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">mode_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">lab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">mode_shift</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"low"</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
+        <span class="n">cur_mode</span> <span class="o">=</span> <span class="s2">"normal"</span>
+        <span class="n">mode_iter</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span>
+        <span class="n">next_mode</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">mode_iter</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">sp_iter</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">spch</span><span class="p">)</span>
+        <span class="n">next_sp</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">sp_iter</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">frows</span> <span class="o">=</span> <span class="n">faults</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">)</span> <span class="k">if</span> <span class="n">record_faults</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">fstart</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">frows</span><span class="p">])</span> <span class="k">if</span> <span class="n">frows</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">}</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">_V</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"K.I"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>  <span class="c1"># colour of the measurement noise</span>
+        <span class="n">iki</span> <span class="o">=</span> <span class="n">_I</span><span class="p">[</span><span class="s2">"K.I"</span><span class="p">]</span>
+        <span class="n">surge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">a_</span><span class="p">,</span> <span class="n">b_</span> <span class="ow">in</span> <span class="n">surges</span><span class="p">:</span>
+            <span class="n">surge</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">a_</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">):</span><span class="nb">int</span><span class="p">(</span><span class="n">b_</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">)]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">nom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">scl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">pct</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"%"</span> <span class="ow">and</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"R.X"</span> <span class="ow">and</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"CO.X"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">zlo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pct</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span> <span class="o">-</span> <span class="n">nom</span><span class="p">)</span> <span class="o">/</span> <span class="n">scl</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+        <span class="n">zhi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">pct</span><span class="p">,</span> <span class="p">(</span><span class="mf">100.0</span> <span class="o">-</span> <span class="n">nom</span><span class="p">)</span> <span class="o">/</span> <span class="n">scl</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+            <span class="k">while</span> <span class="n">next_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">next_mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">cur_mode</span> <span class="o">=</span> <span class="n">next_mode</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">next_mode</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">mode_iter</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">while</span> <span class="n">next_sp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">next_sp</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">sp</span><span class="p">[</span><span class="n">_MVI</span><span class="p">[</span><span class="n">next_sp</span><span class="p">[</span><span class="mi">1</span><span class="p">]]]</span> <span class="o">+=</span> <span class="n">next_sp</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">sp</span><span class="p">[</span><span class="n">_MVI</span><span class="p">[</span><span class="n">next_sp</span><span class="p">[</span><span class="mi">1</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">sp</span><span class="p">[</span><span class="n">_MVI</span><span class="p">[</span><span class="n">next_sp</span><span class="p">[</span><span class="mi">1</span><span class="p">]]],</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">))</span>
+                <span class="n">next_sp</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">sp_iter</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">sp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode_shift</span><span class="p">[</span><span class="n">cur_mode</span><span class="p">]</span>
+            <span class="c1"># active fault</span>
+            <span class="n">fid</span><span class="p">,</span> <span class="n">fk</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">frows</span><span class="p">:</span>
+                <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">fstart</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">frows</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="s2">"end"</span><span class="p">]:</span>
+                    <span class="n">fid</span> <span class="o">=</span> <span class="n">frows</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="s2">"fault_id"</span><span class="p">]</span>
+                    <span class="n">fk</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">fid</span><span class="p">],</span> <span class="n">t</span> <span class="o">-</span> <span class="n">frows</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="s2">"start"</span><span class="p">])</span>
+            <span class="n">lab</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">fid</span>
+            <span class="n">mode_arr</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur_mode</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="n">meas_bias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="n">stuck</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">fk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">f</span><span class="p">,</span> <span class="n">tau_f</span> <span class="o">=</span> <span class="n">fk</span>
+                <span class="n">kind</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">mag</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"stuck"</span><span class="p">:</span>
+                    <span class="n">stuck</span> <span class="o">=</span> <span class="p">(</span><span class="n">_MVI</span><span class="p">[</span><span class="n">target</span><span class="p">],</span> <span class="n">mag</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"ramp"</span><span class="p">:</span>
+                    <span class="n">d</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">target</span><span class="p">]]</span> <span class="o">=</span> <span class="n">mag</span> <span class="o">*</span> <span class="n">tau_f</span> <span class="o">/</span> <span class="mf">60.0</span> <span class="o">/</span> <span class="mf">4.0</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"step"</span><span class="p">:</span>
+                    <span class="n">d</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">target</span><span class="p">]]</span> <span class="o">=</span> <span class="n">mag</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"bias"</span><span class="p">:</span>
+                    <span class="n">meas_bias</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">target</span><span class="p">]]</span> <span class="o">=</span> <span class="n">mag</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">z</span> <span class="o">+</span> <span class="n">meas_bias</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">sp</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">cv</span><span class="p">]</span>
+            <span class="n">du</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="p">(</span><span class="n">Kc</span> <span class="o">*</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">e_prev</span><span class="p">)</span> <span class="o">+</span> <span class="n">Ki</span> <span class="o">*</span> <span class="n">e</span><span class="p">)</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">du</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span>
+            <span class="n">e_prev</span> <span class="o">=</span> <span class="n">e</span>
+            <span class="k">if</span> <span class="n">stuck</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">u</span><span class="p">[</span><span class="n">stuck</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">stuck</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">drive</span> <span class="o">=</span> <span class="n">G</span> <span class="o">@</span> <span class="n">z</span> <span class="o">+</span> <span class="n">H</span> <span class="o">@</span> <span class="n">u</span> <span class="o">+</span> <span class="n">d</span>
+            <span class="n">z_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">integ</span><span class="p">,</span> <span class="n">z</span> <span class="o">+</span> <span class="n">kint</span> <span class="o">*</span> <span class="p">(</span><span class="n">drive</span> <span class="o">-</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">a</span> <span class="o">*</span> <span class="n">z</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">drive</span><span class="p">)</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">phi</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">noise</span>
+            <span class="k">if</span> <span class="n">surge</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>  <span class="c1"># oscillation with a period of two samples around the limit</span>
+                <span class="n">w</span><span class="p">[</span><span class="n">iki</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.5</span> <span class="k">if</span> <span class="n">k</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">0.5</span>
+            <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">z_new</span><span class="p">,</span> <span class="n">zlo</span><span class="p">,</span> <span class="n">zhi</span><span class="p">)</span>
+            <span class="n">Z</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span> <span class="o">+</span> <span class="n">w</span> <span class="o">+</span> <span class="n">meas_bias</span>
+        <span class="k">return</span> <span class="n">Z</span><span class="p">,</span> <span class="n">mode_arr</span><span class="p">,</span> <span class="n">lab</span>
+
+<div class="viewcode-block" id="PlantSimulator.run">
+<a class="viewcode-back" href="../../../api/generated/alarmkit.datasets.PlantSimulator.html#alarmkit.datasets.PlantSimulator.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Simulate and return process data, alarm log, faults and configuration."""</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">)</span>
+        <span class="n">n_steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">days</span> <span class="o">*</span> <span class="mi">86400</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span>
+        <span class="n">t0</span><span class="p">,</span> <span class="n">faults</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">spch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_schedule</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">)</span>
+        <span class="c1"># alarm limits from one fault-free day in the normal mode (the practice of the thesis)</span>
+        <span class="n">ref_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">+</span> <span class="mi">10_000</span><span class="p">)</span>
+        <span class="n">n_ref</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">86400</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span>
+        <span class="n">Zr</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulate</span><span class="p">(</span><span class="n">ref_rng</span><span class="p">,</span> <span class="n">n_ref</span><span class="p">,</span> <span class="n">faults</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="p">],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="n">record_faults</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">Z</span><span class="p">,</span> <span class="n">mode_arr</span><span class="p">,</span> <span class="n">lab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulate</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">,</span> <span class="n">faults</span><span class="p">,</span> <span class="n">modes</span><span class="p">,</span> <span class="n">spch</span><span class="p">,</span> <span class="n">surges</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_surges</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">))</span>
+        <span class="n">nom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">])</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">nom</span> <span class="o">+</span> <span class="n">sc</span> <span class="o">*</span> <span class="n">Z</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">_V</span><span class="p">)</span>
+        <span class="n">Xr</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">nom</span> <span class="o">+</span> <span class="n">sc</span> <span class="o">*</span> <span class="n">Zr</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">_V</span><span class="p">)</span>
+        <span class="n">mad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_configure</span><span class="p">(</span><span class="n">Xr</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+        <span class="n">log</span> <span class="o">=</span> <span class="n">mad</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_based</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..design</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModeBasedLimits</span>
+
+            <span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FT.F"</span><span class="p">,</span> <span class="s2">"MX.F"</span><span class="p">]</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="n">lab</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="n">mb</span> <span class="o">=</span> <span class="n">ModeBasedLimits</span><span class="p">(</span><span class="n">quantile</span><span class="o">=</span><span class="mf">0.9995</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">margin</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ok</span><span class="p">,</span> <span class="n">tags</span><span class="p">],</span> <span class="n">mode_arr</span><span class="p">[</span><span class="n">ok</span><span class="p">])</span>
+            <span class="n">sb</span> <span class="o">=</span> <span class="n">mb</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">tags</span><span class="p">],</span> <span class="n">mode_arr</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">mad</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"alarm"</span><span class="p">)</span>
+            <span class="n">sb</span><span class="p">[</span><span class="s2">"priority"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">]</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">index</span> <span class="k">else</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">sb</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]]</span>
+            <span class="n">log</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">mask</span><span class="o">=~</span><span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span><span class="s2">"tag"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">tags</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">AlarmLog</span><span class="p">(</span><span class="n">sb</span><span class="p">))</span>
+        <span class="n">log</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_decorate</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">faults</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">mad</span><span class="p">)</span>
+        <span class="n">faults_abs</span> <span class="o">=</span> <span class="n">faults</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"action_time"</span><span class="p">):</span>
+            <span class="n">faults_abs</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">t0</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">faults_abs</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SimulationResult</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="n">log</span><span class="p">,</span> <span class="n">faults</span><span class="o">=</span><span class="n">faults_abs</span><span class="p">,</span> <span class="n">mad</span><span class="o">=</span><span class="n">mad</span><span class="p">,</span> <span class="n">hierarchy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="p">(),</span>
+                                <span class="n">modes</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">mode_arr</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"mode"</span><span class="p">),</span>
+                                <span class="n">labels</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">lab</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"fault_id"</span><span class="p">),</span>
+                                <span class="n">info</span><span class="o">=</span><span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="s2">"random_state"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">},</span>
+                                <span class="n">surges</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([(</span><span class="n">t0</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">a</span><span class="p">),</span> <span class="n">t0</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">b</span><span class="p">))</span>
+                                                     <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_surges</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Xr</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MasterAlarmDatabase</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PLANT_VARIABLES</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">_V</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">Xr</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0005</span><span class="p">,</span> <span class="mf">0.9995</span><span class="p">])</span>
+            <span class="n">rng_</span> <span class="o">=</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">*</span> <span class="n">rng_</span>
+            <span class="n">db</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">rng_</span>
+            <span class="n">crit</span> <span class="o">=</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">_CRITICAL</span>
+            <span class="n">cons</span><span class="p">,</span> <span class="n">act</span> <span class="o">=</span> <span class="n">_CONSEQ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Off-spec operation"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Check </span><span class="si">{</span><span class="n">desc</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">cond</span><span class="p">,</span> <span class="n">lim</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"HI"</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="n">m</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LO"</span><span class="p">,</span> <span class="n">lo</span> <span class="o">-</span> <span class="n">m</span><span class="p">)):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"tag"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="n">cond</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="n">lim</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">:</span> <span class="n">db</span><span class="p">,</span> <span class="s2">"on_delay"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                             <span class="s2">"off_delay"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">crit</span> <span class="k">else</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"consequence"</span><span class="p">:</span> <span class="n">cons</span><span class="p">,</span>
+                             <span class="s2">"corrective_action"</span><span class="p">:</span> <span class="n">act</span><span class="p">,</span> <span class="s2">"response_time"</span><span class="p">:</span> <span class="mi">300</span> <span class="k">if</span> <span class="n">crit</span> <span class="k">else</span> <span class="mi">900</span><span class="p">,</span>
+                             <span class="s2">"severity"</span><span class="p">:</span> <span class="s2">"major"</span> <span class="k">if</span> <span class="n">crit</span> <span class="k">else</span> <span class="s2">"minor"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="n">desc</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span>
+                             <span class="s2">"description"</span><span class="p">:</span> <span class="n">desc</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">1</span><span class="p">]})</span>
+            <span class="k">if</span> <span class="n">crit</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">cond</span><span class="p">,</span> <span class="n">lim</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"HH"</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">rng_</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LL"</span><span class="p">,</span> <span class="n">lo</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">rng_</span><span class="p">)):</span>
+                    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"tag"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="n">cond</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="n">lim</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">:</span> <span class="n">db</span><span class="p">,</span> <span class="s2">"on_delay"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                                 <span class="s2">"off_delay"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"consequence"</span><span class="p">:</span> <span class="n">cons</span><span class="p">,</span> <span class="s2">"corrective_action"</span><span class="p">:</span> <span class="n">act</span><span class="p">,</span>
+                                 <span class="s2">"response_time"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"severity"</span><span class="p">:</span> <span class="s2">"severe"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">:</span> <span class="n">desc</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span>
+                                 <span class="s2">"description"</span><span class="p">:</span> <span class="n">desc</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">1</span><span class="p">]})</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nuisance</span><span class="p">:</span>
+            <span class="c1"># chattering: motor current HI limit without deadband and delay (surges make it chatter)</span>
+            <span class="n">xr</span> <span class="o">=</span> <span class="n">Xr</span><span class="p">[</span><span class="s2">"K.I"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"K.I"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"HI"</span><span class="p">)</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="p">[</span><span class="s2">"limit"</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">,</span> <span class="s2">"on_delay"</span><span class="p">,</span> <span class="s2">"off_delay"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">xr</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="c1"># standing alarm: decanter temperature HI below the high-throughput operating point</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"DC.T"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"HI"</span><span class="p">)</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="p">[</span><span class="s2">"limit"</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">Xr</span><span class="p">[</span><span class="s2">"DC.T"</span><span class="p">],</span> <span class="mf">0.75</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">]</span>
+            <span class="c1"># redundant pair: separator temperature HI duplicates cooler outlet HI</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"SP.T"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"HI"</span><span class="p">)</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"CL.T"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"HI"</span><span class="p">),</span> <span class="s2">"limit"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span>
+        <span class="k">return</span> <span class="n">MasterAlarmDatabase</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">faults</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">t0</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">mad</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">hier</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="p">()</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">hier</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]]</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"punit"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">hier</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="s2">"punit"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]]</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"console"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">_CONSOLE</span><span class="p">)</span>
+        <span class="c1"># ground truth: fault active at activation (or ended less than 10 min before)</span>
+        <span class="n">sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">fid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">sec</span> <span class="o">&gt;=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sec</span> <span class="o">&lt;=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">600</span><span class="p">)</span>
+            <span class="n">fid</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">fid</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">]</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"Normal operation"</span><span class="p">}</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fid</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"fault"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fid</span><span class="p">]</span>
+        <span class="c1"># acknowledgements of the annunciated alarms (priorities 1-2 always, 3 mostly)</span>
+        <span class="n">prio</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"priority"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">delay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prio</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prio</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">90</span><span class="p">))),</span> <span class="mf">0.6</span><span class="p">))</span>
+        <span class="n">acked</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prio</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"ack"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">acked</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span>
+        <span class="c1"># shelving of the chattering alarm: after 3 activations within 5 minutes, shelve for 30 minutes</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"shelved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">rows_extra</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">ki</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"K.I.HI"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">shelf_until</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="o">.</span><span class="n">min</span>
+        <span class="n">times</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ki</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ki</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">shelf_until</span><span class="p">:</span>
+                <span class="n">df</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"shelved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">pos</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="n">pos</span> <span class="o">-</span> <span class="mi">2</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">:</span>
+                <span class="n">shelf_until</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+                <span class="n">rows_extra</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="s2">"K.I.HI"</span><span class="p">,</span> <span class="s2">"tag"</span><span class="p">:</span> <span class="s2">"K.I"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="s2">"SHELVE"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span>
+                                   <span class="s2">"end"</span><span class="p">:</span> <span class="n">shelf_until</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">:</span> <span class="s2">"A200"</span><span class="p">,</span>
+                                   <span class="s2">"punit"</span><span class="p">:</span> <span class="s2">"Compressor"</span><span class="p">,</span> <span class="s2">"console"</span><span class="p">:</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"fault_id"</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"fault_id"</span><span class="p">],</span>
+                                   <span class="s2">"fault"</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"fault"</span><span class="p">],</span> <span class="s2">"ack"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">NaT</span><span class="p">,</span> <span class="s2">"shelved"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+        <span class="c1"># corrective operator actions</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PLANT_FAULTS</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">"action_time"</span><span class="p">]):</span>
+                <span class="k">continue</span>
+            <span class="n">fdef</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">]]</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="n">fdef</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span>
+            <span class="n">area</span> <span class="o">=</span> <span class="n">hier</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">fdef</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"area"</span><span class="p">)</span> <span class="k">if</span> <span class="n">fdef</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="ow">in</span> <span class="n">_I</span> <span class="k">else</span> <span class="n">_area_of_mv</span><span class="p">(</span><span class="n">fdef</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="n">rows_extra</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span> <span class="s2">"tag"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">t0</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">f</span><span class="p">[</span><span class="s2">"action_time"</span><span class="p">]),</span>
+                               <span class="s2">"end"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">NaT</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"action"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">:</span> <span class="n">area</span><span class="p">,</span> <span class="s2">"punit"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+                               <span class="s2">"console"</span><span class="p">:</span> <span class="n">_CONSOLE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">),</span> <span class="s2">"fault_id"</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="s2">"fault_id"</span><span class="p">],</span> <span class="s2">"fault"</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="s2">"fault"</span><span class="p">],</span>
+                               <span class="s2">"ack"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">NaT</span><span class="p">,</span> <span class="s2">"shelved"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+        <span class="k">if</span> <span class="n">rows_extra</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows_extra</span><span class="p">)],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">AlarmLog</span><span class="p">(</span><span class="n">df</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_area_of_mv</span><span class="p">(</span><span class="n">mv</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_MV</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">mv</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">PLANT_VARIABLES</span><span class="p">[</span><span class="n">_I</span><span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]]][</span><span class="mi">8</span><span class="p">]</span>
+    <span class="k">return</span> <span class="s2">"A100"</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

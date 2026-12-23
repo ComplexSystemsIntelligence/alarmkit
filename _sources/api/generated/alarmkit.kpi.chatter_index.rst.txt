@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.chatter\_index
+===========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: chatter_index
+
+.. include:: alarmkit.kpi.chatter_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

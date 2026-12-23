@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alarmkit.kpi &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/alarmkit/kpi';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/_modules/alarmkit/kpi.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">alarmkit.kpi</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for alarmkit.kpi</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Alarm-system performance metrics in seven categories.</span>
+
+<span class="sd">Dörgő et al. (CHERD 2021; thesis ch. 2) group the data-based metrics of alarm</span>
+<span class="sd">systems by the question they answer:</span>
+
+<span class="sd">* **load** — is the operator overloaded? (alarm rates, peaks, floods, priority</span>
+<span class="sd">  distribution);</span>
+<span class="sd">* **diagnostic** — which alarms cause the problems? (bad actors, chattering,</span>
+<span class="sd">  fleeting and stale alarms);</span>
+<span class="sd">* **deployment** — how far is a rationalisation project? (share of alarms</span>
+<span class="sd">  rationalised, documented, prioritised);</span>
+<span class="sd">* **scaling** — rates normalised per operator position, per time unit, per tag;</span>
+<span class="sd">* **audit** — unauthorised changes and suppressions (deviations from the</span>
+<span class="sd">  master alarm database);</span>
+<span class="sd">* **design** — how good are the limits? (false and missed alarm rate,</span>
+<span class="sd">  detection delay; needs ground truth);</span>
+<span class="sd">* **operator** — quality from the operator's side (actionability,</span>
+<span class="sd">  acknowledgement times, shelving, parameter changes).</span>
+
+<span class="sd">The first two dominate industrial practice; the thesis argues that quality</span>
+<span class="sd">(informativeness, actionability) must be measured as well, because a pure</span>
+<span class="sd">load target rewards the deletion of useful alarms.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.log</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">to_timedelta</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"annunciated"</span><span class="p">,</span> <span class="s2">"alarm_rate"</span><span class="p">,</span> <span class="s2">"load_metrics"</span><span class="p">,</span> <span class="s2">"top_bad_actors"</span><span class="p">,</span> <span class="s2">"priority_distribution"</span><span class="p">,</span> <span class="s2">"run_lengths"</span><span class="p">,</span>
+    <span class="s2">"chatter_index"</span><span class="p">,</span> <span class="s2">"chattering_alarms"</span><span class="p">,</span> <span class="s2">"fleeting_alarms"</span><span class="p">,</span> <span class="s2">"stale_alarms"</span><span class="p">,</span> <span class="s2">"standing_alarms"</span><span class="p">,</span>
+    <span class="s2">"duration_statistics"</span><span class="p">,</span> <span class="s2">"eemua_level"</span><span class="p">,</span> <span class="s2">"EEMUA_LEVELS"</span><span class="p">,</span> <span class="s2">"ISA_TARGETS"</span><span class="p">,</span> <span class="s2">"isa_benchmark"</span><span class="p">,</span> <span class="s2">"KPIReport"</span><span class="p">,</span>
+    <span class="s2">"daily_kpis"</span><span class="p">,</span> <span class="s2">"alarms_per_window"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="annunciated">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.annunciated.html#alarmkit.kpi.annunciated">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Alarms that reached the operator: alarms and warnings that were not shelved or suppressed."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"shelved"</span><span class="p">,</span> <span class="s2">"suppressed"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">[</span><span class="n">m</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="alarm_rate">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.alarm_rate.html#alarmkit.kpi.alarm_rate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">alarm_rate</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"10min"</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Annunciated alarms per time bin (per column value with ``by``, e.g. ``"console"``)."""</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">log</span><span class="p">)</span> <span class="k">else</span> <span class="n">log</span><span class="o">.</span><span class="n">end_time</span>
+    <span class="k">return</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">counts</span><span class="p">(</span><span class="n">freq</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">by</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">start_time</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">freq</span><span class="p">)),</span> <span class="n">end</span><span class="o">=</span><span class="n">last</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="alarms_per_window">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.alarms_per_window.html#alarmkit.kpi.alarms_per_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">alarms_per_window</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"10min"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of annunciated alarms in the trailing ``window`` at each activation."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">window</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="load_metrics">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.load_metrics.html#alarmkit.kpi.load_metrics">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_metrics</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">flood_threshold</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+                 <span class="n">flood_window</span><span class="o">=</span><span class="s2">"10min"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load-based metrics of ISA-18.2 / EEMUA 191.</span>
+
+<span class="sd">    Rates are per operating position: with ``by="console"`` the metric is</span>
+<span class="sd">    computed per console and the worst console is reported (``by=None`` treats</span>
+<span class="sd">    the whole log as one position).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.Series</span>
+<span class="sd">        ``avg_per_10min``, ``avg_per_hour``, ``avg_per_day``,</span>
+<span class="sd">        ``peak_per_10min``, ``pct_10min_over_10``, ``pct_hours_over_30``,</span>
+<span class="sd">        ``pct_time_in_flood``, ``n_floods``, ``top10_share``, ``n_annunciated``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">by</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">by</span> <span class="ow">in</span> <span class="n">log</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">log</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="n">by</span><span class="p">:</span> <span class="n">v</span><span class="p">})</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()[</span><span class="n">by</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">unique</span><span class="p">())]</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">load_metrics</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">flood_threshold</span><span class="o">=</span><span class="n">flood_threshold</span><span class="p">,</span> <span class="n">flood_window</span><span class="o">=</span><span class="n">flood_window</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">])</span>
+        <span class="n">worst</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="n">worst</span><span class="p">[</span><span class="s2">"top10_share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">load_metrics</span><span class="p">(</span><span class="n">log</span><span class="p">)[</span><span class="s2">"top10_share"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">worst</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.floods</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_floods</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">span</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mf">86400.0</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="n">r10</span> <span class="o">=</span> <span class="n">alarm_rate</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="s2">"10min"</span><span class="p">)</span>
+    <span class="n">rh</span> <span class="o">=</span> <span class="n">alarm_rate</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="s2">"1h"</span><span class="p">)</span>
+    <span class="n">floods</span> <span class="o">=</span> <span class="n">detect_floods</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="n">flood_threshold</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="n">flood_window</span><span class="p">)</span>
+    <span class="n">flood_time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">floods</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">-</span> <span class="n">floods</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">floods</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="n">top_bad_actors</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+        <span class="s2">"n_annunciated"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span>
+        <span class="s2">"avg_per_10min"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">days</span> <span class="o">*</span> <span class="mi">144</span><span class="p">),</span>
+        <span class="s2">"avg_per_hour"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">days</span> <span class="o">*</span> <span class="mi">24</span><span class="p">),</span>
+        <span class="s2">"avg_per_day"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">days</span><span class="p">,</span>
+        <span class="s2">"peak_per_10min"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r10</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r10</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="s2">"pct_10min_over_10"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">r10</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r10</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="s2">"pct_hours_over_30"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">rh</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rh</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="s2">"pct_time_in_flood"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">flood_time</span> <span class="o">/</span> <span class="p">(</span><span class="n">days</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">),</span>
+        <span class="s2">"n_floods"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">floods</span><span class="p">),</span>
+        <span class="s2">"top10_share"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">top</span><span class="p">[</span><span class="s2">"share"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">top</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="top_bad_actors">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.top_bad_actors.html#alarmkit.kpi.top_bad_actors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">top_bad_actors</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The most frequent annunciated alarms with their share of the total load.</span>
+
+<span class="sd">    Returns a frame with ``alarm``, ``count``, ``share`` (fraction of all</span>
+<span class="sd">    annunciations) and ``cumulative`` (the Pareto line).</span>
+<span class="sd">    """</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">vc</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+    <span class="n">tot</span> <span class="o">=</span> <span class="n">vc</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="n">vc</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="n">vc</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()})</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">/</span> <span class="n">tot</span> <span class="k">if</span> <span class="n">tot</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"cumulative"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"share"</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="priority_distribution">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.priority_distribution.html#alarmkit.kpi.priority_distribution">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">priority_distribution</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Share of annunciated alarms by priority (target ≈ 80/15/5 % low/medium/high)."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">[</span><span class="s2">"priority"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="run_lengths">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.run_lengths.html#alarmkit.kpi.run_lengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_lengths</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run lengths (s) per alarm: times between consecutive activations of the same state."""</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"alarm"</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">timedelta64</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="chatter_index">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.chatter_index.html#alarmkit.kpi.chatter_index">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">chatter_index</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Chatter index ψ of each alarm (Kondaveeti et al., 2013; thesis app. 9.3).</span>
+
+<span class="sd">    .. math:: \\psi_\\tau = \\sum_{r=1}^{\\tau} P_{r,\\tau}\\,\\frac{1}{r},\\qquad</span>
+<span class="sd">              P_{r,\\tau}=\\frac{n_r}{\\sum_{r'\\le\\tau} n_{r'}}</span>
+
+<span class="sd">    where :math:`n_r` is the number of run lengths of :math:`r` seconds. With</span>
+<span class="sd">    ``tau=None`` all run lengths are used (the original index); with a finite</span>
+<span class="sd">    ``tau`` run lengths longer than ``tau`` are ignored (the modified index of</span>
+<span class="sd">    the thesis, ``tau=1200`` s for the delayed-coker study). Run lengths are</span>
+<span class="sd">    rounded up to whole seconds. ISA-18.2 regards an alarm with three or more</span>
+<span class="sd">    activations a minute as chattering, which gives the cut-off</span>
+<span class="sd">    :math:`\\psi = 3/60 = 0.05` alarm/s.</span>
+
+<span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; log = AlarmLog(pd.DataFrame({"alarm": ["a"] * 4 + ["b"] * 2, "start": [0, 2, 4, 6, 0, 600]}))</span>
+<span class="sd">    &gt;&gt;&gt; chatter_index(log).round(3).to_dict()</span>
+<span class="sd">    {'a': 0.5, 'b': 0.002}</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">run_lengths</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">min_count</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tau</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">r</span> <span class="o">&lt;=</span> <span class="n">tau</span><span class="p">]</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">r</span><span class="p">))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"chatter_index"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="chattering_alarms">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.chattering_alarms.html#alarmkit.kpi.chattering_alarms">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">chattering_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Alarms whose chatter index exceeds ``cutoff`` (default 3 alarms/min).</span>
+
+<span class="sd">    Also reports the ISA-18.2 count: the number of one-minute windows with</span>
+<span class="sd">    three or more activations of the alarm.</span>
+<span class="sd">    """</span>
+    <span class="n">ci</span> <span class="o">=</span> <span class="n">chatter_index</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="n">tau</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ci</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span>
+        <span class="n">cnt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">t</span><span class="p">))</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="s2">"60s"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"chatter_index"</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span>
+                     <span class="s2">"isa_chatter_events"</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">cnt</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"chattering"</span><span class="p">:</span> <span class="n">v</span> <span class="o">&gt;=</span> <span class="n">cutoff</span><span class="p">})</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"chatter_index"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">,</span> <span class="s2">"isa_chatter_events"</span><span class="p">,</span> <span class="s2">"chattering"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"chatter_index"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fleeting_alarms">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.fleeting_alarms.html#alarmkit.kpi.fleeting_alarms">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fleeting_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">max_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Share of annunciations shorter than ``max_duration`` seconds, per alarm."""</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"d"</span><span class="p">])</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"alarm"</span><span class="p">)[</span><span class="s2">"d"</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"count"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="s2">"fleeting"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="n">max_duration</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))})</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"fleeting_share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"fleeting"</span><span class="p">]</span> <span class="o">/</span> <span class="n">out</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="n">out</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">min_count</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"fleeting_share"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span> <span class="s2">"alarm"</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="stale_alarms">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.stale_alarms.html#alarmkit.kpi.stale_alarms">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stale_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="s2">"24h"</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Annunciations that stayed active longer than ``threshold`` (default 24 h).</span>
+
+<span class="sd">    Alarms without an end time count until ``now`` (default: end of the log).</span>
+<span class="sd">    """</span>
+    <span class="n">thr</span> <span class="o">=</span> <span class="n">to_timedelta</span><span class="p">(</span><span class="n">threshold</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">now</span><span class="p">)</span> <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">log</span><span class="o">.</span><span class="n">end_time</span><span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">thr</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">st</span><span class="p">[[</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="standing_alarms">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.standing_alarms.html#alarmkit.kpi.standing_alarms">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">standing_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">,</span> <span class="n">default_duration</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of alarms standing (active) in each bin — the operator's background load."""</span>
+    <span class="k">return</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">active_count</span><span class="p">(</span><span class="n">freq</span><span class="p">,</span> <span class="n">default_duration</span><span class="o">=</span><span class="n">default_duration</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"standing"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="duration_statistics">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.duration_statistics.html#alarmkit.kpi.duration_statistics">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">duration_statistics</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Distribution summary of annunciation durations (s): quantiles and share below 10/60/200 s."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">durations</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"median"</span><span class="p">:</span> <span class="n">d</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="s2">"q10"</span><span class="p">:</span> <span class="n">d</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span> <span class="s2">"q90"</span><span class="p">:</span> <span class="n">d</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.9</span><span class="p">),</span>
+                      <span class="s2">"share_lt_10s"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s2">"share_lt_60s"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+                      <span class="s2">"share_lt_200s"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s2">"share_gt_1h"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())})</span></div>
+
+
+
+<span class="c1"># EEMUA 191 performance levels on the chart of average vs. peak alarm rate per</span>
+<span class="c1"># 10 minutes. The boundaries are an approximation of the published chart;</span>
+<span class="c1"># override them with ``levels=`` where a site uses its own.</span>
+<span class="n">EEMUA_LEVELS</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">[(</span><span class="s2">"predictive"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"robust"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"stable"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="p">(</span><span class="s2">"reactive"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span>
+     <span class="p">(</span><span class="s2">"overloaded"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"max_avg"</span><span class="p">,</span> <span class="s2">"max_peak"</span><span class="p">],</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="eemua_level">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.eemua_level.html#alarmkit.kpi.eemua_level">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">eemua_level</span><span class="p">(</span><span class="n">avg_per_10min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">peak_per_10min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">levels</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Performance level of an alarm system on the EEMUA 191 chart.</span>
+
+<span class="sd">    &gt;&gt;&gt; eemua_level(0.5, 8), eemua_level(0.5, 60), eemua_level(4, 200), eemua_level(20, 300)</span>
+<span class="sd">    ('predictive', 'robust', 'reactive', 'overloaded')</span>
+<span class="sd">    """</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">EEMUA_LEVELS</span> <span class="k">if</span> <span class="n">levels</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">levels</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">L</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">avg_per_10min</span> <span class="o">&lt;</span> <span class="n">r</span><span class="p">[</span><span class="s2">"max_avg"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">peak_per_10min</span> <span class="o">&lt;</span> <span class="n">r</span><span class="p">[</span><span class="s2">"max_peak"</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">r</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<span class="c1"># ISA-18.2-2016 (Table 2.2 of the thesis) and the action limits of Table 4.1</span>
+<span class="n">ISA_TARGETS</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"avg_per_day"</span><span class="p">,</span> <span class="s2">"Annunciated alarms per day per position"</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"avg_per_hour"</span><span class="p">,</span> <span class="s2">"Annunciated alarms per hour per position"</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"avg_per_10min"</span><span class="p">,</span> <span class="s2">"Annunciated alarms per 10 min per position"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pct_hours_over_30"</span><span class="p">,</span> <span class="s2">"Hours with more than 30 alarms (%)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pct_10min_over_10"</span><span class="p">,</span> <span class="s2">"10-minute periods with more than 10 alarms (%)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"peak_per_10min"</span><span class="p">,</span> <span class="s2">"Maximum alarms in a 10-minute period"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pct_time_in_flood"</span><span class="p">,</span> <span class="s2">"Time in flood condition (%)"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"top10_share"</span><span class="p">,</span> <span class="s2">"Share of the 10 most frequent alarms (%)"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"n_chattering"</span><span class="p">,</span> <span class="s2">"Chattering alarms"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"pct_stale"</span><span class="p">,</span> <span class="s2">"Stale alarms (&gt;24 h, </span><span class="si">% o</span><span class="s2">f alarms)"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+<span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">,</span> <span class="s2">"action_limit"</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="isa_benchmark">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.isa_benchmark.html#alarmkit.kpi.isa_benchmark">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isa_benchmark</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compare the log with the ISA-18.2 performance targets.</span>
+
+<span class="sd">    Returns one row per metric with ``value``, ``target``, ``action_limit``</span>
+<span class="sd">    and ``status`` (``"ok"``, ``"above target"`` or ``"action"``).</span>
+<span class="sd">    """</span>
+    <span class="n">lm</span> <span class="o">=</span> <span class="n">load_metrics</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">by</span><span class="p">)</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">chattering_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">stale_alarms</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
+    <span class="n">n_alarms</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">annunciated</span><span class="p">(</span><span class="n">log</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lm</span><span class="p">)</span>
+    <span class="n">vals</span><span class="p">[</span><span class="s2">"n_chattering"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ch</span><span class="p">[</span><span class="s2">"chattering"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">vals</span><span class="p">[</span><span class="s2">"pct_stale"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_alarms</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">ISA_TARGETS</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"target"</span><span class="p">],</span> <span class="s2">"ok"</span><span class="p">,</span>
+                             <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"action_limit"</span><span class="p">],</span> <span class="s2">"above target"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">[[</span><span class="s2">"metric"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">,</span> <span class="s2">"action_limit"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]]</span></div>
+
+
+
+<div class="viewcode-block" id="daily_kpis">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.daily_kpis.html#alarmkit.kpi.daily_kpis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">daily_kpis</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"1D"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load and diagnostic KPIs per day (or other period): the input of drift monitoring."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t0</span> <span class="ow">in</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">start_time</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">freq</span><span class="p">)),</span> <span class="n">log</span><span class="o">.</span><span class="n">end_time</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">freq</span><span class="p">)):</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">t0</span> <span class="o">+</span> <span class="n">to_timedelta</span><span class="p">(</span><span class="n">freq</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"period"</span><span class="p">:</span> <span class="n">t0</span><span class="p">,</span> <span class="s2">"n_annunciated"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"peak_per_10min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"top1_share"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                         <span class="s2">"n_unique"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+            <span class="k">continue</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">r10</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">counts</span><span class="p">(</span><span class="s2">"10min"</span><span class="p">)</span>
+        <span class="n">vc</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"period"</span><span class="p">:</span> <span class="n">t0</span><span class="p">,</span> <span class="s2">"n_annunciated"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="s2">"peak_per_10min"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">r10</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r10</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+                     <span class="s2">"top1_share"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">vc</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">vc</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"n_unique"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"period"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="KPIReport">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.KPIReport.html#alarmkit.kpi.KPIReport">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">KPIReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""All seven categories of alarm-system metrics for one log.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    log : AlarmLog</span>
+<span class="sd">    mad : MasterAlarmDatabase, optional</span>
+<span class="sd">        Needed for the deployment and audit metrics.</span>
+<span class="sd">    running : MasterAlarmDatabase, optional</span>
+<span class="sd">        The configuration found in the control system (audit).</span>
+<span class="sd">    by : str, optional</span>
+<span class="sd">        Column of the operator position (e.g. ``"console"``).</span>
+<span class="sd">    action_window : time-like</span>
+<span class="sd">        Window of the actionability metric (thesis: one minute).</span>
+<span class="sd">    truth : str, optional</span>
+<span class="sd">        Column with the ground-truth state (``0``/``"normal"`` = normal) for</span>
+<span class="sd">        the design metrics.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from alarmkit.datasets import load_plant</span>
+<span class="sd">    &gt;&gt;&gt; rep = KPIReport(load_plant(days=2).log, by="console")</span>
+<span class="sd">    &gt;&gt;&gt; sorted(rep.to_frame()["category"].unique())[:3]</span>
+<span class="sd">    ['audit', 'deployment', 'design']</span>
+<span class="sd">    """</span>
+
+    <span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span>
+    <span class="n">mad</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">running</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">action_window</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="s2">"60s"</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"fault_id"</span>
+    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"load"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">load</span><span class="p">(),</span> <span class="s2">"diagnostic"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">diagnostic</span><span class="p">(),</span> <span class="s2">"deployment"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">deployment</span><span class="p">(),</span>
+            <span class="s2">"scaling"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">scaling</span><span class="p">(),</span> <span class="s2">"audit"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">audit</span><span class="p">(),</span> <span class="s2">"design"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="p">(),</span> <span class="s2">"operator"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">operator</span><span class="p">(),</span>
+        <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">load_metrics</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">by</span><span class="p">)</span>
+        <span class="n">avg</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"avg_per_10min"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"peak_per_10min"</span><span class="p">]</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"eemua_level"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eemua_level</span><span class="p">(</span><span class="n">avg</span><span class="p">,</span> <span class="n">peak</span><span class="p">)</span>
+        <span class="n">pr</span> <span class="o">=</span> <span class="n">priority_distribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pr</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">s</span><span class="p">[</span><span class="sa">f</span><span class="s2">"priority_</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'none'</span><span class="si">}</span><span class="s2">_share"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">s</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">diagnostic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">chattering_alarms</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span>
+        <span class="n">fl</span> <span class="o">=</span> <span class="n">fleeting_alarms</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="n">stale_alarms</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="n">top_bad_actors</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+            <span class="s2">"top1_alarm"</span><span class="p">:</span> <span class="n">top</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">top</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+            <span class="s2">"top1_share"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">top</span><span class="p">[</span><span class="s2">"share"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">top</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="s2">"n_chattering"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">ch</span><span class="p">[</span><span class="s2">"chattering"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"max_chatter_index"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ch</span><span class="p">[</span><span class="s2">"chatter_index"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="s2">"n_fleeting_alarms"</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">fl</span><span class="p">[</span><span class="s2">"fleeting_share"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fl</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"n_stale"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">),</span>
+            <span class="s2">"n_states"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">alarms</span><span class="p">),</span>
+        <span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">deployment</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mad</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"pct_rationalized"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"pct_with_action"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"pct_prioritized"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">})</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mad</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">occ</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span><span class="o">.</span><span class="n">alarms</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+            <span class="s2">"pct_rationalized"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"consequence"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+            <span class="s2">"pct_with_action"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"corrective_action"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+            <span class="s2">"pct_prioritized"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"priority"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+            <span class="s2">"pct_configured_never_raised"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">occ</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+            <span class="s2">"n_raised_not_configured"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">occ</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">])),</span>
+        <span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">scaling</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">days</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">span</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mf">86400.0</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alarms_per_tag_per_day"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">days</span><span class="p">,</span>
+               <span class="s2">"n_tags"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"tag"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">by</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">by</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">a</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">by</span><span class="p">):</span>
+                <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"per_day_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">/</span> <span class="n">days</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">audit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n_deviations"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"n_shelved"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"n_suppressed"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mad</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">running</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"n_deviations"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mad</span><span class="o">.</span><span class="n">audit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">running</span><span class="p">))</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"shelved"</span> <span class="ow">in</span> <span class="n">df</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"n_shelved"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"shelved"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"n_shelve_actions"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"SHELVE"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="k">if</span> <span class="s2">"suppressed"</span> <span class="ow">in</span> <span class="n">df</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"n_suppressed"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"suppressed"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">design</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"pct_alarms_in_normal_operation"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">})</span>
+        <span class="n">normal</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"Normal"</span><span class="p">,</span> <span class="s2">"Normal operation"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"pct_alarms_in_normal_operation"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">normal</span><span class="o">.</span><span class="n">mean</span><span class="p">())})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">operator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">actionability</span>
+
+        <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"actionability"</span><span class="p">:</span> <span class="n">actionability</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_window</span><span class="p">)[</span><span class="s2">"overall"</span><span class="p">]}</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">annunciated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"ack"</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+            <span class="n">ack</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"ack"</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"pct_acknowledged"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">ack</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"median_ack_time_s"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ack</span><span class="o">.</span><span class="n">median</span><span class="p">())</span> <span class="k">if</span> <span class="n">ack</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">ret</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"pct_rtn_before_ack"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(((</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="n">ack</span><span class="p">)</span> <span class="o">|</span> <span class="n">ack</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"n_operator_actions"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"action"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+<div class="viewcode-block" id="KPIReport.to_frame">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.KPIReport.html#alarmkit.kpi.KPIReport.to_frame">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Long table: ``category``, ``metric``, ``value``."""</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">cat</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"category"</span><span class="p">:</span> <span class="n">cat</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">v</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="KPIReport.compare">
+<a class="viewcode-back" href="../../api/generated/alarmkit.kpi.KPIReport.html#alarmkit.kpi.KPIReport.compare">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">KPIReport</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s2">"before"</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Side-by-side comparison with another report (before/after rationalisation)."""</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"category"</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">])[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"category"</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">])[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_chg</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">]]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+                <span class="k">return</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+        <span class="n">out</span><span class="p">[</span><span class="s2">"change_pct"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">_chg</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

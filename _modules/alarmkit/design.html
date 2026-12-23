@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alarmkit.design &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/alarmkit/design';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/_modules/alarmkit/design.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">alarmkit.design</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for alarmkit.design</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Design of informative alarms.</span>
+
+<span class="sd">Three views of alarm design are implemented:</span>
+
+<span class="sd">* **univariate limits, deadbands and delay-timers** judged by the false alarm</span>
+<span class="sd">  rate (FAR), missed alarm rate (MAR) and expected detection delay (EDD),</span>
+<span class="sd">  computed analytically with Markov chains (Adnan, Izadi &amp; Chen, 2011) or</span>
+<span class="sd">  empirically on recorded data;</span>
+<span class="sd">* **classification-based limits**: a decision tree that separates normal</span>
+<span class="sd">  operation from the faults chooses *which* variables to alarm and *where* to</span>
+<span class="sd">  put the limits in one step (Dörgő, Palazoglu &amp; Abonyi, PSEP 2021);</span>
+<span class="sd">* **multivariate and state-based alarms**: PCA-based :math:`T^2`/:math:`Q`</span>
+<span class="sd">  alarms and limits that follow the operating mode.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">ClassifierMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span><span class="p">,</span> <span class="n">export_text</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">MasterAlarmDatabase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.log</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">_runs</span><span class="p">,</span> <span class="n">alarm_state</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"far_mar"</span><span class="p">,</span> <span class="s2">"roc_table"</span><span class="p">,</span> <span class="s2">"optimal_limit"</span><span class="p">,</span> <span class="s2">"markov_performance"</span><span class="p">,</span> <span class="s2">"evaluate_alarm"</span><span class="p">,</span> <span class="s2">"design_alarm"</span><span class="p">,</span>
+           <span class="s2">"detection_delays"</span><span class="p">,</span> <span class="s2">"filter_signal"</span><span class="p">,</span> <span class="s2">"AlarmLimitTree"</span><span class="p">,</span> <span class="s2">"PCAAlarm"</span><span class="p">,</span> <span class="s2">"ModeBasedLimits"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="far_mar">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.far_mar.html#alarmkit.design.far_mar">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">far_mar</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Empirical false and missed alarm rate of a plain limit.</span>
+
+<span class="sd">    .. math:: \\mathrm{FAR}=\\int_{x_{tp}}^{\\infty} q(x)\\,dx,\\qquad</span>
+<span class="sd">              \\mathrm{MAR}=\\int_{-\\infty}^{x_{tp}} p(x)\\,dx</span>
+
+<span class="sd">    with :math:`q` and :math:`p` the densities in normal and abnormal</span>
+<span class="sd">    operation (thesis eqs. 2.1–2.2), estimated by the sample fractions.</span>
+
+<span class="sd">    &gt;&gt;&gt; far_mar([0, 1, 2, 3], [2, 4, 5, 6], 2.5)</span>
+<span class="sd">    (0.25, 0.25)</span>
+<span class="sd">    """</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">abnormal</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">high</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&lt;</span> <span class="n">limit</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;=</span> <span class="n">limit</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="roc_table">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.roc_table.html#alarmkit.design.roc_table">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">roc_table</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">n_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FAR and MAR over a range of limits (the ROC curve of an alarm)."""</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">abnormal</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">])</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">lim</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">n_points</span><span class="p">):</span>
+        <span class="n">f</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">far_mar</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">lim</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"limit"</span><span class="p">:</span> <span class="n">lim</span><span class="p">,</span> <span class="s2">"far"</span><span class="p">:</span> <span class="n">f</span><span class="p">,</span> <span class="s2">"mar"</span><span class="p">:</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"tpr"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">m</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="optimal_limit">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.optimal_limit.html#alarmkit.design.optimal_limit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">optimal_limit</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">n_points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">400</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Limit minimising ``weight * FAR + (1 - weight) * MAR``."""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">roc_table</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">n_points</span><span class="p">)</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="s2">"far"</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">weight</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">[</span><span class="s2">"mar"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"limit"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">cost</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))])</span></div>
+
+
+
+<div class="viewcode-block" id="filter_signal">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.filter_signal.html#alarmkit.design.filter_signal">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">filter_signal</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ma"</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Causal filter of a process signal before the alarm limit is applied.</span>
+
+<span class="sd">    Filtering reduces the overlap of the normal and abnormal distributions and</span>
+<span class="sd">    with it both the false and the missed alarm rates, at the price of a</span>
+<span class="sd">    detection delay, like a delay-timer but acting on the signal (Izadi et</span>
+<span class="sd">    al., 2009). ``kind``: ``"ma"`` (moving average of ``n`` samples), ``"ewma"``</span>
+<span class="sd">    (exponentially weighted, :math:`\\lambda=2/(n+1)`) or ``"median"``.</span>
+
+<span class="sd">    &gt;&gt;&gt; filter_signal([0, 0, 3, 0, 0], "median", 3).tolist()</span>
+<span class="sd">    [0.0, 0.0, 0.0, 0.0, 0.0]</span>
+<span class="sd">    """</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"ma"</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"ewma"</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">ewm</span><span class="p">(</span><span class="n">span</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"median"</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"kind must be 'ma', 'ewma' or 'median'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_chain</span><span class="p">(</span><span class="n">p_set</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p_reset</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n_on</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_off</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Transition matrix of the alarm with on/off delay-timers and hysteresis.</span>
+
+<span class="sd">    States 0..n_on-1: no alarm, with k consecutive samples beyond the limit;</span>
+<span class="sd">    states n_on..n_on+n_off-1: alarm, with k consecutive samples inside the</span>
+<span class="sd">    deadband-shifted limit.</span>
+<span class="sd">    """</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">n_on</span> <span class="o">+</span> <span class="n">n_off</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_on</span><span class="p">):</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">P</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">nxt</span> <span class="k">if</span> <span class="n">nxt</span> <span class="o">&lt;</span> <span class="n">n_on</span> <span class="k">else</span> <span class="n">n_on</span><span class="p">]</span> <span class="o">+=</span> <span class="n">p_set</span>
+        <span class="n">P</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p_set</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_off</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">n_on</span> <span class="o">+</span> <span class="n">k</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">P</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">nxt</span> <span class="o">&gt;=</span> <span class="n">n_off</span> <span class="k">else</span> <span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">p_reset</span>
+        <span class="n">P</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">n_on</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p_reset</span>
+    <span class="k">return</span> <span class="n">P</span>
+
+
+<div class="viewcode-block" id="markov_performance">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.markov_performance.html#alarmkit.design.markov_performance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">markov_performance</span><span class="p">(</span><span class="n">p_set_normal</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p_reset_normal</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p_set_abnormal</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p_reset_abnormal</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                       <span class="n">on_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FAR, MAR and EDD of an alarm with deadband and delay-timers (Markov chain).</span>
+
+<span class="sd">    The samples are assumed independent. ``p_set`` is the probability that a</span>
+<span class="sd">    sample is beyond the limit, ``p_reset`` that it is inside the</span>
+<span class="sd">    deadband-shifted limit, in normal and abnormal operation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``far`` (stationary probability of the alarm state in normal</span>
+<span class="sd">        operation), ``mar`` (of the no-alarm state in abnormal operation) and</span>
+<span class="sd">        ``edd`` (expected number of samples from the onset of the abnormality to</span>
+<span class="sd">        the alarm, starting from the no-alarm state).</span>
+
+<span class="sd">    &gt;&gt;&gt; r = markov_performance(0.05, 0.95, 0.9, 0.1, on_delay=1, off_delay=1)</span>
+<span class="sd">    &gt;&gt;&gt; round(r["far"], 3), round(r["edd"], 3)</span>
+<span class="sd">    (0.05, 1.111)</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stationary</span><span class="p">(</span><span class="n">P</span><span class="p">):</span>
+        <span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+        <span class="n">pi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">pi</span> <span class="o">/</span> <span class="n">pi</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+    <span class="n">Pn</span> <span class="o">=</span> <span class="n">_chain</span><span class="p">(</span><span class="n">p_set_normal</span><span class="p">,</span> <span class="n">p_reset_normal</span><span class="p">,</span> <span class="n">on_delay</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">)</span>
+    <span class="n">Pa</span> <span class="o">=</span> <span class="n">_chain</span><span class="p">(</span><span class="n">p_set_abnormal</span><span class="p">,</span> <span class="n">p_reset_abnormal</span><span class="p">,</span> <span class="n">on_delay</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">)</span>
+    <span class="n">pin</span><span class="p">,</span> <span class="n">pia</span> <span class="o">=</span> <span class="n">stationary</span><span class="p">(</span><span class="n">Pn</span><span class="p">),</span> <span class="n">stationary</span><span class="p">(</span><span class="n">Pa</span><span class="p">)</span>
+    <span class="n">far</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">pin</span><span class="p">[</span><span class="n">on_delay</span><span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">mar</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">pia</span><span class="p">[:</span><span class="n">on_delay</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="c1"># expected hitting time of the alarm states from state 0 under abnormal operation</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">Pa</span><span class="p">[:</span><span class="n">on_delay</span><span class="p">,</span> <span class="p">:</span><span class="n">on_delay</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">on_delay</span><span class="p">)</span> <span class="o">-</span> <span class="n">Q</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">on_delay</span><span class="p">))</span>
+        <span class="n">edd</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+        <span class="n">edd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"far"</span><span class="p">:</span> <span class="n">far</span><span class="p">,</span> <span class="s2">"mar"</span><span class="p">:</span> <span class="n">mar</span><span class="p">,</span> <span class="s2">"edd"</span><span class="p">:</span> <span class="n">edd</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="evaluate_alarm">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.evaluate_alarm.html#alarmkit.design.evaluate_alarm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate_alarm</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                   <span class="n">on_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"markov"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FAR, MAR and EDD of one alarm configuration from recorded data.</span>
+
+<span class="sd">    ``method="markov"`` estimates the per-sample probabilities from the data</span>
+<span class="sd">    and uses :func:`markov_performance`; ``method="empirical"`` runs the alarm</span>
+<span class="sd">    logic on the recorded sequences (``abnormal`` may be a list of abnormal</span>
+<span class="sd">    episodes; the delay is measured from each episode start).</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">abnormal</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">abnormal</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">abnormal</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">[</span><span class="n">abnormal</span><span class="p">]</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">eps</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">high</span><span class="p">:</span>
+        <span class="n">ps_n</span><span class="p">,</span> <span class="n">pr_n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&lt;=</span> <span class="n">limit</span> <span class="o">-</span> <span class="n">deadband</span><span class="p">)</span>
+        <span class="n">ps_a</span><span class="p">,</span> <span class="n">pr_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;=</span> <span class="n">limit</span> <span class="o">-</span> <span class="n">deadband</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ps_n</span><span class="p">,</span> <span class="n">pr_n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&lt;</span> <span class="n">limit</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;=</span> <span class="n">limit</span> <span class="o">+</span> <span class="n">deadband</span><span class="p">)</span>
+        <span class="n">ps_a</span><span class="p">,</span> <span class="n">pr_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">limit</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;=</span> <span class="n">limit</span> <span class="o">+</span> <span class="n">deadband</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"markov"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">markov_performance</span><span class="p">(</span><span class="n">ps_n</span><span class="p">,</span> <span class="n">pr_n</span><span class="p">,</span> <span class="n">ps_a</span><span class="p">,</span> <span class="n">pr_a</span><span class="p">,</span> <span class="n">on_delay</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">)</span>
+    <span class="n">sn</span> <span class="o">=</span> <span class="n">alarm_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">high</span><span class="p">,</span> <span class="n">deadband</span><span class="o">=</span><span class="n">deadband</span><span class="p">,</span> <span class="n">on_delay</span><span class="o">=</span><span class="n">on_delay</span><span class="p">,</span> <span class="n">off_delay</span><span class="o">=</span><span class="n">off_delay</span><span class="p">)</span>
+    <span class="n">delays</span><span class="p">,</span> <span class="n">missed</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">eps</span><span class="p">:</span>
+        <span class="n">se</span> <span class="o">=</span> <span class="n">alarm_state</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">limit</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">high</span><span class="p">,</span> <span class="n">deadband</span><span class="o">=</span><span class="n">deadband</span><span class="p">,</span> <span class="n">on_delay</span><span class="o">=</span><span class="n">on_delay</span><span class="p">,</span>
+                         <span class="n">off_delay</span><span class="o">=</span><span class="n">off_delay</span><span class="p">)</span>
+        <span class="n">missed</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">se</span><span class="p">)</span> <span class="o">-</span> <span class="n">se</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">se</span><span class="p">)</span>
+        <span class="n">delays</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">hit</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hit</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"far"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">sn</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s2">"mar"</span><span class="p">:</span> <span class="n">missed</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="s2">"edd"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">delays</span><span class="p">))</span> <span class="k">if</span> <span class="n">delays</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+            <span class="s2">"detected"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">delays</span><span class="p">)))}</span></div>
+
+
+
+<div class="viewcode-block" id="design_alarm">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.design_alarm.html#alarmkit.design.design_alarm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">design_alarm</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">limits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">deadbands</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">on_delays</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,),</span>
+                 <span class="n">off_delays</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="n">weights</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">max_far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">max_edd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"markov"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Grid search of limit, deadband and delay-timers.</span>
+
+<span class="sd">    The cost is ``w_far * FAR + w_mar * MAR + w_edd * EDD`` (``weights``);</span>
+<span class="sd">    optional constraints on FAR and EDD. Returns all evaluated configurations</span>
+<span class="sd">    sorted by cost (best first).</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">limits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">abnormal</span><span class="p">])</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">abnormal</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">abnormal</span><span class="p">)</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span> <span class="k">if</span> <span class="n">high</span> <span class="k">else</span> \
+            <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">lim</span> <span class="ow">in</span> <span class="n">limits</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">db</span> <span class="ow">in</span> <span class="n">deadbands</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">on</span> <span class="ow">in</span> <span class="n">on_delays</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">off</span> <span class="ow">in</span> <span class="n">off_delays</span><span class="p">:</span>
+                    <span class="n">r</span> <span class="o">=</span> <span class="n">evaluate_alarm</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">,</span> <span class="n">lim</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">high</span><span class="p">,</span> <span class="n">deadband</span><span class="o">=</span><span class="n">db</span><span class="p">,</span> <span class="n">on_delay</span><span class="o">=</span><span class="n">on</span><span class="p">,</span> <span class="n">off_delay</span><span class="o">=</span><span class="n">off</span><span class="p">,</span>
+                                       <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+                    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"limit"</span><span class="p">:</span> <span class="n">lim</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">:</span> <span class="n">db</span><span class="p">,</span> <span class="s2">"on_delay"</span><span class="p">:</span> <span class="n">on</span><span class="p">,</span> <span class="s2">"off_delay"</span><span class="p">:</span> <span class="n">off</span><span class="p">,</span> <span class="o">**</span><span class="n">r</span><span class="p">})</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">weights</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"cost"</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">df</span><span class="p">[</span><span class="s2">"far"</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">df</span><span class="p">[</span><span class="s2">"mar"</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">df</span><span class="p">[</span><span class="s2">"edd"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="mf">1e9</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">max_far</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"far"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">max_far</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">max_edd</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"edd"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">max_edd</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="detection_delays">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.detection_delays.html#alarmkit.design.detection_delays">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detection_delays</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="n">AlarmLog</span><span class="p">,</span> <span class="n">faults</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">alarms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="s2">"30min"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Delay from each fault onset to the first alarm (of ``alarms``) within ``horizon``.</span>
+
+<span class="sd">    ``faults`` needs ``start`` (and optionally ``fault_id``) columns, e.g. the</span>
+<span class="sd">    ``faults`` table of :class:`~alarmkit.datasets.PlantSimulator`.</span>
+
+<span class="sd">    The first alarm in the window counts as the detection even if it has nothing to do with</span>
+<span class="sd">    the fault: with frequent nuisance alarms a short delay may be a coincidence. Restrict</span>
+<span class="sd">    ``alarms`` to those related to the fault, and compare with the delays from random start</span>
+<span class="sd">    times in normal operation.</span>
+<span class="sd">    """</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">alarms_only</span><span class="p">()</span> <span class="k">if</span> <span class="n">alarms</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">log</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">alarms</span><span class="o">=</span><span class="n">alarms</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">horizon</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"fault_id"</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fault_id"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span>
+                     <span class="s2">"first_alarm"</span><span class="p">:</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                     <span class="s2">"delay_s"</span><span class="p">:</span> <span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">f</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+                     <span class="s2">"n_alarms"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------- decision-tree limits</span>
+<span class="n">_FEAT</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(max|min)\((.*)\)$"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_feature</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">_FEAT</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="AlarmLimitTree">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.AlarmLimitTree.html#alarmkit.design.AlarmLimitTree">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AlarmLimitTree</span><span class="p">(</span><span class="n">ClassifierMixin</span><span class="p">,</span> <span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Informative alarm limits from a decision tree (thesis, ch. 3).</span>
+
+<span class="sd">    The tree is trained to separate normal operation from the faults. Each</span>
+<span class="sd">    split ``x_k &lt;= kappa`` becomes an alarm limit on ``x_k``; the side of the</span>
+<span class="sd">    split that holds fewer normal samples is the alarm side (``HI`` when it is</span>
+<span class="sd">    the ``&gt; kappa`` side). The tree itself is the alarm-based fault</span>
+<span class="sd">    identification rule: the co-occurrence of the alarms along a path points to</span>
+<span class="sd">    the fault of the leaf. Features named ``max(v)``/``min(v)`` (from</span>
+<span class="sd">    :func:`~alarmkit.preprocessing.extrema_dataset` or</span>
+<span class="sd">    :class:`~alarmkit.preprocessing.MaxMinWindowFeatures`) give ``HI``/``LO``</span>
+<span class="sd">    limits on ``v``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    max_depth, min_samples_leaf, max_leaf_nodes, criterion, class_weight, random_state</span>
+<span class="sd">        Passed to :class:`sklearn.tree.DecisionTreeClassifier`.</span>
+<span class="sd">    normal_label : object</span>
+<span class="sd">        Label of normal operation.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tree_ : DecisionTreeClassifier</span>
+<span class="sd">    alarm_limits_ : DataFrame</span>
+<span class="sd">        ``node``, ``feature``, ``variable``, ``condition``, ``limit``,</span>
+<span class="sd">        ``samples``, ``normal_share_alarm_side``.</span>
+<span class="sd">    n_alarms_ : int</span>
+<span class="sd">        Number of distinct alarms the tree needs.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np, pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; rng = np.random.default_rng(0)</span>
+<span class="sd">    &gt;&gt;&gt; X = pd.DataFrame({"T": np.r_[rng.normal(0, 1, 200), rng.normal(5, 1, 100)],</span>
+<span class="sd">    ...                   "P": rng.normal(0, 1, 300)})</span>
+<span class="sd">    &gt;&gt;&gt; y = np.r_[np.zeros(200, int), np.ones(100, int)]</span>
+<span class="sd">    &gt;&gt;&gt; t = AlarmLimitTree(max_depth=1).fit(X, y)</span>
+<span class="sd">    &gt;&gt;&gt; t.alarm_limits_[["variable", "condition"]].values.tolist()</span>
+<span class="sd">    [['T', 'HI']]</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">min_samples_leaf</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_leaf_nodes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">criterion</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"gini"</span><span class="p">,</span> <span class="n">class_weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normal_label</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_depth</span> <span class="o">=</span> <span class="n">max_depth</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_samples_leaf</span> <span class="o">=</span> <span class="n">min_samples_leaf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_leaf_nodes</span> <span class="o">=</span> <span class="n">max_leaf_nodes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span> <span class="o">=</span> <span class="n">criterion</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">class_weight</span> <span class="o">=</span> <span class="n">class_weight</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normal_label</span> <span class="o">=</span> <span class="n">normal_label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">=</span> <span class="n">random_state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="n">Xd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">Xd</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">min_samples_leaf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">min_samples_leaf</span><span class="p">,</span>
+                                            <span class="n">max_leaf_nodes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_leaf_nodes</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">criterion</span><span class="p">,</span>
+                                            <span class="n">class_weight</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">class_weight</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xd</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">classes_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="o">.</span><span class="n">classes_</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_extract</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_extract</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="o">.</span><span class="n">tree_</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span>
+        <span class="n">ni</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">normal_label</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normal_label</span> <span class="ow">in</span> <span class="bp">cls</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">node_count</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">children_left</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">==</span> <span class="n">t</span><span class="o">.</span><span class="n">children_right</span><span class="p">[</span><span class="n">node</span><span class="p">]:</span>
+                <span class="k">continue</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">feature</span><span class="p">[</span><span class="n">node</span><span class="p">]]</span>
+            <span class="n">kind</span><span class="p">,</span> <span class="n">var</span> <span class="o">=</span> <span class="n">_parse_feature</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="n">L</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">children_left</span><span class="p">[</span><span class="n">node</span><span class="p">],</span> <span class="n">t</span><span class="o">.</span><span class="n">children_right</span><span class="p">[</span><span class="n">node</span><span class="p">]</span>
+            <span class="n">vL</span><span class="p">,</span> <span class="n">vR</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">value</span><span class="p">[</span><span class="n">L</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="o">.</span><span class="n">value</span><span class="p">[</span><span class="n">R</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">shL</span> <span class="o">=</span> <span class="n">vL</span><span class="p">[</span><span class="n">ni</span><span class="p">]</span> <span class="o">/</span> <span class="n">vL</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">if</span> <span class="n">ni</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vL</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">else</span> <span class="mf">0.5</span>
+            <span class="n">shR</span> <span class="o">=</span> <span class="n">vR</span><span class="p">[</span><span class="n">ni</span><span class="p">]</span> <span class="o">/</span> <span class="n">vR</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">if</span> <span class="n">ni</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vR</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">else</span> <span class="mf">0.5</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"max"</span><span class="p">:</span>
+                <span class="n">cond</span> <span class="o">=</span> <span class="s2">"HI"</span>
+            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"min"</span><span class="p">:</span>
+                <span class="n">cond</span> <span class="o">=</span> <span class="s2">"LO"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">cond</span> <span class="o">=</span> <span class="s2">"HI"</span> <span class="k">if</span> <span class="n">shR</span> <span class="o">&lt;=</span> <span class="n">shL</span> <span class="k">else</span> <span class="s2">"LO"</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"node"</span><span class="p">:</span> <span class="n">node</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="n">f</span><span class="p">,</span> <span class="s2">"variable"</span><span class="p">:</span> <span class="n">var</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="n">cond</span><span class="p">,</span>
+                         <span class="s2">"limit"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">threshold</span><span class="p">[</span><span class="n">node</span><span class="p">]),</span> <span class="s2">"samples"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">n_node_samples</span><span class="p">[</span><span class="n">node</span><span class="p">]),</span>
+                         <span class="s2">"normal_share_alarm_side"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">shR</span> <span class="k">if</span> <span class="n">cond</span> <span class="o">==</span> <span class="s2">"HI"</span> <span class="k">else</span> <span class="n">shL</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alarm_limits_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"node"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">,</span> <span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">,</span>
+                                                         <span class="s2">"samples"</span><span class="p">,</span> <span class="s2">"normal_share_alarm_side"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_alarms_</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alarm_limits_</span><span class="p">[[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict_proba</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+
+<div class="viewcode-block" id="AlarmLimitTree.rules">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.AlarmLimitTree.html#alarmkit.design.AlarmLimitTree.rules">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rules</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">class_names</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The tree as readable alarm rules."""</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">((</span><span class="n">class_names</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">classes_</span><span class="p">]</span>
+        <span class="n">txt</span> <span class="o">=</span> <span class="n">export_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tree_</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span><span class="p">),</span> <span class="n">class_names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">txt</span></div>
+
+
+<div class="viewcode-block" id="AlarmLimitTree.to_mad">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.AlarmLimitTree.html#alarmkit.design.AlarmLimitTree.to_mad">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_mad</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">deadband</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MasterAlarmDatabase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The designed limits as a master alarm database (one alarm per variable, condition and limit)."""</span>
+        <span class="n">lim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">alarm_limits_</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">([</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">])</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">lim</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">]):</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="s2">"HI"</span><span class="p">))</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()):</span>
+                <span class="n">cond</span> <span class="o">=</span> <span class="n">c</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"tag"</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="n">cond</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"limit"</span><span class="p">],</span> <span class="s2">"deadband"</span><span class="p">:</span> <span class="n">deadband</span><span class="p">,</span>
+                             <span class="s2">"priority"</span><span class="p">:</span> <span class="n">priority</span><span class="p">,</span> <span class="s2">"consequence"</span><span class="p">:</span> <span class="s2">"fault indicator (decision tree)"</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">MasterAlarmDatabase</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="AlarmLimitTree.identify">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.AlarmLimitTree.html#alarmkit.design.AlarmLimitTree.identify">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">identify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X_process</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Online fault identification: the tree applied to sliding-window extrema.</span>
+
+<span class="sd">        For trees trained on ``max(v)``/``min(v)`` features; ``window`` is the</span>
+<span class="sd">        length (samples) of the sliding window.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxMinWindowFeatures</span>
+
+        <span class="n">F</span> <span class="o">=</span> <span class="n">MaxMinWindowFeatures</span><span class="p">(</span><span class="n">window</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_process</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_process</span><span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"max(</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X_process</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"min(</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X_process</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+        <span class="n">Fd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">names</span><span class="p">)[</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Fd</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------- multivariate alarms</span>
+<div class="viewcode-block" id="PCAAlarm">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.PCAAlarm.html#alarmkit.design.PCAAlarm">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PCAAlarm</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""PCA-based multivariate alarm on Hotelling's :math:`T^2` and the :math:`Q` (SPE) statistic.</span>
+
+<span class="sd">    Fitted on normal operation; ``predict`` returns 1 where either statistic</span>
+<span class="sd">    exceeds its control limit (Kondaveeti, Shah &amp; Izadi, 2009 use these</span>
+<span class="sd">    statistics to generate fewer, more informative alarms).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_components : int or float</span>
+<span class="sd">        Number of components, or explained-variance fraction.</span>
+<span class="sd">    alpha : float</span>
+<span class="sd">        Confidence level of the control limits.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.99</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_components</span> <span class="o">=</span> <span class="n">n_components</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scale_</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scale_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">scale_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">mean_</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_</span>
+        <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">ev</span> <span class="o">=</span> <span class="n">s</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_components</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_components</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">ev</span><span class="p">)</span> <span class="o">/</span> <span class="n">ev</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_components</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_components</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k_</span> <span class="o">=</span> <span class="n">k</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">components_</span> <span class="o">=</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eigenvalues_</span> <span class="o">=</span> <span class="n">ev</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">t2_limit_</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">))</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">f</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">rest</span> <span class="o">=</span> <span class="n">ev</span><span class="p">[</span><span class="n">k</span><span class="p">:]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rest</span><span class="p">):</span>
+            <span class="n">th1</span><span class="p">,</span> <span class="n">th2</span><span class="p">,</span> <span class="n">th3</span> <span class="o">=</span> <span class="n">rest</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="p">(</span><span class="n">rest</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="p">(</span><span class="n">rest</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+            <span class="n">h0</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">th1</span> <span class="o">*</span> <span class="n">th3</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">th2</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="n">ca</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">q_limit_</span> <span class="o">=</span> <span class="n">th1</span> <span class="o">*</span> <span class="p">(</span><span class="n">ca</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">th2</span> <span class="o">*</span> <span class="n">h0</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">th1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">th2</span> <span class="o">*</span> <span class="n">h0</span> <span class="o">*</span> <span class="p">(</span><span class="n">h0</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">th1</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">h0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">q_limit_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">statistics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">mean_</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">components_</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">t2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">T</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">eigenvalues_</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">T</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">components_</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">E</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">index</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"T2"</span><span class="p">:</span> <span class="n">t2</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">:</span> <span class="n">q</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">statistics</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">((</span><span class="n">s</span><span class="p">[</span><span class="s2">"T2"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">t2_limit_</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">q_limit_</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<div class="viewcode-block" id="PCAAlarm.contributions">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.PCAAlarm.html#alarmkit.design.PCAAlarm.contributions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">contributions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Squared residual contribution of each variable to :math:`Q`."""</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">mean_</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="p">(</span><span class="n">Z</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">components_</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">components_</span>
+        <span class="k">return</span> <span class="n">E</span> <span class="o">**</span> <span class="mi">2</span></div>
+
+
+<div class="viewcode-block" id="PCAAlarm.to_log">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.PCAAlarm.html#alarmkit.design.PCAAlarm.to_log">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"PCA"</span><span class="p">,</span> <span class="n">on_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">off_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Annunciations of the T²/Q alarms (with delay-timers) as an :class:`AlarmLog`."""</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">statistics</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">stat</span><span class="p">,</span> <span class="n">lim</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"T2"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">t2_limit_</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Q"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q_limit_</span><span class="p">)):</span>
+            <span class="n">st</span> <span class="o">=</span> <span class="n">alarm_state</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">stat</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">lim</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">on_delay</span><span class="o">=</span><span class="n">on_delay</span><span class="p">,</span> <span class="n">off_delay</span><span class="o">=</span><span class="n">off_delay</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_runs</span><span class="p">(</span><span class="n">st</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">stat</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"tag"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">:</span> <span class="n">stat</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">X</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">a</span><span class="p">],</span>
+                             <span class="s2">"end"</span><span class="p">:</span> <span class="n">X</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="k">if</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">NaT</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">AlarmLog</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"alarm"</span><span class="p">,</span> <span class="s2">"tag"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">]))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ModeBasedLimits">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.ModeBasedLimits.html#alarmkit.design.ModeBasedLimits">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModeBasedLimits</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""State-based (mode-dependent) alarm limits.</span>
+
+<span class="sd">    Limits are placed at quantiles of normal data separately for every</span>
+<span class="sd">    operating mode, so that a change of throughput does not raise alarms that</span>
+<span class="sd">    are normal for the new mode (dynamic / state-based alarming, Wang &amp; Chen</span>
+<span class="sd">    2016; ISA-18.2 "designed suppression").</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    quantile : float</span>
+<span class="sd">    margin : float</span>
+<span class="sd">        Extra margin as a fraction of the per-mode range.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.999</span><span class="p">,</span> <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">deadband_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">quantile</span> <span class="o">=</span> <span class="n">quantile</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">=</span> <span class="n">margin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deadband_fraction</span> <span class="o">=</span> <span class="n">deadband_fraction</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">modes</span><span class="p">):</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">limits_</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">modes</span><span class="p">):</span>
+            <span class="n">Xm</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">modes</span> <span class="o">==</span> <span class="n">m</span><span class="p">]</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="n">x</span> <span class="o">=</span> <span class="n">Xm</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+                <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">quantile</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quantile</span><span class="p">])</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span>
+                <span class="n">rows</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"HI"</span><span class="p">:</span> <span class="n">hi</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">*</span> <span class="n">r</span><span class="p">,</span> <span class="s2">"LO"</span><span class="p">:</span> <span class="n">lo</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">margin</span> <span class="o">*</span> <span class="n">r</span><span class="p">,</span> <span class="s2">"deadband"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">deadband_fraction</span> <span class="o">*</span> <span class="n">r</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">limits_</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">rows</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_mad</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MasterAlarmDatabase</span><span class="p">:</span>
+        <span class="n">lim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limits_</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">MasterAlarmDatabase</span><span class="o">.</span><span class="n">from_limits</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="p">{</span><span class="s2">"HI"</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"HI"</span><span class="p">],</span> <span class="s2">"LO"</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"LO"</span><span class="p">]}</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lim</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+                                               <span class="n">deadband</span><span class="o">=</span><span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"deadband"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lim</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+
+<div class="viewcode-block" id="ModeBasedLimits.apply">
+<a class="viewcode-back" href="../../api/generated/alarmkit.design.ModeBasedLimits.html#alarmkit.design.ModeBasedLimits.apply">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">modes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AlarmLog</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Alarms raised with the limits of the current mode."""</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span>
+        <span class="n">logs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="n">modes</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">modes</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="kc">True</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">change</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">change</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">modes</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">limits_</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">logs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_mad</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">e</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">logs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="o">*</span><span class="n">logs</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="n">logs</span> <span class="k">else</span> <span class="n">AlarmLog</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"alarm"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"start"</span><span class="p">:</span> <span class="p">[]}))</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

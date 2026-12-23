@@ -1,0 +1,6 @@
+﻿alarmkit.patterns.RELATIONS
+===========================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autodata:: RELATIONS

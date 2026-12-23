@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Nuisance alarms: chattering, fleeting and standing · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Nuisance alarms distort every statistic and every model computed from an alarm log, so they are removed first." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html" />
+<meta property="og:title" content="4 Nuisance alarms: chattering, fleeting and standing · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Nuisance alarms distort every statistic and every model computed from an alarm log, so they are removed first." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html#chapter","name":"4 Nuisance alarms: chattering, fleeting and standing","url":"https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html","description":"Nuisance alarms distort every statistic and every model computed from an alarm log, so they are removed first.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li class='current'><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesnuisanceplotdelaysanddurationspy2"></span><span id="examplesnuisanceplotdelaysanddurationspy1"></span><span id="examplesnuisanceplotdelaysanddurationspy"></span><span id="examplesnuisanceplotchatterindexpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="nuisance-alarms-chattering-fleeting-and-standing"><span class="titlemark">Chapter 4</span><br/> <a id="x6-240004"></a>Nuisance alarms: chattering, fleeting and standing</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Nuisance alarms distort every statistic and every model computed from an
+alarm log, so they are removed first. This chapter quantifies chattering with the
+chatter index, removes chattering annunciations with the run-length based filter
+of the thesis, and replays delay-timers and duration limits on the recorded log to
+see what they would have removed before anything is changed in the control
+system.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/></colgroup><tr id="TBL-28-1-"><td class="td01" id="TBL-28-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-28-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  and
+  assessment
+  (H)
+  finds
+  them,
+  detailed
+  design
+  (D)
+  removes
+  them,
+  maintenance
+  (G)
+  handles
+  alarms
+  that
+  stand
+  because
+  equipment
+  is
+  out
+  of
+  service</span> </p></td>
+</tr><tr id="TBL-28-2-"><td class="td01" id="TBL-28-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-28-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">No
+  chattering
+  or
+  fleeting
+  alarms;
+  fewer
+  than
+  five
+  stale
+  alarms;
+  deadbands
+  and
+  delays
+  chosen
+  by
+  signal
+  type;
+  shelving
+  controlled
+  and
+  time-limited</span> </p></td>
+</tr><tr id="TBL-28-3-"><td class="td01" id="TBL-28-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-28-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Which
+  annunciations
+  carry
+  no
+  information
+  for
+  the
+  operator,
+  why
+  are
+  they
+  raised,
+  and
+  which
+  remedy
+  removes
+  them
+  at
+  the
+  least
+  cost
+  in
+  detection
+  delay?</span> </p></td>
+</tr><tr id="TBL-28-4-"><td class="td01" id="TBL-28-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-28-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  log
+  with
+  activation
+  and
+  return-to-normal
+  times</span> </p></td>
+</tr><tr id="TBL-28-5-"><td class="td01" id="TBL-28-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-28-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Chatter
+  index
+  and
+  run-length
+  limit
+  of
+  every
+  alarm;
+  a
+  cleaned
+  log;
+  the
+  predicted
+  effect
+  of
+  delay-timers</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-4-1"><span class="titlemark">4.1   </span> <a id="x6-250004.1"></a>Where nuisance alarms come from</h3>
+<!-- l. 14 --><p class="noindent">A nuisance alarm is an alarm that annunciates excessively, unnecessarily, or does
+not return to normal after the correct response was taken [<a id="x6-25001"></a><a id="page.93"></a><a href="#X0-isa_2016">5</a>]. The definition
+covers three behaviours with three different mechanisms. A <span class="ec-lmri-10x-x-109">chattering </span>alarm goes
+in and out of alarm many times in a short period. It arises when a variable stays
+near its limit and something moves it back and forth across it: measurement
+noise, a control loop that oscillates, the on–off cycle of a pump. A <span class="ec-lmri-10x-x-109">fleeting </span>alarm
+activates and clears once, within seconds; the cause is a spike, such as a pressure
+surge when a valve opens. A <span class="ec-lmri-10x-x-109">standing </span>or stale alarm stays active for
+hours or days, because its limit lies inside the normal operating range of
+some operating mode, or because the equipment it watches is out of
+service.
+</p><!-- l. 16 --><p class="indent">   All three are failures of design, and none says anything about the state of the
+plant. They matter for two reasons. For the operator, every such annunciation is
+an interruption that trains the habit of ignoring alarms. For the analyst, they are
+the largest source of error in everything that follows: a chattering alarm is
+correlated with every other alarm that happens to be active while it chatters, it
+fills the frequent patterns, and it pushes the alarm rate over the flood threshold.
+For this reason the cleaning of this chapter precedes every other analysis of the
+book.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-2"><span class="titlemark">4.2   </span> <a id="x6-260004.2"></a>Run lengths and the chatter index</h3>
+<!-- l. 20 --><p class="noindent">A chattering alarm activates and returns to normal repeatedly within a short
+time, usually because a noisy or oscillating variable sits at the limit. ISA-18.2
+calls an alarm chattering when it activates three or more times in a minute [<a href="#X0-isa_2016">5</a>];
+Hollifield and Habibi estimate that chattering alarms make up a large share of
+all annunciations in plants that have never been rationalised [<a id="x6-26001"></a><a href="#X0-hollifield_2011">7</a>]. They
+violate the basic rule that every alarm should require a response: no
+operator can respond to an alarm that clears in seconds and returns in
+seconds.
+</p><!-- l. 22 --><p class="indent">   The chatter index of Kondaveeti et al. [<a id="x6-26002"></a><a href="#X0-kondaveeti_2013_chatter">31</a>, <a id="x6-26003"></a><a href="#X0-naghoosi_2011_chatter">32</a>] quantifies
+chattering from the run lengths of an alarm, the times
+                                                                     
+
+                                                                     
+<!-- l. 22 --><math display="inline"><mi>r</mi></math>
+between two consecutive activations of the same state. With
+<!-- l. 22 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>r</mi></mrow></msub></math> the number of
+run lengths of <!-- l. 22 --><math display="inline"><mi>r</mi></math>
+seconds, the run-length distribution normalised to a probability
+function, and every run length weighted by its frequency
+<!-- l. 22 --><math display="inline"><mn>1</mn><mo>∕</mo><mi>r</mi></math>,
+</p><table class="equation"><tr><td>
+<!-- l. 23 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x6-26004r1"></mstyle><!-- endlabel --><mi>ψ</mi><mo>=</mo><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>r</mi></mrow></munder><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>r</mi></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow>
+<mrow><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mo>′</mo></mrow></msup></mrow></munder><msub><mrow><mi>n</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mo>′</mo></mrow></msup></mrow></msub></mrow></mfrac><mo>.</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 25 --><p class="noindent">Short run lengths dominate the sum, so
+<!-- l. 26 --><math display="inline"><mi>ψ</mi></math> is large
+exactly when the alarm returns quickly. The ISA-18.2 definition gives the cut-off
+<!-- l. 26 --><math display="inline"><mi>ψ</mi><mo>=</mo><mn>3</mn><mo>∕</mo><mn>60</mn><mo>=</mo><mn>0.05</mn></math> alarms per
+second. Because a malfunction lasts a finite time, the thesis ignores run lengths longer than
+a horizon <!-- l. 26 --><math display="inline"><mi>τ</mi></math>
+(1200 s for the delayed-coker plant); the result is the modified index
+<!-- l. 26 --><math display="inline"><msub><mrow><mi>ψ</mi></mrow><mrow><mi>τ</mi></mrow></msub></math>
+[<a id="x6-26005"></a><a id="page.94"></a><a href="#X0-dorgo_2018_hierarchical">22</a>].
+</p><!-- l. 28 --><p class="indent">   A small example shows how the index behaves. Suppose an alarm activates at 0, 10,
+20 and 30 seconds and once more at 330 seconds. Its run lengths are 10, 10, 10 and 300
+seconds, so <!-- l. 28 --><math display="inline"><mrow><msub><mrow><mi>P</mi></mrow><mrow><mn>10</mn></mrow></msub><mo>=</mo><mn>0.75</mn></mrow></math>
+and <!-- l. 28 --><math display="inline"><mrow><msub><mrow><mi>P</mi></mrow><mrow><mn>300</mn></mrow></msub><mo>=</mo><mn>0.25</mn></mrow></math>,
+and </p><table class="equation-star"><tr><td>
+<!-- l. 29 --><math class="equation" display="block"><mrow><mi>ψ</mi><mo>=</mo><mfrac><mrow><mn>0.75</mn></mrow>
+<mrow><mn>10</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>0.25</mn></mrow>
+<mrow><mn>300</mn></mrow></mfrac><mo>=</mo><mn>0.075</mn><mo>+</mo><mn>0.0008</mn><mo>=</mo><mn>0.076</mn><mo>.</mo></mrow></math></td></tr></table>
+<!-- l. 32 --><p class="indent">   The three short run lengths contribute almost everything, the long
+one almost nothing. The index can be read as the mean activation
+frequency of the alarm while it is repeating: 0.076 activations per
+second is four and a half per minute, above the three per minute of
+the standard. An alarm that returned every 300 seconds would have
+<!-- l. 32 --><math display="inline"><mi>ψ</mi><mo>=</mo><mn>0.003</mn></math>, and
+one that returned every 20 seconds exactly the cut-off.
+</p>
+<!-- l. 34 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x6-26006r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ci</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.chatter_index(log, tau=1200)</span> 
+</span><span class="label"><a id="x6-26007r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ci</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-26008r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">kpi</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">chattering_alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tau=1200).head(3).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">03_nuisance/plot_01_chatter_index</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/03_nuisance/plot_01_chatter_index.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 34 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_01_chatter_index.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 36 --></p><p class="indent">   In the benchmark plant one alarm chatters by both definitions: the motor
+current of the compressor, which oscillates around its limit during surges. Its
+modified index is 0.072, against 0.026 for the next alarm, and in more than
+eleven thousand one-minute windows it activated three or more times.
+Figure <a href="#runlength-distributions">4.1</a> compares its run-length distribution with that of a healthy
+alarm.
+</p>
+<figure class="figure">
+<!-- l. 38 --><p class="noindent" id="runlength-distributions"><img alt="Figure 4.1" class="exfig" src="figures/03_nuisance/plot_01_chatter_index_1.png"/> <a id="x6-26011r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1. </span></span><span class="content"><span class="ec-lmr-10">Run-length distributions of the chattering compressor motor-current
+alarm (left) and of the separator level alarm (right), with their chatter indices.</span> </span></figcaption><!-- tex4ht:label?: x6-26011r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_01_chatter_index.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_nuisance/plot_01_chatter_index.html" target="_blank" rel="noopener">Example <code>plot_01_chatter_index.py</code> in the gallery</a></p></figure>
+<!-- l. 40 --><p class="indent">   The chatter index depends on the sampling of the alarm logic. With a
+five-second scan, the shortest possible run length is ten seconds, which caps the
+index at 0.1; an alarm can chatter in the ISA-18.2 sense and still have an index
+below 0.05. The function <span class="ec-lmtt-10x-x-109">chattering_alarms </span>therefore reports both
+criteria.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-3"><span class="titlemark">4.3   </span> <a id="x6-270004.3"></a>Run-length based cleaning</h3>
+<!-- l. 44 --><p class="noindent">Removing a chattering alarm from the analysis would remove its informative
+annunciations too. The thesis instead removes the annunciations
+that make the alarm chatter (app. 9.3 of [<a id="x6-27001"></a><a id="page.98"></a><a href="#X0-dorgo_2021_thesis">1</a>]). The probabilities
+<!-- l. 44 --><math display="inline"><mrow><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>∕</mo><mi>r</mi></mrow></math>
+are summed from the longest run length downwards; the run length
+<!-- l. 44 --><math display="inline"><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup></math> at
+which the sum reaches the cut-off splits the distribution into an informative part
+and a chattering part, and the first activation of every pair of activations closer
+than <!-- l. 44 --><math display="inline"><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>
+is dropped. Each alarm gets its own limit, chosen from its own data.
+<span class="ec-lmtt-10x-x-109">ChatterFilter </span>learns the limits in <span class="ec-lmtt-10x-x-109">fit </span>and applies them in <span class="ec-lmtt-10x-x-109">transform</span>; with
+<span class="ec-lmtt-10x-x-109">method="merge" </span>it instead merges activations that follow each other within a
+fixed gap, the effect of an off-delay timer.
+</p><!-- l. 46 --><p class="indent">   In the small example above, the contribution of the longest run length,
+<!-- l. 46 --><math display="inline"><mn>0.25</mn><mo>∕</mo><mn>300</mn><mo>=</mo><mn>0.0008</mn></math>,
+is below the cut-off, and adding the next one,
+<!-- l. 46 --><math display="inline"><mn>0.75</mn><mo>∕</mo><mn>10</mn></math>, exceeds it. The limit
+is therefore <!-- l. 46 --><math display="inline"><mrow><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mn>300</mn></mrow></math> seconds:
+the activations at 0, 10 and 20 seconds, each followed by another one within the
+limit, are dropped, and those at 30 and 330 seconds remain. One activation
+survives from the burst, the last one, so the information that the alarm was
+active in that period is kept, and its chatter is not. Algorithm <a href="#x6-27002r1">4.1</a> states the
+procedure.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web2x.svg"/><a id="x6-27002r1"></a><a id="x6-27003r1"></a><a id="x6-27004r1"></a><a id="x6-27005r2"></a><a id="x6-27006r3"></a><a id="x6-27007r4"></a><a id="x6-27008r5"></a>
+</p><div class="box apibox">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtk-10x-x-109">ChatterFilter(method="runlength", tau=1200, cutoff=0.05, min_count=10,
+merge_gap=60)</span>
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmtt-10x-x-109">tau</span>: horizon of the modified index in seconds; set it to the longest time in
+which two activations can belong to the same malfunction. <span class="ec-lmtt-10x-x-109">cutoff</span>: the chatter
+index above which an alarm is treated; 0.05 is the three activations per minute of
+ISA-18.2, and a lower value cleans more aggressively. <span class="ec-lmtt-10x-x-109">min_count</span>: alarms with
+fewer activations are left alone, because their run-length distribution is not
+reliable. <span class="ec-lmtt-10x-x-109">method="merge" </span>with <span class="ec-lmtt-10x-x-109">merge_gap </span>joins activations closer than the gap
+into one annunciation instead. After <span class="ec-lmtt-10x-x-109">fit</span>, <span class="ec-lmtt-10x-x-109">thresholds_ </span>holds the limit
+<!-- l. 61 --><math display="inline"><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup></math> of
+every treated alarm; it should be inspected, since a limit of many minutes
+means that the alarm does not chatter but repeats, which is a different
+problem.
+</p>
+</div>
+<!-- l. 64 --><pre class="lstinputlisting" id="listing-15"><span class="label"><a id="x6-27009r91"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ChatterFilter(tau=1200, cutoff=0.05).fit(log)</span> 
+</span><span class="label"><a id="x6-27010r92"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cf.transform(log)</span> 
+</span><span class="label"><a id="x6-27011r93"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">run</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">length</span></span><span style="color:#008662"> <span class="ec-lmtt-9">limits:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{k:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cf.thresholds_.items()})</span> 
+</span><span class="label"><a id="x6-27012r94"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">I</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"> <span class="ec-lmtt-9">activations:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">I</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">I</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-27013r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ci_after</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.chatter_index(clean, tau=1200)</span> 
+</span><span class="label"><a id="x6-27014r96"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">chatter</span></span><span style="color:#008662"> <span class="ec-lmtt-9">index after:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ci_after</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">I</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">4))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">03_nuisance/plot_01_chatter_index</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/03_nuisance/plot_01_chatter_index.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 64 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_01_chatter_index.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 66 --></p><p class="indent">   The filter finds a limit of 15 seconds for the motor-current alarm and removes
+61 percent of its activations, which brings its index down to 0.019 (fig. <a href="#chatter-indices-before-and-after-cleaning">4.2</a>). The
+other alarms are untouched.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="chatter-indices-before-and-after-cleaning"><img alt="Figure 4.2" class="exfig" src="figures/03_nuisance/plot_01_chatter_index_2.png"/> <a id="x6-27017r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2. </span></span><span class="content"><span class="ec-lmr-10">Modified chatter indices of the worst alarms before and after the
+run-length based cleaning, with the cut-off of three alarms per minute.</span> </span></figcaption><!-- tex4ht:label?: x6-27017r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-4-4"><span class="titlemark">4.4   </span> <a id="x6-280004.4"></a>Delay-timers and what they would have done</h3>
+<!-- l. 72 --><p class="noindent">The classic remedies of nuisance alarms are configured in the control system. A
+deadband requires the variable to return beyond the limit by a margin before the
+alarm clears; an on-delay requires the condition to persist for some time before
+the alarm is raised; an off-delay requires the variable to stay normal for
+some time before the alarm clears [<a id="x6-28001"></a><a id="page.103"></a><a href="#X0-izadi_2009_introduction">27</a>]. Each of them acts on a different
+cause. The deadband answers noise around the limit and adds no delay to
+the activation, only to the clearing. The on-delay answers spikes and
+fleeting alarms and delays every activation by its length. The off-delay
+answers chattering by holding the alarm through its short returns to
+normal; it adds no delay to the detection, but the alarm stays on the
+list longer. EEMUA 191 and ISA-18.2 recommend starting values by
+signal type, with deadbands of a few percent of the range and delays from
+about fifteen seconds for flow and pressure to a minute for level and
+temperature [<a id="x6-28002"></a><a href="#X0-eemua_2013">2</a>, <a id="x6-28003"></a><a href="#X0-isa_2016">5</a>]; chapter <a href="05-designing-informative-alarms.html#designing-informative-alarms">5</a> quantifies the trade-off between nuisance and
+delay for a given signal. Before changing anything in a running plant, an
+engineer wants to know what a delay-timer would have done to the recorded
+history. <span class="ec-lmtt-10x-x-109">DelayTimerFilter </span>replays on- and off-delays on a log without
+process data: annunciations shorter than the on-delay disappear, the others
+start later; annunciations that return within the off-delay merge with the
+previous one. The function <span class="ec-lmtt-10x-x-109">delay_what_if </span>tabulates the effect for a grid of
+settings.
+</p>
+<div class="box apibox">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtk-10x-x-109">DelayTimerFilter(on_delay=0, off_delay=0, alarms=None)</span>
+</p><!-- l. 75 --><p class="indent"> <span class="ec-lmtt-10x-x-109">on_delay</span>: seconds an alarm condition must persist; shorter annunciations are
+removed, longer ones start later. <span class="ec-lmtt-10x-x-109">off_delay</span>: seconds the condition must be
+absent; annunciations that return sooner are merged. <span class="ec-lmtt-10x-x-109">alarms</span>: restrict the
+timers to some alarms, as a real configuration would. The replay works
+on the recorded intervals and therefore cannot know about excursions
+that the existing timers already hid; it gives the additional effect of a
+setting.
+</p>
+</div>
+<!-- l. 78 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x6-28004r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.top_bad_actors(log, 6)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x6-28005r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.rationalization.delay_what_if(log, alarms=top, on_delays=(0, 10, 30, 60), off_delays=(0, 30, 120))</span> 
+</span><span class="label"><a id="x6-28006r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= wi[(wi.on_delay == 10) &amp; (wi.off_delay == 120)].set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reduction</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x6-28007r63"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">03_nuisance/plot_02_delays_and_durations</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/03_nuisance/plot_02_delays_and_durations.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 78 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_02_delays_and_durations.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 80 --></p><p class="indent">   A ten-second on-delay with a two-minute off-delay would have removed
+92 percent of the annunciations of the chattering alarm and about two
+fifths of those of the feed-flow alarms, at the price of ten seconds of delay
+(fig. <a href="#what-delaytimers-would-have-removed">4.3</a>).
+</p>
+<figure class="figure">
+<!-- l. 82 --><p class="noindent" id="what-delaytimers-would-have-removed"><img alt="Figure 4.3" class="exfig" src="figures/03_nuisance/plot_02_delays_and_durations_1.png"/> <a id="x6-28010r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3.  </span></span><span class="content"><span class="ec-lmr-10">Share  of  the  annunciations  of  the  six  worst  alarms  that  on-  and
+off-delay timers would have removed from the recorded log.</span> </span></figcaption><!-- tex4ht:label?: x6-28010r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_02_delays_and_durations.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_nuisance/plot_02_delays_and_durations.html" target="_blank" rel="noopener">Example <code>plot_02_delays_and_durations.py</code> in the gallery</a></p></figure>
+<!-- l. 84 --><p class="indent">   The table is read row by row, and the rows differ in kind. For the
+motor-current alarm a ten-second on-delay alone removes 97 percent of the
+annunciations and a thirty-second off-delay alone 74 percent: its annunciations
+are short and follow each other quickly, the two marks of chattering, and either
+timer cures it. The flow and temperature alarms behave differently. A ten-second
+on-delay removes none of their annunciations, so they are not spikes; a
+two-minute off-delay merges a third to two fifths of them, so many repeat within
+minutes; and only an on-delay of a full minute would remove nearly all, which
+shows that they typically last less than a minute. A minute of delay on a flow
+alarm is a high price, and it would treat a symptom. These alarms are raised
+because the limit does not fit the operating modes of the plant, and the remedy
+is in section <a href="05-designing-informative-alarms.html#multivariate-and-statebased-alarms">5.3</a>.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-5"><span class="titlemark">4.5   </span> <a id="x6-290004.5"></a>Fleeting and standing alarms</h3>
+<!-- l. 88 --><p class="noindent">The duration of an annunciation says a lot about its value. An alarm that clears
+in a few seconds is unlikely to be actionable; Buddaraju estimated the reaction
+time of control-room operators at about twenty seconds, and the thesis removed
+annunciations shorter than ten seconds before mining. An alarm that stands for
+hours is either a long-lasting problem or, much more often, a bad limit that the
+operators have learned to ignore or shelve; the thesis removed annunciations
+longer than two hours [<a id="x6-29001"></a><a id="page.107"></a><a href="#X0-dorgo_2018_hierarchical">22</a>]. In the benchmark plant almost half of the
+annunciations are shorter than ten seconds, and the decanter temperature alarm
+stood for four, five and eight days. <span class="ec-lmtt-10x-x-109">DurationFilter </span>removes both kinds.
+The distribution of the durations before and after the filter is shown in
+fig. <a href="#durations-before-and-after-filtering">4.4</a>.
+</p>
+<!-- l. 90 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x6-29002r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">kpi</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">duration_statistics</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-29003r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">kpi</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">stale_alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">24</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">03_nuisance/plot_02_delays_and_durations</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/03_nuisance/plot_02_delays_and_durations.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 90 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_02_delays_and_durations.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 92 --></p><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x6-29006r100"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.DurationFilter(min_duration=10, max_duration=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit_transform</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-29007r101"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms_only</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms_only</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">annunciations</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">03_nuisance/plot_02_delays_and_durations</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/03_nuisance/plot_02_delays_and_durations.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/03_nuisance/plot_02_delays_and_durations.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 94 --><p class="noindent" id="durations-before-and-after-filtering"><img alt="Figure 4.4" class="exfig" src="figures/03_nuisance/plot_02_delays_and_durations_2.png"/> <a id="x6-29010r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.4. </span></span><span class="content"><span class="ec-lmr-10">Distribution of annunciation durations in the recorded log and after
+the duration filter.</span> </span></figcaption><!-- tex4ht:label?: x6-29010r4  -->
+</figure>
+<!-- l. 96 --><p class="indent">   The filters are log transformers and compose into a pipeline, which is the
+usual first step of every analysis in the following chapters:
+</p>
+<!-- l. 98 -->
+<pre class="lstlisting" id="listing-19"><span class="label"><a id="x6-29011r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sklearn.pipeline</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_pipeline</span> 
+</span><span class="label"><a id="x6-29012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(ak.ChatterFilter(), ak.DurationFilter(), ak.TraceSegmenter(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit_transform</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<h3 class="sectionHead" id="sec-4-6"><span class="titlemark">4.6   </span> <a id="x6-300004.6"></a>Choosing the remedy</h3>
+<!-- l. 105 --><p class="noindent">The remedies of this chapter fall into two groups that must not be confused.
+Filters applied to the log clean the data for analysis and change nothing in the
+plant; they are always safe. Deadbands, delays and limits change what the
+operator sees and go through the management of change. The filters are also the
+way to find out which change is worth proposing (table <a href="#remedies-of-nuisance-alarms">4.1</a>).
+</p><!-- l. 107 --><p class="indent">   The order of the diagnosis follows the mechanisms. An alarm with a chatter
+index above the cut-off and a run-length limit of seconds chatters, and needs a
+deadband or an off-delay. An alarm whose annunciations are mostly shorter than
+the reaction time of an operator is fleeting, and needs an on-delay or a
+filter on the signal. An alarm that the timers cannot reduce, or that
+stands for days, has a limit in the wrong place, and no timer will repair
+it.
+</p>
+<div class="table">
+<!-- l. 109 --><p class="indent"> </p><figure class="float" id="x6-30001r1"><span id="remedies-of-nuisance-alarms"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1. </span></span><span class="content"><span class="ec-lmr-10">The remedies of nuisance alarms: what each acts on, what it costs, and
+when to choose it.</span> </span></figcaption><!-- tex4ht:label?: x6-30001r1  -->
+<table class="tabular" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/><col id="TBL-31-4"/></colgroup><tr id="TBL-31-1-"><td class="td01" id="TBL-31-1-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Remedy</span> </p></td><td class="td11" id="TBL-31-1-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Removes</span> </p></td><td class="td11" id="TBL-31-1-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Cost</span> </p></td><td class="td10" id="TBL-31-1-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">ChatterFilter
+</span><span class="ec-lmr-10">(run
+length)</span> </p></td><td class="td11" id="TBL-31-2-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">repeated
+  activations
+  within
+  a
+  learned
+  limit</span> </p></td><td class="td11" id="TBL-31-2-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">none;
+  acts
+  on
+  the
+  log</span> </p></td><td class="td10" id="TBL-31-2-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">preparing
+  any
+  analysis;
+  finding
+  which
+  alarms
+  chatter
+  and
+  how
+  fast</span> </p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" id="TBL-31-3-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">DurationFilter</span> </p></td><td class="td11" id="TBL-31-3-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">annunciations
+  shorter
+  or
+  longer
+  than
+  limits</span> </p></td><td class="td11" id="TBL-31-3-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">none;
+  acts
+  on
+  the
+  log</span> </p></td><td class="td10" id="TBL-31-3-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">preparing
+  sequence
+  mining
+  and
+  flood
+  analysis</span> </p></td>
+</tr><tr id="TBL-31-4-"><td class="td01" id="TBL-31-4-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">DelayTimerFilter</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">delay_what_if</span> </p></td><td class="td11" id="TBL-31-4-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">what
+  a
+  timer
+  would
+  remove</span> </p></td><td class="td11" id="TBL-31-4-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">none;
+  a
+  prediction</span> </p></td><td class="td10" id="TBL-31-4-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">before
+  proposing
+  a
+  timer</span> </p></td>
+</tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Deadband</span> </p></td><td class="td11" id="TBL-31-5-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">chatter
+  from
+  noise
+  at
+  the
+  limit</span> </p></td><td class="td11" id="TBL-31-5-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">delayed
+  clearing</span> </p></td><td class="td10" id="TBL-31-5-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">noisy
+  signal,
+  limit
+  otherwise
+  correct</span> </p></td>
+</tr><tr id="TBL-31-6-"><td class="td01" id="TBL-31-6-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">On-delay</span> </p></td><td class="td11" id="TBL-31-6-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">spikes,
+  fleeting
+  alarms</span> </p></td><td class="td11" id="TBL-31-6-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">detection
+  delay
+  equal
+  to
+  the
+  timer</span> </p></td><td class="td10" id="TBL-31-6-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">the
+  process
+  allows
+  the
+  delay</span> </p></td>
+</tr><tr id="TBL-31-7-"><td class="td01" id="TBL-31-7-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Off-delay</span> </p></td><td class="td11" id="TBL-31-7-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">chatter
+  from
+  oscillation</span> </p></td><td class="td11" id="TBL-31-7-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">alarm
+  stays
+  longer
+  on
+  the
+  list</span> </p></td><td class="td10" id="TBL-31-7-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">repetitions
+  within
+  seconds
+  to
+  minutes</span> </p></td>
+</tr><tr id="TBL-31-8-"><td class="td01" id="TBL-31-8-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">New
+or
+mode-dependent
+limit</span> </p></td><td class="td11" id="TBL-31-8-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">standing
+  alarms,
+  alarms
+  that
+  follow
+  the
+  operating
+  mode</span> </p></td><td class="td11" id="TBL-31-8-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">engineering
+  review</span> </p></td><td class="td10" id="TBL-31-8-4" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">timers
+  do
+  not
+  help</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<div class="box summarybox">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Nuisance alarms</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">The chatter index weights the run-length distribution of an alarm by
+     the inverse run lengths; ISA-18.2 gives the cut-off 0.05 alarms per
+     second. Report the ISA count as well, because the scan time caps the
+     index.
+     </li>
+<li class="itemize">The run-length based filter keeps the informative annunciations of a
+     chattering alarm and removes the chattering ones, with a limit learned
+     from each alarm’s own data.
+     </li>
+<li class="itemize">Replaying delay-timers on the recorded log shows what they would
+     remove before the configuration is changed.
+     </li>
+<li class="itemize">Annunciations shorter than about ten seconds and longer than about
+     two hours carry little information for analysis.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-measuring-alarm-system-performance.html'><small>Previous</small>Measuring alarm-system performance</a><a class='next' href='05-designing-informative-alarms.html'><small>Next</small>Designing informative alarms</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-250004.1'>4.1 Where nuisance alarms come from</a></li><li><a href='#x6-260004.2'>4.2 Run lengths and the chatter index</a></li><li><a href='#x6-270004.3'>4.3 Run-length based cleaning</a></li><li><a href='#x6-280004.4'>4.4 Delay-timers and what they would have done</a></li><li><a href='#x6-290004.5'>4.5 Fleeting and standing alarms</a></li><li><a href='#x6-300004.6'>4.6 Choosing the remedy</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

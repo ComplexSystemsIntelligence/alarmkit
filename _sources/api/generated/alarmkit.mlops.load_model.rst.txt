@@ -1,0 +1,12 @@
+﻿alarmkit.mlops.load\_model
+==========================
+
+.. currentmodule:: alarmkit.mlops
+
+.. autofunction:: load_model
+
+.. include:: alarmkit.mlops.load_model.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

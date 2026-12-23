@@ -1,0 +1,12 @@
+﻿alarmkit.preprocessing.extrema\_dataset
+=======================================
+
+.. currentmodule:: alarmkit.preprocessing
+
+.. autofunction:: extrema_dataset
+
+.. include:: alarmkit.preprocessing.extrema_dataset.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

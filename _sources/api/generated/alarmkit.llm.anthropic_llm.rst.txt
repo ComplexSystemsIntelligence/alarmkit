@@ -1,0 +1,12 @@
+﻿alarmkit.llm.anthropic\_llm
+===========================
+
+.. currentmodule:: alarmkit.llm
+
+.. autofunction:: anthropic_llm
+
+.. include:: alarmkit.llm.anthropic_llm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

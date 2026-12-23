@@ -1,0 +1,921 @@
+:orphan:
+
+Gallery of examples
+===================
+
+Every example runs on the bundled data (the simulated benchmark plant or the
+alkylation-plant log) and produces the figures of the companion book.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Alarm data
+----------
+
+The examples of Chapter 2 of the book, `Alarm data: logs, configuration, hierarchy and benchmarks <https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every analysis of an alarm system starts from the alarm and event (A&amp;E) journal of the control system. This example shows the three steps that turn a journal into something a method can work on:">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_data/images/thumb/sphx_glr_plot_01_alarm_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_data/plot_01_alarm_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The alarm log</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Industrial alarm logs are confidential, and they never say which alarm was caused by which fault. Methods can therefore rarely be compared, and supervised methods cannot be scored at all. The package contains a simulator of a reaction-separation-purification plant that produces everything a real plant records, together with the ground truth:">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_data/images/thumb/sphx_glr_plot_02_plant_simulator_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_data/plot_02_plant_simulator`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The benchmark plant</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Measuring alarm-system performance
+----------------------------------
+
+The examples of Chapter 3 of the book, `Measuring alarm-system performance <https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The first question of every alarm assessment is whether the operators can handle what the alarm system sends them. The standards answer it with a handful of load metrics and their targets. This example computes them for the benchmark plant, looks at one week of the alarm rate, and places the two operator consoles on the EEMUA performance chart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_01_load_metrics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_01_load_metrics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Is the operator overloaded? Load metrics and the EEMUA chart</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A few alarms usually produce most of the alarm load. Finding them is the cheapest improvement in alarm management, and it needs nothing but counting. The example ranks the alarms of the benchmark plant (Pareto chart), adds the time dimension to the ranking (high-density alarm plot) and checks whether the priorities still carry information.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_02_bad_actors_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_02_bad_actors`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms cause the load? Bad actors, HDAP and priorities</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm system is usually judged by its alarm rate. This example shows why that is not enough, with a controlled experiment that no real plant can run: the same four weeks, with the same faults, operating modes and operators, are simulated twice. In the first run three alarms are badly designed (one chatters, one stands for days, one duplicates another); in the second run exactly these three are rationalised and nothing else changes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_03_quality_vs_quantity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_03_quality_vs_quantity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Quality versus quantity: a rationalisation that the alarm rate does not see</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The alkylation log is real: four months of alarms and operator actions from a refinery unit. It has activation times only, so durations, chatter and stale alarms cannot be computed, but it has something the simulated plant cannot offer in the same way: the logged actions of real operators. The example measures the load and then asks of every alarm how often an operator action follows it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_kpi/images/thumb/sphx_glr_plot_04_alkylation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_kpi/plot_04_alkylation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A real plant: load and actionability of the alkylation unit</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Nuisance alarms
+---------------
+
+The examples of Chapter 4 of the book, `Nuisance alarms: chattering, fleeting and standing <https://complexsystemsintelligence.github.io/alarmkit/book/04-nuisance-alarms-chattering-fleeting-and.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A chattering alarm goes in and out of alarm many times in a short period, usually because a noisy or oscillating variable sits at its limit. No operator can respond to an alarm that clears in seconds and returns in seconds, and for the analyst such an alarm contaminates every statistic of the log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_nuisance/images/thumb/sphx_glr_plot_01_chatter_index_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_nuisance/plot_01_chatter_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chattering alarms: the chatter index and run-length based cleaning</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The duration of an annunciation says a lot about its value. An alarm that clears in a few seconds leaves no time for a response; an alarm that stands for days has stopped meaning anything. The example">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_nuisance/images/thumb/sphx_glr_plot_02_delays_and_durations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_nuisance/plot_02_delays_and_durations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fleeting and standing alarms, and what delay-timers would have done</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Designing informative alarms
+----------------------------
+
+The examples of Chapter 5 of the book, `Designing informative alarms <https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every alarm limit is a compromise. Process variables are noisy, and the values they take in normal operation overlap with the values they take during a fault. A limit close to the normal range catches the fault early but raises false alarms; a limit far away is quiet but misses the fault or detects it late. Deadbands and delay-timers move the compromise.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_01_far_mar_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_01_far_mar`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where to put a limit: false alarms, missed alarms and detection delay</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An operator does not read alarms one by one; the combination of a few alarms is the fingerprint of a malfunction. If alarms are to identify faults, their limits should be placed where the faults become distinguishable from normal operation and from each other. That is a classification problem, and a decision tree solves it in a form an operator can read (Dörgő, Palazoglu and Abonyi, 2021).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_02_decision_tree_limits_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_02_decision_tree_limits`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Limits that identify faults: alarm design with a decision tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fixed limits on single variables fail in two typical situations.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_design/images/thumb/sphx_glr_plot_03_multivariate_and_modes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_design/plot_03_multivariate_and_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond single limits: multivariate alarms and mode-based limits</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Correlation, causality and propagation
+--------------------------------------
+
+The examples of Chapter 6 of the book, `Finding related alarms and the paths of propagation <https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two alarms that are always active together tell the operator the same thing twice. Finding such alarms is the first step of rationalisation, and it needs only the alarm log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_01_similarity_map_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_01_similarity_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms belong together? Similarity maps, clusters and embeddings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Similarity is symmetric: it says that two alarms belong together, not which one comes first. Propagation has a direction. If alarms of the cooler are regularly followed by alarms of the separator, and rarely the other way round, the disturbance travels from the cooler to the separator.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_02_propagation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_02_propagation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where do disturbances travel? The propagation network of production units</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If alarm B regularly follows alarm A, does A cause B, or do both follow a third event? Counting transitions cannot tell. Transfer entropy asks a sharper question: does knowing the past of A reduce the uncertainty about the next value of B beyond what the past of B itself already tells?">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_correlation/images/thumb/sphx_glr_plot_03_transfer_entropy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_correlation/plot_03_transfer_entropy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cause or coincidence? Transfer entropy and Granger causality</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Temporal patterns and suppression
+---------------------------------
+
+The examples of Chapter 7 of the book, `Mining temporal patterns and suppressing predictable alarms <https://complexsystemsintelligence.github.io/alarmkit/book/07-mining-temporal-patterns-and-suppressing.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm is an interval: it starts, lasts and ends. Two alarms can therefore be related in more ways than &quot;before&quot; and &quot;after&quot;. Multi-temporal sequence mining keeps four relations between an earlier-starting alarm and a later one:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_01_multitemporal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_01_multitemporal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What follows what, and how? Multi-temporal sequences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If the times of the faults are known, from a simulator as here or from the incident records of a plant, they can be put into the log as events. The frequent sequences that start with a fault event then describe its consequences, and two questions can be answered with numbers:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_02_fault_characterization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_02_fault_characterization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What does each fault do to the alarm system?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If the separator level alarm follows the reactor level alarm nine times out of ten, the tenth-to-be announcement tells the operator nothing new. A suppression rule is a frequent sequence whose last step has a high transition confidence:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_03_suppression_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_03_suppression_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which alarms can be predicted, and safely suppressed?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The benchmark plant has 85 configured alarms; a refinery has tens of thousands. Mining all of them at once is slow, and it finds sequences between alarms that have nothing in common except being frequent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_04_hierarchical_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_04_hierarchical`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From areas to alarms: mining along the plant hierarchy</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A text compressor works by finding what repeats. The same idea finds the recurring patterns of an alarm log, with almost no parameters.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_05_compression_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_05_compression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding recurring patterns by compression</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Process mining draws a map of a log: events are nodes, &quot;directly follows&quot; relations are arrows. For a whole alarm and event log the map is a hairball, because the log mixes every situation the plant has been in.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_patterns/images/thumb/sphx_glr_plot_06_log_partition_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_patterns/plot_06_log_partition`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">One readable process model per scenario</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Alarm floods
+------------
+
+The examples of Chapter 8 of the book, `Detecting, comparing and classifying alarm floods <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An operator can handle about one alarm in ten minutes over a shift, and a burst of a few more for a short time. ISA-18.2 and EEMUA 191 draw the line at ten alarms in ten minutes: from there on it is a flood, alarms are missed, and the alarm system no longer supports the operator. The flood ends when the rate falls below five.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_01_flood_detection_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_01_flood_detection`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When was the operator flooded, and are two floods the same?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A plant does not have a hundred different floods. It has a handful of situations that return, and each return looks a little different. Clustering finds the situations: floods that are similar to each other are put into the same group, and the alarms shared by most members of a group are its pattern.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_02_flood_clustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_02_flood_clustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which floods keep coming back? Clustering floods into types</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When a flood begins, the useful question is whether it has been seen before. If a library of past floods with known causes exists, the answer is a nearest- neighbour search: find the past flood most similar to the present one and report its cause.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_03_flood_classification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_03_flood_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What is this flood? Early and open-set classification</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Predicting alarms
+-----------------
+
+The examples of Chapter 9 of the book, `Predicting alarms <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The simplest way to predict the next alarm is to look up what followed the same alarms in the past. Two predictors built on this idea are compared.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_01_next_alarm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_01_next_alarm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What comes next? Predicting the next event of a sequence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm is raised when a variable crosses its limit. Often the process has been drifting towards the limit for minutes. A classifier that watches the recent course of the process variables can estimate the risk that an alarm will be raised within the next ten minutes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_02_predictive_alarms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_02_predictive_alarms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Can an alarm be announced before it is raised?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms after a fault, one by one, and returns the probability of each fault. It has three layers:">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_03_lstm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_03_lstm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A recurrent network that reads alarm sequences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The recurrent classifier was proposed on a simulated vinyl-acetate plant. The package ships the original data: 2200 sequences, 200 for each of eleven faults. The example repeats the three questions of the paper (Dörgő, Pigler and Abonyi, 2018) with seven-fold cross-validation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_04_vam_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_04_vam_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The recurrent network on its original benchmark</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="&quot;What is the next event?&quot; is rarely the operator&#x27;s question. The question is how the situation will develop. Any next-event model can answer it in two ways.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_05_event_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_05_event_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From the next event to scenarios: roll-outs and event trees</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Diagnosis and the operator
+--------------------------
+
+The examples of Chapter 10 of the book, `Supporting the operator <https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A trained network is more than a classifier. Its first layer, the embedding, holds one short vector per alarm (here four numbers), and these vectors were shaped by training:">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_01_embedding_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_01_embedding`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What did the recurrent network learn about the alarms?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After a fault the alarms arrive one by one, and every alarm takes time. How many alarms are needed before the fault can be named?">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_02_early_isolation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_02_early_isolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How early can a fault be named?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The standards require a defined operator response for every alarm. The log of a plant that records operator actions shows what the response is in practice.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_03_operator_actions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_03_operator_actions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What do the operators do when an alarm comes?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rationalisation is the review of every alarm: does it need a response, is the limit right, is the priority right, is it a duplicate? A team does this around a table, and a plant has thousands of alarms. The log can set the agenda.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_04_rationalization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_04_rationalization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where should the rationalisation team start?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Operator displays are usually drawn unit by unit: a display for the reactor, one for the column, and so on. Upsets do not stay within a unit. When a scenario runs across three units, the operator pages between three displays while handling it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_operator/images/thumb/sphx_glr_plot_05_display_design_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_operator/plot_05_display_design`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Do the displays fit the scenarios?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+From analysis to operation
+--------------------------
+
+The examples of Chapter 11 of the book, `Bringing alarm analytics into operation <https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm system that was put in order does not stay in order. Equipment ages, limits are adjusted, the plant is modified. The standards therefore ask for continuous monitoring. The practical difficulty: daily alarm counts are noisy. A fixed limit on the daily count either reports every bad day or misses a moderate change that lasts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_operation/images/thumb/sphx_glr_plot_01_drift_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_operation/plot_01_drift`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Has the alarm system changed? Detecting drift in daily KPIs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Each of the earlier examples answered one question. In a control room the questions come together, at every new alarm:">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_operation/images/thumb/sphx_glr_plot_02_online_assistant_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_operation/plot_02_online_assistant`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">All models together: an online assistant and its explanations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A number from one run on one data set says little. Run the same analysis on another month of the same plant and the number changes. How much?">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_operation/images/thumb/sphx_glr_plot_03_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_operation/plot_03_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How good is a method, and how sure are we? A benchmark and model cards</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classes of alarmkit follow the scikit-learn conventions. This is a practical matter: it means the feature extraction and the model can be put into one Pipeline, tuned together with GridSearchCV, validated with a suitable splitter and saved as one object.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_operation/images/thumb/sphx_glr_plot_04_pipeline_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_operation/plot_04_pipeline`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From the log to a saved model: pipelines, honest validation, hand-over</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_data/index.rst
+   /auto_examples/02_kpi/index.rst
+   /auto_examples/03_nuisance/index.rst
+   /auto_examples/04_design/index.rst
+   /auto_examples/05_correlation/index.rst
+   /auto_examples/06_patterns/index.rst
+   /auto_examples/07_floods/index.rst
+   /auto_examples/08_prediction/index.rst
+   /auto_examples/09_operator/index.rst
+   /auto_examples/10_operation/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

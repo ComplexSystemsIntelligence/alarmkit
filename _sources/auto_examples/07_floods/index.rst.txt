@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_07_floods:
+
+Alarm floods
+------------
+
+The examples of Chapter 8 of the book, `Detecting, comparing and classifying alarm floods <https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An operator can handle about one alarm in ten minutes over a shift, and a burst of a few more for a short time. ISA-18.2 and EEMUA 191 draw the line at ten alarms in ten minutes: from there on it is a flood, alarms are missed, and the alarm system no longer supports the operator. The flood ends when the rate falls below five.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_01_flood_detection_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_01_flood_detection`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When was the operator flooded, and are two floods the same?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A plant does not have a hundred different floods. It has a handful of situations that return, and each return looks a little different. Clustering finds the situations: floods that are similar to each other are put into the same group, and the alarms shared by most members of a group are its pattern.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_02_flood_clustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_02_flood_clustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Which floods keep coming back? Clustering floods into types</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When a flood begins, the useful question is whether it has been seen before. If a library of past floods with known causes exists, the answer is a nearest- neighbour search: find the past flood most similar to the present one and report its cause.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_floods/images/thumb/sphx_glr_plot_03_flood_classification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_floods/plot_03_flood_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What is this flood? Early and open-set classification</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_floods/plot_01_flood_detection
+   /auto_examples/07_floods/plot_02_flood_clustering
+   /auto_examples/07_floods/plot_03_flood_classification
+

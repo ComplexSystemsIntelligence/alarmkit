@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Measuring alarm-system performance · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="What makes a good alarm system, and how can it be measured? This chapter presents the seven categories of data-based metrics of Dörgő et al." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html" />
+<meta property="og:title" content="3 Measuring alarm-system performance · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="What makes a good alarm system, and how can it be measured? This chapter presents the seven categories of data-based metrics of Dörgő et al." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html#chapter","name":"3 Measuring alarm-system performance","url":"https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.html","description":"What makes a good alarm system, and how can it be measured? This chapter presents the seven categories of data-based metrics of Dörgő et al.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/03-measuring-alarm-system-performance.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li class='current'><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="exampleskpiplotqualityvsquantitypy"></span><span id="exampleskpiplotalkylationpy"></span><span id="exampleskpiplotbadactorspy1"></span><span id="exampleskpiplotbadactorspy"></span><span id="exampleskpiplotloadmetricspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="measuring-alarmsystem-performance"><span class="titlemark">Chapter 3</span><br/> <a id="x5-170003"></a>Measuring alarm-system performance</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   What makes a good alarm system, and how can it be measured? This
+chapter presents the seven categories of data-based metrics of Dörgő
+et al. [<a id="x5-17001"></a><a id="page.57"></a><a href="#X0-dorgo_2021_quality">15</a>], computes the load-based metrics of the standards and the
+diagnostic metrics that point to the problematic alarms, and shows on a
+before–after comparison why the alarm rate alone is a poor judge of
+quality.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/></colgroup><tr id="TBL-19-1-"><td class="td01" id="TBL-19-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-19-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  and
+  assessment
+  (H);
+  the
+  targets
+  come
+  from
+  the
+  philosophy
+  (A),
+  the
+  findings
+  go
+  to
+  rationalisation
+  (C)</span> </p></td>
+</tr><tr id="TBL-19-2-"><td class="td01" id="TBL-19-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-19-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Continuous
+  monitoring
+  of
+  the
+  alarm
+  system
+  against
+  documented
+  performance
+  targets;
+  identification
+  of
+  the
+  alarms
+  that
+  cause
+  the
+  deviations;
+  periodic
+  assessment</span> </p></td>
+</tr><tr id="TBL-19-3-"><td class="td01" id="TBL-19-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-19-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  far
+  is
+  the
+  alarm
+  system
+  from
+  its
+  targets,
+  which
+  alarms
+  are
+  responsible,
+  and
+  did
+  a
+  change
+  help?</span> </p></td>
+</tr><tr id="TBL-19-4-"><td class="td01" id="TBL-19-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-19-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  and
+  event
+  log
+  with
+  operator
+  positions;
+  optionally
+  operator
+  actions
+  and
+  the
+  master
+  alarm
+  database</span> </p></td>
+</tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-19-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Load
+  metrics
+  with
+  their
+  targets,
+  the
+  EEMUA
+  performance
+  level,
+  the
+  ranked
+  list
+  of
+  bad
+  actors,
+  indicators
+  of
+  quality</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-3-1"><span class="titlemark">3.1   </span> <a id="x5-180003.1"></a>Seven questions, seven categories</h3>
+<!-- l. 14 --><p class="noindent">The standards list many performance indicators, and plants report a selection of
+them in daily or monthly alarm reports. Dörgő and co-authors grouped
+the indicators by the question they answer [<a id="x5-18001"></a><a id="page.59"></a><a href="#X0-dorgo_2021_quality">15</a>]. <span class="ec-lmri-10x-x-109">Load-based </span>metrics ask
+whether the operator is overloaded: alarm rates per operator position and
+time unit, peaks, the time spent in floods, the share of the most frequent
+alarms and the priority distribution. <span class="ec-lmri-10x-x-109">Diagnostic </span>metrics ask which alarms
+cause the problems: the list of bad actors, chattering, fleeting and stale
+alarms, shelved and out-of-service alarms. <span class="ec-lmri-10x-x-109">Deployment </span>metrics follow a
+rationalisation project: the share of alarms rationalised, documented
+and prioritised. <span class="ec-lmri-10x-x-109">Scaling </span>metrics normalise other metrics per operator
+position, per tag or per time unit. <span class="ec-lmri-10x-x-109">Audit </span>metrics count unauthorised
+changes and suppressions; ISA-18.2 moved them out of the performance
+monitoring in its 2016 edition, but they remain useful. <span class="ec-lmri-10x-x-109">Design </span>metrics —
+false and missed alarm rates, detection delay — judge alarm limits and
+need ground truth, which is why academia uses them much more than
+industry. Finally the <span class="ec-lmri-10x-x-109">operator’s perspective </span>asks whether the alarms are
+useful to the people who receive them: are they acted upon, how fast are
+they acknowledged, how often do the operators change the configured
+parameters.
+</p><!-- l. 16 --><p class="indent">   The first two categories dominate industrial practice, and they share a
+weakness: they treat every alarm as a cost to be minimised. A load target can be
+met by deleting informative alarms as well as by deleting nuisance; none of the
+load metrics would notice. Quality — informativeness and actionability —
+has to be measured as well. The <span class="ec-lmtt-10x-x-109">KPIReport </span>class computes all seven
+categories for a log, and its <span class="ec-lmtt-10x-x-109">compare </span>method puts two periods side by
+side.
+   
+</p>
+<h3 class="sectionHead" id="sec-3-2"><span class="titlemark">3.2   </span> <a id="x5-190003.2"></a>Load-based metrics</h3>
+<!-- l. 20 --><p class="noindent">The load of an operator is counted in annunciated alarms per operator position:
+alarms that were shelved or suppressed did not reach the operator and are not
+counted. ISA-18.2 regards about one alarm per ten minutes (six per hour, 150
+                                                                     
+
+                                                                     
+per day) as very likely to be acceptable and two per ten minutes as the
+maximum manageable; it targets less than one percent of ten-minute
+periods with more than ten alarms, at most ten alarms in any ten minutes,
+less than one percent of the time in flood, and a share of at most five
+percent for the ten most frequent alarms [<a id="x5-19001"></a><a href="#X0-isa_2016">5</a>]. The thesis traces how the
+recommended time unit moved from ten minutes to an hour, then to
+a day, and back to ten minutes and an hour in 2016: an operator can
+perform extraordinarily for a short time, like a sprinter, but not for a
+whole shift [<a id="x5-19002"></a><a href="#X0-dorgo_2021_thesis">1</a>]. The averages therefore have to be read together with the
+peaks.
+</p><!-- l. 22 --><p class="indent">   The definitions behind the numbers are simple, but they
+must be fixed before two reports can be compared. Let
+<!-- l. 22 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+be the number of alarms annunciated at one operator position in the
+<!-- l. 22 --><math display="inline"><mi>k</mi></math>-th of
+<!-- l. 22 --><math display="inline"><mi>K</mi></math> consecutive windows
+of length <!-- l. 22 --><math display="inline"><mi>w</mi></math>. The
+average rate is <!-- l. 22 --><math display="inline"><mrow><mover accent="true"><mrow><mi>n</mi></mrow><mo accent="true">¯</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>K</mi></mrow></mfrac><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>
+and the peak rate <!-- l. 22 --><math display="inline"><mrow><munder class="msub"><mrow><mi>max</mi></mrow><mrow><mi>k</mi></mrow></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>.
+An <span class="ec-lmri-10x-x-109">alarm flood </span>begins when more than ten alarms are annunciated within ten
+minutes and ends when the rate has fallen below five alarms in ten minutes;
+the share of time in flood is the total length of the floods divided by
+the length of the period. The share of the ten most frequent alarms is
+<!-- l. 22 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi><mo>≤</mo><mn>10</mn></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msub><mo>∕</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> with the
+counts <!-- l. 22 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msub><mo>≥</mo><msub><mrow><mi>c</mi></mrow><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msub><mo>≥</mo><mo>…</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math>
+of the alarms. An alarm is <span class="ec-lmri-10x-x-109">stale </span>when it stays active for more than twenty-four
+hours. Table <a href="#load-metrics-and-their-targets">3.1</a> collects the targets.
+</p>
+<div class="table">
+<!-- l. 24 --><p class="indent"> </p><figure class="float" id="x5-19003r1"><span id="load-metrics-and-their-targets"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.1. </span></span><span class="content"><span class="ec-lmr-10">Load metrics of ISA-18.2 per operator position, what each of them
+reveals, and the usual first remedy when the target is missed.</span> </span></figcaption><!-- tex4ht:label?: x5-19003r1  -->
+<table class="tabular" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup><tr id="TBL-22-1-"><td class="td01" id="TBL-22-1-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Metric</span> </p></td><td class="td11" id="TBL-22-1-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Target</span> </p></td><td class="td10" id="TBL-22-1-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">A
+  missed
+  target
+  points
+  to</span> </p></td>
+</tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">alarms
+per
+day</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">about
+  150,
+  at
+  most
+  300</span> </p></td><td class="td10" id="TBL-22-2-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">background
+  load:
+  nuisance
+  alarms
+  and
+  limits
+  that
+  do
+  not
+  fit
+  the
+  operation
+  (chapters </span><a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing"><span class="ec-lmr-10">4</span></a>
+<span class="ec-lmr-10">and </span><a href="05-designing-informative-alarms.html#designing-informative-alarms"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" id="TBL-22-3-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">alarms
+per
+hour</span> </p></td><td class="td11" id="TBL-22-3-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">about
+  6,
+  at
+  most
+  12</span> </p></td><td class="td10" id="TBL-22-3-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">the
+  same,
+  on
+  the
+  scale
+  of
+  a
+  shift</span> </p></td>
+</tr><tr id="TBL-22-4-"><td class="td01" id="TBL-22-4-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">alarms
+per
+10
+minutes</span> </p></td><td class="td11" id="TBL-22-4-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">about
+  1,
+  at
+  most
+  2</span> </p></td><td class="td10" id="TBL-22-4-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">the
+  same,
+  on
+  the
+  scale
+  of
+  one
+  response</span> </p></td>
+</tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">share
+of
+10-minute
+windows
+with
+more
+than
+10
+alarms</span> </p></td><td class="td11" id="TBL-22-5-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">below
+  1 %</span> </p></td><td class="td10" id="TBL-22-5-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">floods:
+  correlated
+  and
+  consequential
+  alarms
+  (chapters 6
+  to 8)</span> </p></td>
+</tr><tr id="TBL-22-6-"><td class="td01" id="TBL-22-6-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">most
+alarms
+in
+10
+minutes</span> </p></td><td class="td11" id="TBL-22-6-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">at
+  most
+  10</span> </p></td><td class="td10" id="TBL-22-6-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">the
+  worst
+  flood;
+  its
+  analysis
+  shows
+  what
+  to
+  suppress</span> </p></td>
+</tr><tr id="TBL-22-7-"><td class="td01" id="TBL-22-7-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">share
+of
+time
+in
+flood</span> </p></td><td class="td11" id="TBL-22-7-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">below
+  1 %</span> </p></td><td class="td10" id="TBL-22-7-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">frequent
+  upsets
+  or
+  one
+  chattering
+  alarm
+  that
+  keeps
+  the
+  rate
+  high</span> </p></td>
+</tr><tr id="TBL-22-8-"><td class="td01" id="TBL-22-8-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">share
+of
+the
+ten
+most
+frequent
+alarms</span> </p></td><td class="td11" id="TBL-22-8-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">1
+  to
+  5 %</span> </p></td><td class="td10" id="TBL-22-8-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">a
+  few
+  bad
+  actors;
+  the
+  cheapest
+  problem
+  to
+  fix</span> </p></td>
+</tr><tr id="TBL-22-9-"><td class="td01" id="TBL-22-9-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">chattering
+and
+fleeting
+alarms</span> </p></td><td class="td11" id="TBL-22-9-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">none</span> </p></td><td class="td10" id="TBL-22-9-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">missing
+  deadbands
+  and
+  delays
+  (chapter </span><a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-22-10-"><td class="td01" id="TBL-22-10-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">stale
+alarms</span> </p></td><td class="td11" id="TBL-22-10-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">fewer
+  than
+  5</span> </p></td><td class="td10" id="TBL-22-10-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">alarms
+  without
+  a
+  response,
+  equipment
+  out
+  of
+  service</span> </p></td>
+</tr><tr id="TBL-22-11-"><td class="td01" id="TBL-22-11-1" style="text-align:left;"><!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">priorities
+(low,
+medium,
+high)</span> </p></td><td class="td11" id="TBL-22-11-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">about
+  80,
+  15,
+  5 %</span> </p></td><td class="td10" id="TBL-22-11-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">priorities
+  assigned
+  without
+  a
+  consistent
+  rule</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x5-19004r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.load_metrics(log, by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">console</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">worst operator position</span> 
+</span><span class="label"><a id="x5-19005r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-19006r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bench</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.isa_benchmark(log, by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">console</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-19007r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">bench</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">value</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">target</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">status</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                              </span><span class="ec-lmtt-8">02_kpi/plot_01_load_metrics</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_01_load_metrics.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_01_load_metrics.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   The benchmark plant is far from the targets: on its busier console
+about 2.8 alarms are annunciated per ten minutes on average and 405 per
+day, the peak is 22 alarms in ten minutes, the plant spends 13 percent
+of its time in alarm floods and the ten most frequent alarms cause 78
+percent of the load. Figure <a href="#alarm-rate-of-the-two-consoles">3.1</a> shows a week of the alarm rate of the two
+consoles.
+</p>
+<figure class="figure">
+<!-- l. 46 --><p class="noindent" id="alarm-rate-of-the-two-consoles"><img alt="Figure 3.1" class="exfig" src="figures/02_kpi/plot_01_load_metrics_1.png"/> <a id="x5-19010r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1.  </span></span><span class="content"><span class="ec-lmr-10">Annunciated  alarms  per  ten  minutes  on  the  two  consoles  of  the
+benchmark  plant  during  one  week,  with  the  flood  threshold  (dashed)  and  the
+ISA-18.2 target of one alarm per ten minutes (dotted).</span> </span></figcaption><!-- tex4ht:label?: x5-19010r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_01_load_metrics.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_kpi/plot_01_load_metrics.html" target="_blank" rel="noopener">Example <code>plot_01_load_metrics.py</code> in the gallery</a></p></figure>
+<!-- l. 48 --><p class="indent">   A single average says little: a high rate can mean an upset that the alarm
+system reports correctly, or a badly designed system in a quiet plant. The
+EEMUA guide therefore plots the average alarm rate per ten minutes against the
+peak and divides the plane into regions from <span class="ec-lmri-10x-x-109">overloaded </span>through <span class="ec-lmri-10x-x-109">reactive</span>, <span class="ec-lmri-10x-x-109">stable</span>
+and <span class="ec-lmri-10x-x-109">robust </span>to <span class="ec-lmri-10x-x-109">predictive </span>[<a id="x5-19011"></a><a id="page.67"></a><a href="#X0-eemua_2013">2</a>]. The regions describe how the operators experience
+the system. In an overloaded system alarms are continuously too many and are
+ignored; in a reactive system the operators cope in steady operation but lose the
+overview in every upset; a stable system gives usable alarms in most upsets; a
+robust system stays useful in all of them; and in a predictive system
+alarms come early enough to prevent the upset. The package uses an
+approximation of the published chart whose boundaries can be replaced
+by the site’s own. Both consoles of the benchmark plant are <span class="ec-lmri-10x-x-109">reactive</span>
+(fig. <a href="#the-eemua-performance-chart">3.2</a>).
+</p>
+<!-- l. 50 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x5-19012r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">points</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x5-19013r94"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x5-19014r95"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mc = ak.kpi.load_metrics(log.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">console</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-19015r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">points[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">console</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{c}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (mc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">avg_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x5-19016r97"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">avg_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2),</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-19017r98"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">ak.kpi.eemua_level(mc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">avg_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-19018r99"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_eemua</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">points</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                              </span><span class="ec-lmtt-8">02_kpi/plot_01_load_metrics</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_01_load_metrics.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 50 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_01_load_metrics.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 52 --><p class="noindent" id="the-eemua-performance-chart"><img alt="Figure 3.2" class="exfig" src="figures/02_kpi/plot_01_load_metrics_2.png"/> <a id="x5-19021r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2. </span></span><span class="content"><span class="ec-lmr-10">The EEMUA 191 performance chart: average against peak alarm rate
+per ten minutes; the two consoles of the benchmark plant lie in the reactive region.</span></span></figcaption><!-- tex4ht:label?: x5-19021r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-3-3"><span class="titlemark">3.3   </span> <a id="x5-200003.3"></a>Diagnostic metrics</h3>
+<!-- l. 56 --><p class="noindent">A few alarms usually produce most of the load. ISA-18.2 notes that ten to twenty
+alarms often cause twenty to eighty percent of the annunciations, and the
+literature reports cases where a single tag produced more than half of them [<a id="x5-20001"></a><a id="page.70"></a><a href="#X0-izadi_2009_introduction">27</a>].
+The list of these <span class="ec-lmri-10x-x-109">bad actors</span>, drawn as a Pareto chart (fig. <a href="#bad-actors-of-the-benchmark-plant">3.3</a>), is the most
+effective tool of everyday alarm management: every week, the top of the list is
+reviewed and fixed.
+</p><!-- l. 58 --><p class="indent">   The ranking is a diagnosis only when it is read with the names of the alarms.
+A high and a low alarm of the same variable among the bad actors point to limits
+that do not fit the way the plant is operated; an alarm with many activations and
+many shelvings points to chattering; a group of alarms with similar counts points
+to one cause raising several alarms. Each of these readings leads to a different
+chapter of this book.
+</p>
+<!-- l. 60 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x5-20002r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.top_bad_actors(log, 10)</span> 
+</span><span class="label"><a id="x5-20003r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-20004r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_pareto</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">10)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">02_kpi/plot_02_bad_actors</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_02_bad_actors.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 60 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_02_bad_actors.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 62 --><p class="noindent" id="bad-actors-of-the-benchmark-plant"><img alt="Figure 3.3" class="exfig" src="figures/02_kpi/plot_02_bad_actors_1.png"/> <a id="x5-20007r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">The ten most frequent annunciated alarms of the benchmark plant
+(bars) and their cumulative share of the load (line).</span> </span></figcaption><!-- tex4ht:label?: x5-20007r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_02_bad_actors.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_kpi/plot_02_bad_actors.html" target="_blank" rel="noopener">Example <code>plot_02_bad_actors.py</code> in the gallery</a></p></figure>
+<!-- l. 64 --><p class="indent">   In the benchmark plant the low and high fresh-feed flow alarms lead the list:
+they follow every change of throughput, because their limits were set for the
+normal operating mode. The chattering motor-current alarm of the compressor
+comes third even though nearly nine tenths of its activations were shelved by the
+operator, and the reboiler temperature alarms follow the setpoint changes
+of the column. The high-density alarm plot (HDAP) of Kondaveeti et
+al. [<a id="x5-20008"></a><a id="page.73"></a><a href="#X0-kondaveeti_2012_graphical">28</a>] adds time to the ranking: it colours, for every bad actor, the
+number of activations per time bin (fig. <a href="#highdensity-alarm-plot">3.4</a>). The plot is read by its
+patterns. A horizontal band that never fades is an alarm that is raised
+whatever happens in the plant, a nuisance alarm. A vertical stripe that
+crosses many rows is a period in which many alarms came together, a
+flood. Rows that light up in the same bins are alarms that say the same
+thing.
+</p>
+<figure class="figure">
+<!-- l. 66 --><p class="noindent" id="highdensity-alarm-plot"><img alt="Figure 3.4" class="exfig" src="figures/02_kpi/plot_02_bad_actors_2.png"/> <a id="x5-20009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">High-density alarm plot of the twenty most frequent alarms of the
+benchmark plant in four-hour bins (logarithmic colour scale).</span> </span></figcaption><!-- tex4ht:label?: x5-20009r4  -->
+</figure>
+<!-- l. 68 --><p class="indent">   The priority distribution of the annunciated alarms should be roughly 80
+percent low, 15 percent medium and 5 percent high, so that the priority itself
+carries information [<a id="x5-20010"></a><a id="page.76"></a><a href="#X0-isa_2016">5</a>]. The benchmark plant is close to this target (88, 11 and 1
+percent).
+</p>
+<!-- l. 70 --><pre class="lstinputlisting" id="listing-11"><span class="label"><a id="x5-20011r81"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">kpi</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">priority_distribution</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-20012r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_priority</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">benchmark</span></span><span style="color:#008662"> <span class="ec-lmtt-9">plant"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">log})</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">02_kpi/plot_02_bad_actors</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_02_bad_actors.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 70 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_02_bad_actors.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 72 --></p><p class="indent">   The remaining diagnostic metrics — chattering, fleeting and stale alarms —
+have their own chapter (chapter <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a>).
+   
+</p>
+<h3 class="sectionHead" id="sec-3-4"><span class="titlemark">3.4   </span> <a id="x5-210003.4"></a>The operator’s perspective</h3>
+<!-- l. 76 --><p class="noindent">The quality of an alarm is decided by the operator who receives it. Nochur et
+al. described the operator, the alarm system and the process as a loop with dead
+times and probabilities of interaction [<a id="x5-21001"></a><a href="#X0-nochur_2001_metrics">29</a>]; Hu et al. were the first to
+analyse the operator actions that answer alarms [<a id="x5-21002"></a><a href="#X0-hu_2016_operator">30</a>]. Two simple metrics
+follow from the thesis. The <span class="ec-lmri-10x-x-109">actionability </span>of an alarm is the share of its
+annunciations that are followed by an operator action within a time window
+<!-- l. 76 --><math display="inline"><mi>τ</mi></math>, the
+reaction time of the operator; an alarm that is never answered either needs no
+action or is ignored. The <span class="ec-lmri-10x-x-109">number of parameter deviations </span>between the
+master alarm database and the running configuration shows how much the
+operators accept the engineered settings; in the HF alkylation plant of
+the thesis it fell from about 1,800 a day before rationalisation to a few
+tens after it, the clearest sign of improvement that the data contained
+[<a id="x5-21003"></a><a href="#X0-dorgo_2021_quality">15</a>].
+</p><!-- l. 78 --><p class="indent">   Actionability is not a benchmark across plants, because many actions — a
+valve turned in the field, a call to the field operator — never reach the log. On
+the alkylation log, 16 percent of the alarms are followed by a logged operator
+                                                                     
+
+                                                                     
+action within one minute, and the shares of single alarms range from 2–3 percent
+for the two most frequent alarms to more than 40 percent for others. Figure <a href="#load-and-bad-actors-of-the-alkylation-plant">3.5</a>
+sets the hourly load of the plant against the target and shows the alarms that
+produce it.
+</p>
+<!-- l. 80 --><pre class="lstinputlisting" id="listing-12"><span class="label"><a id="x5-21004r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.load_metrics(alk)</span> 
+</span><span class="label"><a id="x5-21005r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-21006r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">act</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.actionability(alk, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-21007r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">actioned</span></span><span style="color:#008662"> <span class="ec-lmtt-9">within 60 s:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">act</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">overall</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
+</span><span class="label"><a id="x5-21008r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">act</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">per_alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">02_kpi/plot_04_alkylation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_04_alkylation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 80 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_04_alkylation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 82 --><p class="noindent" id="load-and-bad-actors-of-the-alkylation-plant"><img alt="Figure 3.5" class="exfig" src="figures/02_kpi/plot_04_alkylation_1.png"/> <a id="x5-21011r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5. </span></span><span class="content"><span class="ec-lmr-10">The alkylation plant: annunciated alarms per hour with the ISA-18.2
+target of six (top) and its ten most frequent alarms (bottom).</span> </span></figcaption><!-- tex4ht:label?: x5-21011r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_04_alkylation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_kpi/plot_04_alkylation.html" target="_blank" rel="noopener">Example <code>plot_04_alkylation.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-3-5"><span class="titlemark">3.5   </span> <a id="x5-220003.5"></a>Quality versus quantity</h3>
+<!-- l. 86 --><p class="noindent">The HF alkylation unit of the thesis was rationalised in 2020. Its operators and
+engineers reported a clear improvement, yet the alarm load did not decrease; the
+number of annunciations even grew by a quarter, and the share of answered
+alarms rose only from 22 to 25 percent [<a id="x5-22001"></a><a id="page.80"></a><a href="#X0-dorgo_2021_quality">15</a>]. The improvement was real, but it
+was visible only in metrics that most plants do not monitor: the priority
+distribution, the number of parameter deviations, the share of very short
+alarms.
+</p><!-- l. 88 --><p class="indent">   The benchmark plant reproduces the experiment under control. The same
+four weeks — the same faults, modes and operators — are simulated twice, once
+with the three nuisance alarms of the non-rationalised configuration and once
+with them rationalised.
+</p>
+<!-- l. 90 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x5-22002r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">before</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=28, nuisance=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-22003r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=28, nuisance=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-22004r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">cmp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.rationalization.compare_logs(before.log, after.log)</span> 
+</span><span class="label"><a id="x5-22005r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_annunciated</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">avg_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pct_time_in_flood</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">top10_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">eemua_level</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-22006r39"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">top1_alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_chattering</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_stale</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_shelve_actions</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pct_alarms_in_normal_operation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-22007r40"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">actionability</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">median_ack_time_s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x5-22008r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">cmp</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">cmp</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">isin</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">02_kpi/plot_03_quality_vs_quantity</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/02_kpi/plot_03_quality_vs_quantity.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 90 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_03_quality_vs_quantity.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 92 --></p><p class="indent">   The plant-wide annunciations fell by 11 percent, the average and peak rates
+barely moved, the EEMUA level stayed <span class="ec-lmri-10x-x-109">reactive</span>, the top bad actor and the share
+of the ten most frequent alarms did not change. A plant manager who looked at
+these numbers would conclude that the project achieved little. Yet the chattering
+alarm and the seven stale annunciations disappeared, the operators no longer
+had to shelve anything (337 shelving actions in four weeks before), and
+the share of time in which the plant-wide alarm rate exceeded the flood
+threshold fell from 59 to 19 percent, because the chattering alarm no
+longer pushed the rate over it. Figure <a href="#before-and-after-rationalisation">3.6</a> shows the two views: on the
+EEMUA chart the two systems are neighbours, while the distribution of
+annunciation durations shows that the mass of short annunciations is
+gone.
+</p>
+<figure class="figure">
+<!-- l. 94 --><p class="noindent" id="before-and-after-rationalisation"><img alt="Figure 3.6" class="exfig" src="figures/02_kpi/plot_03_quality_vs_quantity_1.png"/> <a id="x5-22011r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.6. </span></span><span class="content"><span class="ec-lmr-10">The same plant before and after the rationalisation of three alarms:
+the EEMUA chart barely changes (left), the distribution of annunciation durations
+does (right).</span> </span></figcaption><!-- tex4ht:label?: x5-22011r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/02_kpi/plot_03_quality_vs_quantity.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_kpi/plot_03_quality_vs_quantity.html" target="_blank" rel="noopener">Example <code>plot_03_quality_vs_quantity.py</code> in the gallery</a></p></figure>
+<!-- l. 96 --><p class="indent">   The lesson of the thesis is that alarm-system performance is multi-objective.
+A single metric, once it becomes a target, stops being a good measure
+(Goodhart’s law), and a load target can be met by removing exactly the alarms
+that carry information. The informativeness and actionability of the alarms have
+to be part of every assessment, and the next chapters give the tools to measure
+them.
+   
+</p>
+<h3 class="sectionHead" id="sec-3-6"><span class="titlemark">3.6   </span> <a id="x5-230003.6"></a>Choosing and reading the indicators</h3>
+<!-- l. 100 --><p class="noindent">Which indicators belong in a regular report depends on what the log contains
+and on what the plant wants to decide (table <a href="#indicators-what-they-need-and-what-they-tell">3.2</a>). The load metrics need only
+activation times and are the entry point everywhere. The diagnostic metrics need
+return-to-normal times as well, because chatter, fleeting and stale alarms are
+defined by durations. The operator’s perspective needs the actions of the
+operators in the log, and the design metrics need to know when the process
+was abnormal, which only a simulator or a carefully annotated history
+provides.
+</p><!-- l. 102 --><p class="indent">   Three rules guard against the usual misreadings. Averages are compared with
+averages and peaks with peaks, never one with the other. A change is judged on
+indicators from at least two categories, because any single one can be improved
+without improving the alarm system. And every indicator is computed over a
+period long enough to contain the normal variety of operation; a month is the
+usual choice of the standards, and section <a href="11-bringing-alarm-analytics-into-operation.html#a-common-benchmark">11.7</a> shows how much even monthly
+figures vary.
+</p>
+<div class="table">
+<!-- l. 104 --><p class="indent"> </p><figure class="float" id="x5-23001r2"><span id="indicators-what-they-need-and-what-they-tell"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.2. </span></span><span class="content"><span class="ec-lmr-10">The indicator families of this chapter: the data they need, the functions
+that compute them, and how the result is used.</span> </span></figcaption><!-- tex4ht:label?: x5-23001r2  -->
+<table class="tabular" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/><col id="TBL-25-4"/></colgroup><tr id="TBL-25-1-"><td class="td01" id="TBL-25-1-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Family</span> </p></td><td class="td11" id="TBL-25-1-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Needs</span> </p></td><td class="td11" id="TBL-25-1-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Functions</span> </p></td><td class="td10" id="TBL-25-1-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Use</span> </p></td>
+</tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Load</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">activation
+  times,
+  operator
+  positions</span> </p></td><td class="td11" id="TBL-25-2-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">load_metrics</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">isa_benchmark</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">eemua_level</span> </p></td><td class="td10" id="TBL-25-2-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">state
+  of
+  the
+  system
+  against
+  the
+  targets;
+  trend
+  over
+  months</span> </p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" id="TBL-25-3-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Bad
+actors</span> </p></td><td class="td11" id="TBL-25-3-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">activation
+  times</span> </p></td><td class="td11" id="TBL-25-3-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">top_bad_actors</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_pareto</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_hdap</span> </p></td><td class="td10" id="TBL-25-3-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">weekly
+  work
+  list
+  of
+  the
+  alarms
+  to
+  fix</span> </p></td>
+</tr><tr id="TBL-25-4-"><td class="td01" id="TBL-25-4-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Nuisance</span> </p></td><td class="td11" id="TBL-25-4-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">activation
+  and
+  return
+  times</span> </p></td><td class="td11" id="TBL-25-4-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">chatter_index</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">fleeting_alarms</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">stale_alarms</span> </p></td><td class="td10" id="TBL-25-4-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">candidates
+  for
+  deadbands,
+  delays
+  and
+  removal</span> </p></td>
+</tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Priority</span> </p></td><td class="td11" id="TBL-25-5-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">priorities</span> </p></td><td class="td11" id="TBL-25-5-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">priority_distribution</span> </p> </td><td class="td10" id="TBL-25-5-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">whether
+  priority
+  still
+  discriminates</span> </p></td>
+</tr><tr id="TBL-25-6-"><td class="td01" id="TBL-25-6-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Operator</span> </p></td><td class="td11" id="TBL-25-6-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">operator
+  actions,
+  acknowledgements</span> </p> </td><td class="td11" id="TBL-25-6-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">actionability</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">response_times</span> </p></td><td class="td10" id="TBL-25-6-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">whether
+  alarms
+  are
+  answered;
+  lower
+  bound
+  only</span> </p></td>
+</tr><tr id="TBL-25-7-"><td class="td01" id="TBL-25-7-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Design</span> </p></td><td class="td11" id="TBL-25-7-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">known
+  abnormal
+  periods</span> </p></td><td class="td11" id="TBL-25-7-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">far_mar</span><span class="ec-lmr-10">,
+  the
+  design
+  rows
+  of
+  </span><span class="ec-lmtt-10">KPIReport</span> </p></td><td class="td10" id="TBL-25-7-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">quality
+  of
+  limits;
+  research
+  and
+  simulation</span> </p></td>
+</tr><tr id="TBL-25-8-"><td class="td01" id="TBL-25-8-1" style="text-align:left;"><!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">All</span> </p></td><td class="td11" id="TBL-25-8-2" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">two
+  periods</span> </p></td><td class="td11" id="TBL-25-8-3" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">KPIReport</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">compare_logs</span> </p></td><td class="td10" id="TBL-25-8-4" style="text-align:left;"> <!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">before–after
+  assessment
+  of
+  a
+  change</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<div class="box summarybox">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Measuring alarm systems</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Load metrics answer whether the operator is overloaded; diagnostic
+     metrics point to the alarms that cause it; deployment, scaling, audit,
+     design and operator metrics complete the picture.
+     </li>
+<li class="itemize">Rates are counted per operator position, for annunciated (not shelved,
+     not suppressed) alarms, and the averages are read together with the
+     peaks.
+     </li>
+<li class="itemize">The Pareto chart of bad actors and the high-density alarm plot are the
+     everyday tools; the EEMUA chart summarises the state of the system.
+     </li>
+<li class="itemize">Quality is visible in actionability, parameter deviations, durations and
+     the absence of nuisance, often not in the alarm rate.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-alarm-data-logs-configuration-hierarchy.html'><small>Previous</small>Alarm data: logs, configuration, hierarchy and benchmarks</a><a class='next' href='04-nuisance-alarms-chattering-fleeting-and.html'><small>Next</small>Nuisance alarms: chattering, fleeting and standing</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-180003.1'>3.1 Seven questions, seven categories</a></li><li><a href='#x5-190003.2'>3.2 Load-based metrics</a></li><li><a href='#x5-200003.3'>3.3 Diagnostic metrics</a></li><li><a href='#x5-210003.4'>3.4 The operator’s perspective</a></li><li><a href='#x5-220003.5'>3.5 Quality versus quantity</a></li><li><a href='#x5-230003.6'>3.6 Choosing and reading the indicators</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿alarmkit.viz.plot\_parallel\_sequences
+======================================
+
+.. currentmodule:: alarmkit.viz
+
+.. autofunction:: plot_parallel_sequences
+
+.. include:: alarmkit.viz.plot_parallel_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

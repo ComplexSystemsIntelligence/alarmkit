@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.relation
+==========================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: relation
+
+.. include:: alarmkit.patterns.relation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

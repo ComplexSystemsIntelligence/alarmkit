@@ -1,0 +1,6 @@
+﻿alarmkit.viz.PALETTE
+====================
+
+.. currentmodule:: alarmkit.viz
+
+.. autodata:: PALETTE

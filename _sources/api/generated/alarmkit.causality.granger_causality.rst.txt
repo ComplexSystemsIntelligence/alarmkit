@@ -1,0 +1,12 @@
+﻿alarmkit.causality.granger\_causality
+=====================================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: granger_causality
+
+.. include:: alarmkit.causality.granger_causality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

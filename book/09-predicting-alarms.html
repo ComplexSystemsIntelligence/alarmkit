@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9 Predicting alarms · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html" />
+<meta property="og:title" content="9 Predicting alarms · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html#chapter","name":"9 Predicting alarms","url":"https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html","description":"An operator who knows what comes next can act before it comes. This chapter predicts alarms in three ways: the next alarm of a running sequence from the history of sequences, the further progression of the sequence as a whole…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li class='current'><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplespredictionplotvambenchmarkpy1"></span><span id="examplespredictionplotvambenchmarkpy"></span><span id="examplespredictionplotlstmpy1"></span><span id="examplespredictionplotlstmpy"></span><span id="examplespredictionplotpredictivealarmspy"></span><span id="examplespredictionploteventtreepy1"></span><span id="examplespredictionploteventtreepy"></span><span id="examplespredictionplotnextalarmpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="predicting-alarms"><span class="titlemark">Chapter 9</span><br/> <a id="x11-590009"></a>Predicting alarms</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   An operator who knows what comes next can act before it comes. This
+chapter predicts alarms in three ways: the next alarm of a running sequence
+from the history of sequences, the further progression of the sequence
+as a whole scenario or as a tree of scenarios, and the risk of an alarm
+from the process measurements before any alarm is raised. The second
+half of the chapter is devoted to the recurrent network that reads alarm
+sequences: how it represents alarms, how its memory cell works, how it is
+trained, how its results are read, and when it is worth choosing over simpler
+models.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-59"><colgroup id="TBL-59-1g"><col id="TBL-59-1"/><col id="TBL-59-2"/></colgroup><tr id="TBL-59-1-"><td class="td01" id="TBL-59-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-59-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Operation
+  (F):
+  decision
+  support
+  beyond
+  the
+  alarm
+  list;
+  detailed
+  design
+  (D):
+  predictive
+  and
+  advanced
+  alarming</span> </p></td>
+</tr><tr id="TBL-59-2-"><td class="td01" id="TBL-59-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-59-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  operator
+  has
+  enough
+  time
+  to
+  respond;
+  every
+  alarm,
+  including
+  a
+  predictive
+  one,
+  is
+  rationalised
+  and
+  has
+  a
+  defined
+  response</span> </p></td>
+</tr><tr id="TBL-59-3-"><td class="td01" id="TBL-59-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-59-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  will
+  happen
+  next:
+  which
+  alarm,
+  which
+  scenario,
+  with
+  what
+  probability,
+  and
+  how
+  long
+  before
+  it
+  happens
+  can
+  it
+  be
+  known?</span> </p></td>
+</tr><tr id="TBL-59-4-"><td class="td01" id="TBL-59-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-59-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  and
+  event
+  sequences
+  of
+  past
+  episodes;
+  for
+  predictive
+  alarms,
+  the
+  process
+  measurements;
+  for
+  classification,
+  sequences
+  labelled
+  with
+  their
+  cause</span> </p></td>
+</tr><tr id="TBL-59-5-"><td class="td01" id="TBL-59-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-59-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  short
+  list
+  of
+  probable
+  next
+  events;
+  a
+  tree
+  of
+  probable
+  scenarios;
+  an
+  early
+  warning
+  with
+  a
+  lead
+  time;
+  the
+  probable
+  cause
+  of
+  a
+  running
+  sequence</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-9-1"><span class="titlemark">9.1   </span> <a id="x11-600009.1"></a>What can be predicted, and how a prediction is judged</h3>
+<!-- l. 14 --><p class="noindent">Prediction serves the third level of situation awareness of section <a href="01-alarm-management-as-a-data.html#the-operator-in-the-loop">1.3</a>, the
+projection of the present state into the near future. Four prediction problems
+recur in alarm management, and they differ in what is known and what is asked.
+The first asks for the next event of a sequence that is unfolding; the second
+for its continuation over several steps. Both learn from past sequences
+only. The third asks whether an alarm will be raised within a given time
+and learns from the process measurements, so it can warn before the
+first alarm. The fourth does not predict an event but a label: the fault
+behind the sequence, which is prediction in the sense that the label is
+asked for while the sequence is still short. The recurrent network of this
+chapter was proposed for the fourth problem and is used for the first as
+well.
+</p><!-- l. 16 --><p class="indent">   Every predictor of this chapter returns probabilities, and three rules apply to
+judging them. The data are split in time, the model is trained on the
+earlier part and tested on the later part; a random split would let the
+model see the future of the plant. The accuracy is compared with what a
+trivial predictor achieves, always the most frequent event or the most
+frequent fault, because with hundreds of possible events an accuracy of 30
+percent may be an achievement and with two classes an accuracy of 90
+percent may be none. And since the operator can be shown a short list, the
+top-<!-- l. 16 --><math display="inline"><mi>k</mi></math>
+accuracy, the share of cases in which the true event is among the
+<!-- l. 16 --><math display="inline"><mi>k</mi></math> most
+probable ones, is as relevant as the share of exact hits.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-2"><span class="titlemark">9.2   </span> <a id="x11-610009.2"></a>The next alarm of a sequence</h3>
+<!-- l. 20 --><p class="noindent">The simplest predictor of the next alarm counts what followed
+the last few alarms in the past. A Markov model of order
+<!-- l. 20 --><math display="inline"><mi>m</mi></math>
+assumes that the next event depends only on the last
+<!-- l. 20 --><math display="inline"><mi>m</mi></math>
+                                                                     
+
+                                                                     
+events, and estimates </p><table class="equation"><tr><td>
+<!-- l. 21 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-61001r1"></mstyle><!-- endlabel --><mi>P</mi><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>s</mi><mo>∣</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi>N</mi><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mi>s</mi><mo>)</mo></mrow>
+<mrow><mi>N</mi><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></mfrac>
+</mrow></math></td><td class="eq-no">(9.1)</td></tr></table>
+<!-- l. 23 --><p class="noindent">from the number of times <!-- l. 24 --><math display="inline"><mi>N</mi><mo>(</mo><mo>⋅</mo><mo>)</mo></math>
+the sequences of events occurred one after the other in the training data. The order is
+a trade-off. A long context is specific but rare, and an estimate from three occurrences
+is not to be trusted; a short one is frequent but vague. <span class="ec-lmtt-10x-x-109">NextAlarmPredictor</span>
+does not choose: it starts from the overall frequencies of the events,
+<!-- l. 24 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mn>0</mn></mrow></msub></math>, and for
+<!-- l. 24 --><math display="inline"><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></math> mixes in the
+estimate <!-- l. 24 --><math display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>n</mi></mrow></msub></math> of the
+context of the last <!-- l. 24 --><math display="inline"><mi>n</mi></math>
+events whenever this context was seen in training, </p><table class="equation"><tr><td>
+<!-- l. 25 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-61002r2"></mstyle><!-- endlabel --><msub><mrow><mi>p</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mi>λ</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>p</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>q</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(9.2)</td></tr></table>
+<!-- l. 27 --><p class="noindent">so that the longest known context has the largest weight and an unseen context
+falls back on the shorter ones. The result is a variable-order model.
+</p><!-- l. 30 --><p class="indent">   Four short training sequences show the computation:
+<!-- l. 30 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math>,
+<!-- l. 30 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>)</mo></math>,
+<!-- l. 30 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math> and
+                                                                     
+
+                                                                     
+<!-- l. 30 --><math display="inline"><mo>(</mo><mi>x</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>)</mo></math>. Among the events
+that follow something, <!-- l. 30 --><math display="inline"><mi>b</mi></math>
+occurs four times and <!-- l. 30 --><math display="inline"><mi>c</mi></math>
+and <!-- l. 30 --><math display="inline"><mi>d</mi></math> twice
+each, so <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>0.5</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.25</mn><mo>)</mo></mrow></math>
+for <!-- l. 30 --><math display="inline"><mo>(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math>.
+After <!-- l. 30 --><math display="inline"><mi>b</mi></math>,
+<!-- l. 30 --><math display="inline"><mi>c</mi></math> and
+<!-- l. 30 --><math display="inline"><mi>d</mi></math> follow twice
+each, <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo>)</mo></mrow></math>.
+After <!-- l. 30 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>,
+<!-- l. 30 --><math display="inline"><mi>c</mi></math> follows twice
+and <!-- l. 30 --><math display="inline"><mi>d</mi></math> once,
+<!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>q</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>0.67</mn><mo>,</mo><mn>0.33</mn><mo>)</mo></mrow></math>. For the running
+sequence <!-- l. 30 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>
+and <!-- l. 30 --><math display="inline"><mi>λ</mi><mo>=</mo><mn>0.4</mn></math> the
+model gives <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>0.2</mn><mo>,</mo><mn>0.4</mn><mo>,</mo><mn>0.4</mn><mo>)</mo></mrow></math>
+and <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>0.08</mn><mo>,</mo><mn>0.56</mn><mo>,</mo><mn>0.36</mn><mo>)</mo></mrow></math>:
+<!-- l. 30 --><math display="inline"><mi>c</mi></math> is the most
+probable next event, <!-- l. 30 --><math display="inline"><mi>d</mi></math>
+is a serious second, and the small remaining probability of
+<!-- l. 30 --><math display="inline"><mi>b</mi></math>
+is the price of never ruling anything out. For the running sequence
+<!-- l. 30 --><math display="inline"><mo>(</mo><mi>x</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> the same
+computation gives <!-- l. 30 --><math display="inline"><mi>d</mi></math>
+a probability of 0.76. The first-order model could not tell the two situations
+apart.
+</p>
+<div class="box apibox">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtk-10x-x-109">NextAlarmPredictor(max_order=3, backoff=0.4, dedupe=False)</span>
+</p><!-- l. 33 --><p class="indent"> <span class="ec-lmtt-10x-x-109">max_order</span>: the longest context <!-- l. 33 --><math display="inline"><mi>m</mi></math>.
+<span class="ec-lmtt-10x-x-109">backoff</span>: the weight <!-- l. 33 --><math display="inline"><mi>λ</mi></math>
+of the shorter contexts; zero trusts the longest known context alone. <span class="ec-lmtt-10x-x-109">dedupe</span>: ignore
+immediate repetitions of the same alarm, which would otherwise make “the same
+alarm again” the best prediction after every chattering alarm. <span class="ec-lmtt-10x-x-109">fit </span>takes sequences,
+or pairs of running sequences and next events from <span class="ec-lmtt-10x-x-109">next_event_dataset</span>;
+<span class="ec-lmtt-10x-x-109">predict_proba </span>returns the distribution of the next event, <span class="ec-lmtt-10x-x-109">top(prefix, k) </span>the
+<!-- l. 33 --><math display="inline"><mi>k</mi></math> most
+probable events. <span class="ec-lmtt-10x-x-109">top_k_accuracy </span>scores any model that has <span class="ec-lmtt-10x-x-109">predict_proba</span>.
+                                                                     
+
+                                                                     
+</p>
+</div>
+<!-- l. 36 --><p class="indent">   Bántay et al. proposed a predictor that needs no probabilistic model at
+all [<a id="x11-61003"></a><a id="page.252"></a><a href="#X0-bantay_2023_compression">48</a>]. The log is compressed into a library of characteristic sequences
+(section <a href="07-mining-temporal-patterns-and-suppressing.html#compressing-alarm-traces-into-a-grammar">7.8</a>), the running sequence is aligned to the library with the alignment of
+section <a href="08-detecting-comparing-and-classifying-alarm.html#measuring-the-similarity-of-two-floods">8.3</a>, and the alarms that follow the aligned position in the best matches
+are the predicted progression, several steps ahead. On four months of a
+delayed-coker plant the original method, built on minimum-description-length
+compression and global alignment, predicted correctly in 43 percent of its
+predictions, in less than a second each [<a id="x11-61004"></a><a href="#X0-bantay_2025_thesis">56</a>]. The implementation of the package,
+<span class="ec-lmtt-10x-x-109">ProgressionPredictor</span>, keeps the idea in a lighter form: the library
+holds the distinct episodes after the removal of repetitions, and a local
+alignment is anchored at the last observed alarm. Where the Markov
+model answers with a distribution, this predictor answers with precedents:
+the past episodes that began like the present one, and how they went
+on.
+</p>
+<div class="box apibox">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtk-10x-x-109">ProgressionPredictor(n_matches=5, horizon=5, match=1.0, mismatch=-0.6,
+gap=-0.4, max_prefix=10)</span>
+</p><!-- l. 39 --><p class="indent"> <span class="ec-lmtt-10x-x-109">n_matches</span>: the number of best-matching library episodes whose
+continuations are combined. <span class="ec-lmtt-10x-x-109">horizon</span>: the number of steps predicted.
+<span class="ec-lmtt-10x-x-109">max_prefix</span>: only the last events of the running sequence are aligned. The
+scores are those of the alignment. <span class="ec-lmtt-10x-x-109">continuation(prefix) </span>returns the
+expected events step by step with the share of the matches that support
+them.
+</p>
+</div>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-49"><span class="label"><a id="x11-61005r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Xte</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">yte = next_event_dataset(test, max_prefix=10, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-61006r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Xtr</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ytr = next_event_dataset(train, max_prefix=10, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-61007r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x11-61008r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">((</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Markov</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order 1"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak.NextAlarmPredictor(max_order=1, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x11-61009r54"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Markov</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order 3"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak.NextAlarmPredictor(max_order=3, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x11-61010r55"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Progression</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak.ProgressionPredictor())):</span> 
+</span><span class="label"><a id="x11-61011r56"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.fit(train)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Progression</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">model.fit(Xtr, ytr)</span> 
+</span><span class="label"><a id="x11-61012r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">P = model.predict_proba(Xte)</span> 
+</span><span class="label"><a id="x11-61013r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">acc = {f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">top</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top_k_accuracy(model, Xte, yte, k, proba=P)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 3, 5)}</span> 
+</span><span class="label"><a id="x11-61014r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, **acc})</span> 
+</span><span class="label"><a id="x11-61015r60"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">08_prediction/plot_01_next_alarm</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_01_next_alarm.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_01_next_alarm.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   On the alarm and action traces of the alkylation plant, with the first 70
+percent of the traces for training, the first-order Markov model names the next
+event correctly in 31 percent of the cases, and the right event is among its three
+                                                                     
+
+                                                                     
+most probable candidates in half of them (fig. <a href="#nextevent-prediction">9.1</a>). A third-order model does not
+do better: the traces are short, and a longer context is rarely seen often enough
+to be trusted. The progression predictor reaches 24 percent; its value lies in what
+the Markov model cannot give, a continuation over several steps that
+comes from concrete past episodes and can be shown to the operator as
+such.
+</p>
+<!-- l. 46 --><pre class="lstinputlisting" id="listing-50"><span class="label"><a id="x11-61018r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ProgressionPredictor(horizon=4).fit(train)</span> 
+</span><span class="label"><a id="x11-61019r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">prefix</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= test[5].states[:3]</span> 
+</span><span class="label"><a id="x11-61020r85"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">observed</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">prefix)</span> 
+</span><span class="label"><a id="x11-61021r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cont</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pp.continuation(prefix)</span>                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">alarms expected in the next steps</span> 
+</span><span class="label"><a id="x11-61022r87"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cont</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">step</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">08_prediction/plot_01_next_alarm</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_01_next_alarm.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 46 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_01_next_alarm.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 48 --><p class="noindent" id="nextevent-prediction"><img alt="Figure 9.1" class="exfig" src="figures/08_prediction/plot_01_next_alarm_1.png"/> <a id="x11-61025r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Top-1, top-3 and top-5 accuracy of the next-event prediction on the
+test traces of the alkylation plant.</span> </span></figcaption><!-- tex4ht:label?: x11-61025r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_01_next_alarm.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_prediction/plot_01_next_alarm.html" target="_blank" rel="noopener">Example <code>plot_01_next_alarm.py</code> in the gallery</a></p></figure>
+<!-- l. 50 --><p class="indent">   Thirty percent sounds low, but the base rate is low too: the log contains
+hundreds of different alarms and actions, and many traces end in an event that
+never occurred in the same context before. The useful output for the operator is
+the short list, not the single guess.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-3"><span class="titlemark">9.3   </span> <a id="x11-620009.3"></a>From the next event to scenarios</h3>
+<!-- l. 54 --><p class="noindent">The operator is interested less in the next event than in how the situation will
+unfold. Dörgő and Abonyi trained a sequence-to-sequence network to continue
+a sequence of alarms and operator actions [<a id="x11-62001"></a><a id="page.256"></a><a href="#X0-dorgo_2019_strategies">57</a>, <a id="x11-62002"></a><a href="#X0-dorgo_2018_escape">58</a>]. Any next-event model gives
+such a continuation when it is rolled forward: the most probable event is
+appended to the sequence and the model is asked again. <span class="ec-lmtt-10x-x-109">predict_sequence </span>does
+this for every model of the package, and <span class="ec-lmtt-10x-x-109">sequence_metrics </span>scores the
+predicted continuations with the measures of Abonyi et al. [<a id="x11-62003"></a><a href="#X0-abonyi_2021_eventtree">59</a>]: the
+share of cases with at least one correctly predicted event, the share of the
+actual events that were predicted, and the similarity derived from the edit
+distance.
+</p>
+<!-- l. 56 --><pre class="lstinputlisting" id="listing-51"><span class="label"><a id="x11-62004r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.NextAlarmPredictor(max_order=2, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-62005r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cases</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [ak.patterns.run_length_compress(e.states)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test]</span> 
+</span><span class="label"><a id="x11-62006r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cases</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cases</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 5]</span> 
+</span><span class="label"><a id="x11-62007r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 2, 3):</span>                                </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">events observed before the prediction</span> 
+</span><span class="label"><a id="x11-62008r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred = [[e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e, _</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">predict_sequence(model, c[:k], horizon=3)]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cases]</span> 
+</span><span class="label"><a id="x11-62009r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">m = sequence_metrics(pred, [c[k:k + 3]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cases])</span> 
+</span><span class="label"><a id="x11-62010r56"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">observed</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{key:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">key, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m.items()})</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">08_prediction/plot_05_event_tree</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_05_event_tree.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 56 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_05_event_tree.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 58 --></p><p class="indent">   For the next three events of the alkylation traces, the rolled-forward Markov
+model predicts at least one of them in 61 percent of the cases and 30
+percent of them on average; the edit similarity of 0.2 shows that the
+order is rarely right. A single predicted sequence hides how uncertain it
+is.
+</p><!-- l. 60 --><p class="indent">   The event tree makes the uncertainty visible [<a href="#X0-abonyi_2021_eventtree">59</a>]. The output of the model is
+read as a distribution of transition probabilities; every event above a probability
+threshold opens a branch, the branches are expanded step by step, and the
+probability of a path is the product of the transition probabilities along it.
+                                                                     
+
+                                                                     
+<span class="ec-lmtt-10x-x-109">event_tree </span>builds the tree from any next-event model (algorithm <a href="#x11-62013r1">9.1</a>). Its two
+parameters decide how much of the uncertainty is shown: the number
+of branches per node and the probability below which a branch is not
+opened.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web7x.svg"/><a id="x11-62013r1"></a><a id="x11-62014r5"></a><a id="x11-62015r1"></a><a id="x11-62016r2"></a><a id="x11-62017r3"></a><a id="x11-62018r4"></a><a id="x11-62019r5"></a><a id="x11-62020r6"></a><a id="x11-62021r7"></a>
+</p><div class="box apibox">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtk-10x-x-109">event_tree(model, prefix, depth=3, top=3, min_probability=0.05)</span>
+</p><!-- l. 76 --><p class="indent"> <span class="ec-lmtt-10x-x-109">model</span>: anything with <span class="ec-lmtt-10x-x-109">predict_proba </span>and <span class="ec-lmtt-10x-x-109">classes_</span>. Returns one row per
+node with its path, its transition probability, the probability of the whole path
+and a flag for leaves. <span class="ec-lmtt-10x-x-109">predict_sequence(model, prefix, horizon) </span>returns the
+single most probable continuation with the probability of each step, and
+<span class="ec-lmtt-10x-x-109">sequence_metrics(predicted, actual) </span>compares predicted and actual
+continuations.
+</p>
+</div>
+<!-- l. 80 --><pre class="lstinputlisting" id="listing-52"><span class="label"><a id="x11-62022r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">prefix</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">A235</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-62023r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= event_tree(model, prefix, depth=3, top=3, min_probability=0.05)</span> 
+</span><span class="label"><a id="x11-62024r75"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">leaf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path_probability</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-62025r76"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path_probability</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">08_prediction/plot_05_event_tree</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_05_event_tree.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 80 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_05_event_tree.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 82 --></p><p class="indent">   After alarm A235 the most probable event is the operator action O1084,
+with a probability of 0.28, followed by O1085 and O1133 (fig. <a href="#event-tree-after-an-alarm">9.2</a>). No
+complete path of three events has a probability above 0.03. The tree
+says honestly what the log supports: the first response to this alarm
+is fairly predictable, the rest of the scenario is not, and a display that
+showed only the single most probable path would claim more than is
+known.
+</p>
+<figure class="figure">
+<!-- l. 84 --><p class="noindent" id="event-tree-after-an-alarm"><img alt="Figure 9.2" class="exfig" src="figures/08_prediction/plot_05_event_tree_1.png"/> <a id="x11-62028r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Event tree of the continuations of alarm A235 in the alkylation plant.
+Every node shows the predicted event and its transition probability; the number
+after a leaf is the probability of the whole path.</span> </span></figcaption><!-- tex4ht:label?: x11-62028r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_05_event_tree.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_prediction/plot_05_event_tree.html" target="_blank" rel="noopener">Example <code>plot_05_event_tree.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-9-4"><span class="titlemark">9.4   </span> <a id="x11-630009.4"></a>Predictive alarms from process data</h3>
+<!-- l. 88 --><p class="noindent">Alarms are raised when a variable crosses its limit, but the process often drifts
+towards the limit long before. A classifier of the recent history of the process
+variables can estimate the risk that an alarm will be raised within a horizon
+<!-- l. 88 --><math display="inline"><mi>h</mi></math> and
+warn the operator earlier [<a id="x11-63001"></a><a id="page.261"></a><a href="#X0-lucke_2019_advances">60</a>]; with a dynamic simulator of the process, the same
+question can be answered by simulating ahead and checking whether the
+operating point leaves its safe region [<a id="x11-63002"></a><a href="#X0-varga_2010_safe">61</a>].
+</p><!-- l. 90 --><p class="indent">   The data-driven version is ordinary supervised learning once the target is
+defined. <span class="ec-lmtt-10x-x-109">AlarmForecaster </span>builds it from the alarm log: the target at time
+<!-- l. 90 --><math display="inline"><mi>t</mi></math>
+is one if one of the selected alarms activates in the interval
+<!-- l. 90 --><math display="inline"><mo>(</mo><mi>t</mi><mo>,</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo>]</mo></math> and
+zero otherwise. The features are statistics of every process variable over a trailing
+window, such as its last value, mean, spread and slope, so the classifier sees the
+level and the direction of the process. Samples during which the alarm is
+already active are excluded, since the question is whether it will start. Any
+probabilistic scikit-learn classifier can learn the mapping; the default is gradient
+boosting.
+</p>
+<div class="box apibox">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtk-10x-x-109">AlarmForecaster(alarms=None, horizon="10min", window=60,
+estimator=None, step=6, exclude_active=True)</span>
+</p><!-- l. 93 --><p class="indent"> <span class="ec-lmtt-10x-x-109">alarms</span>: the alarms whose activation is predicted. <span class="ec-lmtt-10x-x-109">horizon</span>: how far ahead; it
+should exceed the time the operator needs to act, and it cannot usefully exceed
+the time over which the process announces the alarm. <span class="ec-lmtt-10x-x-109">window</span>: the number of
+samples of the trailing feature window. <span class="ec-lmtt-10x-x-109">step</span>: every <span class="ec-lmtt-10x-x-109">step</span>-th sample is used for
+training, since neighbouring samples are almost identical. <span class="ec-lmtt-10x-x-109">fit(X, log)</span>;
+<span class="ec-lmtt-10x-x-109">risk(X) </span>returns the predicted probability over time; <span class="ec-lmtt-10x-x-109">evaluate(X, log,
+threshold) </span>reports the sample-wise and the event-wise measures discussed
+below.
+</p>
+</div>
+<!-- l. 96 --><pre class="lstinputlisting" id="listing-53"><span class="label"><a id="x11-63003r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">targets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HH</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-63004r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmForecaster(alarms=targets, horizon=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">window=60, step=6)</span> 
+</span><span class="label"><a id="x11-63005r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&lt; cut], log.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">end</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">cut</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-63006r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">evaluate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= cut], log.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">start</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">cut</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">threshold=0.5))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">08_prediction/plot_02_predictive_alarms</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_02_predictive_alarms.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 96 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_02_predictive_alarms.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 98 --></p><p class="indent">   Trained on the first two weeks and tested on the following two, the risk of a
+high reactor temperature or pressure alarm within ten minutes reaches an area
+under the ROC curve of 0.71. At a risk threshold of one half, two thirds of the
+warnings are followed by an alarm, and two thirds of the alarms are
+preceded by at least one warning, with a median lead time of 220 seconds
+(fig. <a href="#predicted-alarm-risk">9.3</a>). Most samples before an alarm, however, are not flagged, so
+the sample-wise recall is only 13 percent: the warning usually comes in
+the last minutes, when the reactor temperature has already begun to
+rise.
+</p>
+<figure class="figure">
+<!-- l. 100 --><p class="noindent" id="predicted-alarm-risk"><img alt="Figure 9.3" class="exfig" src="figures/08_prediction/plot_02_predictive_alarms_1.png"/> <a id="x11-63009r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">Predicted risk of a reactor temperature or pressure alarm within ten
+minutes over four test days; vertical lines mark the actual alarms.</span> </span></figcaption><!-- tex4ht:label?: x11-63009r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_02_predictive_alarms.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_prediction/plot_02_predictive_alarms.html" target="_blank" rel="noopener">Example <code>plot_02_predictive_alarms.py</code> in the gallery</a></p></figure>
+<!-- l. 102 --><p class="indent">   The two recalls answer different questions, and only one of them is the
+operator’s. The sample-wise measures ask at every instant whether the prediction
+was right; the event-wise measures ask whether an alarm was announced at all,
+and how long before. An operator needs one warning per alarm, early
+enough, and few warnings without an alarm, so the event-wise recall, the
+precision of the warnings and the lead time are the numbers to report. The
+lead time has a physical bound: an alarm caused by a sudden failure
+is not announced by the measurements, and no classifier will predict
+it.
+</p><!-- l. 104 --><p class="indent">   A predictive alarm is a new alarm and must meet the requirements of
+every other alarm: it has to be rationalised, have a defined response,
+and be included in the performance metrics of chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a>. Its first use is
+often in the design phase, where a risk that rises well before the alarm
+shows that the limit could be placed at an earlier and more informative
+point.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-5"><span class="titlemark">9.5   </span> <a id="x11-640009.5"></a>A recurrent network that reads alarm sequences</h3>
+<!-- l. 108 --><p class="noindent">The predictors of the previous sections treat every alarm as a symbol
+without properties. For a Markov model, the high and the high-high alarm
+of the same temperature are as different as two alarms from opposite
+ends of the plant, and what was learned about one says nothing about
+the other. Their memory is also fixed: whatever happened more than
+<!-- l. 108 --><math display="inline"><mi>m</mi></math>
+events ago is forgotten, however important. A recurrent neural network removes
+both limitations. It learns a representation in which similar alarms are close to
+each other, and it carries a memory along the sequence whose content it learns to
+manage. Dörgő, Pigler and Abonyi trained such a network to read the alarm
+sequence of a fault and to name the fault [<a id="x11-64001"></a><a id="page.265"></a><a href="#X0-dorgo_2018_rnn">24</a>]. The network has three layers
+(fig. <a href="#architecture-of-the-recurrent-classifier">9.4</a>), and each of them has a meaning that can be inspected afterwards. The
+example <span class="ec-lmtt-10x-x-109">08_prediction/plot_03_lstm </span>(<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html" target="_blank" rel="noopener">gallery</a>, <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_03_lstm.ipynb" target="_blank" rel="noopener">Colab</a>) trains the network step
+by step.
+</p>
+<figure class="figure">
+<!-- l. 111 --><p class="noindent" id="architecture-of-the-recurrent-classifier"><img alt="Figure 9.4" src="main_web8x.svg"/>
+<a id="x11-64002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.4.   </span></span><span class="content"><span class="ec-lmr-10">The   recurrent   classifier   unrolled   along   a   sequence   of   four
+alarms.   Every   alarm   is   mapped   to   its   embedding   vector;   the   same
+LSTM  cell  reads  the  vectors  one  after  the  other  and  passes  its  activity</span>
+<!-- l. 128 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></math>
+<span class="ec-lmr-10">and                                              cell                                              state</span>
+<!-- l. 128 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></math>
+<span class="ec-lmr-10">on; the softmax layer turns the last activity into the probabilities of the faults.</span>
+</span></figcaption><!-- tex4ht:label?: x11-64002r4  -->
+</figure>
+<!-- l. 132 --><p class="indent">   The first layer is the embedding. An alarm enters the network as a one-hot
+vector <!-- l. 132 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>,
+a vector with as many elements as there are alarms and a
+single one at the place of the alarm. The embedding matrix
+<!-- l. 132 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐄</mtext></mstyle></math> has one row of
+<!-- l. 132 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub></math> numbers for
+every alarm, and <!-- l. 132 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐄</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
+simply selects the row of the alarm. The rows are parameters and are learned with
+the rest of the network. Because the following layers see an alarm only through
+its <!-- l. 132 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
+numbers, two alarms that should lead to the same conclusion are pushed
+towards similar rows during training, and the trained embedding is a
+map of the alarms by their diagnostic meaning. With a few dimensions,
+four in the original work, the map can be analysed, which section <a href="10-supporting-the-operator.html#what-the-recurrent-network-learned">10.3</a>
+does.
+</p><!-- l. 134 --><p class="indent">   The second layer is the memory. A recurrent layer keeps a vector of activities
+<!-- l. 134 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>
+and updates it at every element of the sequence from the element and
+from its own previous value; the same weights are used at every step, so
+a sequence of any length can be read. In the simplest recurrent layer
+the new activity is a squashed linear function of the two inputs. Such a
+layer forgets quickly, and it is hard to train, because the error signal that
+must travel back along the sequence is multiplied by the same matrix at
+every step and shrinks or explodes. The long short-term memory cell of
+Hochreiter and Schmidhuber solves this with a second vector, the cell state
+<!-- l. 134 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>,
+that is changed only by element-wise gates [<a id="x11-64003"></a><a id="page.268"></a><a href="#X0-hochreiter_1997_lstm">62</a>]. With
+<!-- l. 134 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>[</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>]</mo></mrow></math>, the logistic function
+<!-- l. 134 --><math display="inline"><mi>σ</mi></math> and element-wise
+products <!-- l. 134 --><math display="inline"><mo>⊙</mo></math>,
+                                                                     
+
+                                                                     
+</p><!-- tex4ht:inline --><!-- l. 142 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="" style="">
+<mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>f</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>f</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐢</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐠</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mi class="loglike">tanh</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>g</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>g</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd> <mtd class="align-label"><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd> <mtd class="align-label"><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd> <mtd class="align-label">
+<mspace width="2em"></mspace></mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>⊙</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐢</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>⊙</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐠</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐨</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>o</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>o</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐨</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>⊙</mo><mi class="loglike">tanh</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo><mo>.</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x11-64004r3"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(9.3)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr>
+</mtable></math>
+<!-- l. 143 --><p class="noindent">The equations read as a small procedure. The candidate
+<!-- l. 143 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐠</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> is what the
+present alarm, seen in the light of the present activity, would add to the memory. The
+input gate <!-- l. 143 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐢</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>,
+a vector of numbers between zero and one, decides how much of the
+candidate is written into each unit; an alarm that says nothing new about
+the fault can be let through with a gate near zero. The forget gate
+<!-- l. 143 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>
+decides how much of the old content is kept; a gate near one carries a
+unit unchanged over many alarms, and a gate near zero erases what a
+later alarm has made obsolete. The output gate decides how much of
+the memory is shown to the next step and to the classifier. Each of the
+<!-- l. 143 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub></math> units
+is thus a small store with a learned policy of writing, keeping and reading. In
+alarm terms: a unit can come to mean “a reactor temperature alarm has been
+seen”, keep this through a series of unrelated compressor alarms, and release
+it when a pressure alarm arrives that only makes sense together with
+it.
+</p><!-- l. 145 --><p class="indent">   The third layer is the classifier. The activity after the last alarm,
+<!-- l. 145 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub></math>,
+summarises the sequence, and the softmax layer turns it into probabilities,
+</p><table class="equation"><tr><td>
+<!-- l. 146 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-64005r4"></mstyle><!-- endlabel --><mi>P</mi><mo>(</mo><mi>y</mi><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>T</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub><mo>+</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>l</mi></mrow></msub> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow><mi>l</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub><mo>+</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>l</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(9.4)</td></tr></table>
+<!-- l. 148 --><p class="noindent">one for every fault. The same network predicts the next alarm when
+the classes are the alarms themselves and the sequence is cut at its last
+alarms.
+</p><!-- l. 151 --><p class="indent">   Training adjusts all parameters together so that the probability of the true class
+is high. The loss is the cross-entropy, the mean over the training sequences of
+<!-- l. 151 --><math display="inline"><mrow><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>P</mi><mo>(</mo><mi>y</mi><mo>∣</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>T</mi></mrow></msub><mo>)</mo></mrow></math> for the true class
+<!-- l. 151 --><math display="inline"><mi>y</mi></math>; it is zero for a perfect
+and confident classifier, <!-- l. 151 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>K</mi></mrow></math>
+for <!-- l. 151 --><math display="inline"><mi>K</mi></math>
+equally likely classes, and it punishes confident errors heavily. Its gradient is
+computed by running the chain rule backwards through the unrolled network of
+fig. <a href="#architecture-of-the-recurrent-classifier">9.4</a>, from the softmax through every cell to the embedding, which is called
+backpropagation through time. The parameters are then moved against the
+gradient in small steps, one for every batch of sequences, with the Adam rule,
+which scales the step of every parameter by the recent size of its gradients
+(algorithm <a href="#x11-64006r2">9.2</a>). A network of this kind has more than enough parameters to
+memorise a few hundred sequences, so the training must be stopped in time: a
+share of the training sequences is held out, the loss on it is computed after every
+pass, and the parameters of the pass with the lowest validation loss are
+kept.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web9x.svg"/><a id="x11-64006r2"></a><a id="x11-64007r6"></a><a id="x11-64008r1"></a><a id="x11-64009r2"></a><a id="x11-64010r3"></a><a id="x11-64011r4"></a><a id="x11-64012r5"></a><a id="x11-64013r6"></a><a id="x11-64014r7"></a><a id="x11-64015r8"></a><a id="x11-64016r9"></a><a id="x11-64017r10"></a>
+<!-- l. 170 --></p><p class="indent"> <span class="ec-lmtt-10x-x-109">LSTMSequenceClassifier </span>implements this architecture and its training in
+numpy, so it needs no deep-learning framework, and its gradients are checked
+against finite differences in the test suite. It is a scikit-learn classifier whose
+inputs are lists of alarms.
+</p>
+<div class="box apibox">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtk-10x-x-109">LSTMSequenceClassifier(embedding_dim=4, n_units=16, max_len=10,
+truncate="head", epochs=60, batch_size=32, learning_rate=0.02,
+l2=1e-4, validation_fraction=0.0, patience=10, random_state=0)</span>
+</p><!-- l. 173 --><p class="indent"> <span class="ec-lmtt-10x-x-109">embedding_dim</span>: <!-- l. 173 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub></math>;
+two to eight for a few dozen to a few hundred alarms. <span class="ec-lmtt-10x-x-109">n_units</span>:
+<!-- l. 173 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub></math>,
+the size of the memory; about the number of classes is a sound start.
+<span class="ec-lmtt-10x-x-109">max_len</span>: the number of alarms read; <span class="ec-lmtt-10x-x-109">truncate="head" </span>keeps the first
+alarms, for early fault isolation, <span class="ec-lmtt-10x-x-109">"tail" </span>the last ones, for next-event
+prediction. <span class="ec-lmtt-10x-x-109">epochs</span>, <span class="ec-lmtt-10x-x-109">patience</span>, <span class="ec-lmtt-10x-x-109">validation_fraction</span>: the upper limit of
+training and the early stopping; set a validation share whenever the data
+allow. <span class="ec-lmtt-10x-x-109">learning_rate</span>: the step size of Adam. <span class="ec-lmtt-10x-x-109">l2</span>: a penalty on large
+                                                                     
+
+                                                                     
+weights. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">history_ </span>(the losses per epoch), <span class="ec-lmtt-10x-x-109">embedding_ </span>and
+<span class="ec-lmtt-10x-x-109">embedding_frame()</span>, <span class="ec-lmtt-10x-x-109">states_</span>; <span class="ec-lmtt-10x-x-109">predict_proba</span>; <span class="ec-lmtt-10x-x-109">transform </span>returns the activities
+<!-- l. 173 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub></math>.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-9-6"><span class="titlemark">9.6   </span> <a id="x11-650009.6"></a>Training the network and reading its results</h3>
+<!-- l. 178 --><p class="noindent">The size of the network should be set against the size of the data before anything is trained.
+With <!-- l. 178 --><math display="inline"><mi>V</mi></math> alarms and
+<!-- l. 178 --><math display="inline"><mi>K</mi></math> classes the network
+has <!-- l. 178 --><math display="inline"><mrow><mi>V</mi><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub></mrow></math> embedding
+parameters, <!-- l. 178 --><math display="inline"><mrow><mn>4</mn><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> parameters
+in the LSTM cell and <!-- l. 178 --><math display="inline"><mrow><mi>K</mi><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+in the softmax layer. For the experiment below, with 55 alarms, eleven faults,
+<!-- l. 178 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>4</mn></mrow></math> and
+<!-- l. 178 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>U</mi></mrow></msub><mo>=</mo><mn>16</mn></mrow></math>, that
+is 228, 1344 and 187 parameters, about 1750 in all, against 256 training
+sequences. The network can memorise them, and only the validation loss tells
+when it starts to.
+</p>
+<!-- l. 180 --><pre class="lstinputlisting" id="listing-54"><span class="label"><a id="x11-65001r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= fault_sequences(ak.datasets.load_plant(days=56, random_state=0, state_based=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-65002r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= fault_sequences(ak.datasets.load_plant(days=28, random_state=3, state_based=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-65003r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lstm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.LSTMSequenceClassifier(embedding_dim=4, n_units=16, max_len=6, epochs=150, learning_rate=0.02,</span> 
+</span><span class="label"><a id="x11-65004r75"></a></span><span style="color:#000000">                                 <span class="ec-lmtt-9">validation_fraction=0.2, patience=25, random_state=0)</span> 
+</span><span class="label"><a id="x11-65005r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lstm</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train.labels)</span> 
+</span><span class="label"><a id="x11-65006r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">training</span></span><span style="color:#008662"> <span class="ec-lmtt-9">and"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">test</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sequences"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-65007r78"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LSTM</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">lstm</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">score</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test.labels), 3))</span> 
+</span><span class="label"><a id="x11-65008r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmFaultClassifier(first_k=6).fit(train, train.labels)</span> 
+</span><span class="label"><a id="x11-65009r80"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bag</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of the first 6 alarms + random forest:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rf</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">score</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test.labels), 3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">08_prediction/plot_03_lstm</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 180 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_03_lstm.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 182 --></p><p class="indent">   The training data are the alarms of the first fifteen minutes after the 320
+faults of eight weeks of the benchmark plant, the test data those of 168 faults of
+four other weeks; the network reads the first six alarms. The curves of
+the two losses are the first thing to read (fig. <a href="#training-and-evaluation-of-the-lstm">9.5</a>, left). Both start near
+<!-- l. 182 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mn>11</mn><mo>≈</mo><mn>2.4</mn></mrow></math>, the
+loss of knowing nothing. The training loss falls quickly and keeps creeping down;
+the validation loss follows it for the first ten epochs, flattens, reaches its
+minimum at epoch 56 and then rises while the training loss still improves. From
+                                                                     
+
+                                                                     
+there on the network is learning the training sequences by heart. Training stops
+25 epochs later, and the parameters of epoch 56 are kept. Other shapes have
+their own diagnoses. A validation loss that never comes near the training loss
+means too few data for the size of the network; two losses that stay high
+together mean a network that is too small or a learning rate that is too
+low; a loss that jumps up and down means a learning rate that is too
+high.
+</p><!-- l. 184 --><p class="indent">   The network classifies 91 percent of the test faults correctly. The confusion
+matrix shows where the remaining errors are (fig. <a href="#training-and-evaluation-of-the-lstm">9.5</a>, right): nine of the eleven
+faults are recognised almost without error, and most of the errors are reboiler
+fouling taken for cooler fouling. These are the two slow faults that section <a href="07-mining-temporal-patterns-and-suppressing.html#characterising-faults-by-their-alarm-patterns">7.5</a>
+found to have no reliable alarm pattern, so the error is a property of the
+alarm system and not of the classifier: the alarms do not tell the two
+apart.
+</p>
+<figure class="figure">
+<!-- l. 186 --><p class="noindent" id="training-and-evaluation-of-the-lstm"><img alt="Figure 9.5" class="exfig" src="figures/08_prediction/plot_03_lstm_1.png"/> <a id="x11-65012r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.5. </span></span><span class="content"><span class="ec-lmr-10">Training and validation loss of the LSTM classifier (left) and the
+confusion matrix of the test faults (right).</span> </span></figcaption><!-- tex4ht:label?: x11-65012r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_03_lstm.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_prediction/plot_03_lstm.html" target="_blank" rel="noopener">Example <code>plot_03_lstm.py</code> in the gallery</a></p></figure>
+<!-- l. 188 --><p class="indent">   A random forest on the bag of the first six alarms reaches 92 percent. On
+data of this size a simple representation competes well with the recurrent
+network, and the comparison should always be made; the network earns its place
+by what it gives beyond the label.
+</p><!-- l. 190 --><p class="indent">   The first of these is the course of its belief along the sequence. The network
+can be asked after every alarm, and its answers show which alarm carried the
+decision.
+</p>
+<!-- l. 192 --><pre class="lstinputlisting" id="listing-55"><span class="label"><a id="x11-65013r123"></a></span><span style="color:#000000"><span class="ec-lmtt-9">case</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">next</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e.states[:4] == [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">CWT</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HH</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x11-65014r124"></a></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.PlantSimulator.fault_table().set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-65015r125"></a></span><span style="color:#000000"><span class="ec-lmtt-9">belief</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.vstack([lstm.predict_proba([case.states[:k]])[0]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">7)])</span> 
+</span><span class="label"><a id="x11-65016r126"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">7):</span> 
+</span><span class="label"><a id="x11-65017r127"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">best =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">argmax</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">belief</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- 1]))</span> 
+</span><span class="label"><a id="x11-65018r128"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662">  <span class="ec-lmtt-9">{case.states[k - 1]:9s} -&gt; F{lstm.classes_[best]} {names[lstm.classes_[best]]:35s} p = {belief[k - 1, best]:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-65019r129"></a></span><span style="color:#000000"><span class="ec-lmtt-9">by_length</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [np.mean(lstm.predict([e.states[:k]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test]) == np.array(test.labels))</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">7)]</span> 
+</span><span class="label"><a id="x11-65020r130"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"> <span class="ec-lmtt-9">after 1..6 alarms:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">by_length</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">08_prediction/plot_03_lstm</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_03_lstm.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 192 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_03_lstm.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 194 --></p><p class="indent">   For a fault of the stuck coolant valve that raises the reactor high temperature,
+the high coolant temperature, the reactor high-high temperature and the reactor
+high pressure alarm, the network first names the high coolant supply
+temperature, with a probability of 0.79 after one alarm and 0.99 after two
+(fig. <a href="#the-belief-of-the-network-along-a-sequence">9.6</a>, left). The three temperature alarms are what both faults produce. The
+pressure alarm is what only the stuck valve produces, and with it the probability
+of this fault jumps to 0.92 and then to one. The figure is an explanation an
+operator can follow, and it names the alarm that matters for telling these two
+faults apart.
+</p><!-- l. 196 --><p class="indent">   The same figure carries a warning about the probabilities. After two alarms
+the network was 99 percent sure of the wrong fault. It was trained on sequences
+of six alarms and has never been told that a short sequence is an unfinished one.
+Over all test sequences its accuracy is 32 percent after one alarm, 50
+percent after three, 74 percent after four and 91 percent after six (fig. <a href="#the-belief-of-the-network-along-a-sequence">9.6</a>,
+right), well below the 67 percent that the classifier of section <a href="10-supporting-the-operator.html#isolating-faults-from-the-first-alarms">10.2</a>, trained
+on the first alarm alone, reaches on the same kind of data. A network
+that is to be used early must be trained on short sequences as well, or
+separately for every length, as in the benchmark below. And a probability of a
+softmax layer is a statement about the training data: on the complete test
+sequences the answers given with more than 0.95 are right in 97 percent of
+the cases, but the less confident ones only in about seven of ten, and a
+sequence unlike anything in the training data can receive a confident answer
+                                                                     
+
+                                                                     
+too.
+</p>
+<figure class="figure">
+<!-- l. 198 --><p class="noindent" id="the-belief-of-the-network-along-a-sequence"><img alt="Figure 9.6" class="exfig" src="figures/08_prediction/plot_03_lstm_2.png"/> <a id="x11-65023r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.6. </span></span><span class="content"><span class="ec-lmr-10">Predicted probabilities of four faults after each alarm of a sequence
+of the stuck reactor coolant valve (left), and the test accuracy of the network as a
+function of the number of alarms it is shown (right).</span> </span></figcaption><!-- tex4ht:label?: x11-65023r6  -->
+</figure>
+<!-- l. 200 --><p class="indent">   The second gift of the network is its parameters. The
+embedding is a learned map of the alarms and the activities
+<!-- l. 200 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐡</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub></math> a
+learned map of the sequences; section <a href="10-supporting-the-operator.html#what-the-recurrent-network-learned">10.3</a> analyses both and derives from them
+which alarms carry diagnostic information and which do not.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-7"><span class="titlemark">9.7   </span> <a id="x11-660009.7"></a>The network on its original benchmark</h3>
+<!-- l. 204 --><p class="noindent">The benchmark plant is our own; the network should also be tested on the
+data it was proposed with. The package bundles the 2200 sequences
+of the vinyl-acetate benchmark of the original paper (section <a href="02-alarm-data-logs-configuration-hierarchy.html#public-benchmarks">2.5</a>), two
+hundred for each of eleven faults. The paper asked three questions about
+the representation of the sequences, and the example repeats them
+with seven-fold cross-validation. The first is which events to include:
+alarms only (encoding A), alarms and the warnings that precede them
+(B), or also the returns to the normal range (C). The second is whether
+the temporal predicates of section <a href="07-mining-temporal-patterns-and-suppressing.html#relations-between-alarm-intervals">7.2</a> help; with them a sequence of
+<!-- l. 204 --><math display="inline"><mi>k</mi></math> events is
+written as <!-- l. 204 --><math display="inline"><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></math>
+symbols, the events alternating with the relations between them. The third is
+how many events are needed.
+</p>
+<!-- l. 206 --><pre class="lstinputlisting" id="listing-56"><span class="label"><a id="x11-66001r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lstm(length):</span> 
+</span><span class="label"><a id="x11-66002r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak.LSTMSequenceClassifier(embedding_dim=4, n_units=11, max_len=length, epochs=300, learning_rate=0.02,</span> 
+</span><span class="label"><a id="x11-66003r48"></a></span><span style="color:#000000">                                     <span class="ec-lmtt-9">validation_fraction=0.1, patience=30, random_state=0)</span> 
+</span><span class="label"><a id="x11-66004r49"></a></span> 
+<span class="label"><a id="x11-66005r50"></a></span> 
+<span class="label"><a id="x11-66006r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x11-66007r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">A</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">B</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">                      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">alarms / alarms + warnings / + normal range</span> 
+</span><span class="label"><a id="x11-66008r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">eps = ak.datasets.load_vam_sequences(name, relations=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_events=5)</span> 
+</span><span class="label"><a id="x11-66009r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">scores[name] = cross_val_score(lstm(9), eps.sequences, np.array(eps.labels), cv=cv)</span> 
+</span><span class="label"><a id="x11-66010r55"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">08_prediction/plot_04_vam_benchmark</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_04_vam_benchmark.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 206 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_04_vam_benchmark.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 208 --></p><p class="indent">   With five events and their temporal predicates, the encoding with alarms and
+warnings gives 92.7 percent accuracy, against 87.7 percent with alarms only and
+86.2 percent when the normal range is also an event (fig. <a href="#the-vinylacetate-benchmark">9.7</a>). The order
+agrees with the paper, which reported about 91 percent for the same
+encoding: warnings add information, while the normal-range events dilute
+                                                                     
+
+                                                                     
+it.
+</p>
+<!-- l. 210 --><pre class="lstinputlisting" id="listing-57"><span class="label"><a id="x11-66013r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x11-66014r70"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 2, 3, 4, 5, 6):</span> 
+</span><span class="label"><a id="x11-66015r71"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rel</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x11-66016r72"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">eps = ak.datasets.load_vam_sequences(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">B</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">relations=rel, n_events=k)</span> 
+</span><span class="label"><a id="x11-66017r73"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">acc = cross_val_score(lstm(2 * k - 1</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rel</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k), eps.sequences, np.array(eps.labels), cv=cv)</span> 
+</span><span class="label"><a id="x11-66018r74"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">events</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">predicates</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rel,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">acc.mean(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">acc.std()})</span> 
+</span><span class="label"><a id="x11-66019r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">eps = ak.datasets.load_vam_sequences(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">B</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_events=k)</span> 
+</span><span class="label"><a id="x11-66020r76"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rf = cross_val_score(ak.AlarmFaultClassifier(first_k=k), eps.sequences, np.array(eps.labels), cv=cv)</span> 
+</span><span class="label"><a id="x11-66021r77"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">events</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">predicates</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">forest</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rf.mean(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rf.std()})</span> 
+</span><span class="label"><a id="x11-66022r78"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows)</span> 
+</span><span class="label"><a id="x11-66023r79"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">pivot</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">events</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">predicates</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">08_prediction/plot_04_vam_benchmark</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/08_prediction/plot_04_vam_benchmark.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 210 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_04_vam_benchmark.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 212 --></p><p class="indent">   One event identifies the fault in 87 percent of the cases, two in 91 and three
+in 92 percent, after which the accuracy does not improve, as the paper also
+found. The temporal predicates make no measurable difference, and a random
+forest on the bag of the same events equals the network at every length. The
+embedding of the trained network ranks the high alarm of the circulation stream
+temperature among the most significant alarms, one of the characteristic alarms
+that the paper also lists.
+</p>
+<figure class="figure">
+<!-- l. 214 --><p class="noindent" id="the-vinylacetate-benchmark"><img alt="Figure 9.7" class="exfig" src="figures/08_prediction/plot_04_vam_benchmark_1.png"/> <a id="x11-66026r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.7.  </span></span><span class="content"><span class="ec-lmr-10">Seven-fold  cross-validated  accuracy  of  fault  isolation  on  the
+vinyl-acetate benchmark: the three encodings with five events (left) and the effect
+of the number of events for the network with and without temporal predicates and
+for a random forest (right).</span> </span></figcaption><!-- tex4ht:label?: x11-66026r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/08_prediction/plot_04_vam_benchmark.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_prediction/plot_04_vam_benchmark.html" target="_blank" rel="noopener">Example <code>plot_04_vam_benchmark.py</code> in the gallery</a></p></figure>
+<!-- l. 216 --><p class="indent">   The two negative findings are as useful as the positive one. In this
+benchmark the fault is decided by which events occur first, so neither
+the order within the first events nor the relations of their intervals add
+anything, and a model without memory does as well as one with it. The
+recurrent network is the right tool where the same events in a different
+order mean different things; whether a given plant is of that kind is an
+empirical question, and the comparison with a bag-of-events model answers
+it.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-8"><span class="titlemark">9.8   </span> <a id="x11-670009.8"></a>Choosing a predictor</h3>
+<!-- l. 220 --><p class="noindent">The predictors of this chapter are ordered by how much they assume and how
+much data they need (table <a href="#predictors">9.1</a>). The counting models need little data,
+cannot overfit badly, and their answers can be traced to the past cases
+they were counted from; they should be the first model on any log and
+the baseline of every other. The progression predictor gives precedents
+and several steps at once. The event tree is a way of presenting any of
+them honestly. The forecaster is the only one that can warn before the
+first alarm, and the only one that needs process data. The recurrent
+network needs the most data and the most care, hundreds of sequences
+per class for a network of the size used here, and it repays them where
+order matters and where its embedding and activities are wanted for
+analysis.
+</p><!-- l. 222 --><p class="indent">   Recurrent networks are no longer the only neural sequence models;
+transformers have been proposed for alarm prediction as well [<a id="x11-67001"></a><a id="page.284"></a><a href="#X0-strem_2025_apt">63</a>]. They need far
+more data than the logs used here and are outside the scope of a package without
+a deep-learning framework, but every such model that exposes <span class="ec-lmtt-10x-x-109">predict_proba</span>
+can be scored, rolled forward and turned into an event tree with the functions of
+this chapter.
+</p><!-- l. 224 --><p class="indent">   Whatever the model, a prediction shown to an operator is an intervention in
+a safety-related task. It should come as a short list or a tree and not as a single
+verdict, with the cases it rests on where the model allows, and its accuracy on
+recent data should be monitored like any other indicator of the alarm system
+(chapter <a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation">11</a>).
+                                                                     
+
+                                                                     
+</p>
+<div class="table">
+<!-- l. 226 --><p class="indent"> </p><figure class="float" id="x11-67002r1"><span id="predictors"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.1. </span></span><span class="content"><span class="ec-lmr-10">The predictors of this chapter: what they need, what they return, and
+when to choose them.</span> </span></figcaption><!-- tex4ht:label?: x11-67002r1  -->
+<table class="tabular" id="TBL-62"><colgroup id="TBL-62-1g"><col id="TBL-62-1"/><col id="TBL-62-2"/><col id="TBL-62-3"/><col id="TBL-62-4"/></colgroup><tr id="TBL-62-1-"><td class="td01" id="TBL-62-1-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Method</span> </p></td><td class="td11" id="TBL-62-1-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Needs</span> </p></td><td class="td11" id="TBL-62-1-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Returns</span> </p></td><td class="td10" id="TBL-62-1-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-62-2-"><td class="td01" id="TBL-62-2-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">NextAlarmPredictor</span> </p></td><td class="td11" id="TBL-62-2-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">past
+  sequences</span> </p></td><td class="td11" id="TBL-62-2-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">distribution
+  of
+  the
+  next
+  event</span> </p></td><td class="td10" id="TBL-62-2-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">always
+  first;
+  baseline;
+  short
+  lists
+  for
+  the
+  operator</span> </p></td>
+</tr><tr id="TBL-62-3-"><td class="td01" id="TBL-62-3-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">ProgressionPredictor</span> </p></td><td class="td11" id="TBL-62-3-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">past
+  sequences</span> </p></td><td class="td11" id="TBL-62-3-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">continuation
+  over
+  several
+  steps,
+  with
+  precedents</span> </p></td><td class="td10" id="TBL-62-3-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">recurring
+  long
+  scenarios;
+  explanations
+  by
+  past
+  cases</span> </p></td>
+</tr><tr id="TBL-62-4-"><td class="td01" id="TBL-62-4-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">predict_sequence</span><span class="ec-lmr-9">,
+</span><span class="ec-lmtt-9">event_tree</span> </p></td><td class="td11" id="TBL-62-4-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">any
+  next-event
+  model</span> </p></td><td class="td11" id="TBL-62-4-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">most
+  probable
+  scenario;
+  tree
+  of
+  scenarios
+  with
+  probabilities</span> </p></td><td class="td10" id="TBL-62-4-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">showing
+  what
+  may
+  follow
+  and
+  how
+  uncertain
+  it
+  is</span> </p></td>
+</tr><tr id="TBL-62-5-"><td class="td01" id="TBL-62-5-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">AlarmForecaster</span> </p></td><td class="td11" id="TBL-62-5-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">process
+  data
+  and
+  alarm
+  log</span> </p></td><td class="td11" id="TBL-62-5-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">risk
+  of
+  an
+  alarm
+  within
+  a
+  horizon;
+  lead
+  time</span> </p></td><td class="td10" id="TBL-62-5-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">slow
+  drifts
+  towards
+  a
+  limit;
+  redesign
+  of
+  limits</span> </p></td>
+</tr><tr id="TBL-62-6-"><td class="td01" id="TBL-62-6-1" style="text-align:left;"><!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">LSTMSequenceClassifier</span> </p></td><td class="td11" id="TBL-62-6-2" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">many
+  labelled
+  sequences</span> </p></td><td class="td11" id="TBL-62-6-3" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">class
+  probabilities;
+  embedding;
+  activities</span> </p></td><td class="td10" id="TBL-62-6-4" style="text-align:left;"> <!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">order
+  matters;
+  analysis
+  of
+  what
+  the
+  alarms
+  mean</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
+<nav class='pager'><a class='prev' href='08-detecting-comparing-and-classifying-alarm.html'><small>Previous</small>Detecting, comparing and classifying alarm floods</a><a class='next' href='10-supporting-the-operator.html'><small>Next</small>Supporting the operator</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-600009.1'>9.1 What can be predicted, and how a prediction is judged</a></li><li><a href='#x11-610009.2'>9.2 The next alarm of a sequence</a></li><li><a href='#x11-620009.3'>9.3 From the next event to scenarios</a></li><li><a href='#x11-630009.4'>9.4 Predictive alarms from process data</a></li><li><a href='#x11-640009.5'>9.5 A recurrent network that reads alarm sequences</a></li><li><a href='#x11-650009.6'>9.6 Training the network and reading its results</a></li><li><a href='#x11-660009.7'>9.7 The network on its original benchmark</a></li><li><a href='#x11-670009.8'>9.8 Choosing a predictor</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

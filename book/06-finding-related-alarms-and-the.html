@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Finding related alarms and the paths of propagation · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="A malfunction rarely raises one alarm. It travels through the plant along material, energy and control connections, and the alarms it raises on its way are related in time." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html" />
+<meta property="og:title" content="6 Finding related alarms and the paths of propagation · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="A malfunction rarely raises one alarm. It travels through the plant along material, energy and control connections, and the alarms it raises on its way are related in time." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html#chapter","name":"6 Finding related alarms and the paths of propagation","url":"https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.html","description":"A malfunction rarely raises one alarm. It travels through the plant along material, energy and control connections, and the alarms it raises on its way are related in time.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/06-finding-related-alarms-and-the.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li class='current'><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplescorrelationplottransferentropypy1"></span><span id="examplescorrelationplottransferentropypy"></span><span id="examplescorrelationplotpropagationpy"></span><span id="examplescorrelationplotsimilaritymappy2"></span><span id="examplescorrelationplotsimilaritymappy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="finding-related-alarms-and-the-paths-of-propagation"><span class="titlemark">Chapter 6</span><br/> <a id="x8-360006"></a>Finding related alarms and the paths of propagation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A malfunction rarely raises one alarm. It travels through the plant along
+material, energy and control connections, and the alarms it raises on its way are
+related in time. This chapter measures how alarms belong together: by the
+overlap of their activity, by the lag between them, by the direction of the
+information flow, and by the network of production units that the alarms
+connect.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-40"><colgroup id="TBL-40-1g"><col id="TBL-40-1"/><col id="TBL-40-2"/></colgroup><tr id="TBL-40-1-"><td class="td01" id="TBL-40-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-40-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Rationalisation
+  (C)
+  for
+  redundant
+  alarms;
+  detailed
+  design
+  (D)
+  for
+  grouping
+  and
+  suppression;
+  operation
+  (F)
+  for
+  finding
+  the
+  origin
+  of
+  a
+  disturbance</span> </p></td>
+</tr><tr id="TBL-40-2-"><td class="td01" id="TBL-40-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-40-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Each
+  alarm
+  is
+  unique:
+  no
+  two
+  alarms
+  indicate
+  the
+  same
+  condition;
+  consequential
+  alarms
+  are
+  identified
+  and
+  handled
+  by
+  design;
+  the
+  cause
+  of
+  a
+  flood
+  can
+  be
+  traced</span> </p></td>
+</tr><tr id="TBL-40-3-"><td class="td01" id="TBL-40-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-40-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Which
+  alarms
+  belong
+  together,
+  which
+  of
+  them
+  are
+  duplicates,
+  and
+  in
+  which
+  direction
+  does
+  a
+  disturbance
+  travel
+  through
+  the
+  plant?</span> </p></td>
+</tr><tr id="TBL-40-4-"><td class="td01" id="TBL-40-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-40-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Cleaned
+  alarm
+  log
+  with
+  activation
+  and
+  return
+  times;
+  plant
+  hierarchy;
+  optionally
+  process
+  data</span> </p></td>
+</tr><tr id="TBL-40-5-"><td class="td01" id="TBL-40-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-40-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Similarity
+  matrix
+  and
+  groups
+  of
+  alarms;
+  redundant
+  pairs;
+  a
+  directed
+  network
+  of
+  propagation
+  between
+  alarms
+  or
+  units</span> </p></td>
+</tr></table>
+<!-- l. 12 --><p class="indent">   Two alarms can be related for three different reasons, and the remedies differ.
+They may be <span class="ec-lmri-10x-x-109">redundant</span>: two measurements of the same physical quantity, or a
+quantity and its direct consequence, so that one alarm always accompanies the
+other; one of them can be removed or the two grouped. They may be
+<span class="ec-lmri-10x-x-109">consequential</span>: one alarm follows the other after the time the process needs to
+carry the disturbance from one place to the next; the later alarm can be
+suppressed while the earlier one is active, and the earlier one is closer to the
+cause. Or they may have a <span class="ec-lmri-10x-x-109">common cause</span>: both follow a third event and have no
+direct connection. Symmetric measures of co-activity find the first kind,
+measures with a time order the second, and only measures that condition
+on the past can begin to separate the second from the third. The three
+sections of this chapter follow this order, and each method answers a
+little more than the previous one at the price of more data and more
+care.
+</p><!-- l. 14 --><p class="indent">   All of them work on the cleaned log of chapter <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a>, because a chattering alarm
+correlates with everything that happens while it chatters.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-1"><span class="titlemark">6.1   </span> <a id="x8-370006.1"></a>Similarity of alarm activity</h3>
+<!-- l. 18 --><p class="noindent">The simplest representation of an alarm log for correlation
+is binary: the time is cut into intervals, and an alarm is
+<!-- l. 18 --><math display="inline"><mn>1</mn></math> in an interval
+if it was active (or annunciated) there. Two alarms are similar if their ones coincide.
+With <!-- l. 18 --><math display="inline"><mi>a</mi></math>
+the number of intervals in which both alarms are active,
+<!-- l. 18 --><math display="inline"><mi>b</mi></math> and
+<!-- l. 18 --><math display="inline"><mi>c</mi></math> the intervals in which
+only one of them is, and <!-- l. 18 --><math display="inline"><mi>d</mi></math>
+the intervals in which neither is, the Jaccard coefficient
+<!-- l. 18 --><math display="inline"><mi>a</mi><mo>∕</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo></math> ignores
+the common quiet intervals, which dominate every alarm log; the Sorgenfrei coefficient
+<!-- l. 18 --><math display="inline"><mrow><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><mo>(</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>)</mo></mrow></math>
+penalises pairs of very different frequency, the Ochiai coefficient
+<!-- l. 18 --><math display="inline"><mrow><mi>a</mi><mo>∕</mo><msqrt><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo></mrow></msqrt></mrow></math>
+is the cosine of the two binary vectors, and the
+<!-- l. 18 --><math display="inline"><mi>ϕ</mi></math> coefficient
+is their Pearson correlation [<a id="x8-37001"></a><a id="page.149"></a><a href="#X0-yang_2013_similarity">38</a>]. A small example shows the differences. Over a
+                                                                     
+
+                                                                     
+thousand one-minute intervals, let alarm A be active in 40, alarm B in 50, and both in
+30. Then <!-- l. 18 --><math display="inline"><mi>a</mi><mo>=</mo><mn>30</mn></math>,
+<!-- l. 18 --><math display="inline"><mi>b</mi><mo>=</mo><mn>10</mn></math>,
+<!-- l. 18 --><math display="inline"><mi>c</mi><mo>=</mo><mn>20</mn></math> and
+<!-- l. 18 --><math display="inline"><mi>d</mi><mo>=</mo><mn>940</mn></math>. The Jaccard
+coefficient is <!-- l. 18 --><math display="inline"><mn>30</mn><mo>∕</mo><mn>60</mn><mo>=</mo><mn>0.50</mn></math>: in
+half of the intervals in which at least one of the two is active, both are. The Ochiai coefficient is
+<!-- l. 18 --><math display="inline"><mrow><mn>30</mn><mo>∕</mo><msqrt><mrow><mn>40</mn><mo>⋅</mo><mn>50</mn></mrow></msqrt><mo>=</mo><mn>0.67</mn></mrow></math> and the Sorgenfrei
+coefficient its square, <!-- l. 18 --><math display="inline"><mn>0.45</mn></math>.
+A naive agreement rate <!-- l. 18 --><math display="inline"><mo>(</mo><mi>a</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>∕</mo><mn>1000</mn><mo>=</mo><mn>0.97</mn></math>
+would call the two alarms almost identical, and it would say the
+same of any two rare alarms; this is why every useful measure leaves
+<!-- l. 18 --><math display="inline"><mi>d</mi></math> out.
+The choice among the others is a matter of scale: Jaccard is the easiest to explain
+and the strictest, and thresholds are not transferable from one coefficient to
+another.
+</p><!-- l. 20 --><p class="indent">   Small timing differences, a common feature of alarms raised by one cause on
+different sensors, would make the coincidence fragile; <span class="ec-lmtt-10x-x-109">alarm_similarity</span>
+therefore dilates the binary sequences by a few intervals before comparing them,
+the idea behind the alarm similarity colour map (ASCM) of Kondaveeti et
+al. [<a id="x8-37002"></a><a id="page.150"></a><a href="#X0-kondaveeti_2012_graphical">28</a>].
+</p>
+<!-- l. 22 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x8-37003r88"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meth</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sorgenfrei</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ochiai</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">phi</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-37004r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">Sm = ak.alarm_similarity(log, method=meth, dilate=1, min_count=10)</span> 
+</span><span class="label"><a id="x8-37005r90"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">meth</span></span><span style="color:#008662"><span class="ec-lmtt-9">:11</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">CL.T.HI~SP.T.HI = {Sm.loc[’CL.T.HI’, ’SP.T.HI’]:.2f}   R.T.HI~R.P.HI = {Sm.loc[’R.T.HI’, ’R.P.HI’]:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-37006r91"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lag</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.correlation.lagged_correlation(log,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">freq=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_lag=20)</span> 
+</span><span class="label"><a id="x8-37007r92"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lag of R.P.HI after R.T.HI:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lag.idxmax() * 30,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">05_correlation/plot_01_similarity_map</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_01_similarity_map.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 22 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_01_similarity_map.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 24 --></p><p class="indent">   The four coefficients rank the pairs in the same order but on different scales:
+the redundant temperature pair of the separator and the cooler scores 0.60 with
+Jaccard and 0.77 with Ochiai, and the pair formed by the reactor temperature
+and pressure alarms scores 0.41 and 0.62. The lagged correlation of the second
+pair [<a id="x8-37010"></a><a href="#X0-hu_2015_delays">39</a>] peaks when the pressure alarm is shifted by 210 seconds, which is the
+time the temperature needs to raise the pressure through the vapour pressure of
+the reactor content; <span class="ec-lmtt-10x-x-109">correlation_delays </span>computes the best lag of every
+pair.
+</p><!-- l. 26 --><p class="indent">   Ordering the alarms so that similar ones sit next to each
+                                                                     
+
+                                                                     
+other turns the similarity matrix into a map of the alarm system.
+<span class="ec-lmtt-10x-x-109">AlarmClusterer </span>does the ordering by hierarchical clustering on
+<!-- l. 26 --><math display="inline"><mn>1</mn><mo>−</mo><mi>S</mi></math> and
+cuts the tree at a similarity threshold; each cluster is a group of alarms that are
+raised together and are candidates for grouping, for a common first-out
+indication or for removal of the redundant members.
+</p><!-- l. 28 --><p class="indent">   Hierarchical clustering starts with every alarm as its own group and
+repeatedly joins the two most similar groups, the similarity of two groups being
+the average similarity of their members. The sequence of joins is a tree, and
+cutting the tree at a similarity threshold gives the groups. The tree also gives an
+order of the alarms in which the members of each group are neighbours, and in
+this order the similarity matrix shows the groups as dark squares on the
+diagonal.
+</p>
+<div class="box apibox">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtk-10x-x-109">AlarmClusterer(method="jaccard", threshold=0.5, freq="1min",
+mode="active", dilate=1, min_count=3, linkage="average")</span>
+</p><!-- l. 31 --><p class="indent"> <span class="ec-lmtt-10x-x-109">freq</span>: width of the time bins; it should be close to the time an alarm typically
+stays active, and shorter bins need more <span class="ec-lmtt-10x-x-109">dilate</span>. <span class="ec-lmtt-10x-x-109">mode</span>: <span class="ec-lmtt-10x-x-109">"active" </span>compares the
+periods of activity, <span class="ec-lmtt-10x-x-109">"start" </span>only the activations, which is the right choice for logs
+without return times. <span class="ec-lmtt-10x-x-109">dilate</span>: bins by which an alarm is extended on both sides
+to tolerate timing differences. <span class="ec-lmtt-10x-x-109">threshold</span>: similarity at which the tree is cut;
+lower values give fewer, larger groups. <span class="ec-lmtt-10x-x-109">min_count</span>: alarms with fewer activations
+are left out, because their similarities are not reliable. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">groups_</span>,
+<span class="ec-lmtt-10x-x-109">labels_ </span>and <span class="ec-lmtt-10x-x-109">similarity_</span>.
+</p>
+</div>
+<!-- l. 34 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x8-37011r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.alarm_similarity(log, freq=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mode=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">active</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">dilate=1, min_count=10)</span> 
+</span><span class="label"><a id="x8-37012r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cl</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmClusterer(method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">threshold=0.4, min_count=10).fit(log)</span> 
+</span><span class="label"><a id="x8-37013r55"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarms</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cl</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">groups_</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">groups</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">the largest:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-37014r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">g</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cl.groups_[:4]:</span> 
+</span><span class="label"><a id="x8-37015r57"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">  <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">g)</span> 
+</span><span class="label"><a id="x8-37016r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">correlation</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">redundant_pairs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">threshold=0.6, min_count=10).head(5).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">05_correlation/plot_01_similarity_map</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_01_similarity_map.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 34 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_01_similarity_map.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 36 --></p><p class="indent">   Of the 56 alarms that were annunciated at least ten times, ten groups have
+more than one member (fig. <a href="#alarm-similarity-colour-map">6.1</a>). The largest collects the low temperature and
+pressure alarms of the reactor, the cooler and the separator, which move together
+whenever the reaction section cools down; the second contains the compressor
+                                                                     
+
+                                                                     
+current, pressure and temperature alarms and the recycle flow alarm, which a
+compressor trip raises in one step, and its two most similar members, the low
+motor current and the low-low suction pressure, coincide in 89 percent of their
+active intervals. Groups like these are where rationalisation starts: one
+alarm of the group may carry the message for all. A group is evidence
+and not yet a decision. Two alarms with a similarity of 0.9 may still
+both be needed if they are the response points of two different operators,
+or if one of them is the independent check that a safety analysis relies
+on; the function <span class="ec-lmtt-10x-x-109">redundant_pairs </span>lists the candidates, and the review
+decides.
+</p>
+<figure class="figure">
+<!-- l. 38 --><p class="noindent" id="alarm-similarity-colour-map"><img alt="Figure 6.1" class="exfig" src="figures/05_correlation/plot_01_similarity_map_1.png"/> <a id="x8-37019r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">Jaccard similarity of the alarms of the benchmark plant after dilation
+by one minute, ordered by hierarchical clustering. Dark blocks on the diagonal are
+groups of alarms raised together.</span> </span></figcaption><!-- tex4ht:label?: x8-37019r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_01_similarity_map.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_correlation/plot_01_similarity_map.html" target="_blank" rel="noopener">Example <code>plot_01_similarity_map.py</code> in the gallery</a></p></figure>
+<!-- l. 40 --><p class="indent">   Co-activity is not the only way two alarms can belong together. Borrowing
+from natural language processing, Cai et al. treated alarms as words and alarm
+sequences as sentences [<a id="x8-37020"></a><a id="page.155"></a><a href="#X0-cai_2019_embedding">40</a>]: alarms that appear in the same contexts receive
+similar vectors, even if they are never active in the same interval, as the high and
+the high-high alarm of one variable in different episodes. <span class="ec-lmtt-10x-x-109">AlarmEmbedding</span>
+computes such vectors without a training loop, by a singular value decomposition
+of the positive pointwise mutual information of the co-occurrences within a few
+positions of the traces.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x8-37021r121"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= log.alarms_only().segment(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_events=2)</span> 
+</span><span class="label"><a id="x8-37022r122"></a></span><span style="color:#000000"><span class="ec-lmtt-9">emb</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.correlation.AlarmEmbedding(n_components=8, window=3, min_count=10).fit(traces)</span> 
+</span><span class="label"><a id="x8-37023r123"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">LL</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CO</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">RF</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">LO</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-37024r124"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(b,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">emb.most_similar(a, 3)])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">05_correlation/plot_01_similarity_map</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_01_similarity_map.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_01_similarity_map.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   The nearest neighbours of the reactor high temperature alarm are its own
+high-high alarm and the coolant temperature and reactor pressure alarms; those
+of the low-low suction pressure are the other alarms of a compressor trip. The
+embedding is also a compact numerical representation of alarms for any later
+model.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-2"><span class="titlemark">6.2   </span> <a id="x8-380006.2"></a>Networks of propagation</h3>
+<!-- l. 48 --><p class="noindent">Similarity is symmetric and blind to order, while propagation
+has a direction. Counting how often an alarm in unit
+<!-- l. 48 --><math display="inline"><mi>u</mi></math> is followed within a
+window <!-- l. 48 --><math display="inline"><mi>ω</mi></math> by an alarm
+in unit <!-- l. 48 --><math display="inline"><mi>v</mi></math> gives the
+transition count <!-- l. 48 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>uv</mi></mrow></msub></math>
+and the confidence <!-- l. 48 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>uv</mi></mrow></msub><mo>∕</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub></mrow></math>
+of the transition. Frequent units follow everything, so the confidence of a
+transition into a busy unit is high even when there is no physical connection. The
+lift </p><table class="equation"><tr><td>
+<!-- l. 49 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-38001r1"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">lift</mtext></mstyle><mo>(</mo><mi>u</mi><mo>→</mo><mi>v</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>uv</mi></mrow></msub><mo>∕</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>P</mi></mrow><mrow><mi>ω</mi></mrow></msub><mo>(</mo><mi>v</mi><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 51 --><p class="noindent">with <!-- l. 52 --><math display="inline"><mrow><msub><mrow><mi>P</mi></mrow><mrow><mi>ω</mi></mrow></msub><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math> the probability
+that a window of length <!-- l. 52 --><math display="inline"><mi>ω</mi></math>
+contains an alarm of <!-- l. 52 --><math display="inline"><mi>v</mi></math>
+at all, corrects for this: a lift of one means that
+<!-- l. 52 --><math display="inline"><mi>u</mi></math> tells nothing
+about <!-- l. 52 --><math display="inline"><mi>v</mi></math>.
+Two further measures of the process-mining literature describe
+the direction. The dependency of van der Aalst et al.,
+<!-- l. 52 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>uv</mi></mrow></msub><mo>−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>vu</mi></mrow></msub><mo>)</mo><mo>∕</mo><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>uv</mi></mrow></msub><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>vu</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> [<a id="x8-38002"></a><a id="page.156"></a><a href="#X0-vanderaalst_2007_heuristics">41</a>], is close to
+one when <!-- l. 52 --><math display="inline"><mi>u</mi></math> is
+followed by <!-- l. 52 --><math display="inline"><mi>v</mi></math>
+but not the other way round, and the directionality
+<!-- l. 52 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>uv</mi></mrow></msub><mo>−</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>vu</mi></mrow></msub><mo>)</mo></mrow></math>
+compares the confidences. Bántay et al. used these quantities to draw the
+process map of alarms and operator actions [<a id="x8-38003"></a><a href="#X0-bantay_2022_processmining">42</a>]; <span class="ec-lmtt-10x-x-109">PropagationNetwork </span>builds the
+same network on any level of the plant hierarchy.
+</p><!-- l. 54 --><p class="indent">   A count shows why the correction matters. Suppose unit
+<!-- l. 54 --><math display="inline"><mi>u</mi></math> raised
+100 alarms and 20 of them were followed within a minute by an alarm of unit
+<!-- l. 54 --><math display="inline"><mi>v</mi></math>; the
+confidence of <!-- l. 54 --><math display="inline"><mi>u</mi><mo>→</mo><mi>v</mi></math>
+is <!-- l. 54 --><math display="inline"><mn>0.2</mn></math>. If
+<!-- l. 54 --><math display="inline"><mi>v</mi></math> is a
+quiet unit that has an alarm in one minute out of a hundred, the lift is
+<!-- l. 54 --><math display="inline"><mn>0.2</mn><mo>∕</mo><mn>0.01</mn><mo>=</mo><mn>20</mn></math>,
+and the transition is twenty times more frequent than chance. If
+<!-- l. 54 --><math display="inline"><mi>v</mi></math> is a busy
+unit with an alarm in one minute out of five, the same 20 transitions give a lift of one:
+<!-- l. 54 --><math display="inline"><mi>u</mi></math> says nothing
+about <!-- l. 54 --><math display="inline"><mi>v</mi></math>,
+                                                                     
+
+                                                                     
+and the edge is dropped.
+</p>
+<div class="box apibox">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtk-10x-x-109">PropagationNetwork(window="60s", hierarchy=None, level=None,
+min_count=3, min_confidence=0.05, min_lift=1.0, net_direction=True)</span>
+</p><!-- l. 57 --><p class="indent"> <span class="ec-lmtt-10x-x-109">window</span>: time within which a following alarm counts as a transition; it should
+cover the transport and response times between neighbouring units and no more.
+<span class="ec-lmtt-10x-x-109">hierarchy</span>, <span class="ec-lmtt-10x-x-109">level</span>: aggregate the alarms to a level of the plant hierarchy
+before counting; without them the network is built on alarms. <span class="ec-lmtt-10x-x-109">min_count</span>,
+<span class="ec-lmtt-10x-x-109">min_confidence</span>, <span class="ec-lmtt-10x-x-109">min_lift</span>: an edge must pass all three; raise <span class="ec-lmtt-10x-x-109">min_lift </span>when a
+few busy units dominate. <span class="ec-lmtt-10x-x-109">net_direction</span>: keep only the stronger direction of
+each pair. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">edges_ </span>with count, confidence, lift, dependency and
+directionality; <span class="ec-lmtt-10x-x-109">graph_</span>; <span class="ec-lmtt-10x-x-109">centrality() </span>with PageRank, betweenness and
+a source score that is positive for units that precede more than they
+follow.
+</p>
+</div>
+<!-- l. 60 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x8-38004r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.PropagationNetwork(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hierarchy=res.hierarchy, level=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">punit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_count=5,</span> 
+</span><span class="label"><a id="x8-38005r46"></a></span><span style="color:#000000">                            <span class="ec-lmtt-9">min_confidence=0.02, min_lift=2.0).fit(log)</span> 
+</span><span class="label"><a id="x8-38006r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">edges_</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-38007r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">centrality</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pagerank</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">betweenness</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">source_score</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">05_correlation/plot_02_propagation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_02_propagation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 60 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_02_propagation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 62 --></p><p class="indent">   On the level of production units the network reproduces the flowsheet
+(fig. <a href="#propagation-network-of-production-units">6.2</a>). The strongest edges run from the cooler to the separator and the
+reactor, from the reactor to the separator, and from the separator and the
+column to the reboiler. The edge from the cooler to the separator has a lift of 23
+and a directionality of 0.46: half of the cooler alarms are followed by a separator
+alarm within a minute, the reverse almost never happens. The PageRank of the
+units [<a id="x8-38010"></a><a id="page.157"></a><a href="#X0-page_1999_pagerank">43</a>] ranks the reboiler first, because every path of the column ends there; it
+is the unit where malfunctions arrive, not where they start, and the negative
+source score of the reboiler and the separator says the same. The feed tank and
+the preheater, where several faults start, have small but positive source
+scores.
+</p>
+<figure class="figure">
+<!-- l. 64 --><p class="noindent" id="propagation-network-of-production-units"><img alt="Figure 6.2" class="exfig" src="figures/05_correlation/plot_02_propagation_1.png"/> <a id="x8-38011r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><span class="ec-lmr-10">Directionality of alarm transitions between production units (left;
+blue: the row unit precedes the column unit) and the propagation network after
+the chance correction with a lift of at least two (right). Node size is proportional
+to the number of alarms.</span> </span></figcaption><!-- tex4ht:label?: x8-38011r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_02_propagation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_correlation/plot_02_propagation.html" target="_blank" rel="noopener">Example <code>plot_02_propagation.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-6-3"><span class="titlemark">6.3   </span> <a id="x8-390006.3"></a>Direction of information flow</h3>
+<!-- l. 68 --><p class="noindent">Transitions counted within a window confuse cause and coincidence when two alarms are
+raised by a third, earlier one. Transfer entropy asks a sharper question: does the past
+of alarm <!-- l. 68 --><math display="inline"><mi>x</mi></math>
+reduce the uncertainty about the next value of
+<!-- l. 68 --><math display="inline"><mi>y</mi></math> beyond what
+the past of <!-- l. 68 --><math display="inline"><mi>y</mi></math>
+already tells? For binary sequences with histories of length
+<!-- l. 68 --><math display="inline"><mi>k</mi></math>,
+</p><table class="equation"><tr><td>
+<!-- l. 69 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-39001r2"></mstyle><!-- endlabel --><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow></msub><mo>=</mo><mo>∑</mo><mi>p</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mi>ℓ</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>)</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><mi>p</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mi>ℓ</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>)</mo></mrow>
+<mrow><mi>p</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 71 --><p class="noindent">and Hu et al. applied it to alarm sequences to find the alarm that
+starts a propagation [<a id="x8-39002"></a><a id="page.160"></a><a href="#X0-hu_2017_te">44</a>]. Two extreme cases give the scale. If
+<!-- l. 72 --><math display="inline"><mi>x</mi></math> is a fair coin and
+<!-- l. 72 --><math display="inline"><mi>y</mi></math> repeats it one step
+later, the past of <!-- l. 72 --><math display="inline"><mi>y</mi></math>
+says nothing about its next value and the past of
+<!-- l. 72 --><math display="inline"><mi>x</mi></math> says everything: the
+transfer entropy from <!-- l. 72 --><math display="inline"><mi>x</mi></math>
+to <!-- l. 72 --><math display="inline"><mi>y</mi></math> is one bit,
+and from <!-- l. 72 --><math display="inline"><mi>y</mi></math>
+to <!-- l. 72 --><math display="inline"><mi>x</mi></math>
+zero. If the two are independent, both are zero. Alarm sequences lie close to the
+second case in absolute terms, because an alarm is inactive most of the time and
+                                                                     
+
+                                                                     
+there is little uncertainty to remove; the values are small, and only their
+comparison with each other and with chance is meaningful. The history length
+<!-- l. 72 --><math display="inline"><mi>k</mi></math> and the lag
+<!-- l. 72 --><math display="inline"><mi>ℓ</mi></math> are the
+parameters: <!-- l. 72 --><math display="inline"><mi>k</mi></math>
+of one or two is all that binary alarm data of realistic length can
+support, since the number of probabilities to estimate grows as
+<!-- l. 72 --><math display="inline"><msup><mrow><mn>2</mn></mrow><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></math>, and
+the lag is set to the expected propagation time in bins. Transfer entropy is never
+exactly zero in finite data, so <span class="ec-lmtt-10x-x-109">transfer_entropy_matrix </span>compares each value
+with the values obtained after the source sequence is shifted randomly in time,
+and reports the share of such surrogates that reach the observed value as a
+<!-- l. 72 --><math display="inline"><mi>p</mi></math>-value.
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-31"><span class="label"><a id="x8-39003r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">CWT</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CL</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">K</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-39004r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">te</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.causality.transfer_entropy_matrix(log, alarms, freq=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mode=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">active</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k=2, lag=2, n_surrogates=19)</span> 
+</span><span class="label"><a id="x8-39005r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">te</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">05_correlation/plot_03_transfer_entropy</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_03_transfer_entropy.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 74 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_03_transfer_entropy.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 76 --></p><p class="indent">   Among the seven temperature and pressure alarms of the reaction section, the
+strongest flows go from the cooler outlet temperature to the separator
+temperature and pressure, from the reactor pressure to the separator
+temperature, and from the coolant temperature and the reactor temperature to
+the reactor pressure (fig. <a href="#transfer-entropy-between-alarms">6.3</a>). Each of them is higher than all nineteen
+surrogates. The values are small, a few thousandths of a bit per interval,
+because the alarms are inactive most of the time; their order, and not
+their size, carries the information. The flows agree with the propagation
+network built from unit-level transitions and add the direction inside the
+units.
+</p>
+<figure class="figure">
+<!-- l. 78 --><p class="noindent" id="transfer-entropy-between-alarms"><img alt="Figure 6.3" class="exfig" src="figures/05_correlation/plot_03_transfer_entropy_1.png"/> <a id="x8-39008r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Transfer entropy (bits per 30-second interval) from the row alarm to
+the column alarm in the reaction section of the benchmark plant.</span> </span></figcaption><!-- tex4ht:label?: x8-39008r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_03_transfer_entropy.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_correlation/plot_03_transfer_entropy.html" target="_blank" rel="noopener">Example <code>plot_03_transfer_entropy.py</code> in the gallery</a></p></figure>
+<!-- l. 80 --><p class="indent">   Where the process measurements behind the alarms are available, the same question
+can be asked of them. Granger causality is the linear counterpart of transfer entropy:
+<!-- l. 80 --><math display="inline"><mi>x</mi></math> causes
+<!-- l. 80 --><math display="inline"><mi>y</mi></math> if the past of
+<!-- l. 80 --><math display="inline"><mi>x</mi></math> improves an autoregressive
+prediction of <!-- l. 80 --><math display="inline"><mi>y</mi></math>,
+which an <!-- l. 80 --><math display="inline"><mi>F</mi></math>-test
+decides [<a id="x8-39009"></a><a id="page.164"></a><a href="#X0-yang_2014_causality">45</a>].
+</p>
+<!-- l. 82 --><pre class="lstinputlisting" id="listing-32"><span class="label"><a id="x8-39010r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.X[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">CWT</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CL</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x8-39011r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.causality.granger_matrix(X, order=2, step=12)</span>           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">one-minute sampling</span> 
+</span><span class="label"><a id="x8-39012r87"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">05_correlation/plot_03_transfer_entropy</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/05_correlation/plot_03_transfer_entropy.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 82 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/05_correlation/plot_03_transfer_entropy.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 84 --></p><p class="indent">   On one-minute samples of the six variables behind the alarms above,
+the strongest relation again runs from the cooler outlet temperature to
+the separator temperature, followed by the relations from the reactor
+pressure to the separator. The reverse direction from the separator to the
+cooler is also significant, though half as strong: the gas recycle and the
+control loops close the path, and in a plant with recycles pairwise causality
+measures show feedback as two-way causation. The alarm-based analysis,
+which sees only the excursions beyond the limits, gave the cleaner picture
+here.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-4"><span class="titlemark">6.4   </span> <a id="x8-400006.4"></a>Choosing a measure of relatedness</h3>
+<!-- l. 88 --><p class="noindent">The measures form a ladder (table <a href="#measures-of-relatedness">6.1</a>). Similarity is the first step in every plant:
+it needs nothing but the log, it has one parameter that matters, and its result, a
+list of groups, is directly usable in rationalisation. The propagation network is the
+next step when the question is where disturbances come from; it is most readable
+on the level of units, where the flowsheet is there to check it against. Transfer
+entropy and Granger causality are worth their cost for a handful of alarms
+                                                                     
+
+                                                                     
+or variables around a specific problem, never for a whole plant: with
+<!-- l. 88 --><math display="inline"><mi>n</mi></math> alarms
+there are <!-- l. 88 --><math display="inline"><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>
+ordered pairs to test, and the surrogates multiply the work.
+</p><!-- l. 90 --><p class="indent">   None of the measures proves causation. All of them are computed from what
+happened to happen in the recorded period, and a recycle stream or a control
+loop makes the effect feed back into its cause. The result is a hypothesis for the
+process engineer, who has the flowsheet; where the measure and the flowsheet
+agree, the result can be used, and where they disagree, one of them has
+something to teach.
+</p>
+<div class="table">
+<!-- l. 92 --><p class="indent"> </p><figure class="float" id="x8-40001r1"><span id="measures-of-relatedness"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 6.1. </span></span><span class="content"><span class="ec-lmr-10">The measures of this chapter: what each detects, what it needs, and
+when to choose it.</span> </span></figcaption><!-- tex4ht:label?: x8-40001r1  -->
+<table class="tabular" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/><col id="TBL-43-3"/><col id="TBL-43-4"/></colgroup><tr id="TBL-43-1-"><td class="td01" id="TBL-43-1-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-43-1-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Detects</span> </p></td><td class="td11" id="TBL-43-1-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Needs</span> </p></td><td class="td10" id="TBL-43-1-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-43-2-"><td class="td01" id="TBL-43-2-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">alarm_similarity</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">AlarmClusterer</span> </p></td><td class="td11" id="TBL-43-2-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">alarms
+  active
+  together</span> </p></td><td class="td11" id="TBL-43-2-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">log
+  with
+  return
+  times
+  (or
+  activations
+  only)</span> </p></td><td class="td10" id="TBL-43-2-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">first
+  look;
+  redundant
+  alarms
+  and
+  groups
+  for
+  rationalisation</span> </p> </td>
+</tr><tr id="TBL-43-3-"><td class="td01" id="TBL-43-3-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">lagged_correlation</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">correlation_delays</span> </p></td><td class="td11" id="TBL-43-3-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">the
+  typical
+  delay
+  between
+  two
+  alarms</span> </p></td><td class="td11" id="TBL-43-3-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">the
+  same</span> </p></td><td class="td10" id="TBL-43-3-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">setting
+  windows
+  and
+  time-outs</span> </p></td>
+</tr><tr id="TBL-43-4-"><td class="td01" id="TBL-43-4-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">AlarmEmbedding</span> </p></td><td class="td11" id="TBL-43-4-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">alarms
+  that
+  occur
+  in
+  the
+  same
+  contexts</span> </p></td><td class="td11" id="TBL-43-4-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">traces</span> </p></td><td class="td10" id="TBL-43-4-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">alarms
+  that
+  replace
+  each
+  other;
+  features
+  for
+  later
+  models</span> </p></td>
+</tr><tr id="TBL-43-5-"><td class="td01" id="TBL-43-5-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">PropagationNetwork</span> </p></td><td class="td11" id="TBL-43-5-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">which
+  unit
+  or
+  alarm
+  precedes
+  which,
+  beyond
+  chance</span> </p></td><td class="td11" id="TBL-43-5-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">log,
+  hierarchy</span> </p></td><td class="td10" id="TBL-43-5-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">tracing
+  the
+  path
+  of
+  disturbances;
+  choosing
+  first-out
+  alarms</span> </p></td>
+</tr><tr id="TBL-43-6-"><td class="td01" id="TBL-43-6-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">transfer_entropy_matrix</span> </p> </td><td class="td11" id="TBL-43-6-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">direction
+  of
+  information
+  flow
+  between
+  alarms</span> </p></td><td class="td11" id="TBL-43-6-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">long
+  log,
+  few
+  alarms</span> </p></td><td class="td10" id="TBL-43-6-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">separating
+  cause
+  from
+  consequence
+  in
+  one
+  section</span> </p></td>
+</tr><tr id="TBL-43-7-"><td class="td01" id="TBL-43-7-1" style="text-align:left;"><!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">granger_matrix</span> </p></td><td class="td11" id="TBL-43-7-2" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">linear
+  predictive
+  causality
+  between
+  variables</span> </p></td><td class="td11" id="TBL-43-7-3" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">process
+  data</span> </p></td><td class="td10" id="TBL-43-7-4" style="text-align:left;"> <!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">the
+  measurements
+  are
+  available
+  and
+  roughly
+  linear</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 106 --><p class="indent">   Correlation, transitions, transfer entropy and Granger causality rank related
+alarms; they do not explain how a malfunction unfolds step by step. That
+requires the temporal patterns of the next chapter.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-designing-informative-alarms.html'><small>Previous</small>Designing informative alarms</a><a class='next' href='07-mining-temporal-patterns-and-suppressing.html'><small>Next</small>Mining temporal patterns and suppressing predictable
+alarms</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-370006.1'>6.1 Similarity of alarm activity</a></li><li><a href='#x8-380006.2'>6.2 Networks of propagation</a></li><li><a href='#x8-390006.3'>6.3 Direction of information flow</a></li><li><a href='#x8-400006.4'>6.4 Choosing a measure of relatedness</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

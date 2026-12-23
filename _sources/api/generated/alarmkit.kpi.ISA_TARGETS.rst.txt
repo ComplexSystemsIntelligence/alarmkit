@@ -1,0 +1,6 @@
+﻿alarmkit.kpi.ISA\_TARGETS
+=========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autodata:: ISA_TARGETS

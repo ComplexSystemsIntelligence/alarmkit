@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.run\_lengths
+=========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: run_lengths
+
+.. include:: alarmkit.kpi.run_lengths.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

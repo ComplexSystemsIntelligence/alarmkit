@@ -1,0 +1,12 @@
+﻿alarmkit.diagnosis.first\_alarm\_types
+======================================
+
+.. currentmodule:: alarmkit.diagnosis
+
+.. autofunction:: first_alarm_types
+
+.. include:: alarmkit.diagnosis.first_alarm_types.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

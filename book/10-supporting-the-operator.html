@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10 Supporting the operator · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="The alarm system exists for the operator, who has to find out what is wrong and what to do about it." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html" />
+<meta property="og:title" content="10 Supporting the operator · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="The alarm system exists for the operator, who has to find out what is wrong and what to do about it." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html#chapter","name":"10 Supporting the operator","url":"https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.html","description":"The alarm system exists for the operator, who has to find out what is wrong and what to do about it.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/10-supporting-the-operator.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li class='current'><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesoperatorplotrationalizationpy"></span><span id="examplesoperatorplotdisplaydesignpy1"></span><span id="examplesoperatorplotdisplaydesignpy"></span><span id="examplesoperatorplotoperatoractionspy1"></span><span id="examplesoperatorplotoperatoractionspy"></span><span id="examplesoperatorplotembeddingpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="supporting-the-operator"><span class="titlemark">Chapter 10</span><br/> <a id="x12-6800010"></a>Supporting the operator</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The alarm system exists for the operator, who has to find out what is wrong
+and what to do about it. This chapter turns the methods of the previous chapters
+to that purpose: it isolates faults from the first alarms they raise, reads what the
+recurrent network learned about the alarms, maps the actions that operators take
+in response to alarms and recommends them in new situations, proposes
+operator displays that keep each scenario on one screen, and finally hands
+the alarm engineer a rationalisation worksheet that ranks the alarms to
+review.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-65"><colgroup id="TBL-65-1g"><col id="TBL-65-1"/><col id="TBL-65-2"/></colgroup><tr id="TBL-65-1-"><td class="td01" id="TBL-65-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-65-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Operation
+  (F):
+  detect,
+  diagnose,
+  respond;
+  rationalisation
+  (C):
+  cause,
+  consequence
+  and
+  corrective
+  action
+  of
+  every
+  alarm;
+  detailed
+  design
+  of
+  the
+  HMI
+  (D,
+  ISA-101)</span> </p></td>
+</tr><tr id="TBL-65-2-"><td class="td01" id="TBL-65-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-65-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Every
+  alarm
+  has
+  a
+  defined
+  operator
+  response
+  and
+  enough
+  time
+  to
+  carry
+  it
+  out;
+  displays
+  support
+  the
+  tasks
+  of
+  the
+  operator,
+  abnormal
+  situations
+  included;
+  alarms
+  are
+  reviewed
+  against
+  documented
+  criteria</span> </p></td>
+</tr><tr id="TBL-65-3-"><td class="td01" id="TBL-65-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-65-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  is
+  wrong,
+  what
+  did
+  experienced
+  operators
+  do
+  about
+  it,
+  where
+  does
+  the
+  operator
+  find
+  what
+  the
+  scenario
+  needs,
+  and
+  which
+  alarms
+  should
+  the
+  rationalisation
+  team
+  review
+  first?</span> </p></td>
+</tr><tr id="TBL-65-4-"><td class="td01" id="TBL-65-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-65-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  log
+  with
+  labelled
+  fault
+  episodes;
+  operator
+  actions
+  in
+  the
+  log;
+  a
+  trained
+  sequence
+  model;
+  the
+  master
+  alarm
+  database</span> </p></td>
+</tr><tr id="TBL-65-5-"><td class="td01" id="TBL-65-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-65-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Probable
+  fault
+  after
+  the
+  first
+  alarms;
+  a
+  map
+  of
+  the
+  diagnostic
+  value
+  of
+  the
+  alarms;
+  alarm-to-action
+  links
+  and
+  suggested
+  actions;
+  scenario-based
+  display
+  groups;
+  a
+  ranked
+  rationalisation
+  worksheet</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-10-1"><span class="titlemark">10.1   </span> <a id="x12-6900010.1"></a>The tasks of the operator and what data can add</h3>
+<!-- l. 14 --><p class="noindent">The standards describe the response of the operator to an alarm as a sequence of
+three steps: detect that something is wrong, diagnose what it is, and respond
+with the corrective action [<a id="x12-69001"></a><a id="page.293"></a><a href="#X0-eemua_2013">2</a>, <a id="x12-69002"></a><a href="#X0-isa_2016">5</a>]. They also say what the alarm system owes the
+operator at each step: an alarm that can be noticed, an alarm message and a
+documented cause that support the diagnosis, a documented action, and enough
+time. The documentation is written during rationalisation, by people who
+know the process, before the alarm has ever been raised. The alarm log
+shows afterwards what happened in practice: which alarms announced
+which fault, in what order, what the operators did, and how the displays
+served them. This chapter uses that evidence at each of the three steps
+and then returns it to where the documentation is written. The sections
+follow the steps: diagnosis from the first alarms; the diagnostic value of
+the single alarms; the responses of the operators; the displays on which
+detection, diagnosis and response take place; and the worksheet for the
+review.
+</p><!-- l. 16 --><p class="indent">   Everything in this chapter is decision support, and the same condition applies
+throughout. A suggestion is useful to an operator if it comes early, if it says how
+much experience it rests on, and if it can be checked against the process. The
+methods are chosen with this in mind: they are simple enough for their answers
+to be traced.
+   
+</p>
+<h3 class="sectionHead" id="sec-10-2"><span class="titlemark">10.2   </span> <a id="x12-7000010.2"></a>Isolating faults from the first alarms</h3>
+<!-- l. 20 --><p class="noindent">Fault isolation from alarms is a classification problem in which time matters: the
+sooner the fault is named, the more time is left to act. It is the alarm-based
+member of the family of process-history-based diagnostic methods [<a id="x12-70001"></a><a href="#X0-venkat_2003_review">64</a>], and the
+experiments with recurrent networks showed that the first few alarms carry most
+of the information [<a id="x12-70002"></a><a href="#X0-dorgo_2018_rnn">24</a>].
+</p><!-- l. 22 --><p class="indent">   A classifier needs a fixed-length description of a sequence of varying length,
+and three descriptions cover the practical range. The bag of alarms is a vector
+with one element per alarm that is one if the alarm occurs among the first
+<!-- l. 22 --><math display="inline"><mi>k</mi></math>
+                                                                     
+
+                                                                     
+alarms of the sequence and zero otherwise; it keeps what was raised and
+forgets the order. The n-gram representation adds one element for every
+ordered pair of consecutive alarms, so it knows that the temperature
+alarm came directly before the pressure alarm, at the price of many
+more and much rarer features. The third description lists the first
+<!-- l. 22 --><math display="inline"><mi>k</mi></math>
+distinct alarms by position. On any of them, <span class="ec-lmtt-10x-x-109">AlarmFaultClassifier </span>trains a
+scikit-learn classifier, by default a random forest: several hundred decision
+trees, each grown on a random resample of the training sequences and
+allowed to choose its splits among a random subset of the features, voting
+together. A forest needs no scaling and little tuning, copes with many
+irrelevant features, and reports how much each alarm contributed to its
+splits.
+</p>
+<div class="box apibox">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtk-10x-x-109">AlarmFaultClassifier(representation="bag", first_k=None,
+estimator=None, k=3)</span>
+</p><!-- l. 25 --><p class="indent"> <span class="ec-lmtt-10x-x-109">representation</span>: <span class="ec-lmtt-10x-x-109">"bag"</span>, <span class="ec-lmtt-10x-x-109">"ngram" </span>or <span class="ec-lmtt-10x-x-109">"first"</span>. <span class="ec-lmtt-10x-x-109">first_k</span>: use only the first
+alarms of each sequence; train one classifier per value to see how early the
+fault can be named. <span class="ec-lmtt-10x-x-109">estimator</span>: any scikit-learn classifier in place of
+the forest. After <span class="ec-lmtt-10x-x-109">fit(episodes, labels)</span>: <span class="ec-lmtt-10x-x-109">predict</span>, <span class="ec-lmtt-10x-x-109">predict_proba</span>,
+<span class="ec-lmtt-10x-x-109">score</span>, and <span class="ec-lmtt-10x-x-109">feature_importance() </span>for the alarms the classifier relies
+on.
+</p>
+</div>
+<!-- l. 28 --><pre class="lstinputlisting" id="listing-58"><span class="label"><a id="x12-70003r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x12-70004r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 2, 3, 5, 8, 12):</span> 
+</span><span class="label"><a id="x12-70005r59"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rep</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bag</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ngram</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x12-70006r60"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">clf = ak.AlarmFaultClassifier(representation=rep, first_k=k).fit(train, train.labels)</span> 
+</span><span class="label"><a id="x12-70007r61"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">first_k</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">representation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rep,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">clf.score(test, test.labels)})</span> 
+</span><span class="label"><a id="x12-70008r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows).pivot(index=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">first_k</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">representation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-70009r63"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-70010r64"></a></span><span style="color:#000000"><span class="ec-lmtt-9">imp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmFaultClassifier(first_k=5).fit(train, train.labels).feature_importance().head(8)</span> 
+</span><span class="label"><a id="x12-70011r65"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">imp</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">09_operator/plot_02_early_isolation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_02_early_isolation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 28 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_02_early_isolation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 30 --></p><p class="indent">   On the fault sequences of the benchmark plant, the first alarm alone isolates
+the fault in 67 percent of the test cases. Two alarms raise the accuracy to 86
+percent, five to 92 percent, and eight to 94 percent, after which more alarms
+bring nothing (fig. <a href="#fault-isolation-from-the-first-alarms">10.1</a>). The order of the alarms adds a little at two and three
+alarms and nothing later. Simple tables support the classifier: <span class="ec-lmtt-10x-x-109">fault_signatures</span>
+lists the alarms that appear in most episodes of each fault, <span class="ec-lmtt-10x-x-109">first_out_alarms</span>
+                                                                     
+
+                                                                     
+how often each alarm is the first of an episode, <span class="ec-lmtt-10x-x-109">detection_delays </span>how
+long after the onset the first alarm comes, and <span class="ec-lmtt-10x-x-109">alarm_importance </span>how
+much the accuracy of any classifier drops when an alarm is removed.
+The most important alarms of the forest are the coolant temperature,
+preheater temperature and reactor high-high temperature alarms, the entry
+points of the faults of the reaction section, which are the hardest to tell
+apart.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent" id="fault-isolation-from-the-first-alarms"><img alt="Figure 10.1" class="exfig" src="figures/09_operator/plot_02_early_isolation_1.png"/> <a id="x12-70014r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1.      </span></span><span class="content"><span class="ec-lmr-10">Accuracy      of      fault      isolation      from      the      first</span>
+<!-- l. 32 --><math display="inline"><mi>k</mi></math>
+<span class="ec-lmr-10">alarms of the sequence, with the bag-of-alarms and the n-gram representation.</span> </span></figcaption><!-- tex4ht:label?: x12-70014r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_02_early_isolation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_operator/plot_02_early_isolation.html" target="_blank" rel="noopener">Example <code>plot_02_early_isolation.py</code> in the gallery</a></p></figure>
+<!-- l. 34 --><p class="indent">   For the operator, the number of alarms translates into time. In the
+benchmark plant the first alarm of a fault arrives a median 40 seconds after the
+onset, the second after less than two minutes and the fifth after about four
+minutes; a classifier that is right nine times out of ten after five alarms therefore
+gives a usable suggestion while the flood of chapter <a href="08-detecting-comparing-and-classifying-alarm.html#detecting-comparing-and-classifying-alarm-floods">8</a> is still building
+up.
+   
+</p>
+<h3 class="sectionHead" id="sec-10-3"><span class="titlemark">10.3   </span> <a id="x12-7100010.3"></a>What the recurrent network learned</h3>
+<!-- l. 38 --><p class="noindent">The LSTM classifier of section <a href="09-predicting-alarms.html#a-recurrent-network-that-reads-alarm-sequences">9.5</a> is accurate, but its value for alarm management
+lies in its parameters. The embedding layer maps every alarm to a vector of
+<!-- l. 38 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
+numbers, and section <a href="09-predicting-alarms.html#a-recurrent-network-that-reads-alarm-sequences">9.5</a> explained why alarms that play a similar role in the
+classification end up close to each other. Two further properties of the
+training make the map readable. An alarm that occurs in the sequences of
+every fault receives gradients that pull its vector in all directions, and it
+stays near the centre. An alarm that occurs with one fault only is pushed
+consistently in one direction, away from the others. The distance of an alarm
+from the centre therefore measures how much the alarm says about the
+fault.
+</p><!-- l. 40 --><p class="indent">   Dörgő, Pigler and Abonyi analysed the embedding by principal component
+analysis [<a id="x12-71001"></a><a id="page.298"></a><a href="#X0-dorgo_2018_rnn">24</a>]. The rows of the centred embedding matrix are projected on the directions
+<!-- l. 40 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><mo>…</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math> of largest variance,
+which gives every alarm <!-- l. 40 --><math display="inline"><mi>i</mi></math>
+the scores <!-- l. 40 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐞</mtext></mstyle></mrow><mrow><mi>i</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+and a place on a two-dimensional map, and Hotelling’s statistic </p><table class="equation"><tr><td>
+<!-- l. 41 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-71002r1"></mstyle><!-- endlabel --><msubsup><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi></mrow></msub><mfrac><mrow><msubsup><mrow><mi>t</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(10.1)</td></tr></table>
+<!-- l. 43 --><p class="noindent">with the variances <!-- l. 44 --><math display="inline"><msub><mrow><mi>λ</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+of the scores, measures the distance of the alarm from the centre in units of the
+spread of each direction, as it measured the distance of a process sample from
+normal operation in section <a href="05-designing-informative-alarms.html#multivariate-and-statebased-alarms">5.3</a>. The same analysis applies to the activities of the
+LSTM units at the end of the sequences. There every point is a sequence;
+sequences of the same fault should form a cloud, clouds that overlap are faults
+the network confuses, and the number of eigenvalues that are not small is the
+number of units the network really uses. <span class="ec-lmtt-10x-x-109">EmbeddingAnalysis </span>computes all three
+results.
+</p>
+<div class="box apibox">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtk-10x-x-109">EmbeddingAnalysis(model)</span>
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmtt-10x-x-109">model</span>: a fitted <span class="ec-lmtt-10x-x-109">LSTMSequenceClassifier</span>. <span class="ec-lmtt-10x-x-109">embedding_pca(n_components=2)</span>: scores
+and <!-- l. 47 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> of every
+alarm, sorted by <!-- l. 47 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>.
+<span class="ec-lmtt-10x-x-109">activity_pca(X, labels)</span>: scores of the sequences on the principal components
+of the activities, and all eigenvalues. <span class="ec-lmtt-10x-x-109">similarity()</span>: similarity of the alarms from
+the distances of their embedding vectors; <span class="ec-lmtt-10x-x-109">linkage()</span>: their hierarchical
+clustering.
+</p>
+</div>
+<!-- l. 50 --><pre class="lstinputlisting" id="listing-59"><span class="label"><a id="x12-71003r65"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ea</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.EmbeddingAnalysis(lstm)</span> 
+</span><span class="label"><a id="x12-71004r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ea.embedding_pca()</span> 
+</span><span class="label"><a id="x12-71005r67"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pc</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-71006r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">eig = ea.activity_pca(train, train.labels)</span> 
+</span><span class="label"><a id="x12-71007r69"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">eigenvalues</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of the LSTM activities:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">eig[:8].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">09_operator/plot_01_embedding</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_01_embedding.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 50 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_01_embedding.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 52 --></p><p class="indent">   The alarms with the largest <!-- l. 52 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+are the mixer high temperature, the column bottom low level, the low-low
+suction pressure of the compressor and the high coolant temperature
+(fig. <a href="#embedding-of-alarms-and-activities-of-the-lstm">10.2</a>); each of them is the characteristic first or second alarm of one
+                                                                     
+
+                                                                     
+fault. Alarms near the origin, raised by many faults alike, carry little
+information about which fault is active, and they are the natural candidates
+for a lower priority or for suppression during floods. The reading has a
+limit that should be stated with it: the embedding measures the value
+of an alarm for telling these faults apart, and an alarm near the origin
+may still be the only announcement of a hazard that was not among the
+training faults. The map is evidence for the rationalisation team and
+decides nothing alone. The activities of the units separate most faults into
+distinct clouds already in the first two principal components, and the
+eigenvalues of the activities fall below a sixth of the largest after the fifth
+component: a network with half of its sixteen units would probably do the same
+job.
+</p>
+<figure class="figure">
+<!-- l. 54 --><p class="noindent" id="embedding-of-alarms-and-activities-of-the-lstm"><img alt="Figure 10.2" class="exfig" src="figures/09_operator/plot_01_embedding_1.png"/> <a id="x12-71010r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.2.                        </span></span><span class="content"><span class="ec-lmr-10">Scores                        of                        the
+alarm embedding on the first two principal components, the alarms with the largest</span>
+<!-- l. 54 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">labelled (left), and the first two principal components of the LSTM activities at the
+end of the test sequences, coloured by fault (right).</span> </span></figcaption><!-- tex4ht:label?: x12-71010r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_01_embedding.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_operator/plot_01_embedding.html" target="_blank" rel="noopener">Example <code>plot_01_embedding.py</code> in the gallery</a></p></figure>
+<!-- l. 56 --><p class="indent">   The distances of the embedding vectors define a similarity of alarms that
+reflects their diagnostic role rather than their co-occurrence. Clustering the
+alarms by this similarity (fig. <a href="#alarm-similarity-from-the-embedding">10.3</a>) can give groups that differ from those of the
+similarity map of section <a href="06-finding-related-alarms-and-the.html#similarity-of-alarm-activity">6.1</a>, because two alarms that rarely occur together still
+fall into one group if they point to the same fault.
+</p>
+<figure class="figure">
+<!-- l. 58 --><p class="noindent" id="alarm-similarity-from-the-embedding"><img alt="Figure 10.3" class="exfig" src="figures/09_operator/plot_01_embedding_2.png"/> <a id="x12-71011r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.3.  </span></span><span class="content"><span class="ec-lmr-10">Dendrogram  of  the  alarms  by  the  distance  of  their  embedding
+vectors.</span> </span></figcaption><!-- tex4ht:label?: x12-71011r3  -->
+</figure>
+<h3 class="sectionHead" id="sec-10-4"><span class="titlemark">10.4   </span> <a id="x12-7200010.4"></a>Learning from the actions of the operators</h3>
+<!-- l. 62 --><p class="noindent">Most alarm logs also record what the operators did: setpoint changes, mode
+switches, valves opened manually. These events show which alarms require a
+response and which response experienced operators chose [<a id="x12-72001"></a><a id="page.306"></a><a href="#X0-dorgo_2018_operator40">17</a>]. Bántay et
+al. mined the sequences of alarms and actions of the alkylation plant as a
+process and drew the map of which alarms lead to which actions [<a id="x12-72002"></a><a href="#X0-bantay_2022_processmining">42</a>].
+<span class="ec-lmtt-10x-x-109">process_map </span>builds the map for alarms and actions together. Every
+event is linked to the events that follow it within a window, the links
+are counted, and the dependency measure of heuristic process mining,
+</p><table class="equation"><tr><td>
+<!-- l. 63 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-72003r2"></mstyle><!-- endlabel --><mi>dep</mi><!-- nolimits --><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>|</mo><mi>a</mi><mo>→</mo><mi>b</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>b</mi><mo>→</mo><mi>a</mi><mo>|</mo></mrow>
+<mrow><mo>|</mo><mi>a</mi><mo>→</mo><mi>b</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>b</mi><mo>→</mo><mi>a</mi><mo>|</mo><mo>+</mo><mn>1</mn></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(10.2)</td></tr></table>
+<!-- l. 65 --><p class="noindent">tells an order from a coincidence: it is close to one when
+<!-- l. 66 --><math display="inline"><mi>b</mi></math> follows
+<!-- l. 66 --><math display="inline"><mi>a</mi></math> often and
+<!-- l. 66 --><math display="inline"><mi>a</mi></math> almost never
+follows <!-- l. 66 --><math display="inline"><mi>b</mi></math>,
+and close to zero when the two simply occur near each other in either order. An
+alarm that is followed by the same action with a high count and a high
+dependency has, in effect, a response.
+</p>
+<!-- l. 68 --><pre class="lstinputlisting" id="listing-60"><span class="label"><a id="x12-72004r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.operator.process_map(alk, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">5</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_count=10)</span> 
+</span><span class="label"><a id="x12-72005r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pm[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edges</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-72006r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"><span class="ec-lmtt-9">[(</span></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">source_kind</span></span><span style="color:#000000"> <span class="ec-lmtt-9">==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; (e.target_kind ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">action</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">09_operator/plot_03_operator_actions</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_03_operator_actions.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 68 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_03_operator_actions.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 70 --></p><p class="indent">   The strongest links are clear and few (fig. <a href="#alarms-and-the-actions-that-answer-them">10.4</a>): alarm A235 is followed
+within five minutes by action O1084 in 99 cases with a dependency of 0.97, and
+A259 by O1082 in 45 cases with 0.98. Links like these are documented responses,
+whether or not anyone wrote them down; an alarm that is never followed by any
+action, on the other hand, is a candidate for removal.
+</p>
+<figure class="figure">
+<!-- l. 72 --><p class="noindent" id="alarms-and-the-actions-that-answer-them"><img alt="Figure 10.4" class="exfig" src="figures/09_operator/plot_03_operator_actions_1.png"/> <a id="x12-72009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.4. </span></span><span class="content"><span class="ec-lmr-10">The strongest links between alarms (left) and the operator actions
+that follow them within five minutes (right) in the alkylation plant. Line width is
+proportional to the number of cases.</span> </span></figcaption><!-- tex4ht:label?: x12-72009r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_03_operator_actions.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_operator/plot_03_operator_actions.html" target="_blank" rel="noopener">Example <code>plot_03_operator_actions.py</code> in the gallery</a></p></figure>
+<!-- l. 74 --><p class="indent"> <span class="ec-lmtt-10x-x-109">ActionRecommender </span>turns the history into suggestions. For every recorded
+action, the alarms of the preceding window form its context, and a naive
+Bayes model estimates the probability of each action given the current
+alarms. Bayes’ rule turns the question around: the probability of action
+<!-- l. 74 --><math display="inline"><mi>u</mi></math> given the set
+<!-- l. 74 --><math display="inline"><mi>A</mi></math> of recent alarms is
+proportional to how often <!-- l. 74 --><math display="inline"><mi>u</mi></math>
+was taken at all, times how typical the present alarms are of the situations in
+which it was taken, </p><table class="equation"><tr><td>
+<!-- l. 75 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-72010r3"></mstyle><!-- endlabel --><mi>P</mi><mo>(</mo><mi>u</mi><mo>∣</mo><mi>A</mi><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><mo>∝</mo><mspace class="thickpace" width="0.28em"></mspace><mi>P</mi><mo>(</mo><mi>u</mi><mo>)</mo><msub><mrow><mo>∏</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi>A</mi></mrow></msub><mi>P</mi><mo>(</mo><mi>a</mi><mo>∣</mo><mi>u</mi><mo>)</mo><msub><mrow><mo>∏</mo></mrow><mrow><mi>a</mi><mo>∉</mo><mi>A</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo>(</mo><mi>a</mi><mo>∣</mo><mi>u</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>P</mi><mo>(</mo><mi>a</mi><mo>∣</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>N</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>+</mo><mi>α</mi></mrow>
+<mrow><mi>N</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>α</mi></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!-- l. 77 --><p class="noindent">where <!-- l. 78 --><math display="inline"><mi>N</mi><mo>(</mo><mi>u</mi><mo>)</mo></math>
+is the number of times the action was taken,
+<!-- l. 78 --><math display="inline"><mi>N</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>u</mi><mo>)</mo></math> the number of those
+cases with alarm <!-- l. 78 --><math display="inline"><mi>a</mi></math>
+in the context, and <!-- l. 78 --><math display="inline"><mi>α</mi></math>
+a small constant that keeps a combination never seen before from getting a
+probability of zero. The model is called naive because it treats the alarms as
+independent given the action. They are not, and the probabilities are therefore
+too extreme, but the ranking of the actions is usually sound, every factor is a
+count that can be shown, and the model can be estimated from a few cases per
+action. Asked with the alarms of the last fifteen minutes, it returns the actions
+that operators took in similar situations, together with the number of past cases
+behind each suggestion.
+</p>
+<div class="box apibox">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtk-10x-x-109">ActionRecommender(window="15min", alpha=0.5)</span>
+</p><!-- l. 81 --><p class="indent"> <span class="ec-lmtt-10x-x-109">window</span>: how far back the alarms count as the context of an action; it should
+                                                                     
+
+                                                                     
+cover the usual time between an alarm and its response. <span class="ec-lmtt-10x-x-109">alpha</span>: the smoothing
+constant. <span class="ec-lmtt-10x-x-109">fit(log) </span>on a log with actions; <span class="ec-lmtt-10x-x-109">recommend(recent_alarms, k) </span>returns
+the <!-- l. 81 --><math display="inline"><mi>k</mi></math>
+most probable actions with their probability and the number of past
+cases; <span class="ec-lmtt-10x-x-109">contexts(log) </span>returns the contexts and actions for evaluation.
+<span class="ec-lmtt-10x-x-109">process_map(log, window, min_count) </span>returns the edges with their count and
+dependency and the graph.
+</p>
+</div>
+<!-- l. 84 --><pre class="lstinputlisting" id="listing-61"><span class="label"><a id="x12-72011r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = ak.mlops.time_split(alk, 0.7)</span> 
+</span><span class="label"><a id="x12-72012r71"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ActionRecommender(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">15</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-72013r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Xte</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">yte, _ = rec.contexts(test)</span> 
+</span><span class="label"><a id="x12-72014r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">keep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i, x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Xte</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x]</span>                   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">actions preceded by alarms</span> 
+</span><span class="label"><a id="x12-72015r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">P</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rec.predict_proba([Xte[i]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">keep])</span> 
+</span><span class="label"><a id="x12-72016r75"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top3</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.argsort(-P, axis=1)[:, :3]</span> 
+</span><span class="label"><a id="x12-72017r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [rec.classes_.tolist().index(yte[i])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top3[j]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">yte[i]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec.classes_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j, i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">keep</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-72018r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">keep</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">actions</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with alarm context; top-3 hit rate"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span> 
+</span><span class="label"><a id="x12-72019r78"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">recommend</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">A235</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k=3).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">09_operator/plot_03_operator_actions</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_03_operator_actions.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 84 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_03_operator_actions.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 86 --></p><p class="indent">   Trained on the first 70 percent of the alkylation log, the recommender lists
+the action actually taken among its three suggestions in a third of the 4168 test
+actions that had alarms in their context. The figure looks modest, but the log
+contains 273 different actions, many of them routine moves unrelated
+to the alarms. The recommender is a memory of the control room, not
+an expert system: it suggests what was done, which is not always what
+should have been done, and it says how much experience lies behind each
+suggestion.
+   
+</p>
+<h3 class="sectionHead" id="sec-10-5"><span class="titlemark">10.5   </span> <a id="x12-7300010.5"></a>Displays that follow the scenarios</h3>
+<!-- l. 90 --><p class="noindent">What the operator can do about a scenario also depends on where its
+alarms and controls are shown. Displays are usually drawn unit by unit
+from the piping and instrumentation diagrams, while malfunctions do
+not respect unit boundaries. Bántay and Abonyi made the grouping
+principle of the ISA-101 standard measurable [<a id="x12-73001"></a><a id="page.311"></a><a href="#X0-bantay_2024_hmi">65</a>]: the typical scenarios, or
+workflows, are the frequent sequences of alarms and operator actions; a
+workflow should need as few displays as possible; and a display must not
+exceed what an operator can oversee. In the network whose nodes are the
+                                                                     
+
+                                                                     
+events and whose edges are the transitions between them, weighted by
+how often they occur, good displays are communities: groups of events
+with many transitions inside and few across their borders. For a display
+<!-- l. 90 --><math display="inline"><mi>d</mi></math> let
+<!-- l. 90 --><math display="inline"><mrow><msub><mrow><mi>V</mi></mrow><mrow><mi>int</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math>
+be the weight of the transitions between its events and
+<!-- l. 90 --><math display="inline"><mrow><msub><mrow><mi>V</mi></mrow><mrow><mi>ext</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math> the
+weight of those that leave or enter it. The community coefficient of a layout,
+</p><table class="equation"><tr><td>
+<!-- l. 91 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-73002r4"></mstyle><!-- endlabel --><mi mathvariant="normal">Φ</mi><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>d</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>V</mi></mrow><mrow><mi>ext</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow>
+<mrow><msub><mrow><mi>V</mi></mrow><mrow><mi>int</mi></mrow></msub><mo>(</mo><mi>d</mi><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(10.4)</td></tr></table>
+<!-- l. 93 --><p class="noindent">is small when the operator following a scenario rarely has to change display,
+and the design problem is to minimise it under the constraint that no
+display holds more events than an operator can oversee. Three plainer
+measures go with it: the share of all transitions that stay inside a display, the
+number of displays a workflow needs, and the number of display changes it
+causes.
+</p>
+<!-- l. 96 --><pre class="lstinputlisting" id="listing-62"><span class="label"><a id="x12-73003r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= log.segment(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">120</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_events=3)</span>                 </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">scenarios: alarms and actions together</span> 
+</span><span class="label"><a id="x12-73004r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">workflows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.patterns.characteristic_patterns(traces, min_count=10)</span> 
+</span><span class="label"><a id="x12-73005r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">workflows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= workflows[workflows[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">length</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 3]</span> 
+</span><span class="label"><a id="x12-73006r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= workflow_displays(workflows, unit_display)</span> 
+</span><span class="label"><a id="x12-73007r57"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">workflows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">workflows</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">displays needed with the unit layout:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-73008r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">wd</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_displays</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">value_counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">09_operator/plot_05_display_design</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_05_display_design.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 96 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_05_display_design.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 98 --></p><p class="indent">   In the benchmark plant, with one display per production unit and the
+operator commands on a display of their own, twenty of the twenty-two
+workflows of at least three events need two displays, and the operator changes
+display three times on average while following one of them.
+                                                                     
+
+                                                                     
+</p><!-- l. 100 --><p class="indent"> <span class="ec-lmtt-10x-x-109">DisplayDesigner </span>proposes displays from the data. It partitions the
+transition network by maximising its modularity, a measure of how many
+more transitions fall inside the groups than would be expected if the
+transitions were placed at random; the Louvain algorithm finds such a
+partition by moving events between groups as long as the modularity grows.
+Communities that exceed the size limit are partitioned again, and those that are
+too small are merged into the display they are most strongly connected
+to.
+</p>
+<div class="box apibox">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtk-10x-x-109">DisplayDesigner(max_events=12, min_events=2, min_count=1,
+resolution=1.0, random_state=0)</span>
+</p><!-- l. 103 --><p class="indent"> <span class="ec-lmtt-10x-x-109">max_events</span>: the largest number of events on one display. <span class="ec-lmtt-10x-x-109">min_events</span>:
+smaller groups are merged. <span class="ec-lmtt-10x-x-109">min_count</span>: transitions seen fewer times are ignored.
+<span class="ec-lmtt-10x-x-109">resolution</span>: larger values give more and smaller displays. After <span class="ec-lmtt-10x-x-109">fit(traces)</span>:
+<span class="ec-lmtt-10x-x-109">display_of_</span>, <span class="ec-lmtt-10x-x-109">displays_ </span>with the internal and external weight and the ratio of
+every display, <span class="ec-lmtt-10x-x-109">coefficient_</span>; <span class="ec-lmtt-10x-x-109">compare(existing, workflows) </span>sets an existing
+layout against the proposed one. <span class="ec-lmtt-10x-x-109">workflow_displays(workflows, layout) </span>counts
+the displays and changes of every workflow, and <span class="ec-lmtt-10x-x-109">display_coefficient(graph,
+layout) </span>evaluates any layout.
+</p>
+</div>
+<!-- l. 106 --><pre class="lstinputlisting" id="listing-63"><span class="label"><a id="x12-73011r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">designer</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.DisplayDesigner(max_events=12, min_events=3, min_count=5).fit(traces)</span> 
+</span><span class="label"><a id="x12-73012r74"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">designer</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">compare</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">unit_display</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">workflows).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-73013r75"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">designer</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">displays_</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">events</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">members</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">09_operator/plot_05_display_design</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_05_display_design.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 106 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_05_display_design.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 108 --></p><p class="indent">   With at most twelve events per display, seven displays replace the twelve;
+the share of transitions that stay inside a display rises from 12 to 56
+percent, and 73 percent of the workflows fit on a single display instead of 9
+percent (fig. <a href="#transitions-within-and-between-displays">10.5</a>). The proposed displays are scenario displays: one collects
+the alarms of a compressor trip with the restart command, another the
+reflux alarms of the column, the decanter level and the command that
+starts the spare pump. They do not replace the unit displays, which the
+operator needs for normal operation; they are candidates for the overview
+displays of abnormal situations, to be judged by the people who will use
+                                                                     
+
+                                                                     
+them.
+</p>
+<figure class="figure">
+<!-- l. 110 --><p class="noindent" id="transitions-within-and-between-displays"><img alt="Figure 10.5" class="exfig" src="figures/09_operator/plot_05_display_design_1.png"/> <a id="x12-73016r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.5. </span></span><span class="content"><span class="ec-lmr-10">Transitions between events, ordered and framed by display, for the
+layout with one display per production unit (left) and for the proposed displays
+(right). Dark cells outside the frames are transitions that force the operator to
+change display.</span> </span></figcaption><!-- tex4ht:label?: x12-73016r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_05_display_design.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_operator/plot_05_display_design.html" target="_blank" rel="noopener">Example <code>plot_05_display_design.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-10-6"><span class="titlemark">10.6   </span> <a id="x12-7400010.6"></a>The rationalisation worksheet</h3>
+<!-- l. 114 --><p class="noindent">Rationalisation is the review of every alarm against the requirements of the
+alarm philosophy: is there a defined response, is the priority right, is the
+limit right, is the alarm a duplicate [<a id="x12-74001"></a><a id="page.317"></a><a href="#X0-isa_2016">5</a>, <a id="x12-74002"></a><a href="#X0-hollifield_2011">7</a>]. It is done by a team around a
+table, alarm by alarm, and the data should tell the team where to start.
+<span class="ec-lmtt-10x-x-109">rationalization_worksheet </span>collects the evidence of the previous chapters in
+one table: the share of the load, the chatter index, the share of fleeting
+annunciations, the longest duration, the share of annunciations followed by an
+action, the most similar alarm if the similarity exceeds a threshold, the
+configuration of the master alarm database, concrete suggestions, and a review
+score that orders the alarms. The suggestions are rules applied to these
+columns, each traceable to its chapter: a chatter index above the cut-off
+suggests a deadband or an off-delay (chapter <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a>), a majority of fleeting
+annunciations an on-delay, a duration beyond a day a stale alarm, a
+similarity above the threshold a redundant pair (chapter <a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation">6</a>), a frequent
+alarm almost never followed by an action a missing response, and an
+alarm absent from the master alarm database an alarm that was never
+rationalised. The review score adds up ten times the share of the load,
+the chatter index relative to its cut-off, limited to three, and one point
+each for redundancy and staleness. It is a deliberately plain sum whose
+only purpose is the order of the agenda, and the weights can be argued
+with.
+</p>
+<div class="box apibox">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtk-10x-x-109">rationalization_worksheet(log, mad=None, similarity_threshold=0.8,
+chatter_cutoff=0.05, stale_hours=24.0, action_window="60s",
+tau=1200.0)</span>
+</p><!-- l. 117 --><p class="indent"> <span class="ec-lmtt-10x-x-109">mad</span>: the master alarm database; with it the worksheet shows the priority and
+flags alarms that are not in it or were never raised. The thresholds are those of
+the suggestions. <span class="ec-lmtt-10x-x-109">action_window</span>: an annunciation counts as answered if an
+operator action follows within this time. Returns one row per alarm, sorted by
+<span class="ec-lmtt-10x-x-109">review_score</span>.
+</p>
+</div>
+<!-- l. 120 --><pre class="lstinputlisting" id="listing-64"><span class="label"><a id="x12-74003r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ws</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.rationalization.rationalization_worksheet(res.log, res.mad)</span> 
+</span><span class="label"><a id="x12-74004r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">chatter_index</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_duration_h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">redundant_with</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suggestions</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-74005r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ws</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">09_operator/plot_04_rationalization</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/09_operator/plot_04_rationalization.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 120 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_04_rationalization.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 122 --></p><p class="indent">   On the non-rationalised benchmark plant the worksheet puts the low feed
+flow alarm first: it causes 29 percent of all annunciations on its own (fig. <a href="#review-order-of-the-alarms">10.6</a>).
+The compressor current alarm follows with the suggestion to add a deadband or
+an off-delay, the low compressor current and the low-low suction pressure are
+flagged as redundant with a similarity of 0.90, and the decanter temperature
+alarm, active for 130 hours at a stretch, is flagged as stale. These are the
+artefacts configured into the simulator, found without knowing them in advance;
+on a real plant the same table is the agenda of the first rationalisation
+meeting.
+</p>
+<figure class="figure">
+<!-- l. 124 --><p class="noindent" id="review-order-of-the-alarms"><img alt="Figure 10.6" class="exfig" src="figures/09_operator/plot_04_rationalization_1.png"/> <a id="x12-74008r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.6. </span></span><span class="content"><span class="ec-lmr-10">Review score of the alarms of the non-rationalised benchmark plant:
+the order in which the rationalisation team should review them.</span> </span></figcaption><!-- tex4ht:label?: x12-74008r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/09_operator/plot_04_rationalization.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_operator/plot_04_rationalization.html" target="_blank" rel="noopener">Example <code>plot_04_rationalization.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-10-7"><span class="titlemark">10.7   </span> <a id="x12-7500010.7"></a>Choosing and combining the tools</h3>
+<!-- l. 128 --><p class="noindent">The tools of this chapter answer different questions and need different data
+(table <a href="#operatorsupport-tools">10.1</a>), and the data decide what can be done. Fault isolation and the
+analysis of the network need episodes whose cause is known. A simulator
+provides them without effort; a plant provides them only if incidents are
+recorded with their times and causes, and a library of a few dozen labelled
+episodes is a realistic first goal. The process map and the recommender need
+operator actions in the log, which most modern control systems record.
+The display design needs alarms and actions in common traces. The
+worksheet needs only the alarm log, and gains from the master alarm
+database.
+</p><!-- l. 130 --><p class="indent">   The results differ in how directly they may be used. The worksheet and the
+display proposal go to people who review them at a table, and an imperfect
+suggestion costs a few minutes of a meeting. A fault named on the operator’s
+screen during an upset, or a recommended action, acts in real time on a
+safety-related task. For these the conditions of section <a href="09-predicting-alarms.html#choosing-a-predictor">9.8</a> apply with more force:
+tested on later data, shown with the cases behind them, silent when the
+situation is unlike the past, and never a substitute for the documented
+response.
+</p>
+<div class="table">
+<!-- l. 132 --><p class="indent"> </p><figure class="float" id="x12-75001r1"><span id="operatorsupport-tools"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.1. </span></span><span class="content"><span class="ec-lmr-10">The operator-support tools of this chapter: what they need, what
+they return, and who uses the result.</span> </span></figcaption><!-- tex4ht:label?: x12-75001r1  -->
+<table class="tabular" id="TBL-68"><colgroup id="TBL-68-1g"><col id="TBL-68-1"/><col id="TBL-68-2"/><col id="TBL-68-3"/><col id="TBL-68-4"/></colgroup><tr id="TBL-68-1-"><td class="td01" id="TBL-68-1-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Tool</span> </p></td><td class="td11" id="TBL-68-1-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Needs</span> </p></td><td class="td11" id="TBL-68-1-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Returns</span> </p></td><td class="td10" id="TBL-68-1-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Used
+  by</span> </p></td>
+</tr><tr id="TBL-68-2-"><td class="td01" id="TBL-68-2-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">AlarmFaultClassifier</span> </p></td><td class="td11" id="TBL-68-2-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">labelled
+  fault
+  episodes</span> </p></td><td class="td11" id="TBL-68-2-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">probable
+  fault
+  after</span>
+<!-- l. 143 --><math display="inline"><mi>k</mi></math>
+<span class="ec-lmr-10">alarms;
+  important
+  alarms</span> </p></td><td class="td10" id="TBL-68-2-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">operator
+  (suggestion);
+  engineer
+  (how
+  early
+  can
+  each
+  fault
+  be
+  named)</span> </p> </td>
+</tr><tr id="TBL-68-3-"><td class="td01" id="TBL-68-3-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">EmbeddingAnalysis</span> </p></td><td class="td11" id="TBL-68-3-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">a
+  trained
+  LSTM
+  classifier</span> </p></td><td class="td11" id="TBL-68-3-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">map
+  and</span>
+<!-- l. 143 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">of
+  the
+  alarms;
+  separation
+  of
+  the
+  faults</span> </p></td><td class="td10" id="TBL-68-3-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">engineer:
+  priorities,
+  candidates
+  for
+  suppression</span> </p> </td>
+</tr><tr id="TBL-68-4-"><td class="td01" id="TBL-68-4-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">process_map</span> </p></td><td class="td11" id="TBL-68-4-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">alarms
+  and
+  actions</span> </p></td><td class="td11" id="TBL-68-4-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">alarm-to-action
+  links
+  with
+  count
+  and
+  dependency</span> </p></td><td class="td10" id="TBL-68-4-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">engineer:
+  documented
+  and
+  missing
+  responses</span> </p> </td>
+</tr><tr id="TBL-68-5-"><td class="td01" id="TBL-68-5-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">ActionRecommender</span> </p></td><td class="td11" id="TBL-68-5-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">alarms
+  and
+  actions</span> </p></td><td class="td11" id="TBL-68-5-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">probable
+  actions
+  with
+  past
+  cases</span> </p></td><td class="td10" id="TBL-68-5-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">operator
+  (suggestion);
+  training
+  of
+  new
+  operators</span> </p> </td>
+</tr><tr id="TBL-68-6-"><td class="td01" id="TBL-68-6-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">DisplayDesigner</span> </p></td><td class="td11" id="TBL-68-6-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">traces
+  of
+  alarms
+  and
+  actions</span> </p></td><td class="td11" id="TBL-68-6-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">display
+  groups;
+  comparison
+  with
+  a
+  layout</span> </p></td><td class="td10" id="TBL-68-6-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">HMI
+  designer</span> </p> </td>
+</tr><tr id="TBL-68-7-"><td class="td01" id="TBL-68-7-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">rationalization_worksheet</span> </p> </td><td class="td11" id="TBL-68-7-2" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">alarm
+  log;
+  master
+  alarm
+  database</span> </p></td><td class="td11" id="TBL-68-7-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">evidence,
+  suggestions
+  and
+  review
+  order
+  per
+  alarm</span> </p></td><td class="td10" id="TBL-68-7-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">rationalisation
+  team</span></p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-predicting-alarms.html'><small>Previous</small>Predicting alarms</a><a class='next' href='11-bringing-alarm-analytics-into-operation.html'><small>Next</small>Bringing alarm analytics into operation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-6900010.1'>10.1 The tasks of the operator and what data can add</a></li><li><a href='#x12-7000010.2'>10.2 Isolating faults from the first alarms</a></li><li><a href='#x12-7100010.3'>10.3 What the recurrent network learned</a></li><li><a href='#x12-7200010.4'>10.4 Learning from the actions of the operators</a></li><li><a href='#x12-7300010.5'>10.5 Displays that follow the scenarios</a></li><li><a href='#x12-7400010.6'>10.6 The rationalisation worksheet</a></li><li><a href='#x12-7500010.7'>10.7 Choosing and combining the tools</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

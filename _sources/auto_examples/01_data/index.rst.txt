@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_auto_examples_01_data:
+
+Alarm data
+----------
+
+The examples of Chapter 2 of the book, `Alarm data: logs, configuration, hierarchy and benchmarks <https://complexsystemsintelligence.github.io/alarmkit/book/02-alarm-data-logs-configuration-hierarchy.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every analysis of an alarm system starts from the alarm and event (A&amp;E) journal of the control system. This example shows the three steps that turn a journal into something a method can work on:">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_data/images/thumb/sphx_glr_plot_01_alarm_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_data/plot_01_alarm_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The alarm log</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Industrial alarm logs are confidential, and they never say which alarm was caused by which fault. Methods can therefore rarely be compared, and supervised methods cannot be scored at all. The package contains a simulator of a reaction-separation-purification plant that produces everything a real plant records, together with the ground truth:">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_data/images/thumb/sphx_glr_plot_02_plant_simulator_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_data/plot_02_plant_simulator`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The benchmark plant</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_data/plot_01_alarm_log
+   /auto_examples/01_data/plot_02_plant_simulator
+

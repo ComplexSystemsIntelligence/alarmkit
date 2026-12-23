@@ -1,0 +1,12 @@
+﻿alarmkit.causality.dependency
+=============================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: dependency
+
+.. include:: alarmkit.causality.dependency.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

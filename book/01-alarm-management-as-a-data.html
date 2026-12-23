@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Alarm management as a data problem · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="This chapter explains why alarm systems overload their operators, what the standards of alarm management require in each stage of the lifecycle, how the task of the operator orders the methods, and which data-analysis tasks…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.html" />
+<meta property="og:title" content="1 Alarm management as a data problem · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="This chapter explains why alarm systems overload their operators, what the standards of alarm management require in each stage of the lifecycle, how the task of the operator orders the methods, and which data-analysis tasks…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.html#chapter","name":"1 Alarm management as a data problem","url":"https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.html","description":"This chapter explains why alarm systems overload their operators, what the standards of alarm management require in each stage of the lifecycle, how the task of the operator orders the methods, and which data-analysis tasks…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/01-alarm-management-as-a-data.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="alarm-management-as-a-data-problem"><span class="titlemark">Chapter 1</span><br/> <a id="x3-20001"></a>Alarm management as a data problem</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains why alarm systems overload their operators, what the
+standards of alarm management require in each stage of the lifecycle, how the
+task of the operator orders the methods, and which data-analysis tasks follow. It
+then introduces the <span class="ec-lmtt-10x-x-109">alarmkit </span>package and ends with a first session and the
+roadmap of the book.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-1-1"><span class="titlemark">1.1   </span> <a id="x3-30001.1"></a>Why alarm systems fail</h3>
+<!-- l. 8 --><p class="noindent">The purpose of an alarm, in the words of the EEMUA 191 guide, is to
+direct the operator’s attention towards plant conditions that require
+timely assessment or action [<a id="x3-3001"></a><a id="page.11"></a><a href="#X0-eemua_2013">2</a>]. When alarms were lamps and horns wired
+into a panel, each of them cost money and was added only after some
+thought. In a distributed control system an alarm is a few fields in a
+configuration table; defining one costs nothing, and removing one requires a
+justification that nobody has the time to write. The number of configured
+alarms has therefore grown with every project, and with the smart field
+devices of the last two decades a new wave of diagnostic messages joined
+them.
+</p><!-- l. 10 --><p class="indent">   The consequences are well documented [<a id="x3-3002"></a><a href="#X0-wang_2016_overview">3</a>, <a id="x3-3003"></a><a href="#X0-goel_2017_challenges">4</a>]. The ISA-18.2 standard regards
+about six annunciated alarms per hour and operator position as very likely
+to be acceptable and twelve as the maximum manageable [<a id="x3-3004"></a><a href="#X0-isa_2016">5</a>]; surveys
+of the oil and gas, petrochemical and power industries report average
+rates that are several times higher, with peaks of hundreds of alarms in
+ten minutes [<a id="x3-3005"></a><a href="#X0-rothenberg_2009">6</a>, <a id="x3-3006"></a><a href="#X0-hollifield_2011">7</a>]. A large share of these alarms are <span class="ec-lmri-10x-x-109">nuisance alarms</span>:
+chattering alarms that activate and clear many times a minute, fleeting
+alarms that clear before anyone can react, standing alarms that stay
+active for days, and redundant alarms that repeat what another alarm
+has already said. Operators learn to ignore them — the cry-wolf effect
+described by Breznitz [<a id="x3-3007"></a><a href="#X0-breznitz_1984_crywolf">8</a>] — and with them, sometimes, the alarm that was
+real.
+</p><!-- l. 12 --><p class="indent">   The most dangerous moment is the alarm flood. A malfunction propagates
+                                                                     
+
+                                                                     
+through the coupled units of a plant, every deviation crosses some limit, and the
+operator receives dozens of alarms within minutes, most of which are
+consequences of the same root cause. The information that would identify the
+cause is present in the flood, but it is buried in it.
+   
+</p>
+<h3 class="sectionHead" id="sec-1-2"><span class="titlemark">1.2   </span> <a id="x3-40001.2"></a>What the standards require</h3>
+<!-- l. 16 --><p class="noindent">Alarm management is one of the few fields of process automation in which the
+industry has agreed on what good looks like. The agreement is written in a small
+family of documents, and the methods of this book are tools for meeting their
+requirements; a method that answers no requirement of the lifecycle is a
+curiosity.
+</p><!-- l. 18 --><p class="indent">   The first of them, the EEMUA 191 guide, appeared in 1999 as the answer of
+the British process industry to the Milford Haven explosion and is now in
+its third edition [<a id="x3-4001"></a><a id="page.12"></a><a href="#X0-eemua_2013">2</a>]. It gave the field its definition of an alarm and its
+benchmarks: the average and peak alarm rates an operator can handle,
+and the five performance levels from overloaded to predictive. ISA-18.2
+turned the guidance into a standard built around a lifecycle [<a id="x3-4002"></a><a href="#X0-isa_2016">5</a>], and
+IEC 62682 made it international [<a id="x3-4003"></a><a href="#X0-iec_2014">9</a>]. NAMUR NA 102 gives the view of the
+German-speaking process industry [<a id="x3-4004"></a><a href="#X0-namur_na102">10</a>], and API RP 1167 applies the lifecycle
+to pipeline control rooms [<a id="x3-4005"></a><a href="#X0-api_1167">11</a>]. Three neighbouring standards set the
+context. IEC 61511 places the alarm among the layers of protection,
+between the basic control system and the safety instrumented system: an
+alarm with a defined operator response may be credited as a protection
+layer, but only if the operator can be relied on to respond, which an
+overloaded alarm system makes impossible [<a id="x3-4006"></a><a href="#X0-iec_61511">12</a>]. ISA-101 governs the
+displays on which alarms appear [<a id="x3-4007"></a><a href="#X0-isa_101">13</a>], and IEC 62264, known as ISA-95, the
+hierarchy of sites, areas, units and equipment to which every alarm belongs
+[<a id="x3-4008"></a><a href="#X0-iec_62264">14</a>].
+</p><!-- l. 20 --><p class="indent">   All of these documents start from the same definition. An alarm is
+an audible or visible means of indicating to the operator an equipment
+malfunction, a process deviation or an abnormal condition that requires a timely
+response [<a href="#X0-isa_2016">5</a>]. Each part of the sentence is a test that data can apply.
+An annunciation that is never followed by any action did not require a
+response. An alarm that clears within seconds left no time for one. An
+alarm that always follows another indicated nothing new. EEMUA 191
+                                                                     
+
+                                                                     
+spells the tests out as the properties of a good alarm: relevant, unique,
+timely, prioritised, understandable, diagnostic, advisory and focusing
+[<a href="#X0-eemua_2013">2</a>].
+</p>
+<div class="table">
+<!-- l. 22 --><p class="indent"> </p><figure class="float" id="x3-4009r1"><span id="the-alarm-management-lifecycle"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.1.  </span></span><span class="content"><span class="ec-lmr-10">The  stages  of  the  alarm  management  lifecycle  of  ISA-18.2  and
+IEC 62682, and what the data contribute to each.</span> </span></figcaption><!-- tex4ht:label?: x3-4009r1  -->
+<table class="tabular" id="TBL-4"><colgroup id="TBL-4-1g"><col id="TBL-4-1"/><col id="TBL-4-2"/><col id="TBL-4-3"/></colgroup><tr id="TBL-4-1-"><td class="td01" id="TBL-4-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Stage                                 </span></td><td class="td11" id="TBL-4-1-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td><td class="td10" id="TBL-4-1-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Contribution
+  of
+  the
+  data</span> </p></td>
+</tr><tr id="TBL-4-2-"><td class="td01" id="TBL-4-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">A  Philosophy                       </span></td><td class="td11" id="TBL-4-2-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">rules,
+  roles,
+  priorities
+  and
+  performance
+  targets</span> </p></td><td class="td10" id="TBL-4-2-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">targets
+  against
+  which
+  the
+  log
+  is
+  measured
+  (chapter </span><a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-3-"><td class="td01" id="TBL-4-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">B  Identification                    </span></td><td class="td11" id="TBL-4-3-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">find
+  the
+  conditions
+  that
+  need
+  an
+  alarm</span> </p></td><td class="td10" id="TBL-4-3-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">informative
+  limits
+  from
+  process
+  data
+  (chapter </span><a href="05-designing-informative-alarms.html#designing-informative-alarms"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-4-"><td class="td01" id="TBL-4-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">C  Rationalisation                  </span></td><td class="td11" id="TBL-4-4-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">justify,
+  prioritise
+  and
+  document
+  every
+  alarm</span> </p></td><td class="td10" id="TBL-4-4-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">evidence
+  for
+  the
+  review:
+  load,
+  chatter,
+  redundancy,
+  response
+  (chapter </span><a href="10-supporting-the-operator.html#supporting-the-operator"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-5-"><td class="td01" id="TBL-4-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">D  Detailed design                 </span></td><td class="td11" id="TBL-4-5-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">limits,
+  deadbands,
+  delays,
+  suppression
+  logic,
+  displays</span> </p></td><td class="td10" id="TBL-4-5-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">delay-timers,
+  suppression
+  rules,
+  display
+  design
+  (chapters </span><a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">,</span>
+<a href="05-designing-informative-alarms.html#designing-informative-alarms"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">,</span>
+<a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms"><span class="ec-lmr-10">7</span></a>
+<span class="ec-lmr-10">and </span><a href="10-supporting-the-operator.html#supporting-the-operator"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-6-"><td class="td01" id="TBL-4-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">E  Implementation                 </span></td><td class="td11" id="TBL-4-6-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">install,
+  test,
+  train</span> </p></td><td class="td10" id="TBL-4-6-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">validated
+  and
+  documented
+  models
+  (chapter </span><a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-7-"><td class="td01" id="TBL-4-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F  Operation                        </span></td><td class="td11" id="TBL-4-7-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">the
+  alarm
+  system
+  in
+  use:
+  response,
+  shelving</span> </p></td><td class="td10" id="TBL-4-7-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">flood
+  recognition,
+  prediction,
+  diagnosis,
+  recommended
+  actions
+  (chapters 8
+  to 10)</span> </p></td>
+</tr><tr id="TBL-4-8-"><td class="td01" id="TBL-4-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">G  Maintenance                     </span></td><td class="td11" id="TBL-4-8-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">repair
+  and
+  replacement,
+  alarms
+  out
+  of
+  service</span> </p></td><td class="td10" id="TBL-4-8-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">stale
+  and
+  standing
+  alarms
+  (chapter </span><a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-9-"><td class="td01" id="TBL-4-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">H  Monitoring and assessment  </span></td><td class="td11" id="TBL-4-9-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">compare
+  performance
+  with
+  the
+  targets,
+  find
+  the
+  problem
+  alarms</span> </p></td><td class="td10" id="TBL-4-9-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">performance
+  metrics,
+  bad
+  actors,
+  drift
+  monitoring
+  (chapters </span><a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance"><span class="ec-lmr-10">3</span></a>
+<span class="ec-lmr-10">and </span><a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-10-"><td class="td01" id="TBL-4-10-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">I  Management of change        </span></td><td class="td11" id="TBL-4-10-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">authorised,
+  documented
+  changes</span> </p></td><td class="td10" id="TBL-4-10-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">audit
+  of
+  the
+  configuration,
+  before–after
+  comparison
+  (chapters </span><a href="02-alarm-data-logs-configuration-hierarchy.html#alarm-data-logs-configuration-hierarchy-and-benchmarks"><span class="ec-lmr-10">2</span></a>
+<span class="ec-lmr-10">and </span><a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-4-11-"><td class="td01" id="TBL-4-11-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">J  Audit                               </span></td><td class="td11" id="TBL-4-11-2" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">periodic
+  review
+  of
+  the
+  whole
+  process</span> </p></td><td class="td10" id="TBL-4-11-3" style="text-align:left;"> <!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">all
+  of
+  the
+  above,
+  repeated</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 40 --><p class="indent">   The lifecycle has ten stages (table <a href="#the-alarm-management-lifecycle">1.1</a>). The philosophy document sets
+the rules. Every alarm is identified and then rationalised: is it needed,
+what happens if it is ignored, what should the operator do, how fast,
+and how important is it. The answers are recorded in the master alarm
+database. The alarms are designed in detail, implemented and operated;
+the system is maintained, monitored and assessed; and nothing changes
+without management of change. The loop never closes for good, because
+the performance of an alarm system decays as the plant, its equipment
+and its people change [<a id="x3-4010"></a><a id="page.17"></a><a href="#X0-dorgo_2021_quality">15</a>]. The standards say what each stage must
+achieve and leave the methods open. Monitoring must find the alarms
+that chatter, but the standard does not say how to measure chatter;
+rationalisation must remove redundant alarms, but nothing says how to
+find them among ten thousand tags. The chapters of this book fill these
+places.
+   
+</p>
+<h3 class="sectionHead" id="sec-1-3"><span class="titlemark">1.3   </span> <a id="x3-50001.3"></a>The operator in the loop</h3>
+<!-- l. 44 --><p class="noindent">The standards regulate the alarm system; the reason for the regulation is the
+person in front of it. The response of an operator to an abnormal situation
+has three steps: the deviation must be detected, its cause diagnosed,
+and the corrective action taken, all within the time the process allows
+before the consequence occurs [<a id="x3-5001"></a><a href="#X0-isa_2016">5</a>]. Endsley’s theory of situation awareness
+describes the same steps from the side of cognition as three levels: the
+perception of the elements of the situation, the comprehension of what
+they mean together, and the projection of how the situation will develop
+[<a id="x3-5002"></a><a href="#X0-endsley_1995_sa">16</a>].
+</p><!-- l. 46 --><p class="indent">   The three levels order the methods of this book better than any technical
+classification. Perception fails when the alarms are too many, and the remedies
+are the measurement of load, the removal of nuisance alarms and the design of
+alarms that are raised only when they mean something (chapters 3 to 5).
+Comprehension fails when the operator cannot see which of thirty alarms is the
+cause and which are consequences, and the remedies are the analysis
+of correlation and propagation, the temporal patterns that explain a
+                                                                     
+
+                                                                     
+fault, and the recognition of a flood as an instance of a known scenario
+(chapters 6 to 8). Projection is the question of what comes next and
+what to do about it, which is answered by prediction, fault isolation and
+the recorded experience of other operators (chapters <a href="09-predicting-alarms.html#predicting-alarms">9</a> and <a href="10-supporting-the-operator.html#supporting-the-operator">10</a>). The
+vision of the Operator 4.0, the operator whose abilities are extended
+by such tools, was one of the motivations of the research collected here
+[<a id="x3-5003"></a><a href="#X0-dorgo_2018_operator40">17</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-1-4"><span class="titlemark">1.4   </span> <a id="x3-60001.4"></a>The tasks and the data</h3>
+<!-- l. 50 --><p class="noindent">Every stage of the lifecycle needs evidence, and most of the evidence is recorded.
+The alarm and event log of the control system lists every annunciation
+with its activation, acknowledgement and return-to-normal times, every
+shelving and suppression, and every operator action that went through the
+human–machine interface. The process historian stores the measurements
+behind the alarms. The master alarm database records the intended
+configuration. Figure <a href="#the-datadriven-tasks-of-alarm-management">1.1</a> arranges the analysis tasks in the order in which they
+build on each other, and table <a href="#the-tasks-of-datadriven-alarm-management">1.2</a> states for each task the question it
+answers.
+</p>
+<figure class="figure">
+<!-- l. 53 --><p class="noindent" id="the-datadriven-tasks-of-alarm-management"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-6001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">The data-driven tasks of alarm management and the chapters that
+treat them. The results return to the plant through rationalisation and management
+of change; the plant produces new data, and the loop starts again.</span>
+</span></figcaption><!-- tex4ht:label?: x3-6001r1  -->
+</figure>
+<div class="table">
+<!-- l. 82 --><p class="indent"> </p><figure class="float" id="x3-6002r2"><span id="the-tasks-of-datadriven-alarm-management"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.2. </span></span><span class="content"><span class="ec-lmr-10">The tasks of data-driven alarm management: the question each of them
+answers, the level of situation awareness it serves, and the families of methods
+treated in the book.</span> </span></figcaption><!-- tex4ht:label?: x3-6002r2  -->
+<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/><col id="TBL-7-4"/></colgroup><tr id="TBL-7-1-"><td class="td01" id="TBL-7-1-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Task</span> </p></td><td class="td11" id="TBL-7-1-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Question</span> </p></td><td class="td11" id="TBL-7-1-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Serves</span> </p></td><td class="td10" id="TBL-7-1-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Methods</span> </p></td>
+</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Measure
+(chapter </span><a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-2-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">How
+  far
+  is
+  the
+  system
+  from
+  the
+  targets,
+  and
+  which
+  alarms
+  are
+  responsible?</span> </p></td><td class="td11" id="TBL-7-2-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">perception</span> </p></td><td class="td10" id="TBL-7-2-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">load
+  metrics,
+  EEMUA
+  levels,
+  bad
+  actors,
+  seven
+  categories
+  of
+  indicators</span> </p></td>
+</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Clean
+(chapter </span><a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-3-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Which
+  annunciations
+  carry
+  no
+  information?</span> </p></td><td class="td11" id="TBL-7-3-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">perception</span> </p></td><td class="td10" id="TBL-7-3-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">chatter
+  index,
+  run-length
+  and
+  duration
+  filters,
+  delay-timers</span> </p></td>
+</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Design
+(chapter </span><a href="05-designing-informative-alarms.html#designing-informative-alarms"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-4-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Where
+  should
+  a
+  limit
+  be
+  so
+  that
+  the
+  alarm
+  identifies
+  a
+  fault?</span> </p></td><td class="td11" id="TBL-7-4-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">perception</span> </p></td><td class="td10" id="TBL-7-4-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">FAR,
+  MAR
+  and
+  delay
+  analysis,
+  decision
+  trees,
+  multivariate
+  and
+  state-based
+  alarms</span> </p></td>
+</tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Relate
+(chapter </span><a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-5-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Which
+  alarms
+  belong
+  together,
+  and
+  in
+  which
+  direction
+  does
+  a
+  disturbance
+  travel?</span> </p></td><td class="td11" id="TBL-7-5-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">comprehension</span> </p></td><td class="td10" id="TBL-7-5-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">similarity
+  measures,
+  clustering,
+  propagation
+  networks,
+  transfer
+  entropy</span> </p></td>
+</tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Explain
+(chapter </span><a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-6-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">How
+  does
+  a
+  malfunction
+  unfold
+  in
+  time,
+  and
+  which
+  alarms
+  are
+  predictable?</span> </p></td><td class="td11" id="TBL-7-6-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">comprehension</span> </p></td><td class="td10" id="TBL-7-6-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">multi-temporal
+  sequence
+  mining,
+  suppression
+  rules,
+  grammar
+  compression</span> </p></td>
+</tr><tr id="TBL-7-7-"><td class="td01" id="TBL-7-7-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Recognise
+(chapter </span><a href="08-detecting-comparing-and-classifying-alarm.html#detecting-comparing-and-classifying-alarm-floods"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-7-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Has
+  this
+  flood
+  happened
+  before?</span> </p></td><td class="td11" id="TBL-7-7-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">comprehension</span> </p></td><td class="td10" id="TBL-7-7-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">flood
+  detection,
+  sequence
+  alignment,
+  clustering,
+  early
+  classification</span> </p></td>
+</tr><tr id="TBL-7-8-"><td class="td01" id="TBL-7-8-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Predict
+(chapter </span><a href="09-predicting-alarms.html#predicting-alarms"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-8-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">What
+  comes
+  next?</span> </p></td><td class="td11" id="TBL-7-8-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">projection</span> </p></td><td class="td10" id="TBL-7-8-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Markov
+  models,
+  alignment-based
+  progression,
+  event
+  trees,
+  predictive
+  alarms,
+  recurrent
+  networks</span> </p></td>
+</tr><tr id="TBL-7-9-"><td class="td01" id="TBL-7-9-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Support
+(chapter </span><a href="10-supporting-the-operator.html#supporting-the-operator"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-9-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">What
+  is
+  the
+  cause,
+  what
+  did
+  others
+  do,
+  and
+  where
+  should
+  it
+  be
+  shown?</span> </p></td><td class="td11" id="TBL-7-9-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">projection</span> </p></td><td class="td10" id="TBL-7-9-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">fault
+  isolation,
+  embedding
+  analysis,
+  action
+  recommendation,
+  display
+  design,
+  rationalisation
+  worksheet</span> </p></td>
+</tr><tr id="TBL-7-10-"><td class="td01" id="TBL-7-10-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Operate
+(chapter </span><a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td11" id="TBL-7-10-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Can
+  the
+  model
+  be
+  trusted
+  tomorrow?</span> </p></td><td class="td11" id="TBL-7-10-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">all</span> </p></td><td class="td10" id="TBL-7-10-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">validation
+  in
+  time,
+  model
+  cards,
+  drift
+  monitoring,
+  online
+  assistant</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 99 --><p class="indent">   The tasks build on each other. Measurement tells where the problems are
+and whether a change helped. Nuisance alarms must be removed before
+anything else, because they dominate every statistic computed on a raw log.
+Well-designed alarms carry information about faults; correlated alarms and the
+propagation paths of malfunctions show which alarms say the same thing;
+temporal patterns turn into suppression rules; past floods become a library
+that recognises a new flood; predictive models warn before the alarm;
+and classifiers and recommenders support the diagnosis. Finally, models
+that run in a plant must be validated, documented, monitored and kept
+honest.
+   
+</p>
+<h3 class="sectionHead" id="sec-1-5"><span class="titlemark">1.5   </span> <a id="x3-70001.5"></a>How the chapters are built</h3>
+<!-- l. 103 --><p class="noindent">Each chapter opens with a card that places its task in the lifecycle: the stage,
+what the standards ask there, the question the chapter answers, the data it
+needs and the result it delivers. The methods then follow one pattern.
+The idea of a method is stated in a sentence and shown on an example
+small enough to be computed by hand; the mechanism follows, with only
+as much notation as the example needs; then the parameters and how
+to choose them; then what the method returns and how its output is
+read; and finally when the method is the right choice and when it is
+not. A table at the end of the chapter compares the methods on these
+points.
+</p><!-- l. 105 --><p class="indent">   The numbers and figures of a chapter come from example scripts
+of the package. Under every listing, a line names the script and links
+to its page in the example gallery and to a notebook that runs it. The
+gallery page tells the same story from the side of the practitioner, step
+by step, with the interpretation of every result, and links back to the
+section of the book that explains the method. A reader can therefore
+start from either side: from the theory and run the example, or from an
+example that resembles the problem at hand and follow the link to the
+theory.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-1-6"><span class="titlemark">1.6   </span> <a id="x3-80001.6"></a>The package</h3>
+<!-- l. 109 --><p class="noindent">The <span class="ec-lmtt-10x-x-109">alarmkit </span>package implements these tasks in Python. It is the
+alarm-management member of a series of open toolboxes of the group, and it
+follows three principles.
+</p><!-- l. 111 --><p class="indent">   The first is a small set of data structures. An <span class="ec-lmtt-10x-x-109">AlarmLog </span>holds the
+annunciations of a plant, a <span class="ec-lmtt-10x-x-109">MasterAlarmDatabase </span>the rationalised configuration,
+a <span class="ec-lmtt-10x-x-109">PlantHierarchy </span>the ISA-95 structure of areas, production units and tags, and
+an <span class="ec-lmtt-10x-x-109">EpisodeSet </span>the traces or floods that sequence methods work on (chapter <a href="02-alarm-data-logs-configuration-hierarchy.html#alarm-data-logs-configuration-hierarchy-and-benchmarks">2</a>).
+Every analysis takes these objects and returns pandas tables or matplotlib
+figures.
+</p><!-- l. 113 --><p class="indent">   The second is the estimator contract of scikit-learn [<a id="x3-8001"></a><a id="page.26"></a><a href="#X0-pedregosa_2011_sklearn">18</a>]. Filters of alarm logs,
+vectorizers of episodes, alarm-limit designers, pattern miners, predictors and
+classifiers are configured in their constructor, learn in <span class="ec-lmtt-10x-x-109">fit</span>, and can be cloned,
+cross-validated and chained in pipelines. A chattering filter followed by a
+duration filter and a trace segmenter is a pipeline; a bag-of-alarms vectorizer
+followed by a random forest is a fault classifier; a grid search can tune
+both.
+</p><!-- l. 115 --><p class="indent">   The third is reproducibility. The package contains a simulator of a
+reaction–separation–purification plant with a gas recycle and three areas, eleven
+fault types, operating modes, setpoint changes, compressor surges and an
+operator who acknowledges, shelves and acts (section <a href="02-alarm-data-logs-configuration-hierarchy.html#the-benchmark-plant">2.3</a>). Every simulated
+annunciation carries the fault that was active when it was raised, so every
+supervised method can be scored. The package also contains the anonymised log
+of an industrial alkylation plant with 28,536 alarms and operator actions [<a id="x3-8002"></a><a href="#X0-bantay_2024_nbvfs">19</a>],
+and readers of the public Tennessee-Eastman and vinyl-acetate alarm datasets
+[<a id="x3-8003"></a><a href="#X0-manca_2020_tep">20</a>, <a id="x3-8004"></a><a href="#X0-chen_vam">21</a>].
+</p>
+<div class="table">
+<!-- l. 117 --><p class="indent"> </p><figure class="float" id="x3-8005r3"><span id="modules-of-the-package"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.3. </span></span><span class="content"><span class="ec-lmr-10">Modules of the package.</span> </span></figcaption><!-- tex4ht:label?: x3-8005r3  -->
+<table class="tabular" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/></colgroup><tr id="TBL-10-1-"><td class="td01" id="TBL-10-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Module                               </span></td><td class="td10" id="TBL-10-1-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Contents</span> </p></td>
+</tr><tr id="TBL-10-2-"><td class="td01" id="TBL-10-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">log</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">config                </span></td><td class="td10" id="TBL-10-2-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">alarm
+  logs,
+  episodes,
+  master
+  alarm
+  database,
+  plant
+  hierarchy</span> </p></td>
+</tr><tr id="TBL-10-3-"><td class="td01" id="TBL-10-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">datasets                  </span></td><td class="td10" id="TBL-10-3-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">plant
+  simulator,
+  alkylation
+  log,
+  readers
+  of
+  public
+  benchmarks</span> </p></td>
+</tr><tr id="TBL-10-4-"><td class="td01" id="TBL-10-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">kpi                       </span></td><td class="td10" id="TBL-10-4-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">load,
+  diagnostic,
+  deployment,
+  scaling,
+  audit,
+  design
+  and
+  operator
+  metrics</span> </p></td>
+</tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">preprocessing             </span></td><td class="td10" id="TBL-10-5-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">chatter,
+  duration
+  and
+  delay-timer
+  filters,
+  segmenters,
+  vectorizers,
+  window
+  features</span> </p></td>
+</tr><tr id="TBL-10-6-"><td class="td01" id="TBL-10-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">design                    </span></td><td class="td10" id="TBL-10-6-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">FAR,
+  MAR
+  and
+  detection
+  delay,
+  Markov
+  analysis,
+  decision-tree
+  limits,
+  PCA
+  and
+  mode-based
+  alarms</span> </p></td>
+</tr><tr id="TBL-10-7-"><td class="td01" id="TBL-10-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">correlation</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">causality     </span></td><td class="td10" id="TBL-10-7-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">similarity
+  of
+  alarms,
+  clustering,
+  transfer
+  entropy,
+  propagation
+  networks</span> </p></td>
+</tr><tr id="TBL-10-8-"><td class="td01" id="TBL-10-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">patterns                  </span></td><td class="td10" id="TBL-10-8-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">multi-temporal
+  and
+  hierarchical
+  mining,
+  suppression
+  rules,
+  compression</span> </p></td>
+</tr><tr id="TBL-10-9-"><td class="td01" id="TBL-10-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">floods                    </span></td><td class="td10" id="TBL-10-9-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">detection,
+  alignment,
+  clustering,
+  early
+  and
+  open-set
+  classification</span> </p></td>
+</tr><tr id="TBL-10-10-"><td class="td01" id="TBL-10-10-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">prediction                </span></td><td class="td10" id="TBL-10-10-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Markov
+  and
+  progression
+  predictors,
+  predictive
+  alarms,
+  LSTM
+  classifier</span> </p></td>
+</tr><tr id="TBL-10-11-"><td class="td01" id="TBL-10-11-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">diagnosis</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">operator        </span></td><td class="td10" id="TBL-10-11-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">fault
+  isolation,
+  embedding
+  analysis,
+  process
+  maps,
+  action
+  recommendation</span> </p></td>
+</tr><tr id="TBL-10-12-"><td class="td01" id="TBL-10-12-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">hmi                       </span></td><td class="td10" id="TBL-10-12-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">workflows,
+  display
+  coefficient
+  and
+  data-driven
+  design
+  of
+  operator
+  displays</span> </p></td>
+</tr><tr id="TBL-10-13-"><td class="td01" id="TBL-10-13-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">rationalization</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">mlops</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">llm </span></td><td class="td10" id="TBL-10-13-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">worksheets,
+  validation,
+  model
+  cards,
+  drift
+  monitoring,
+  online
+  assistant,
+  language
+  support</span> </p></td>
+</tr><tr id="TBL-10-14-"><td class="td01" id="TBL-10-14-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">viz                       </span></td><td class="td10" id="TBL-10-14-2" style="text-align:left;"> <!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">all
+  figures
+  of
+  the
+  book</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<h3 class="sectionHead" id="sec-1-7"><span class="titlemark">1.7   </span> <a id="x3-90001.7"></a>A first session</h3>
+<!-- l. 140 --><p class="noindent">The package is installed with <span class="ec-lmtt-10x-x-109">pip install alarmkit</span>; it needs only numpy,
+scipy, pandas, scikit-learn, networkx and matplotlib. The following session
+simulates four weeks of the benchmark plant, measures its alarm load against the
+ISA-18.2 targets, removes the chattering annunciations and learns suppression
+rules from the first half of the history.
+</p>
+<!-- l. 142 -->
+<pre class="lstlisting" id="listing-1"><span class="label"><a id="x3-9001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">alarmkit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak</span> 
+</span><span class="label"><a id="x3-9002r2"></a></span> 
+<span class="label"><a id="x3-9003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=28)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">process data, alarms, faults</span> 
+</span><span class="label"><a id="x3-9004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.log</span> 
+</span><span class="label"><a id="x3-9005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">isa_benchmark</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">console</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">load against ISA-18.2</span> 
+</span><span class="label"><a id="x3-9006r6"></a></span> 
+<span class="label"><a id="x3-9007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clean</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ChatterFilter().fit_transform(log)</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">run-length based cleaning</span> 
+</span><span class="label"><a id="x3-9008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = ak.mlops.time_split(clean, 0.5)</span> 
+</span><span class="label"><a id="x3-9009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.SuppressionRules(min_confidence=0.8).fit(train.alarms_only())</span> 
+</span><span class="label"><a id="x3-9010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">report</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">what the rules would suppress</span></span></pre>
+<!-- l. 155 --><p class="indent">   Every chapter that follows extends one line of this session into a method, its
+theory and its limits.
+   
+</p>
+<h3 class="sectionHead" id="sec-1-8"><span class="titlemark">1.8   </span> <a id="x3-100001.8"></a>Roadmap of the book</h3>
+<!-- l. 159 --><p class="noindent">Chapter <a href="02-alarm-data-logs-configuration-hierarchy.html#alarm-data-logs-configuration-hierarchy-and-benchmarks">2</a> introduces the data: the structure of alarm and event logs, the master
+alarm database, the plant hierarchy, the benchmark plant and the real log.
+Chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a> measures alarm systems with the seven categories of metrics of
+Dörgő et al. and shows, on a before–after comparison, why the alarm rate
+alone is a poor judge of quality. Chapter <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a> treats chattering, fleeting and
+standing alarms with chatter indices, run-length filters and delay-timers.
+Chapter <a href="05-designing-informative-alarms.html#designing-informative-alarms">5</a> designs informative alarms: the trade-off between false alarms, missed
+alarms and detection delay, limits chosen by decision trees, multivariate and
+state-based alarms. Chapter <a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation">6</a> finds correlated alarms and the paths along which
+malfunctions spread. Chapter <a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms">7</a> mines multi-temporal and hierarchical patterns
+and turns them into suppression rules. Chapter <a href="08-detecting-comparing-and-classifying-alarm.html#detecting-comparing-and-classifying-alarm-floods">8</a> detects, compares, clusters and
+classifies alarm floods.
+</p><!-- l. 161 --><p class="indent">   The last three chapters turn to the operator and to the plant in operation.
+                                                                     
+
+                                                                     
+Chapter <a href="09-predicting-alarms.html#predicting-alarms">9</a> predicts the next alarm, the progression of an alarm sequence
+and alarms from process data. Chapter <a href="10-supporting-the-operator.html#supporting-the-operator">10</a> diagnoses faults from alarms,
+analyses what a recurrent network learned about them, and supports
+the operator with the experience recorded in the log and with displays
+designed around the scenarios. Chapter <a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation">11</a> brings the models into operation:
+validation, model cards, drift monitoring, an online assistant, language models
+and a benchmark suite. The appendices list the API and the example
+scripts.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-alarm-data-logs-configuration-hierarchy.html'><small>Next</small>Alarm data: logs, configuration, hierarchy and benchmarks</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-30001.1'>1.1 Why alarm systems fail</a></li><li><a href='#x3-40001.2'>1.2 What the standards require</a></li><li><a href='#x3-50001.3'>1.3 The operator in the loop</a></li><li><a href='#x3-60001.4'>1.4 The tasks and the data</a></li><li><a href='#x3-70001.5'>1.5 How the chapters are built</a></li><li><a href='#x3-80001.6'>1.6 The package</a></li><li><a href='#x3-90001.7'>1.7 A first session</a></li><li><a href='#x3-100001.8'>1.8 Roadmap of the book</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

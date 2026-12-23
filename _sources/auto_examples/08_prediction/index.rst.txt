@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_auto_examples_08_prediction:
+
+Predicting alarms
+-----------------
+
+The examples of Chapter 9 of the book, `Predicting alarms <https://complexsystemsintelligence.github.io/alarmkit/book/09-predicting-alarms.html>`__. Each example states its question, runs the method on the bundled data, and explains how to read the result.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The simplest way to predict the next alarm is to look up what followed the same alarms in the past. Two predictors built on this idea are compared.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_01_next_alarm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_01_next_alarm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What comes next? Predicting the next event of a sequence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm is raised when a variable crosses its limit. Often the process has been drifting towards the limit for minutes. A classifier that watches the recent course of the process variables can estimate the risk that an alarm will be raised within the next ten minutes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_02_predictive_alarms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_02_predictive_alarms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Can an alarm be announced before it is raised?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The LSTM classifier of Dörgő, Pigler and Abonyi (2018) reads the first alarms after a fault, one by one, and returns the probability of each fault. It has three layers:">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_03_lstm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_03_lstm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A recurrent network that reads alarm sequences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The recurrent classifier was proposed on a simulated vinyl-acetate plant. The package ships the original data: 2200 sequences, 200 for each of eleven faults. The example repeats the three questions of the paper (Dörgő, Pigler and Abonyi, 2018) with seven-fold cross-validation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_04_vam_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_04_vam_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The recurrent network on its original benchmark</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="&quot;What is the next event?&quot; is rarely the operator&#x27;s question. The question is how the situation will develop. Any next-event model can answer it in two ways.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_prediction/images/thumb/sphx_glr_plot_05_event_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_prediction/plot_05_event_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From the next event to scenarios: roll-outs and event trees</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_prediction/plot_01_next_alarm
+   /auto_examples/08_prediction/plot_02_predictive_alarms
+   /auto_examples/08_prediction/plot_03_lstm
+   /auto_examples/08_prediction/plot_04_vam_benchmark
+   /auto_examples/08_prediction/plot_05_event_tree
+

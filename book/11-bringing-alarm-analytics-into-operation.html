@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>11 Bringing alarm analytics into operation · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="A model that worked in a notebook has not yet helped anyone. This chapter covers what happens after the analysis: validating models without leaking the future into the past, documenting them in model cards, watching the alarm…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html" />
+<meta property="og:title" content="11 Bringing alarm analytics into operation · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="A model that worked in a notebook has not yet helped anyone. This chapter covers what happens after the analysis: validating models without leaking the future into the past, documenting them in model cards, watching the alarm…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html#chapter","name":"11 Bringing alarm analytics into operation","url":"https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.html","description":"A model that worked in a notebook has not yet helped anyone. This chapter covers what happens after the analysis: validating models without leaking the future into the past, documenting them in model cards, watching the alarm…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/11-bringing-alarm-analytics-into-operation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li class='current'><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesoperationplotbenchmarkpy1"></span><span id="examplesoperationplotonlineassistantpy1"></span><span id="examplesoperationplotonlineassistantpy"></span><span id="examplesoperationplotpipelinepy2"></span><span id="examplesoperationplotdriftpy"></span><span id="examplesoperationplotpipelinepy1"></span><span id="examplesoperationplotbenchmarkpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="bringing-alarm-analytics-into-operation"><span class="titlemark">Chapter 11</span><br/> <a id="x13-7600011"></a>Bringing alarm analytics into operation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A model that worked in a notebook has not yet helped anyone. This chapter
+covers what happens after the analysis: validating models without leaking the
+future into the past, documenting them in model cards, watching the alarm
+system for lasting changes, running the models together as an online assistant
+beside the operator, explaining the situation in words with a language model
+that may only use the evidence, and comparing methods on a common
+benchmark.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-71"><colgroup id="TBL-71-1g"><col id="TBL-71-1"/><col id="TBL-71-2"/></colgroup><tr id="TBL-71-1-"><td class="td01" id="TBL-71-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-71-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  and
+  assessment
+  (H);
+  management
+  of
+  change
+  (I);
+  audit
+  (J);
+  operation
+  (F)
+  with
+  decision
+  support</span> </p></td>
+</tr><tr id="TBL-71-2-"><td class="td01" id="TBL-71-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-71-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Performance
+  is
+  measured
+  continuously
+  against
+  targets;
+  every
+  change
+  to
+  the
+  alarm
+  system
+  is
+  assessed,
+  authorised,
+  documented
+  and
+  tested;
+  the
+  practice
+  is
+  audited
+  against
+  the
+  alarm
+  philosophy</span> </p></td>
+</tr><tr id="TBL-71-3-"><td class="td01" id="TBL-71-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-71-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Does
+  the
+  model
+  work
+  on
+  data
+  it
+  has
+  not
+  seen,
+  who
+  approved
+  it
+  and
+  for
+  what,
+  has
+  the
+  alarm
+  system
+  changed
+  since,
+  and
+  how
+  do
+  the
+  models
+  reach
+  the
+  operator
+  without
+  becoming
+  a
+  hazard
+  of
+  their
+  own?</span> </p></td>
+</tr><tr id="TBL-71-4-"><td class="td01" id="TBL-71-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-71-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Time-ordered
+  logs
+  and
+  episodes;
+  trained
+  models;
+  daily
+  indicators;
+  the
+  master
+  alarm
+  database</span> </p></td>
+</tr><tr id="TBL-71-5-"><td class="td01" id="TBL-71-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-71-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Honest
+  estimates
+  of
+  performance;
+  model
+  cards
+  stored
+  with
+  the
+  models;
+  drift
+  reports;
+  an
+  annotated
+  alarm
+  stream
+  and
+  explanations
+  that
+  cite
+  their
+  evidence;
+  comparable
+  benchmark
+  results</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-11-1"><span class="titlemark">11.1   </span> <a id="x13-7700011.1"></a>Models are changes to the alarm system</h3>
+<!-- l. 14 --><p class="noindent">The lifecycle of section <a href="01-alarm-management-as-a-data.html#what-the-standards-require">1.2</a> has three stages that surround all the others:
+monitoring and assessment, management of change, and audit. They exist
+because an alarm system degrades without anyone deciding that it should,
+through limits adjusted during one night shift, alarms added after one incident
+and never removed, and instruments that age. The standards answer with
+discipline: measure continuously, let no change in without assessment and
+documentation, and check from time to time that practice matches the
+philosophy.
+</p><!-- l. 16 --><p class="indent">   Data-driven models enter this discipline in two roles. They are instruments of
+monitoring, and the drift monitor of this chapter is one. And they are changes
+themselves. A suppression rule, a predictive alarm or a suggested action alters
+what the operator sees or does, exactly as a new alarm limit would, and it should
+pass the same gate: a stated purpose, evidence that it works on data it has not
+seen, a named person who approved it, a record of its limits, and a watch on its
+performance afterwards. The sections of this chapter supply the pieces in this
+order.
+   
+</p>
+<h3 class="sectionHead" id="sec-11-2"><span class="titlemark">11.2   </span> <a id="x13-7800011.2"></a>Validation that respects time</h3>
+<!-- l. 20 --><p class="noindent">Alarm data are time series of events, and the usual random cross-validation leaks
+information: a model trained on a random half of the floods has seen the
+neighbours in time of every test flood, often the same fault in the same operating
+mode an hour earlier. Every result in this book is therefore computed on a
+later period than the one the model was trained on. <span class="ec-lmtt-10x-x-109">time_split </span>cuts a
+log at a fraction of its time span, and <span class="ec-lmtt-10x-x-109">EpisodeSplit </span>is a scikit-learn
+cross-validator for time-ordered episodes: the episodes are divided into
+<!-- l. 20 --><math display="inline"><mi>n</mi><mo>+</mo><mn>1</mn></math> consecutive
+blocks, and fold <!-- l. 20 --><math display="inline"><mi>i</mi></math>
+trains on the first <!-- l. 20 --><math display="inline"><mi>i</mi></math>
+blocks and tests on the next one, with an optional gap between them. With 100
+episodes and four folds the models are trained on episodes 1–20, 1–40, 1–60 and
+1–80 and tested on the twenty that follow. The estimate is the average over
+                                                                     
+
+                                                                     
+models trained on growing histories, as they would be in a plant, and the
+early folds show how much history the method needs. Because every
+estimator of the package follows the scikit-learn conventions, it works
+with <span class="ec-lmtt-10x-x-109">cross_val_score</span>, <span class="ec-lmtt-10x-x-109">GridSearchCV </span>and pipelines without adaptation
+[<a id="x13-78001"></a><a id="page.329"></a><a href="#X0-pedregosa_2011_sklearn">18</a>].
+</p><!-- l. 22 --><p class="indent">   The feature extractors are scikit-learn transformers too: <span class="ec-lmtt-10x-x-109">BagOfAlarms</span>,
+<span class="ec-lmtt-10x-x-109">SequenceVectorizer</span>, <span class="ec-lmtt-10x-x-109">FirstAlarmsEncoder </span>and <span class="ec-lmtt-10x-x-109">EpisodeFeatures </span>turn
+episodes into feature matrices. Two more transformers, <span class="ec-lmtt-10x-x-109">RollingFeatures </span>and
+<span class="ec-lmtt-10x-x-109">MaxMinWindowFeatures</span>, do the same for process data. Feature extraction and
+model are therefore tuned together in one pipeline.
+</p>
+<!-- l. 24 --><pre class="lstinputlisting" id="listing-65"><span class="label"><a id="x13-78002r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pipe</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Pipeline([(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bag</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ak.BagOfAlarms(binary=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LogisticRegression(max_iter=2000))])</span> 
+</span><span class="label"><a id="x13-78003r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= GridSearchCV(pipe, {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bag__first_k</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[2, 4, 8,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clf__C</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[0.1, 1.0, 10.0]},</span> 
+</span><span class="label"><a id="x13-78004r70"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">cv=ak.mlops.EpisodeSplit(n_splits=4))</span> 
+</span><span class="label"><a id="x13-78005r71"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sequences</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">str</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">eps.labels])</span> 
+</span><span class="label"><a id="x13-78006r72"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"> <span class="ec-lmtt-9">parameters:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">grid.best_params_,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy on later floods:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">best_score_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">10_operation/plot_04_pipeline</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_04_pipeline.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 24 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_04_pipeline.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 26 --></p><p class="indent">   A grid search over the number of first alarms and the regularisation of a
+logistic regression, validated on four forward-chaining folds of the floods of eight
+weeks, selects the model that sees the whole flood and reaches 87.5 percent
+accuracy on floods later than its training data.
+</p><!-- l. 28 --><p class="indent">   The second rule is to keep the reference simple. A next-alarm predictor
+should be compared with the frequency of the alarms, a fault classifier with a
+classifier on the bag of the first alarms, a predictive alarm with the alarm limit
+itself. Several results of the previous chapters, the random forest that matched
+the recurrent network among them, show that the simple reference is often hard
+to beat.
+   
+</p>
+<h3 class="sectionHead" id="sec-11-3"><span class="titlemark">11.3   </span> <a id="x13-7900011.3"></a>Model cards and versioning</h3>
+<!-- l. 32 --><p class="noindent">A model that changes what the operator sees is part of the alarm system and
+needs the same management of change as a new alarm limit. <span class="ec-lmtt-10x-x-109">ModelCard </span>records
+what the model is for, the data it was trained on, its parameters and metrics, its
+intended use and its limitations; <span class="ec-lmtt-10x-x-109">save_model </span>writes the model together with the
+                                                                     
+
+                                                                     
+card in JSON and Markdown, so that the card travels with the model into the
+documentation of the alarm system.
+</p>
+<!-- l. 34 --><pre class="lstinputlisting" id="listing-66"><span class="label"><a id="x13-79001r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ModelCard(name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suppression</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">rules</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">plant</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">task=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"> <span class="ec-lmtt-9">suppression"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-79002r70"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">data={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">source</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PlantSimulator</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">28 days, seed 0"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">split</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">50/50"</span></span><span style="color:#000000"><span class="ec-lmtt-9">},</span></span> 
+<span class="label"><a id="x13-79003r71"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">metrics={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suppressed_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0].</span></span><span style="color:#000000"><span class="ec-lmtt-9">query</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"> <span class="ec-lmtt-9">== ’suppressed_share’"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">value</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3)},</span> 
+</span><span class="label"><a id="x13-79004r72"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">intended_use=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">decision</span></span><span style="color:#008662"> <span class="ec-lmtt-9">support; rules are applied only after review by the safety engineer"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-79005r73"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">limitations=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rules</span></span><span style="color:#008662"> <span class="ec-lmtt-9">learned in one operating envelope; re-validate after any change of limits"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-79006r74"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_markdown</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:400])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">10_operation/plot_03_benchmark</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_03_benchmark.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 34 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_03_benchmark.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="box apibox">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtk-10x-x-109">ModelCard(name, task, version="1.0", data={}, parameters={},
+metrics={}, intended_use="", limitations="", approved_by="")</span>
+</p><!-- l. 37 --><p class="indent"> <span class="ec-lmtt-10x-x-109">data</span>: source, period and split. <span class="ec-lmtt-10x-x-109">metrics</span>: the results on the test period.
+<span class="ec-lmtt-10x-x-109">intended_use</span>, <span class="ec-lmtt-10x-x-109">limitations</span>: what the model may be used for and where it must
+not be trusted. <span class="ec-lmtt-10x-x-109">approved_by</span>: the person who authorised it. The date of creation
+and the version of the package are recorded automatically. <span class="ec-lmtt-10x-x-109">to_markdown() </span>and
+<span class="ec-lmtt-10x-x-109">to_json() </span>export the card; <span class="ec-lmtt-10x-x-109">save_model(model, folder, card) </span>and
+<span class="ec-lmtt-10x-x-109">load_model(folder) </span>keep model and card together.
+</p>
+</div>
+<!-- l. 40 --><p class="indent"> <span class="ec-lmtt-10x-x-109">load_model </span>returns the model with its card. The stored model is a pickle
+and, like every pickle, must only be loaded from a trusted location.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-67"><span class="label"><a id="x13-79009r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ModelCard(name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">flood</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">classifier</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">task=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"> <span class="ec-lmtt-9">isolation from alarm floods"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-79010r85"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">data={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">source</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PlantSimulator</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">56 days"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">validation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">forward</span></span><span style="color:#008662"> <span class="ec-lmtt-9">chaining, 4 folds"</span></span><span style="color:#000000"><span class="ec-lmtt-9">},</span></span> 
+<span class="label"><a id="x13-79011r86"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">metrics={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">best_score_</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3)},</span> 
+</span><span class="label"><a id="x13-79012r87"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">intended_use=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suggestion</span></span><span style="color:#008662"> <span class="ec-lmtt-9">to the operator; not an input of automatic actions"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-79013r88"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tempfile.TemporaryDirectory()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-9">folder:</span> 
+</span><span class="label"><a id="x13-79014r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ak.mlops.save_model(grid.best_estimator_, folder, card)</span> 
+</span><span class="label"><a id="x13-79015r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model, loaded = ak.mlops.load_model(folder)</span> 
+</span><span class="label"><a id="x13-79016r91"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">loaded</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">name</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">model.predict([eps[0].states])[0],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">eps[0].label,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">10_operation/plot_04_pipeline</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_04_pipeline.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_04_pipeline.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   The card of the suppression rules states that they are meant for decision
+support and are applied only after review by the safety engineer, and that they
+must be validated again after any change of the alarm limits. Neither sentence
+can be checked by software, which is exactly why they belong in the
+card.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-11-4"><span class="titlemark">11.4   </span> <a id="x13-8000011.4"></a>Watching the alarm system for change</h3>
+<!-- l. 48 --><p class="noindent">An alarm system that was rationalised once does not stay rationalised. Instruments
+age, the process is modified, operating modes change, and alarm limits are
+adjusted one by one; EEMUA 191 therefore asks for continuous monitoring of the
+performance metrics [<a id="x13-80001"></a><a id="page.332"></a><a href="#X0-eemua_2013">2</a>]. Monitoring in practice means noticing a lasting change
+in a noisy daily metric without raising an alarm on every bad day. A fixed limit
+on the daily value cannot do this: set tight, it reports every bad day; set wide, it
+misses a moderate change that lasts. The remedy is the one chapter <a href="05-designing-informative-alarms.html#designing-informative-alarms">5</a>
+used for noisy process signals, accumulation over time. <span class="ec-lmtt-10x-x-109">KPIDriftMonitor</span>
+applies the Page–Hinkley test to each daily KPI. It learns the mean
+<!-- l. 48 --><math display="inline"><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub></math> and the standard
+deviation <!-- l. 48 --><math display="inline"><msub><mrow><mi>σ</mi></mrow><mrow><mn>0</mn></mrow></msub></math>
+of a baseline period, standardises every new value,
+<!-- l. 48 --><math display="inline"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mi>μ</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>)</mo><mo>∕</mo><msub><mrow><mi>σ</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>, and
+accumulates the part of the deviations that exceeds a tolerated change
+<!-- l. 48 --><math display="inline"><mi>δ</mi></math>:
+</p><table class="equation"><tr><td>
+<!-- l. 49 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x13-80002r1"></mstyle><!-- endlabel --><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>≤</mo><mi>t</mi></mrow></msub><mo>(</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi>δ</mi><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>M</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow><mi>min</mi></mrow><mrow><mi>i</mi><mo>≤</mo><mi>t</mi></mrow></msub><msub><mrow><mi>m</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>drift if </mtext></mstyle><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mi>M</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>&gt;</mo><mi>λ</mi><mo>.</mo></mrow></math></td><td class="eq-no">(11.1)</td></tr></table>
+<!-- l. 51 --><p class="noindent">While the indicator stays at its baseline, the terms
+<!-- l. 52 --><math display="inline"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi>δ</mi></mrow></math> are mostly
+negative, <!-- l. 52 --><math display="inline"><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
+decreases and the difference from its minimum stays near zero. After a lasting upward
+shift the terms turn positive and the difference grows by the size of the shift, less
+<!-- l. 52 --><math display="inline"><mi>δ</mi></math>, every day.
+Take <!-- l. 52 --><math display="inline"><mi>δ</mi><mo>=</mo><mn>0.5</mn></math> and
+<!-- l. 52 --><math display="inline"><mi>λ</mi><mo>=</mo><mn>4</mn></math> and the
+standardised values <!-- l. 52 --><math display="inline"><mn>0.2</mn></math>,
+                                                                     
+
+                                                                     
+<!-- l. 52 --><math display="inline"><mo>−</mo><mn>0.5</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>1.0</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>0.3</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>2.0</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>2.5</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>2.2</mn></math>. The
+sums <!-- l. 52 --><math display="inline"><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
+are <!-- l. 52 --><math display="inline"><mo>−</mo><mn>0.3</mn></math>,
+<!-- l. 52 --><math display="inline"><mo>−</mo><mn>1.3</mn></math>,
+<!-- l. 52 --><math display="inline"><mo>−</mo><mn>0.8</mn></math>,
+<!-- l. 52 --><math display="inline"><mo>−</mo><mn>1.0</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>0.5</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>2.5</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>4.2</mn></math>, their running
+minimum settles at <!-- l. 52 --><math display="inline"><mo>−</mo><mn>1.3</mn></math>,
+and the differences are <!-- l. 52 --><math display="inline"><mn>0</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>0</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>0.5</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>0.3</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>1.8</mn></math>,
+<!-- l. 52 --><math display="inline"><mn>3.8</mn></math> and
+<!-- l. 52 --><math display="inline"><mn>5.5</mn></math>:
+the drift is reported on the third day of the shift. A single day at
+<!-- l. 52 --><math display="inline"><mi>z</mi><mo>=</mo><mn>3</mn></math> would have
+added <!-- l. 52 --><math display="inline"><mn>2.5</mn></math>
+and reported nothing. The two parameters have plain meanings:
+<!-- l. 52 --><math display="inline"><mi>δ</mi></math>
+is the change that is not worth reporting, and
+<!-- l. 52 --><math display="inline"><mi>λ</mi></math> sets the patience,
+since a shift of size <!-- l. 52 --><math display="inline"><mi mathvariant="normal">Δ</mi></math> is
+reported after about <!-- l. 52 --><math display="inline"><mrow><mi>λ</mi><mo>∕</mo><mo>(</mo><mi mathvariant="normal">Δ</mi><mo>−</mo><mi>δ</mi><mo>)</mo></mrow></math>
+days.
+</p>
+<div class="box apibox">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtk-10x-x-109">KPIDriftMonitor(delta=0.5, threshold=5.0, direction="up")</span>
+</p><!-- l. 55 --><p class="indent"> <span class="ec-lmtt-10x-x-109">delta</span>: the tolerated change <!-- l. 55 --><math display="inline"><mi>δ</mi></math>,
+in baseline standard deviations. <span class="ec-lmtt-10x-x-109">threshold</span>:
+<!-- l. 55 --><math display="inline"><mi>λ</mi></math>;
+larger values report later and more rarely. <span class="ec-lmtt-10x-x-109">direction</span>: <span class="ec-lmtt-10x-x-109">"up"</span>, <span class="ec-lmtt-10x-x-109">"down" </span>or <span class="ec-lmtt-10x-x-109">"both"</span>;
+                                                                     
+
+                                                                     
+for alarm loads only increases matter, for the accuracy of a model decreases do.
+<span class="ec-lmtt-10x-x-109">fit(baseline) </span>on a table of daily values; <span class="ec-lmtt-10x-x-109">detect(values) </span>returns a flag per
+indicator and day. After a report the statistic starts again from zero.
+<span class="ec-lmtt-10x-x-109">daily_kpis(log) </span>computes the daily table.
+</p>
+</div>
+<!-- l. 58 --><pre class="lstinputlisting" id="listing-68"><span class="label"><a id="x13-80003r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">good</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=21, random_state=11, fault_interval=6.0, state_based=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span> 
+<span class="label"><a id="x13-80004r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bad</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=21, random_state=12, fault_interval=2.0, state_based=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span> 
+<span class="label"><a id="x13-80005r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bad</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmLog(bad.to_frame().assign(start=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d: d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ pd.Timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">21</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-80006r47"></a></span><span style="color:#000000">                                        <span class="ec-lmtt-9">end=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d: d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ pd.Timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">21</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-80007r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ChatterFilter().fit_transform(good.concat(bad))</span> 
+</span><span class="label"><a id="x13-80008r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.DurationFilter().fit_transform(log)</span> 
+</span><span class="label"><a id="x13-80009r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">daily</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.kpi.daily_kpis(log)[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_annunciated</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak_per_10min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_unique</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x13-80010r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">baseline</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= daily.iloc[2:16]</span>                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">two weeks after start-up</span> 
+</span><span class="label"><a id="x13-80011r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mon</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.KPIDriftMonitor(delta=0.5, threshold=4).fit(baseline)</span> 
+</span><span class="label"><a id="x13-80012r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">flags</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mon.detect(daily)</span> 
+</span><span class="label"><a id="x13-80013r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">flags</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">flags</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drift</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">10_operation/plot_01_drift</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_01_drift.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 58 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_01_drift.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 60 --></p><p class="indent">   The example joins three weeks of the benchmark plant with three weeks in
+which faults occur three times as often, after the chattering and fleeting alarms
+have been filtered. With two weeks of baseline, the monitor reports the first drift
+in the number of annunciations four days after the change, and confirms it on the
+following days in the number of annunciations, the peak rate and the
+number of different alarms (fig. <a href="#drift-of-daily-alarm-kpis">11.1</a>). The bad days before the change
+raise no report, because a single day is not enough to accumulate the
+statistic.
+</p>
+<figure class="figure">
+<!-- l. 62 --><p class="noindent" id="drift-of-daily-alarm-kpis"><img alt="Figure 11.1" class="exfig" src="figures/10_operation/plot_01_drift_1.png"/> <a id="x13-80016r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.1.  </span></span><span class="content"><span class="ec-lmr-10">Daily  number  of  annunciations,  peak  rate  per  ten  minutes  and
+number of different alarms. The dotted line marks the change of the fault frequency;
+the dots mark the days on which the Page–Hinkley monitor reports a drift.</span> </span></figcaption><!-- tex4ht:label?: x13-80016r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_01_drift.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_operation/plot_01_drift.html" target="_blank" rel="noopener">Example <code>plot_01_drift.py</code> in the gallery</a></p></figure>
+<!-- l. 64 --><p class="indent">   Between two reviews, the daily picture is the dashboard of <span class="ec-lmtt-10x-x-109">plot_kpi_dashboard</span>
+(fig. <a href="#the-kpi-dashboard">11.2</a>) and, at the end of every shift, the facts that <span class="ec-lmtt-10x-x-109">handover_summary</span>
+collects for the next crew: the load, the floods, the most frequent and the still
+standing alarms, and the actions taken. <span class="ec-lmtt-10x-x-109">response_times </span>adds how the operators
+coped.
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-69"><span class="label"><a id="x13-80017r106"></a></span><span style="color:#000000"><span class="ec-lmtt-9">shift</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.operator.handover_summary(log, start=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-03-12</span></span><span style="color:#008662"> <span class="ec-lmtt-9">06:00"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">end=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-03-12</span></span><span style="color:#008662"> <span class="ec-lmtt-9">14:00"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-80018r107"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">shift.items()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">isinstance</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x13-80019r108"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.operator.response_times(log)</span> 
+</span><span class="label"><a id="x13-80020r109"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">median</span></span><span style="color:#008662"> <span class="ec-lmtt-9">acknowledgement time:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rt[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ack_s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">median</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">cleared before acknowledged:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-80021r110"></a></span><span style="color:#000000">      </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rt</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rtn_before_ack</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">10_operation/plot_04_pipeline</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_04_pipeline.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 66 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_04_pipeline.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 68 --></p><p class="indent">   In the benchmark plant the median acknowledgement takes 77 seconds, and
+73 percent of the alarms clear before they are acknowledged, the signature of an
+alarm system in which most alarms need no action.
+</p>
+<figure class="figure">
+<!-- l. 70 --><p class="noindent" id="the-kpi-dashboard"><img alt="Figure 11.2" class="exfig" src="figures/10_operation/plot_04_pipeline_1.png"/> <a id="x13-80024r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.2. </span></span><span class="content"><span class="ec-lmr-10">The KPI dashboard of one week: alarm rate per console, the most
+frequent alarms and the position on the EEMUA chart.</span> </span></figcaption><!-- tex4ht:label?: x13-80024r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_04_pipeline.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_operation/plot_04_pipeline.html" target="_blank" rel="noopener">Example <code>plot_04_pipeline.py</code> in the gallery</a></p></figure>
+<!-- l. 72 --><p class="indent">   The monitor answers the question when to look again; the metrics of
+chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a> and the worksheet of section <a href="10-supporting-the-operator.html#the-rationalisation-worksheet">10.6</a> answer what to look at. The same
+monitor watches the models. The daily share of annunciations that the
+suppression rules predict, the top-3 accuracy of the next-alarm predictor
+and the share of floods reported as unknown are daily indicators like
+any other, and a lasting fall of the first two or a rise of the third says
+that the plant has moved away from the data the models were trained
+on.
+   
+</p>
+<h3 class="sectionHead" id="sec-11-5"><span class="titlemark">11.5   </span> <a id="x13-8100011.5"></a>An online assistant beside the operator</h3>
+<!-- l. 76 --><p class="noindent">The models of the previous chapters each answer one question. <span class="ec-lmtt-10x-x-109">OnlineAssistant</span>
+runs them together on a stream of alarms, in time order, and annotates every
+annunciation with what the models know at that moment: whether a suppression
+rule predicted it, whether the plant is in a flood and which known flood it
+resembles, which alarms are expected next, and which action operators took in
+similar situations. It keeps a short history of the stream, updates the alarm rate
+at every event, and asks each model only with what was known at that moment,
+so a replay of a past period shows exactly what the operator would have been
+shown. The assistant is trained on the first half of four weeks and replayed on the
+second.
+</p>
+<div class="box apibox">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtk-10x-x-109">OnlineAssistant(rules=None, predictor=None, flood_classifier=None,
+recommender=None, flood_threshold=10, window="10min", history=30)</span>
+</p><!-- l. 79 --><p class="indent">   Every model is optional; the assistant annotates with what it was given.
+<span class="ec-lmtt-10x-x-109">flood_threshold</span>, <span class="ec-lmtt-10x-x-109">window</span>: the flood definition of section <a href="08-detecting-comparing-and-classifying-alarm.html#detecting-floods">8.2</a>. <span class="ec-lmtt-10x-x-109">history</span>: the
+number of recent alarms passed to the predictor and the classifier. <span class="ec-lmtt-10x-x-109">run(log)</span>
+replays a log and returns one row per event with the columns <span class="ec-lmtt-10x-x-109">suppressible</span>,
+<span class="ec-lmtt-10x-x-109">in_flood</span>, <span class="ec-lmtt-10x-x-109">flood_class</span>, <span class="ec-lmtt-10x-x-109">next </span>and <span class="ec-lmtt-10x-x-109">recommended_action</span>.
+</p>
+</div>
+<!-- l. 82 --><pre class="lstinputlisting" id="listing-70"><span class="label"><a id="x13-81001r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">miner</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.MultiTemporalMiner(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">5</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_support=0.02, min_confidence=0.0, max_length=3, max_duration=3600)</span> 
+</span><span class="label"><a id="x13-81002r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.SuppressionRules(min_confidence=0.8, min_count=5, miner=miner).fit(train.alarms_only())</span> 
+</span><span class="label"><a id="x13-81003r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= train.alarms_only().segment(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">60</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">min_events=2)</span> 
+</span><span class="label"><a id="x13-81004r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">predictor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.NextAlarmPredictor(max_order=2, dedupe=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">traces</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-81005r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">floods</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.flood_episodes(train, label=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unique=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-81006r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.FloodClassifier(method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_neighbors=1).fit(floods, floods.labels)</span> 
+</span><span class="label"><a id="x13-81007r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">recommender</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ActionRecommender(window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">15</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-81008r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">assistant</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.OnlineAssistant(rules=rules, predictor=predictor, flood_classifier=fc, recommender=recommender)</span> 
+</span><span class="label"><a id="x13-81009r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">notes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= assistant.run(test)</span> 
+</span><span class="label"><a id="x13-81010r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= notes[notes[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x13-81011r60"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarms</span></span><span style="color:#008662"> <span class="ec-lmtt-9">replayed;"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suppressible</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">predicted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">by rules;"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x13-81012r61"></a></span><span style="color:#000000">      </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">in_flood</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">during</span></span><span style="color:#008662"> <span class="ec-lmtt-9">floods"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-81013r62"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">in_flood</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]][[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">flood_class</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">next</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">recommended_action</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span> 
+<span class="label"><a id="x13-81014r63"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">.to_string(index=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">10_operation/plot_02_online_assistant</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_02_online_assistant.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 82 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_02_online_assistant.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 84 --></p><p class="indent">   Of the 7693 annunciations of the replayed fortnight, the rules predicted
+1440 and 3513 fell into floods. Figure <a href="#the-assistant-during-a-flood">11.3</a> shows twenty minutes of one
+flood with the annotations. The first annotated alarms of the flood are
+already classified as a stuck separator liquid valve, the fault behind it,
+and the expected next alarms are those that the column raises when its
+feed stops. The recommended action, however, is the manual operation
+of the decanter valve, the response to another fault that raises similar
+column alarms. The assistant reports what the history says, and the
+history of a recommender is only as good as the variety of situations it has
+seen.
+</p>
+<figure class="figure">
+<!-- l. 86 --><p class="noindent" id="the-assistant-during-a-flood"><img alt="Figure 11.3" class="exfig" src="figures/10_operation/plot_02_online_assistant_1.png"/> <a id="x13-81017r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.3. </span></span><span class="content"><span class="ec-lmr-10">Alarms of the replayed test period around a flood caused by the
+stuck separator liquid valve. The dashed line marks the moment for which the
+situation is explained below.</span> </span></figcaption><!-- tex4ht:label?: x13-81017r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_02_online_assistant.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_operation/plot_02_online_assistant.html" target="_blank" rel="noopener">Example <code>plot_02_online_assistant.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-11-6"><span class="titlemark">11.6   </span> <a id="x13-8200011.6"></a>Explaining the situation in words</h3>
+<!-- l. 90 --><p class="noindent">The annotations of the assistant are tables, and in a flood the operator has no
+time to read tables. Large language models can turn the evidence into a few
+sentences, but they also invent alarms, causes and actions with the same fluency.
+The <span class="ec-lmtt-10x-x-109">llm </span>module therefore separates the two steps. <span class="ec-lmtt-10x-x-109">situation_context </span>collects
+the evidence at a given moment into a structured record in which every
+item has an identifier: the recent and active alarms with their priority
+and the response documented in the master alarm database, the flood
+class, the predicted next alarms and the recommended actions with their
+number of past cases. <span class="ec-lmtt-10x-x-109">build_prompt </span>wraps the record in instructions that
+allow only the listed evidence and require the identifier of every item
+used, so that every sentence of the answer can be traced back to the
+data.
+</p>
+<!-- l. 92 --><pre class="lstinputlisting" id="listing-71"><span class="label"><a id="x13-82001r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= alarms[alarms[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">in_flood</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[10]</span></span> 
+<span class="label"><a id="x13-82002r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ctx</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.llm.situation_context(test, now=t, mad=res.mad, flood_classifier=fc, flood_library=floods,</span> 
+</span><span class="label"><a id="x13-82003r96"></a></span><span style="color:#000000">                               <span class="ec-lmtt-9">predictor=predictor, recommender=recommender)</span> 
+</span><span class="label"><a id="x13-82004r97"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">llm</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">OperatorAssistant</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">explain</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ctx</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">template text; pass llm=... for a language model</span> 
+</span><span class="label"><a id="x13-82005r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">prompt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.llm.build_prompt(ctx, task=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">explain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-82006r99"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">prompt</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:420],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">...</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">10_operation/plot_02_online_assistant</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_02_online_assistant.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_02_online_assistant.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 94 --></p><p class="indent">   Without a language model, the deterministic template of <span class="ec-lmtt-10x-x-109">OperatorAssistant</span>
+writes the same evidence as plain sentences with the identifiers in brackets; this is
+the version that the example prints. With a language model, <span class="ec-lmtt-10x-x-109">OperatorAssistant</span>
+sends the prompt to any function that takes a string and returns a string. The
+package contains a ready function for the Claude models, <span class="ec-lmtt-10x-x-109">anthropic_llm</span>, which
+reads the API key from an environment variable and never stores or prints it, but
+any provider or a local model can be plugged in. The answer of a language model
+is a suggestion to the operator and has no place in the automatic handling of
+alarms, and the identifiers make it possible to check that it says nothing the
+evidence does not support.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-11-7"><span class="titlemark">11.7   </span> <a id="x13-8300011.7"></a>A common benchmark</h3>
+<!-- l. 98 --><p class="noindent">Methods of alarm management are hard to compare, because every paper uses its
+own plant, its own faults and its own metrics. The <span class="ec-lmtt-10x-x-109">benchmark </span>function of the
+package runs a fixed set of tasks on any labelled alarm log with a time split: the
+load metrics, the nuisance filters, the suppression rules, the next-alarm
+predictors, flood classification and fault isolation, each with a defined metric.
+Running it on simulated plants with different random seeds gives the spread that
+a single run hides.
+</p>
+<!-- l. 100 --><pre class="lstinputlisting" id="listing-72"><span class="label"><a id="x13-83001r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x13-83002r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0, 1, 2):</span> 
+</span><span class="label"><a id="x13-83003r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b = ak.mlops.benchmark(ak.datasets.load_plant(days=28, random_state=seed, state_based=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-83004r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">runs.append(b.assign(seed=seed))</span> 
+</span><span class="label"><a id="x13-83005r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat(runs).groupby([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">task</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">value</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span> 
+<span class="label"><a id="x13-83006r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">10_operation/plot_03_benchmark</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/10_operation/plot_03_benchmark.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 100 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_03_benchmark.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 102 --></p><p class="indent">   Over three seeds of the benchmark plant, fault isolation from the first five
+alarms reaches 90 percent with a standard deviation of 4 percentage points, flood
+classification by alignment 75 percent, and the next-alarm predictors about 25
+percent top-1 and 48 percent top-3 accuracy (fig. <a href="#benchmark-results">11.4</a>). The chattering filter
+removes 39 percent of the annunciations and, combined with the duration filter,
+62 percent; the suppression rules mark 9 percent of the annunciations as
+predictable. The load metrics vary much more between seeds than the method
+metrics: the share of time in floods has a mean of 19 percent and a standard
+deviation of 17 percentage points, depending on how the faults of a run happen
+to cluster in time. A method should be judged on several runs, and a plant on
+more than one month.
+</p>
+<figure class="figure">
+<!-- l. 104 --><p class="noindent" id="benchmark-results"><img alt="Figure 11.4" class="exfig" src="figures/10_operation/plot_03_benchmark_1.png"/> <a id="x13-83009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.4. </span></span><span class="content"><span class="ec-lmr-10">Mean and standard deviation of the benchmark metrics over three
+simulated plants.</span> </span></figcaption><!-- tex4ht:label?: x13-83009r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/10_operation/plot_03_benchmark.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_operation/plot_03_benchmark.html" target="_blank" rel="noopener">Example <code>plot_03_benchmark.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-11-8"><span class="titlemark">11.8   </span> <a id="x13-8400011.8"></a>What the methods cannot do</h3>
+<!-- l. 108 --><p class="noindent">The examples of this book were chosen to show the methods at work, and a
+reader should leave with an equally clear view of where they stop. Four limits are
+in the data. An alarm log records limit crossings and nothing between them,
+so whatever happens inside the limits is invisible to every method of
+chapters 6 to 8, and a fault that raises no distinctive alarm cannot be
+recognised from alarms. A log records what happened and not what could
+have: the rare, severe event for which an alarm exists may not occur
+once in the period analysed, and no frequency statistic can speak for
+such an alarm. Logs are rarely labelled, and the supervised methods
+owe their clean results here to a simulator that knows every fault; in a
+plant the labels have to be built from incident records, slowly. And a log
+reflects the alarm system as it was configured, so every change of limits,
+delays or suppression shifts the ground under the models trained before
+it.
+</p><!-- l. 110 --><p class="indent">   Three limits are in the methods. Co-occurrence, order and even transfer
+entropy describe association in the recorded data. They suggest causes and do
+not establish them, and a suppression rule or a propagation path needs the
+confirmation of someone who knows the process. Probabilities returned by the
+models are estimates from limited histories and tend to be too confident, most of
+all for situations unlike the past, as section <a href="09-predicting-alarms.html#training-the-network-and-reading-its-results">9.6</a> showed with a network that
+was sure and wrong. And accuracy on a benchmark plant with eleven
+well-separated faults says little about a plant with hundreds of failure modes; the
+results of this book are illustrations of method and are not promises of
+performance.
+</p><!-- l. 112 --><p class="indent">   The last limit is one of purpose. None of the methods decides whether an
+alarm is needed. That depends on the consequence of the event and on the
+response available to the operator, which are matters of process safety and are
+settled in rationalisation by people. The data can show that an alarm is frequent,
+redundant, predictable or unanswered. They cannot show that it is unnecessary,
+and the alarm that has never been raised may be the most important one in the
+system.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-11-9"><span class="titlemark">11.9   </span> <a id="x13-8500011.9"></a>Closing remarks</h3>
+<!-- l. 116 --><p class="noindent">The chapters of this book followed the alarm management lifecycle from
+the data to the control room. The performance metrics showed what is
+wrong with an alarm system and that a pure count of alarms hides most
+of it; the nuisance filters and the design methods removed the alarms
+that should never have been raised and placed the remaining ones where
+they identify faults; correlation, temporal patterns and flood analysis
+described how malfunctions spread through the alarm system; prediction,
+diagnosis and the analysis of operator actions turned that description
+into support for the operator; and validation, model cards, monitoring
+and the online assistant showed what it takes to use the models in a
+plant.
+</p><!-- l. 118 --><p class="indent">   Two lessons recur throughout. The first is that simple, transparent methods
+often perform as well as complex ones on alarm data, and that their transparency
+is worth more in a control room than a few percentage points of accuracy. The
+second is that every method changes what the operator sees, and therefore every
+method belongs under the same management of change as the alarm system
+itself. The package is built to make both lessons easy to follow: its models are
+scikit-learn estimators that can be compared with simple references in a few
+lines, and its outputs are suggestions with evidence, never silent changes to the
+alarm system.
+</p><!-- l. 120 --><p class="indent">   Much remains open. Alarm logs of real plants are rarely labelled, and
+methods that learn from the few labels an operator can give in passing
+would make supervised diagnosis practical. The combination of alarm
+sequences with the process data behind them, of the alarm system with the
+procedures in the operating manual, and of all of these with language
+models that can be held to the evidence, is where the next decade of alarm
+management research is likely to happen. The benchmark plant and the
+benchmark suite of the package are offered as a common ground for that
+work.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 37 -->
+<!-- l. 37 --><p class="indent"> <a id="tailmain_webch11.html"></a> </p>
+<nav class='pager'><a class='prev' href='10-supporting-the-operator.html'><small>Previous</small>Supporting the operator</a><a class='next' href='a-api-reference.html'><small>Next</small>API reference</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-7700011.1'>11.1 Models are changes to the alarm system</a></li><li><a href='#x13-7800011.2'>11.2 Validation that respects time</a></li><li><a href='#x13-7900011.3'>11.3 Model cards and versioning</a></li><li><a href='#x13-8000011.4'>11.4 Watching the alarm system for change</a></li><li><a href='#x13-8100011.5'>11.5 An online assistant beside the operator</a></li><li><a href='#x13-8200011.6'>11.6 Explaining the situation in words</a></li><li><a href='#x13-8300011.7'>11.7 A common benchmark</a></li><li><a href='#x13-8400011.8'>11.8 What the methods cannot do</a></li><li><a href='#x13-8500011.9'>11.9 Closing remarks</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

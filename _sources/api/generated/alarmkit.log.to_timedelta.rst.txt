@@ -1,0 +1,12 @@
+﻿alarmkit.log.to\_timedelta
+==========================
+
+.. currentmodule:: alarmkit.log
+
+.. autofunction:: to_timedelta
+
+.. include:: alarmkit.log.to_timedelta.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

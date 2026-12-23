@@ -1,0 +1,12 @@
+﻿alarmkit.llm.situation\_context
+===============================
+
+.. currentmodule:: alarmkit.llm
+
+.. autofunction:: situation_context
+
+.. include:: alarmkit.llm.situation_context.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

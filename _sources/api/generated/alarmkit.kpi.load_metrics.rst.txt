@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.load\_metrics
+==========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: load_metrics
+
+.. include:: alarmkit.kpi.load_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

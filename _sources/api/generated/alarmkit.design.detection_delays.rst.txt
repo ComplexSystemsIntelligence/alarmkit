@@ -1,0 +1,12 @@
+﻿alarmkit.design.detection\_delays
+=================================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: detection_delays
+
+.. include:: alarmkit.design.detection_delays.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

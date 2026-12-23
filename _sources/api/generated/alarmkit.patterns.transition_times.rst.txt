@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.transition\_times
+===================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: transition_times
+
+.. include:: alarmkit.patterns.transition_times.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

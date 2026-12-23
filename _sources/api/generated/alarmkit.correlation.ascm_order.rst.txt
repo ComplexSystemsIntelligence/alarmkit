@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.ascm\_order
+================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: ascm_order
+
+.. include:: alarmkit.correlation.ascm_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

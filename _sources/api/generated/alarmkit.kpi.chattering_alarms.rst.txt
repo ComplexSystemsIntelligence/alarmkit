@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.chattering\_alarms
+===============================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: chattering_alarms
+
+.. include:: alarmkit.kpi.chattering_alarms.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

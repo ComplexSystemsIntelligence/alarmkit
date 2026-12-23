@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.pattern\_string
+=================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: pattern_string
+
+.. include:: alarmkit.patterns.pattern_string.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

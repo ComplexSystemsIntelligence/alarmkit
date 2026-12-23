@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.priority\_distribution
+===================================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: priority_distribution
+
+.. include:: alarmkit.kpi.priority_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

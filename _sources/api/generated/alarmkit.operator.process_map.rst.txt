@@ -1,0 +1,12 @@
+﻿alarmkit.operator.process\_map
+==============================
+
+.. currentmodule:: alarmkit.operator
+
+.. autofunction:: process_map
+
+.. include:: alarmkit.operator.process_map.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

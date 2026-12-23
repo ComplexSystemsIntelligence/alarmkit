@@ -1,0 +1,6 @@
+﻿alarmkit.config.ISA\_PRIORITY\_MATRIX
+=====================================
+
+.. currentmodule:: alarmkit.config
+
+.. autodata:: ISA_PRIORITY_MATRIX

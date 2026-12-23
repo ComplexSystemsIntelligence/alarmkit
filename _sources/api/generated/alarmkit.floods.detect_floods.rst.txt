@@ -1,0 +1,12 @@
+﻿alarmkit.floods.detect\_floods
+==============================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: detect_floods
+
+.. include:: alarmkit.floods.detect_floods.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

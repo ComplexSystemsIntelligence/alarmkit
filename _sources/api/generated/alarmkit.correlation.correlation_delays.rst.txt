@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.correlation\_delays
+========================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: correlation_delays
+
+.. include:: alarmkit.correlation.correlation_delays.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

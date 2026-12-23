@@ -1,0 +1,12 @@
+﻿alarmkit.config.priority\_from\_matrix
+======================================
+
+.. currentmodule:: alarmkit.config
+
+.. autofunction:: priority_from_matrix
+
+.. include:: alarmkit.config.priority_from_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

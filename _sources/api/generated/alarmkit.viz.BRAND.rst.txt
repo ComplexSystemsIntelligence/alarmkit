@@ -1,0 +1,6 @@
+﻿alarmkit.viz.BRAND
+==================
+
+.. currentmodule:: alarmkit.viz
+
+.. autodata:: BRAND

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Alarms are the oldest decision-support system of the process industries. Every distributed control system raises them, every operator depends on them, and every serious accident investigation of the last fifty years has something…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/preface.html" />
+<meta property="og:title" content="Preface · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Alarms are the oldest decision-support system of the process industries. Every distributed control system raises them, every operator depends on them, and every serious accident investigation of the last fifty years has something…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/preface.html#chapter","name":"Preface","url":"https://complexsystemsintelligence.github.io/alarmkit/book/preface.html","description":"Alarms are the oldest decision-support system of the process industries. Every distributed control system raises them, every operator depends on them, and every serious accident investigation of the last fifty years has something…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/preface.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="x2-1000doc"></a>
+<a id="Q1-2-2"></a>
+<!-- l. 4 --></p><p class="noindent">Alarms are the oldest decision-support system of the process industries. Every
+distributed control system raises them, every operator depends on them, and
+every serious accident investigation of the last fifty years has something to say
+about them. Yet in most control rooms the alarm system is still the part of the
+automation that works least well: operators face hundreds of alarms a day, many
+of which require no action at all, and in an upset the few alarms that matter
+arrive inside a flood of consequences.
+</p><!-- l. 6 --><p class="indent">   The standards of the field — EEMUA 191, ISA-18.2 and IEC 62682 —
+describe how an alarm system should be managed over its lifecycle, and they
+agree that the work must be driven by data: by the alarm and event logs that the
+control system records and by the process data behind them. What they do not
+provide are the methods to turn these data into decisions. This book collects
+such methods, from the simple counts that every alarm report contains
+to sequence mining, alignment, causality analysis and recurrent neural
+networks, and implements all of them in one open-source Python package,
+<span class="ec-lmtt-10x-x-109">alarmkit</span>.
+</p><!-- l. 8 --><p class="indent">   The book grew out of the doctoral work of Gyula Dörgő on machine
+learning techniques for alarm management [<a id="x2-1001"></a><a id="page.7"></a><a href="#X0-dorgo_2021_thesis">1</a>] and the research that followed it at
+the University of Pannonia: the measurement of alarm-system quality, the design
+of informative alarms with decision trees, the multi-temporal and hierarchical
+mining of alarm sequences, alarm suppression rules, the analysis of recurrent
+networks trained for fault isolation, the process mining of alarms and operator
+actions, and the prediction of alarm progression by compression and alignment.
+Around these methods the package collects the established tools of the field —
+chatter indices, delay-timer design, similarity colour maps, transfer entropy,
+alarm-flood alignment and classification — and the machinery that a practical
+deployment needs: validation in time, model cards, monitoring of drift, an online
+assistant and an interface to language models that keeps them grounded in
+evidence.
+</p><!-- l. 10 --><p class="indent">   Two choices shape the package. First, everything follows the conventions
+of scikit-learn: estimators are configured in their constructor, learn in
+<span class="ec-lmtt-10x-x-109">fit </span>and compose in pipelines, so that alarm management can use the
+whole machine-learning ecosystem of Python. Second, every method can
+                                                                     
+
+                                                                     
+be tried on data with a known ground truth. The package contains a
+simulator of a reaction–separation plant that produces process data, alarms,
+acknowledgements, shelving and operator actions for weeks of operation,
+together with the record of which fault was active when. It also contains the
+anonymised alarm and operator-action log of an industrial alkylation
+plant.
+</p><!-- l. 12 --><p class="indent">   The book is written for engineers who manage alarm systems, for data
+scientists who work with industrial event data, and for students of process
+systems engineering. Each chapter introduces a task of alarm management,
+explains the methods on a small example, shows how to run them with the
+package, and discusses what the results mean and where they fail. Every
+computed figure and every code listing comes from an example script of the
+package, so that each result can be reproduced and adapted to another
+plant.
+</p><!-- l. 14 --><p class="indent">   We thank the colleagues of the MOL Group for the industrial problems and
+the data, Ahmet Palazoglu for his supervision of the doctoral work, and the
+members of the HUN-REN–PE Complex Systems Monitoring Research Group for
+many discussions.
+</p><!-- l. 17 --><p class="noindent">Veszprém, December 2026      Gyula Dörgő, László Bántay, János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-alarm-management-as-a-data.html'><small>Next</small>Alarm management as a data problem</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

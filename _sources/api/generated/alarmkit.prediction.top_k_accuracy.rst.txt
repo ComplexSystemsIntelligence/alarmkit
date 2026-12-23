@@ -1,0 +1,12 @@
+﻿alarmkit.prediction.top\_k\_accuracy
+====================================
+
+.. currentmodule:: alarmkit.prediction
+
+.. autofunction:: top_k_accuracy
+
+.. include:: alarmkit.prediction.top_k_accuracy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Detecting, comparing and classifying alarm floods · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="In an alarm flood the operator receives more alarms than can be read, and the alarm system fails when it is most needed." />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html" />
+<meta property="og:title" content="8 Detecting, comparing and classifying alarm floods · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="In an alarm flood the operator receives more alarms than can be read, and the alarm system fails when it is most needed." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html#chapter","name":"8 Detecting, comparing and classifying alarm floods","url":"https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.html","description":"In an alarm flood the operator receives more alarms than can be read, and the alarm system fails when it is most needed.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/08-detecting-comparing-and-classifying-alarm.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li class='current'><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesfloodsplotfloodclassificationpy1"></span><span id="examplesfloodsplotfloodclassificationpy"></span><span id="examplesfloodsplotfloodclusteringpy1"></span><span id="examplesfloodsplotfloodclusteringpy"></span><span id="examplesfloodsplotflooddetectionpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="detecting-comparing-and-classifying-alarm-floods"><span class="titlemark">Chapter 8</span><br/> <a id="x10-520008"></a>Detecting, comparing and classifying alarm floods</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   In an alarm flood the operator receives more alarms than can be read, and
+the alarm system fails when it is most needed. This chapter detects floods,
+compares them by local sequence alignment, clusters the floods of a history into
+recurring types with a common pattern, and classifies a new flood, from
+its first alarms and with a way to say that it is of a type never seen
+before.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-52"><colgroup id="TBL-52-1g"><col id="TBL-52-1"/><col id="TBL-52-2"/></colgroup><tr id="TBL-52-1-"><td class="td01" id="TBL-52-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-52-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  and
+  assessment
+  (H):
+  flood
+  statistics;
+  operation
+  (F):
+  support
+  of
+  the
+  operator
+  during
+  a
+  flood;
+  rationalisation
+  (C)
+  of
+  the
+  alarms
+  that
+  make
+  up
+  the
+  recurring
+  floods</span> </p></td>
+</tr><tr id="TBL-52-2-"><td class="td01" id="TBL-52-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-52-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarm
+  floods
+  occur
+  in
+  less
+  than
+  one
+  percent
+  of
+  the
+  time;
+  recurring
+  floods
+  are
+  analysed
+  and
+  designed
+  out;
+  the
+  operator
+  is
+  able
+  to
+  recognise
+  the
+  situation
+  during
+  an
+  upset</span> </p></td>
+</tr><tr id="TBL-52-3-"><td class="td01" id="TBL-52-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-52-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">When
+  was
+  the
+  operator
+  flooded,
+  which
+  floods
+  are
+  the
+  same
+  situation
+  returning,
+  and
+  which
+  known
+  situation
+  does
+  the
+  flood
+  that
+  is
+  building
+  up
+  now
+  resemble?</span> </p></td>
+</tr><tr id="TBL-52-4-"><td class="td01" id="TBL-52-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-52-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Cleaned
+  alarm
+  log;
+  for
+  supervised
+  classification,
+  floods
+  labelled
+  with
+  their
+  root
+  cause</span> </p></td>
+</tr><tr id="TBL-52-5-"><td class="td01" id="TBL-52-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-52-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">List
+  of
+  floods
+  with
+  size
+  and
+  first
+  alarm;
+  recurring
+  flood
+  types
+  with
+  their
+  common
+  alarm
+  pattern;
+  a
+  classifier
+  that
+  names
+  the
+  type
+  of
+  a
+  new
+  flood
+  from
+  its
+  first
+  alarms,
+  or
+  reports
+  it
+  as
+  unknown</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-8-1"><span class="titlemark">8.1   </span> <a id="x10-530008.1"></a>What a flood is and why it is analysed as a whole</h3>
+<!-- l. 14 --><p class="noindent">The earlier chapters treated the alarm system alarm by alarm and pair by pair. A
+flood has to be treated as a whole. During a flood the operator cannot read the
+alarms one by one; investigations of major accidents report hundreds of alarms in
+the minutes that mattered, and operators who stopped looking at the alarm list
+[<a id="x10-53001"></a><a id="page.219"></a><a href="#X0-eemua_2013">2</a>, <a id="x10-53002"></a><a href="#X0-hollifield_2011">7</a>]. What the operator needs in this situation is recognition: an answer to
+whether this has been seen before, what it was, and what was done. In the terms
+of section <a href="01-alarm-management-as-a-data.html#the-operator-in-the-loop">1.3</a>, a flood destroys perception and comprehension at once,
+and the methods of this chapter try to restore comprehension from the
+pattern of the alarms where perception of the single alarms is no longer
+possible.
+</p><!-- l. 16 --><p class="indent">   Three questions structure the work, and each has its method. Detection finds
+the floods in the log and is a matter of definition. Comparison needs a measure of
+how similar two floods are, and the choice of this measure, set against sequence,
+is the central decision of the chapter. Grouping and recognition, clustering the
+floods of the past and classifying the flood of the present, are standard machine
+learning once the similarity is defined.
+   
+</p>
+<h3 class="sectionHead" id="sec-8-2"><span class="titlemark">8.2   </span> <a id="x10-540008.2"></a>Detecting floods</h3>
+<!-- l. 20 --><p class="noindent">ISA-18.2 and EEMUA 191 define a flood by the alarm rate: it starts when more
+than ten alarms are annunciated in ten minutes for one operator and
+ends when the rate falls below five [<a href="#X0-eemua_2013">2</a>, <a id="x10-54001"></a><a href="#X0-isa_2016">5</a>]. <span class="ec-lmtt-10x-x-109">detect_floods </span>implements
+this definition with a trailing window evaluated on a fine time grid, so a
+flood is not cut by the boundaries of fixed ten-minute intervals, and it
+reports the first alarm of every flood. The second threshold gives the
+definition hysteresis, for the same reason a deadband is given to an alarm:
+without it a rate that hovers around ten would produce a series of short
+floods. <span class="ec-lmtt-10x-x-109">flood_episodes </span>turns each flood into an episode: the sequence
+of the alarms it contains, optionally with every alarm only at its first
+occurrence, and labelled with the fault that was active. Keeping only first
+occurrences is the usual choice for comparison, because the repetitions of a
+chattering alarm say nothing about the cause and would dominate every
+                                                                     
+
+                                                                     
+similarity.
+</p>
+<div class="box apibox">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtk-10x-x-109">detect_floods(log, threshold=10, window="10min", end_threshold=None,
+resolution="1min")</span>
+</p><!-- l. 23 --><p class="indent"> <span class="ec-lmtt-10x-x-109">threshold</span>, <span class="ec-lmtt-10x-x-109">window</span>: a flood starts when the number of annunciations in the
+trailing <span class="ec-lmtt-10x-x-109">window </span>reaches <span class="ec-lmtt-10x-x-109">threshold</span>; the defaults are those of the standards, for
+one operator, so the log of a console with several operators should be divided by
+operator position first. <span class="ec-lmtt-10x-x-109">end_threshold</span>: the rate below which the flood ends, half
+of the threshold by default. <span class="ec-lmtt-10x-x-109">resolution</span>: the time grid on which the trailing
+window is evaluated. Returns one row per flood with its start, end, number of
+annunciations (<span class="ec-lmtt-10x-x-109">n_alarms</span>), number of different alarms (<span class="ec-lmtt-10x-x-109">n_unique</span>), peak rate and
+first alarm.
+</p>
+</div>
+<!-- l. 26 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x10-54002r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">floods</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.detect_floods(log, threshold=10, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-54003r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">floods</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">floods</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">floods[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_alarms</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_unique</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">peak</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-54004r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.flood_episodes(log, floods, label=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unique=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-54005r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-54006r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_log</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">label</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">size</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">rename</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarms</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per label"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(12)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">07_floods/plot_01_flood_detection</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_01_flood_detection.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 26 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_01_flood_detection.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 28 --></p><p class="indent">   After the chattering filter, four weeks of the benchmark plant contain 100
+floods. An average flood contains forty annunciations of nine different
+alarms, the largest more than three hundred, and the peak rate reaches 33
+alarms in ten minutes (fig. <a href="#alarm-floods-in-three-days">8.1</a>). Most floods have a fault behind them;
+the rest are caused by large changes of throughput, which move many
+variables at once. A flood of the second kind is a design problem for
+state-based alarming (section <a href="05-designing-informative-alarms.html#multivariate-and-statebased-alarms">5.3</a>), a flood of the first kind a diagnostic
+problem for the methods below. The table of floods is itself a result for
+the monitoring report: the share of time in flood is a key indicator of
+chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a>, and the list of first alarms shows where the floods enter the alarm
+system.
+</p>
+<figure class="figure">
+<!-- l. 30 --><p class="noindent" id="alarm-floods-in-three-days"><img alt="Figure 8.1" class="exfig" src="figures/07_floods/plot_01_flood_detection_1.png"/> <a id="x10-54009r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1. </span></span><span class="content"><span class="ec-lmr-10">Alarm rate in three days of the benchmark plant. Shaded intervals
+are the detected floods.</span> </span></figcaption><!-- tex4ht:label?: x10-54009r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_01_flood_detection.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_floods/plot_01_flood_detection.html" target="_blank" rel="noopener">Example <code>plot_01_flood_detection.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-8-3"><span class="titlemark">8.3   </span> <a id="x10-550008.3"></a>Measuring the similarity of two floods</h3>
+<!-- l. 34 --><p class="noindent">Two floods caused by the same fault raise similar alarms in a similar order, but
+rarely the same ones in exactly the same order: an alarm may be missing because
+the variable stayed just inside its limit, another may be inserted by an unrelated
+disturbance, and two alarms raised almost together may swap. A similarity
+measure for floods must tolerate these differences, and the measures differ in
+what else they ignore.
+</p><!-- l. 36 --><p class="indent">   The simplest measure ignores the order altogether. The Jaccard similarity of
+two floods is the number of alarms they share divided by the number of alarms
+that occur in at least one of them. The frequency-weighted variant of Ahmed et
+al. describes each flood by the counts of its alarms, weights every alarm by the
+logarithm of the inverse of the share of floods it occurs in, and takes the cosine of
+the angle between the weighted vectors [<a id="x10-55001"></a><a id="page.223"></a><a href="#X0-ahmed_2013_floods">50</a>]. The weighting comes from
+text retrieval, where a word that occurs in every document says nothing
+about any of them; an alarm that takes part in every flood is such a
+word.
+</p><!-- l. 38 --><p class="indent">   Cheng, Izadi and Chen compared the sequences themselves,
+with the Smith–Waterman local alignment of bioinformatics [<a id="x10-55002"></a><a href="#X0-cheng_2013_sw">51</a>].
+An alignment writes two sequences under each other and may leave
+gaps in either. Every matched pair of equal alarms earns a score
+<!-- l. 38 --><math display="inline"><mi>μ</mi><mo>&gt;</mo><mn>0</mn></math>,
+every pair of different alarms costs a mismatch penalty, and every gap costs
+<!-- l. 38 --><math display="inline"><mi>δ</mi></math>. The score of
+the best alignment of any two segments of the sequences is found by dynamic programming.
+Let <!-- l. 38 --><math display="inline"><msub><mrow><mi>H</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>
+be the best score of an alignment that ends at alarm
+<!-- l. 38 --><math display="inline"><mi>i</mi></math> of the first flood
+and alarm <!-- l. 38 --><math display="inline"><mi>j</mi></math>
+of the second. Then </p><table class="equation"><tr><td>
+<!-- l. 39 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x10-55003r1"></mstyle><!-- endlabel --><msub><mrow><mi>H</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>H</mi></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>s</mi><mo>(</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>H</mi></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>−</mo><mi>δ</mi><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>H</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>δ</mi><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>H</mi></mrow><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mrow><mi>H</mi></mrow><mrow><mn>0</mn><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 41 --><p class="noindent">where the three non-zero options continue the alignment by a pair, by a gap in
+the second sequence and by a gap in the first. The zero makes the alignment
+local: a stretch that would bring the score below zero is dropped, and the
+alignment starts afresh. This is what makes the method fit floods, which share a
+core but begin and end differently. The largest entry of the matrix is the score,
+and tracing back from it the choices that produced it gives the matched pairs
+(algorithm <a href="#x10-55005r1">8.1</a>).
+</p><!-- l. 44 --><p class="indent">   A small case shows the mechanics. Let the first flood be
+<!-- l. 44 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math> and the
+second <!-- l. 44 --><math display="inline"><mo>(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math>, with
+<!-- l. 44 --><math display="inline"><mi>μ</mi><mo>=</mo><mn>1</mn></math>, a mismatch
+penalty of <!-- l. 44 --><math display="inline"><mn>0.6</mn></math>
+and <!-- l. 44 --><math display="inline"><mi>δ</mi><mo>=</mo><mn>0.4</mn></math>,
+the defaults of the package (table <a href="#smithwaterman-matrix-of-two-short-floods">8.1</a>). The alarm
+<!-- l. 44 --><math display="inline"><mi>a</mi></math> matches at once and
+gives 1. The alarm <!-- l. 44 --><math display="inline"><mi>b</mi></math>
+of the first flood has no partner; skipping it costs 0.4 and leaves 0.6. Then
+<!-- l. 44 --><math display="inline"><mi>c</mi></math> matches,
+<!-- l. 44 --><math display="inline"><mn>1.6</mn></math>, and
+<!-- l. 44 --><math display="inline"><mi>d</mi></math> matches,
+<!-- l. 44 --><math display="inline"><mn>2.6</mn></math>.
+The alignment pairs three alarms and leaves one gap, and the leading
+<!-- l. 44 --><math display="inline"><mi>x</mi></math>
+of the second flood costs nothing, because the alignment is local. The
+normalised similarity divides the score by the length of the shorter flood, here
+<!-- l. 44 --><math display="inline"><mn>2.6</mn><mo>∕</mo><mn>4</mn><mo>=</mo><mn>0.65</mn></math>; the Jaccard similarity
+of the same floods is <!-- l. 44 --><math display="inline"><mn>3</mn><mo>∕</mo><mn>5</mn><mo>=</mo><mn>0.6</mn></math>.
+The two measures part when the order differs: the floods
+<!-- l. 44 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math> and
+<!-- l. 44 --><math display="inline"><mo>(</mo><mi>d</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math>
+have a Jaccard similarity of one and an alignment similarity of
+<!-- l. 44 --><math display="inline"><mn>0.25</mn></math>.
+</p>
+<div class="table">
+<!-- l. 46 --><p class="indent"> </p><figure class="float" id="x10-55004r1"><span id="smithwaterman-matrix-of-two-short-floods"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 8.1. </span></span><span class="content"><span class="ec-lmr-10">The matrix </span><!-- l. 47 --><math display="inline"><mi>H</mi></math>
+<span class="ec-lmr-10">of the local alignment of the floods </span><!-- l. 47 --><math display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math><span class="ec-lmr-10">,
+in the rows, and </span><!-- l. 47 --><math display="inline"><mo>(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math><span class="ec-lmr-10">,
+in the columns. The entries in bold are the path of the best alignment.</span> </span></figcaption><!-- tex4ht:label?: x10-55004r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-53"><colgroup id="TBL-53-1g"><col id="TBL-53-1"/><col id="TBL-53-2"/><col id="TBL-53-3"/><col id="TBL-53-4"/><col id="TBL-53-5"/><col id="TBL-53-6"/></colgroup><tr id="TBL-53-1-"><td class="td01" id="TBL-53-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-53-1-2" style="text-align:center; white-space:nowrap;"> </td><td class="td11" id="TBL-53-1-3" style="text-align:center; white-space:nowrap;"> <!-- l. 50 --><math display="inline"><mi>x</mi></math> </td><td class="td11" id="TBL-53-1-4" style="text-align:center; white-space:nowrap;"> <!-- l. 50 --><math display="inline"><mi>a</mi></math> </td><td class="td11" id="TBL-53-1-5" style="text-align:center; white-space:nowrap;"> <!-- l. 50 --><math display="inline"><mi>c</mi></math> </td><td class="td10" id="TBL-53-1-6" style="text-align:center; white-space:nowrap;"> <!-- l. 50 --><math display="inline"><mi>d</mi></math></td>
+</tr><tr id="TBL-53-2-"><td class="td01" id="TBL-53-2-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-53-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-53-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-2-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td10" id="TBL-53-2-6" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                     </span></td></tr><tr id="TBL-53-3-"><td class="td01" id="TBL-53-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 52 --><math display="inline"><mi>a</mi></math> </td><td class="td11" id="TBL-53-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0 </span></td><td class="td11" id="TBL-53-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0 </span></td><td class="td11" id="TBL-53-3-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmbx-10">1.0 </span></td><td class="td11" id="TBL-53-3-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.6 </span></td><td class="td10" id="TBL-53-3-6" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.2</span></td>
+</tr><tr id="TBL-53-4-"><td class="td01" id="TBL-53-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 53 --><math display="inline"><mi>b</mi></math> </td><td class="td11" id="TBL-53-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-53-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-4-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmbx-10">0.6                                               </span></td><td class="td11" id="TBL-53-4-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.4                                                      </span></td><td class="td10" id="TBL-53-4-6" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                     </span></td>
+</tr><tr id="TBL-53-5-"><td class="td01" id="TBL-53-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 54 --><math display="inline"><mi>c</mi></math> </td><td class="td11" id="TBL-53-5-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-53-5-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-5-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.2                                                      </span></td><td class="td11" id="TBL-53-5-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmbx-10">1.6                                               </span></td><td class="td10" id="TBL-53-5-6" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1.2                                                    </span></td>
+</tr><tr id="TBL-53-6-"><td class="td01" id="TBL-53-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 55 --><math display="inline"><mi>d</mi></math> </td><td class="td11" id="TBL-53-6-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-53-6-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-6-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0                                                       </span></td><td class="td11" id="TBL-53-6-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1.2                                                      </span></td><td class="td10" id="TBL-53-6-6" style="text-align:center; white-space:nowrap;"> <span class="ec-lmbx-10">2.6                                             </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web6x.svg"/><a id="x10-55005r1"></a><a id="x10-55006r4"></a><a id="x10-55007r1"></a><a id="x10-55008r2"></a><a id="x10-55009r3"></a><a id="x10-55010r4"></a><a id="x10-55011r5"></a><a id="x10-55012r6"></a><a id="x10-55013r7"></a><a id="x10-55014r8"></a>
+<!-- l. 72 --></p><p class="indent">   The three scores decide what counts as similar. A small gap penalty lets the
+alignment jump over inserted alarms and suits plants in which unrelated alarms
+mix into every flood; a mismatch penalty larger than twice the gap penalty, as in
+the defaults, makes the algorithm prefer two gaps to pairing different
+alarms, which is right for alarms, where a mismatch has no meaning of
+partial similarity. The time-weighted variant multiplies the match score by
+<!-- l. 72 --><math display="inline"><mrow><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mo>−</mo><mo>|</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>|</mo><mo>∕</mo><mi>τ</mi><mo>)</mo></mrow></math>, where
+<!-- l. 72 --><math display="inline"><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and
+<!-- l. 72 --><math display="inline"><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+are the times of the two alarms since the start of their floods, so that
+the same alarm counts fully only if it arrives at a similar stage [<a id="x10-55015"></a><a id="page.228"></a><a href="#X0-cheng_2013_sw">51</a>]. It
+distinguishes faults that raise the same alarms at different speeds, and it
+separates floods of the same fault when the speed varies with the size of the
+disturbance.
+</p>
+<div class="box apibox">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtk-10x-x-109">similarity_matrix(X, Y=None, method="sw", time_scale=300.0,
+max_len=60, match=1.0, mismatch=-0.6, gap=-0.4)</span>
+</p><!-- l. 75 --><p class="indent"> <span class="ec-lmtt-10x-x-109">method</span>: <span class="ec-lmtt-10x-x-109">"jaccard" </span>(sets of alarms), <span class="ec-lmtt-10x-x-109">"tfidf" </span>(frequency-weighted
+counts), <span class="ec-lmtt-10x-x-109">"sw" </span>(alignment, normalised by the shorter flood) or
+<span class="ec-lmtt-10x-x-109">"tsw" </span>(time-weighted alignment). <span class="ec-lmtt-10x-x-109">time_scale</span>: the constant
+                                                                     
+
+                                                                     
+<!-- l. 75 --><math display="inline"><mi>τ</mi></math> in
+seconds. <span class="ec-lmtt-10x-x-109">max_len</span>: floods are cut to their first alarms; the beginning carries most
+of the information about the cause, and the cost of the alignment grows with the
+product of the lengths. <span class="ec-lmtt-10x-x-109">smith_waterman(a, b) </span>returns the score of one pair and
+<span class="ec-lmtt-10x-x-109">align(a, b) </span>the score with the matched pairs.
+</p>
+</div>
+<!-- l. 78 --><pre class="lstinputlisting" id="listing-44"><span class="label"><a id="x10-55016r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">same</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i, e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e.label == 3]</span> 
+</span><span class="label"><a id="x10-55017r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b = eps[same[0]].states, eps[same[1]].states</span> 
+</span><span class="label"><a id="x10-55018r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">score</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pairs = ak.floods.align(a, b)</span> 
+</span><span class="label"><a id="x10-55019r88"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"> <span class="ec-lmtt-9">3 floods:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a, b, sep=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-55020r89"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alignment</span></span><span style="color:#008662"> <span class="ec-lmtt-9">score"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">score,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normalised</span></span><span style="color:#008662"> <span class="ec-lmtt-9">similarity"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">score</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">07_floods/plot_01_flood_detection</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_01_flood_detection.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 78 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_01_flood_detection.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 80 --></p><p class="indent">   Two floods of the stuck coolant valve share the reactor temperature, pressure
+and composition alarms and the cooler and separator temperature alarms, but
+the second starts with alarms of the compressor and the column that
+the first does not have (fig. <a href="#alignment-of-two-floods">8.2</a>). The alignment skips them, matches
+the common core in the right order and gives a normalised similarity of
+0.44.
+</p>
+<figure class="figure">
+<!-- l. 82 --><p class="noindent" id="alignment-of-two-floods"><img alt="Figure 8.2" class="exfig" src="figures/07_floods/plot_01_flood_detection_2.png"/> <a id="x10-55023r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">Smith–Waterman alignment of two floods caused by the stuck reactor
+coolant valve. Lines connect the matched alarms.</span> </span></figcaption><!-- tex4ht:label?: x10-55023r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-8-4"><span class="titlemark">8.4   </span> <a id="x10-560008.4"></a>Clustering floods into recurring types</h3>
+<!-- l. 86 --><p class="noindent">A history of floods contains a few recurring types. Finding them gives the alarm
+engineer a list of situations to address, from the most frequent down, and gives
+the operator a library of known floods. <span class="ec-lmtt-10x-x-109">FloodClusterer </span>computes the pairwise
+similarity of the floods with one of the four measures and clusters them
+hierarchically, as section <a href="06-finding-related-alarms-and-the.html#similarity-of-alarm-activity">6.1</a> did with alarms: every flood starts as its own
+cluster, the two most similar clusters are merged again and again, and the tree is
+cut where the average similarity of the merged clusters would fall below a
+threshold. The pattern of each cluster is the sequence of alarms that most of its
+members share, in their typical order [<a id="x10-56001"></a><a id="page.232"></a><a href="#X0-lai_2017_pattern">52</a>]: every member is aligned with the
+medoid, the member most similar to all the others, and the alarms of
+the medoid that are matched in at least half of the members form the
+pattern.
+</p>
+<div class="box apibox">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtk-10x-x-109">FloodClusterer(method="sw", n_clusters=None, distance_threshold=0.6,
+linkage="average", time_scale=300.0, max_len=60)</span>
+</p><!-- l. 89 --><p class="indent"> <span class="ec-lmtt-10x-x-109">method</span>: the similarity. <span class="ec-lmtt-10x-x-109">distance_threshold</span>: the tree is cut at this distance,
+one minus the similarity; a larger value gives fewer and looser clusters.
+<span class="ec-lmtt-10x-x-109">n_clusters</span>: a fixed number of clusters instead of the threshold. After <span class="ec-lmtt-10x-x-109">fit</span>:
+<span class="ec-lmtt-10x-x-109">labels_</span>, <span class="ec-lmtt-10x-x-109">similarity_</span>, <span class="ec-lmtt-10x-x-109">linkage_ </span>for the dendrogram, and <span class="ec-lmtt-10x-x-109">patterns_</span>,
+the common pattern of every cluster. <span class="ec-lmtt-10x-x-109">consensus_pattern(episodes,
+min_fraction=0.5) </span>computes the pattern of any group of floods.
+</p>
+</div>
+<!-- l. 92 --><pre class="lstinputlisting" id="listing-45"><span class="label"><a id="x10-56002r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tsw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-56003r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">fc = ak.FloodClusterer(method=method, distance_threshold=0.6).fit(eps)</span> 
+</span><span class="label"><a id="x10-56004r52"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">:8</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">clusters={len(set(fc.labels_)):3d}  ARI={adjusted_rand_score(eps.labels, fc.labels_):.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-56005r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.FloodClusterer(method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">distance_threshold=0.6).fit(eps)</span> 
+</span><span class="label"><a id="x10-56006r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c, pat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fc</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">patterns_</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">items</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:5]:</span></span> 
+<span class="label"><a id="x10-56007r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">members = [eps.labels[i]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fc.labels_[i] == c]</span> 
+</span><span class="label"><a id="x10-56008r56"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">faults</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">members}),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pat)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">07_floods/plot_02_flood_clustering</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_02_flood_clustering.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_02_flood_clustering.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 94 --></p><p class="indent">   On the 83 floods that have a fault behind them the three similarities give
+                                                                     
+
+                                                                     
+different clusterings (fig. <a href="#clustering-of-floods">8.3</a>). Compared with the faults behind the floods, the
+Jaccard similarity reaches an adjusted Rand index of 0.87, the Smith–Waterman
+similarity 0.73, and the time-weighted similarity only 0.25, because it splits floods
+of the same fault that unfold at different speeds into 49 small clusters. In this
+plant the faults raise distinctive sets of alarms and the order adds little; where
+several faults raise the same alarms in a different order, as in the plants studied
+by Lai et al., alignment is the better choice. In a plant the causes are not
+known, and the agreement cannot be computed; the clustering is then
+judged by its patterns, and the threshold is set so that each cluster has a
+pattern the process engineers recognise as one situation. The cluster
+patterns are readable descriptions: the compressor trip appears as its
+low suction pressure, low recycle flow and low motor current alarms,
+the reflux pump trip as the condenser, column and decanter alarms it
+raises.
+</p><!-- l. 96 --><p class="indent">   Frequent itemsets give a view of the floods that needs no clustering: the sets
+of alarms that occur together in many floods [<a id="x10-56011"></a><a id="page.233"></a><a href="#X0-hu_2018_itemsets">53</a>].
+</p>
+<!-- l. 98 --><pre class="lstinputlisting" id="listing-46"><span class="label"><a id="x10-56012r103"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.floods.flood_itemsets(eps, min_support=0.15, max_size=4)</span> 
+</span><span class="label"><a id="x10-56013r104"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">size</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 3].head(6).to_string(index=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">07_floods/plot_02_flood_clustering</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_02_flood_clustering.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 98 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_02_flood_clustering.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 100 --></p><p class="indent">   The high separator level, the high and low column bottom levels and the low
+decanter level occur together in a quarter of all floods: the level wave of a feed
+disturbance, already met among the suppression rules, is the most common
+ingredient of the floods of this plant.
+</p>
+<figure class="figure">
+<!-- l. 102 --><p class="noindent" id="clustering-of-floods"><img alt="Figure 8.3" class="exfig" src="figures/07_floods/plot_02_flood_clustering_1.png"/> <a id="x10-56016r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">Smith–Waterman similarity of the 83 fault-related floods (left) and
+the dendrogram of their clustering (right).</span> </span></figcaption><!-- tex4ht:label?: x10-56016r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_02_flood_clustering.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_floods/plot_02_flood_clustering.html" target="_blank" rel="noopener">Example <code>plot_02_flood_clustering.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-8-5"><span class="titlemark">8.5   </span> <a id="x10-570008.5"></a>Classifying a new flood early</h3>
+<!-- l. 106 --><p class="noindent">Once the types are known, a new flood can be classified by its
+nearest neighbours in the library. <span class="ec-lmtt-10x-x-109">FloodClassifier </span>is a scikit-learn
+classifier on episodes with the same four similarities. It finds the
+<!-- l. 106 --><math display="inline"><mi>k</mi></math> most
+similar floods of the library and returns the label most of them carry. The
+method needs no training beyond storing the library, it works with a handful of
+examples per class, and its answer comes with its justification: the past floods it
+was based on can be shown to the operator, with their dates and with what was
+done.
+</p>
+<div class="box apibox">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtk-10x-x-109">FloodClassifier(method="sw", n_neighbors=3, unknown_threshold=None,
+time_scale=300.0, max_len=60)</span>
+</p><!-- l. 109 --><p class="indent"> <span class="ec-lmtt-10x-x-109">n_neighbors</span>: the number of neighbours that vote; one when the library has
+only a few floods per class. <span class="ec-lmtt-10x-x-109">unknown_threshold</span>: when the best similarity is
+below this value the flood is reported as <span class="ec-lmtt-10x-x-109">"unknown"</span>. <span class="ec-lmtt-10x-x-109">fit(episodes, labels)</span>,
+<span class="ec-lmtt-10x-x-109">predict</span>, <span class="ec-lmtt-10x-x-109">predict_proba </span>and <span class="ec-lmtt-10x-x-109">score </span>follow scikit-learn; <span class="ec-lmtt-10x-x-109">kneighbors </span>returns the
+most similar floods of the library. <span class="ec-lmtt-10x-x-109">EarlyFloodClassifier(classifier)</span>
+wraps a classifier, cuts the floods to their first alarms and reports with
+<span class="ec-lmtt-10x-x-109">accuracy_curve </span>the accuracy as a function of the number of alarms
+seen.
+</p>
+</div><p> The operator gains most if the class is known early, while the flood is still
+building up; <span class="ec-lmtt-10x-x-109">EarlyFloodClassifier </span>classifies the flood from its first
+<!-- l. 110 --><math display="inline"><mi>k</mi></math>
+alarms and reports the accuracy as a function of
+<!-- l. 110 --><math display="inline"><mi>k</mi></math>
+[<a id="x10-57001"></a><a id="page.236"></a><a href="#X0-lai_2017_online">54</a>].
+   <!-- l. 112 --></p><pre class="lstinputlisting" id="listing-47"><span class="label"><a id="x10-57002r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tfidf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tsw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-57003r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">clf = ak.FloodClassifier(method=method, n_neighbors=1).fit(train, train.labels)</span> 
+</span><span class="label"><a id="x10-57004r53"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">:8</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy {clf.score(test, test.labels):.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+                                                                     
+
+                                                                     
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">07_floods/plot_03_flood_classification</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_03_flood_classification.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 112 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_03_flood_classification.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 114 --></p><p class="indent">   With the whole flood, one nearest neighbour on the Jaccard similarity names
+the right fault in 90 percent of the test floods, the cosine similarity of the
+frequency-weighted alarm counts of Ahmed et al. [<a id="x10-57007"></a><a id="page.237"></a><a href="#X0-ahmed_2013_floods">50</a>] in 88, alignment in 72 and
+the time-weighted alignment in 76 percent. With the alignment similarity the
+first alarm alone gives 38 percent, three alarms 74 percent, and six alarms 78
+percent; more alarms do not help, because floods of different faults become more
+similar as they spread. The Jaccard similarity is useless with one alarm but
+overtakes alignment after four alarms and settles above 85 percent (fig. <a href="#early-classification-of-floods">8.4</a>). The
+first few alarms carry most of the diagnostic information, which is good news for
+the operator.
+</p>
+<figure class="figure">
+<!-- l. 116 --><p class="noindent" id="early-classification-of-floods"><img alt="Figure 8.4" class="exfig" src="figures/07_floods/plot_03_flood_classification_1.png"/> <a id="x10-57008r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4. </span></span><span class="content"><span class="ec-lmr-10">Accuracy of the nearest-neighbour classification of floods from their
+first alarms, with the Jaccard and the Smith–Waterman similarity.</span> </span></figcaption><!-- tex4ht:label?: x10-57008r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_03_flood_classification.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_floods/plot_03_flood_classification.html" target="_blank" rel="noopener">Example <code>plot_03_flood_classification.py</code> in the gallery</a></p></figure>
+<!-- l. 118 --><p class="indent">   A classifier trained on a history knows only the faults of that history. A
+new flood whose nearest neighbour is far away should be reported as
+unknown rather than forced into a known class. With <span class="ec-lmtt-10x-x-109">unknown_threshold</span>,
+the classifier reports every flood whose best similarity stays below the
+threshold as unknown, and the threshold sets the balance between the two
+errors.
+</p>
+<!-- l. 120 --><pre class="lstinputlisting" id="listing-48"><span class="label"><a id="x10-57009r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">curves</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x10-57010r71"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-57011r72"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">early = ak.EarlyFloodClassifier(ak.FloodClassifier(method=method, n_neighbors=1)).fit(train, train.labels)</span> 
+</span><span class="label"><a id="x10-57012r73"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">curves[method] = early.accuracy_curve(test, test.labels, n_alarms=[1, 2, 3, 4, 6, 8, 12, 20])</span> 
+</span><span class="label"><a id="x10-57013r74"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">curves</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-57014r75"></a></span><span style="color:#000000"><span class="ec-lmtt-9">held_out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 3</span>                                         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">pretend fault 3 was never seen</span> 
+</span><span class="label"><a id="x10-57015r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">known</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= train.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mask</span></span><span style="color:#000000"><span class="ec-lmtt-9">=[</span></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">label</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!= held_out</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train])</span> 
+</span><span class="label"><a id="x10-57016r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">is_new</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([e.label == held_out</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test])</span> 
+</span><span class="label"><a id="x10-57017r78"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">thr</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.4, 0.5, 0.6, 0.7):</span> 
+</span><span class="label"><a id="x10-57018r79"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">clf = ak.FloodClassifier(method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_neighbors=1, unknown_threshold=thr)</span> 
+</span><span class="label"><a id="x10-57019r80"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred = clf.fit(known, known.labels).predict(test)</span> 
+</span><span class="label"><a id="x10-57020r81"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">new, old = np.mean(pred[is_new] ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unknown</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.mean(pred[~is_new] ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unknown</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-57021r82"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">threshold</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{thr}: new fault flagged unknown {new:.2f}, known floods flagged unknown {old:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">07_floods/plot_03_flood_classification</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/07_floods/plot_03_flood_classification.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 120 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/07_floods/plot_03_flood_classification.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 122 --></p><p class="indent">   When the floods of the stuck coolant valve are removed from the library, a
+Jaccard similarity threshold of 0.4 flags 71 percent of the floods of this fault as
+unknown and 9 percent of the known floods; at 0.5 every flood of the new fault is
+flagged, but so are a quarter of the known ones. A false unknown costs the
+operator little, since the flood is simply handled without a suggestion, so the
+higher threshold is the safer setting.
+</p><!-- l. 124 --><p class="indent">   The nearest-neighbour classifiers of this chapter are transparent and need few
+examples. Classifiers that learn the representation of the flood, such as the
+convolutional-kernel method of Manca et al. [<a id="x10-57024"></a><a id="page.240"></a><a href="#X0-manca_2024_casim">55</a>], are a recent alternative
+developed on the public Tennessee-Eastman floods [<a id="x10-57025"></a><a href="#X0-manca_2020_tep">20</a>]; they are outside the
+scope of the package, but its readers of the public data sets make a comparison
+on the same data possible.
+   
+</p>
+<h3 class="sectionHead" id="sec-8-6"><span class="titlemark">8.6   </span> <a id="x10-580008.6"></a>Choosing a similarity and reading the result</h3>
+<!-- l. 128 --><p class="noindent">The four similarities form a ladder of what they take into account (table <a href="#similarity-measures-of-floods">8.2</a>),
+and more is not better. The benchmark plant showed it: its faults raise different
+sets of alarms, the sets are enough, and the order and the timing add
+noise where they vary between occurrences of the same fault. Alignment
+earns its cost where different causes raise largely the same alarms, in a
+                                                                     
+
+                                                                     
+compact unit with few measurements or within one section of a plant, and
+where the first alarms must decide before the sets have filled up. A sound
+procedure is to compute the set-based and the alignment similarity on the
+same labelled floods and to compare their accuracy as in section <a href="#classifying-a-new-flood-early">8.5</a>;
+where no labels exist, to compare how recognisable the cluster patterns
+are.
+</p><!-- l. 130 --><p class="indent">   The results of this chapter are read by two audiences. The alarm engineer
+reads the clusters as a list of work: the largest cluster is the flood that returns
+most often, its pattern names the alarms to rationalise or to suppress with the
+rules of chapter <a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms">7</a>, and its first alarms show where a first-out indication helps.
+The operator reads the classifier, and for the operator its errors are not
+symmetric. A wrong name given with confidence leads astray; no name
+leaves the operator where the alarm list alone would have left them. This
+is why the unknown threshold matters more than the last percent of
+accuracy, and why the classifier should show its neighbours and not only its
+verdict.
+</p><!-- l. 132 --><p class="indent">   Floods are also the place where the limits of alarm data are met. A flood
+whose cause raises no distinctive alarm cannot be named from alarms, however
+good the similarity; the faults of section <a href="07-mining-temporal-patterns-and-suppressing.html#characterising-faults-by-their-alarm-patterns">7.5</a> with few and uncertain
+sequences are of this kind, and chapter <a href="10-supporting-the-operator.html#supporting-the-operator">10</a> adds the process measurements for
+them.
+</p>
+<div class="table">
+<!-- l. 134 --><p class="indent"> </p><figure class="float" id="x10-58001r2"><span id="similarity-measures-of-floods"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 8.2. </span></span><span class="content"><span class="ec-lmr-10">The similarity measures of floods: what they use, what they ignore,
+and when to choose them.</span> </span></figcaption><!-- tex4ht:label?: x10-58001r2  -->
+<table class="tabular" id="TBL-56"><colgroup id="TBL-56-1g"><col id="TBL-56-1"/><col id="TBL-56-2"/><col id="TBL-56-3"/><col id="TBL-56-4"/></colgroup><tr id="TBL-56-1-"><td class="td01" id="TBL-56-1-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-56-1-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Uses</span> </p></td><td class="td11" id="TBL-56-1-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Ignores</span> </p></td><td class="td10" id="TBL-56-1-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-56-2-"><td class="td01" id="TBL-56-2-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">"jaccard"</span> </p></td><td class="td11" id="TBL-56-2-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">which
+  alarms
+  occurred</span> </p></td><td class="td11" id="TBL-56-2-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">counts,
+  order,
+  timing</span> </p></td><td class="td10" id="TBL-56-2-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">causes
+  raise
+  different
+  alarms;
+  robust
+  default;
+  first
+  choice
+  for
+  clustering</span> </p></td>
+</tr><tr id="TBL-56-3-"><td class="td01" id="TBL-56-3-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">"tfidf"</span> </p></td><td class="td11" id="TBL-56-3-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">counts,
+  weighted
+  by
+  rarity</span> </p></td><td class="td11" id="TBL-56-3-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">order,
+  timing</span> </p></td><td class="td10" id="TBL-56-3-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">a
+  few
+  alarms
+  take
+  part
+  in
+  almost
+  every
+  flood</span> </p></td>
+</tr><tr id="TBL-56-4-"><td class="td01" id="TBL-56-4-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">"sw"</span> </p></td><td class="td11" id="TBL-56-4-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">order
+  of
+  first
+  occurrences</span> </p></td><td class="td11" id="TBL-56-4-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">timing</span> </p></td><td class="td10" id="TBL-56-4-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">causes
+  share
+  alarms
+  but
+  differ
+  in
+  order;
+  classification
+  from
+  the
+  first
+  alarms</span> </p></td>
+</tr><tr id="TBL-56-5-"><td class="td01" id="TBL-56-5-1" style="text-align:left;"><!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">"tsw"</span> </p></td><td class="td11" id="TBL-56-5-2" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">order
+  and
+  time
+  since
+  the
+  start</span> </p></td><td class="td11" id="TBL-56-5-3" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">nothing</span> </p></td><td class="td10" id="TBL-56-5-4" style="text-align:left;"> <!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">the
+  speed
+  of
+  the
+  upset
+  distinguishes
+  the
+  causes
+  and
+  is
+  reproducible</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-mining-temporal-patterns-and-suppressing.html'><small>Previous</small>Mining temporal patterns and suppressing predictable
+alarms</a><a class='next' href='09-predicting-alarms.html'><small>Next</small>Predicting alarms</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-530008.1'>8.1 What a flood is and why it is analysed as a whole</a></li><li><a href='#x10-540008.2'>8.2 Detecting floods</a></li><li><a href='#x10-550008.3'>8.3 Measuring the similarity of two floods</a></li><li><a href='#x10-560008.4'>8.4 Clustering floods into recurring types</a></li><li><a href='#x10-570008.5'>8.5 Classifying a new flood early</a></li><li><a href='#x10-580008.6'>8.6 Choosing a similarity and reading the result</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.partition\_log
+================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: partition_log
+
+.. include:: alarmkit.patterns.partition_log.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

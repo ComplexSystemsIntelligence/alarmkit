@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.compress
+==========================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: compress
+
+.. include:: alarmkit.patterns.compress.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.isa\_benchmark
+===========================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: isa_benchmark
+
+.. include:: alarmkit.kpi.isa_benchmark.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

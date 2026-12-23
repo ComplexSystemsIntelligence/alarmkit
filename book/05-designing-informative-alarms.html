@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 Designing informative alarms · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="A good alarm is raised when, and only when, the operator has something to do. This chapter treats the design of alarms from three directions: the trade-off between false alarms, missed alarms and detection delay of a single limit…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html" />
+<meta property="og:title" content="5 Designing informative alarms · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="A good alarm is raised when, and only when, the operator has something to do. This chapter treats the design of alarms from three directions: the trade-off between false alarms, missed alarms and detection delay of a single limit…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html#chapter","name":"5 Designing informative alarms","url":"https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.html","description":"A good alarm is raised when, and only when, the operator has something to do. This chapter treats the design of alarms from three directions: the trade-off between false alarms, missed alarms and detection delay of a single limit…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/05-designing-informative-alarms.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li class='current'><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesdesignplotmultivariateandmodespy1"></span><span id="examplesdesignplotmultivariateandmodespy"></span><span id="examplesdesignplotdecisiontreelimitspy1"></span><span id="examplesdesignplotdecisiontreelimitspy"></span><span id="examplesdesignplotfarmarpy2"></span><span id="examplesdesignplotfarmarpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="designing-informative-alarms"><span class="titlemark">Chapter 5</span><br/> <a id="x7-310005"></a>Designing informative alarms</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A good alarm is raised when, and only when, the operator has something to
+do. This chapter treats the design of alarms from three directions: the trade-off
+between false alarms, missed alarms and detection delay of a single limit with
+deadbands and delay-timers; limits chosen by a decision tree so that the alarms
+identify faults; and alarms that look at many variables at once or follow the
+operating mode.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/></colgroup><tr id="TBL-34-1-"><td class="td01" id="TBL-34-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-34-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Identification
+  (B)
+  and
+  detailed
+  design
+  (D);
+  the
+  result
+  enters
+  rationalisation
+  (C)</span> </p></td>
+</tr><tr id="TBL-34-2-"><td class="td01" id="TBL-34-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">The
+standards
+ask</span> </p></td><td class="td10" id="TBL-34-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Every
+  alarm
+  indicates
+  an
+  abnormal
+  condition
+  that
+  requires
+  a
+  response;
+  limits
+  leave
+  the
+  operator
+  enough
+  time
+  to
+  respond;
+  deadbands
+  and
+  delays
+  suit
+  the
+  signal;
+  alarms
+  that
+  depend
+  on
+  the
+  operating
+  state
+  are
+  designed
+  as
+  such</span> </p></td>
+</tr><tr id="TBL-34-3-"><td class="td01" id="TBL-34-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-34-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Where
+  should
+  a
+  limit
+  be,
+  and
+  with
+  which
+  deadband
+  and
+  delay,
+  so
+  that
+  the
+  alarm
+  is
+  raised
+  when
+  something
+  is
+  wrong
+  and
+  identifies
+  what
+  it
+  is?</span> </p></td>
+</tr><tr id="TBL-34-4-"><td class="td01" id="TBL-34-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-34-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Process
+  data
+  with
+  known
+  normal
+  and
+  abnormal
+  periods,
+  from
+  a
+  simulator,
+  from
+  tests,
+  or
+  from
+  annotated
+  history</span> </p></td>
+</tr><tr id="TBL-34-5-"><td class="td01" id="TBL-34-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-34-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Limits,
+  deadbands
+  and
+  delay-timers
+  with
+  their
+  false
+  alarm
+  rate,
+  missed
+  alarm
+  rate
+  and
+  detection
+  delay;
+  the
+  set
+  of
+  variables
+  worth
+  alarming</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-5-1"><span class="titlemark">5.1   </span> <a id="x7-320005.1"></a>False alarms, missed alarms and delay</h3>
+<!-- l. 14 --><p class="noindent">Process variables are noisy, and their values in normal and abnormal operation overlap.
+Let <!-- l. 14 --><math display="inline"><mi>q</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> and
+<!-- l. 14 --><math display="inline"><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> be the densities of a
+variable <!-- l. 14 --><math display="inline"><mi>x</mi></math> in normal and in
+abnormal operation and <!-- l. 14 --><math display="inline"><mrow><mi>x</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">tp</mtext></mstyle></mrow></math>
+the trip point of a high alarm. The false alarm rate and the missed alarm rate are
+</p><table class="equation"><tr><td>
+<!-- l. 15 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-32001r1"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">FAR</mtext></mstyle><mo>=</mo><msubsup><mrow><mo>∫</mo><!-- nolimits --><!-- nolimits --></mrow><mrow><mi>x</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">tp</mtext></mstyle></mrow><mrow><mo>∞</mo></mrow></msubsup><mi>q</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>dx</mi><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">MAR</mtext></mstyle><mo>=</mo><msubsup><mrow><mo>∫</mo><!-- nolimits --><!-- nolimits --></mrow><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mi>x</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">tp</mtext></mstyle>
+</mrow></msubsup><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>dx</mi><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 17 --><p class="noindent">and moving the limit trades one for the other [<a id="x7-32002"></a><a id="page.119"></a><a href="#X0-xu_2012_far">33</a>]. The receiver operating
+characteristic draws the whole trade-off.
+</p><!-- l. 20 --><p class="indent">   A numerical example fixes the ideas. Let the variable
+be normally distributed with unit variance, with mean
+<!-- l. 20 --><math display="inline"><mn>0</mn></math> in normal operation
+and mean <!-- l. 20 --><math display="inline"><mn>2</mn></math>
+during the fault, and let the limit be halfway, at
+<!-- l. 20 --><math display="inline"><mn>1</mn></math>. Then
+<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">FAR</mtext></mstyle><mo>=</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">MAR</mtext></mstyle><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>0.159</mn></mrow></math>: one
+sample in six raises a false alarm, and one faulty sample in six is missed. Moving the
+limit to <!-- l. 20 --><math display="inline"><mn>1.5</mn></math>
+gives <!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">FAR</mtext></mstyle><mo>=</mo><mn>0.067</mn></mrow></math> and
+<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MAR</mtext></mstyle><mo>=</mo><mn>0.309</mn></mrow></math>; moving
+it to <!-- l. 20 --><math display="inline"><mn>0.5</mn></math>
+gives the mirror image. No position of the limit makes both rates small, because
+the two distributions overlap; the limit only chooses which error to prefer. The
+choice belongs to the rationalisation: where a missed alarm has severe
+                                                                     
+
+                                                                     
+consequences the limit moves towards the normal region and the false
+alarms are accepted, and where the consequence is minor the limit moves
+away.
+</p><!-- l. 22 --><p class="indent">   The example of the package takes the reactor temperature of the benchmark
+plant in normal operation and while the coolant valve is stuck (fault
+3).
+</p>
+<!-- l. 24 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x7-32003r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.X[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-32004r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x[res.labels == 0].to_numpy()</span> 
+</span><span class="label"><a id="x7-32005r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">abnormal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x[res.labels == 3].to_numpy()</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">reactor coolant valve stuck closed</span> 
+</span><span class="label"><a id="x7-32006r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.design.roc_table(normal, abnormal, high=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-32007r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.design.optimal_limit(normal, abnormal, weight=0.5)</span> 
+</span><span class="label"><a id="x7-32008r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">current</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.mad.limits()[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-32009r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">current</span></span><span style="color:#008662"> <span class="ec-lmtt-9">HI limit"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">current</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">FAR/MAR"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">far_mar</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">abnormal, current), 3))</span> 
+</span><span class="label"><a id="x7-32010r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">balanced</span></span><span style="color:#008662"> <span class="ec-lmtt-9">limit  "</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">FAR/MAR"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ak</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">far_mar</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">abnormal, best), 3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">04_design/plot_01_far_mar</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_01_far_mar.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 24 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_01_far_mar.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 26 --></p><p class="indent">   The configured limit, placed outside everything seen on a fault-free reference
+day, gives a false alarm rate of 0.5 percent of the normal samples and misses 8
+percent of the abnormal ones; the limit that balances the two rates is half a
+degree lower and halves the missed alarms at the price of three times more false
+alarms (fig. <a href="#far-mar-and-the-roc-curve-of-an-alarm">5.1</a>). Which point is right depends on the consequence of a missed
+alarm, not on statistics.
+</p>
+<figure class="figure">
+<!-- l. 28 --><p class="noindent" id="far-mar-and-the-roc-curve-of-an-alarm"><img alt="Figure 5.1" class="exfig" src="figures/04_design/plot_01_far_mar_1.png"/> <a id="x7-32013r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1. </span></span><span class="content"><span class="ec-lmr-10">False and missed alarm rate of the reactor temperature alarm as a
+function of the limit (left; dashed: the configured limit) and the ROC curve (right).</span></span></figcaption><!-- tex4ht:label?: x7-32013r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_01_far_mar.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_design/plot_01_far_mar.html" target="_blank" rel="noopener">Example <code>plot_01_far_mar.py</code> in the gallery</a></p></figure>
+<!-- l. 30 --><p class="indent">   Deadbands and delay-timers change the trade-off. Adnan, Izadi and Chen
+modelled an alarm with these elements as a Markov chain whose states count the
+consecutive samples beyond (or within) the limit [<a id="x7-32014"></a><a id="page.123"></a><a href="#X0-adnan_2011_delays">34</a>]. With independent samples, the
+probability <!-- l. 30 --><math display="inline"><mi>p</mi></math>
+that a sample exceeds the limit and the probability
+<!-- l. 30 --><math display="inline"><mi>r</mi></math> that
+it lies inside the deadband-shifted limit define the transitions; the stationary
+distribution in normal operation gives the false alarm rate, in abnormal operation
+the missed alarm rate, and the expected hitting time of the alarm states from the
+no-alarm state gives the expected detection delay (EDD). For an on-delay of
+<!-- l. 30 --><math display="inline"><mi>n</mi></math>
+samples and no deadband, for example, the alarm needs
+<!-- l. 30 --><math display="inline"><mi>n</mi></math>
+consecutive exceedances and </p><table class="equation"><tr><td>
+<!-- l. 31 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-32015r2"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">EDD</mtext></mstyle><mo>=</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mi>p</mi></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>samples</mtext></mstyle><mo>.</mo></mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
+<!-- l. 33 --><p class="noindent">In the numerical example, the probability of an exceedance is
+<!-- l. 34 --><math display="inline"><mn>0.159</mn></math> in normal
+and <!-- l. 34 --><math display="inline"><mn>0.841</mn></math>
+in abnormal operation. A two-sample on-delay raises the alarm only
+after two consecutive exceedances, so the false alarm rate falls to
+<!-- l. 34 --><math display="inline"><mrow><mn>0.15</mn><msup><mrow><mn>9</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0.025</mn></mrow></math>, a sixfold
+improvement. The price has two parts. During the fault the alarm is now active only
+while the last two samples both exceeded the limit, so the missed alarm rate rises to
+<!-- l. 34 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mn>0.84</mn><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0.293</mn></mrow></math>; and the expected
+detection delay grows from <!-- l. 34 --><math display="inline"><mn>1</mn><mo>∕</mo><mn>0.841</mn><mo>=</mo><mn>1.2</mn></math>
+to <!-- l. 34 --><math display="inline"><mrow><mn>1</mn><mo>∕</mo><mn>0.841</mn><mo>+</mo><mn>1</mn><mo>∕</mo><mn>0.84</mn><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2.6</mn></mrow></math>
+samples. An off-delay of two samples does the opposite: it holds the
+alarm through single returns, which lowers the missed alarm rate to
+                                                                     
+
+                                                                     
+<!-- l. 34 --><math display="inline"><mn>0.025</mn></math> and raises the
+false alarm rate to <!-- l. 34 --><math display="inline"><mn>0.293</mn></math>.
+On-delays buy fewer false alarms with delay and missed alarms; off-delays buy
+fewer missed alarms, and less chatter, with false alarm time. Good designs
+combine a short on-delay with a longer off-delay.
+</p><!-- l. 36 --><p class="indent">   The function <span class="ec-lmtt-10x-x-109">markov_performance </span>solves the chain for any combination;
+<span class="ec-lmtt-10x-x-109">evaluate_alarm </span>estimates the probabilities from recorded data, and
+<span class="ec-lmtt-10x-x-109">design_alarm </span>searches a grid of limits, deadbands and delays for the lowest
+weighted cost.
+</p>
+<div class="box apibox">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtk-10x-x-109">design_alarm(normal, abnormal, limits=None, deadbands=(0,),
+on_delays=(1,), off_delays=(1,), weights=(1, 1, 0), max_far=None,
+max_edd=None)</span>
+</p><!-- l. 39 --><p class="indent"> <span class="ec-lmtt-10x-x-109">normal</span>, <span class="ec-lmtt-10x-x-109">abnormal</span>: samples of the variable in the two conditions. <span class="ec-lmtt-10x-x-109">limits</span>,
+<span class="ec-lmtt-10x-x-109">deadbands</span>, <span class="ec-lmtt-10x-x-109">on_delays</span>, <span class="ec-lmtt-10x-x-109">off_delays</span>: the grid to search, delays in samples.
+<span class="ec-lmtt-10x-x-109">weights</span>: the weights of the false alarm rate, the missed alarm rate and the
+expected detection delay in the cost; they encode the consequences and are the
+only subjective input. <span class="ec-lmtt-10x-x-109">max_far</span>, <span class="ec-lmtt-10x-x-109">max_edd</span>: hard constraints, for example the
+detection delay that the process safety time allows. The result is a table of all
+settings sorted by cost, to be read as a list of candidates and not as a single
+optimum.
+</p>
+</div>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x7-32016r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.design.design_alarm(normal, abnormal, limits=[best], deadbands=(0.0, 0.5, 1.0),</span> 
+</span><span class="label"><a id="x7-32017r83"></a></span><span style="color:#000000">                              <span class="ec-lmtt-9">on_delays=(1, 2, 3, 5), off_delays=(1, 3), weights=(1, 1, 0.01))</span> 
+</span><span class="label"><a id="x7-32018r84"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">04_design/plot_01_far_mar</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_01_far_mar.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_01_far_mar.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 44 --></p><p class="indent">   At the balanced limit, a two-sample on-delay with a three-sample
+off-delay reduces the false alarm rate from 1.6 percent to less than 0.1
+percent and the missed alarm rate to practically zero, for an expected
+delay of about two samples — ten seconds. Figure <a href="#false-alarm-rate-against-detection-delay">5.2</a> shows the price
+of longer delays: every additional sample of on-delay lowers the false
+alarm rate by one to two orders of magnitude and adds a little more
+than one sample of expected delay, while the missed alarm rate grows. A
+                                                                     
+
+                                                                     
+wide deadband alone does the opposite of what is wanted at this limit:
+with a deadband of one degree, an alarm raised by noise stays active
+for long, and the false alarm rate of the undelayed alarm jumps to 44
+percent.
+</p><!-- l. 46 --><p class="indent">   Filtering the signal before it is compared with the limit is the third classical
+remedy [<a id="x7-32021"></a><a id="page.125"></a><a href="#X0-izadi_2009_introduction">27</a>]: a moving average narrows both distributions, so both error rates
+fall, again at the price of delay. <span class="ec-lmtt-10x-x-109">filter_signal </span>offers moving-average,
+exponentially weighted and median filters.
+</p>
+<!-- l. 48 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x7-32022r133"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1, 6, 12):</span>                                   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">moving average over n samples</span> 
+</span><span class="label"><a id="x7-32023r134"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">far, mar = ak.design.far_mar(ak.design.filter_signal(normal,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n),</span> 
+</span><span class="label"><a id="x7-32024r135"></a></span><span style="color:#000000">                                 <span class="ec-lmtt-9">ak.design.filter_signal(abnormal,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n), 160.5)</span> 
+</span><span class="label"><a id="x7-32025r136"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">moving</span></span><span style="color:#008662"> <span class="ec-lmtt-9">average of {n:2d} samples: FAR {far:.4f}  MAR {mar:.4f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">04_design/plot_01_far_mar</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_01_far_mar.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 48 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_01_far_mar.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 50 --></p><p class="indent">   A moving average over twelve samples, one minute, lowers the false alarm
+rate at the balanced limit from 1.6 to 0.9 percent and the missed alarm rate from
+4.0 to 0.8 percent. The filter and the delay-timer answer the same problem; the
+filter is the better choice against measurement noise, the delay-timer against
+short real excursions.
+</p>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent" id="false-alarm-rate-against-detection-delay"><img alt="Figure 5.2" class="exfig" src="figures/04_design/plot_01_far_mar_2.png"/> <a id="x7-32028r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2. </span></span><span class="content"><span class="ec-lmr-10">False alarm rate against expected detection delay for on-delays of</span>
+<!-- l. 52 --><math display="inline"><mi>n</mi><mo>=</mo><mn>1</mn></math><span class="ec-lmr-10">–</span><!-- l. 52 --><math display="inline"><mn>5</mn></math>
+<span class="ec-lmr-10">samples and three deadbands, from the Markov analysis of the reactor temperature
+alarm.</span> </span></figcaption><!-- tex4ht:label?: x7-32028r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-5-2"><span class="titlemark">5.2   </span> <a id="x7-330005.2"></a>Limits that identify faults</h3>
+<!-- l. 56 --><p class="noindent">The design above judges each alarm alone. An operator, however, reads alarms
+together: the co-occurrence of a few alarms is the fingerprint of a malfunction.
+Dörgő, Palazoglu and Abonyi turned this observation into a design method
+[<a id="x7-33001"></a><a id="page.128"></a><a href="#X0-dorgo_2021_trees">35</a>]: if the alarms should identify faults, the limits should be placed where they
+separate the faults from normal operation and from each other. That is a
+classification problem, and a decision tree solves it in a way an operator can
+read.
+</p><!-- l. 58 --><p class="indent">   A binary decision tree splits the data by tests
+<!-- l. 58 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>≤</mo><mi>κ</mi></mrow></math>,
+choosing at every node the variable and the threshold that most increase the purity
+of the classes (Gini index or entropy). Every test is an alarm limit: the variable
+<!-- l. 58 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub></math> is
+alarmed, and the side of the split that holds fewer normal samples is the
+alarm side. Variables that the tree does not use need no alarm for fault
+identification, and the tree itself is the rule that turns the alarms into
+a diagnosis. The variables to alarm and their limits are chosen in one
+step.
+</p><!-- l. 60 --><p class="indent">   A split is chosen by its impurity. For a node with class shares
+<!-- l. 60 --><math display="inline"><msub><mrow><mi>π</mi></mrow><mrow><mi>c</mi></mrow></msub></math>, the Gini
+index is <!-- l. 60 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>c</mi></mrow></msub><msubsup><mrow><mi>π</mi></mrow><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>:
+zero when the node contains one class, large when the classes are mixed. Take ten
+samples, five normal and five of a fault, and a temperature that exceeds
+<!-- l. 60 --><math display="inline"><mn>160</mn></math> in four
+of the faulty samples and in none of the normal ones. Before the split the Gini index
+is <!-- l. 60 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>.</mo><msup><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0</mn><mo>.</mo><msup><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0.5</mn></mrow></math>. The
+test at <!-- l. 60 --><math display="inline"><mn>160</mn></math>
+sends four faulty samples to one side, with index
+<!-- l. 60 --><math display="inline"><mn>0</mn></math>,
+and five normal and one faulty sample to the other, with index
+<!-- l. 60 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>5</mn><mo>∕</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>∕</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0.28</mn></mrow></math>; the weighted
+average is <!-- l. 60 --><math display="inline"><mn>0.17</mn></math>.
+The tree compares this gain with that of every other variable and threshold,
+takes the best one, and repeats the search in each of the two parts. The limit at
+                                                                     
+
+                                                                     
+<!-- l. 60 --><math display="inline"><mn>160</mn></math> was
+not set by a percentile of normal data but chosen because it is where the fault
+becomes distinguishable (algorithm <a href="#x7-33002r1">5.1</a>).
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web3x.svg"/><a id="x7-33002r1"></a><a id="x7-33003r2"></a><a id="x7-33004r1"></a><a id="x7-33005r2"></a><a id="x7-33006r3"></a><a id="x7-33007r4"></a><a id="x7-33008r5"></a><a id="x7-33009r6"></a><a id="x7-33010r7"></a><a id="x7-33011r8"></a>
+<!-- l. 74 --></p><p class="indent">   The input of the tree matters. Training on every sample of the process data
+gives a large, unstable tree, because during a fault some variables are already
+abnormal and others not yet. The thesis therefore trains on the extrema: every
+fault occurrence becomes one sample with the maxima and minima of all
+variables over a horizon after the onset, and normal operation contributes
+windows of the same length. Online, the extrema over a sliding window of the
+same length feed the tree.
+</p>
+<div class="box apibox">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtk-10x-x-109">AlarmLimitTree(max_depth=5, min_samples_leaf=1, max_leaf_nodes=None,
+criterion="gini", class_weight=None, normal_label=0)</span>
+</p><!-- l. 77 --><p class="indent"> <span class="ec-lmtt-10x-x-109">max_depth</span>: the longest rule, and the most alarms an operator must
+combine to name a fault; five or six is the limit of what can be read.
+<span class="ec-lmtt-10x-x-109">min_samples_leaf</span>: the fewest fault occurrences a rule may rest on; raise it
+when faults are rare. <span class="ec-lmtt-10x-x-109">class_weight="balanced" </span>when normal samples
+outnumber the faults. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">alarm_limits_ </span>lists the limits with the
+number of training samples behind each, <span class="ec-lmtt-10x-x-109">n_alarms_ </span>their number, <span class="ec-lmtt-10x-x-109">tree_</span>
+the underlying scikit-learn tree; <span class="ec-lmtt-10x-x-109">identify(X, window) </span>runs the tree
+                                                                     
+
+                                                                     
+online.
+</p>
+</div>
+<!-- l. 80 --><p class="indent">   The horizon <!-- l. 80 --><math display="inline"><mi>h</mi></math>
+is the main design choice. A short horizon gives limits that respond to the first
+symptoms and identify fast faults early; slow faults are then invisible. A long
+horizon sees every fault but places the limits at the extremes reached late in the
+fault, when the operator has less time left.
+</p>
+<!-- l. 82 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x7-33012r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = extrema_dataset(res.X, res.labels.to_numpy(), horizon=120, normal_window=120,</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">10 min after onset</span> 
+</span><span class="label"><a id="x7-33013r56"></a></span><span style="color:#000000">                      <span class="ec-lmtt-9">normal_samples=600)</span> 
+</span><span class="label"><a id="x7-33014r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.AlarmLimitTree(max_depth=6, min_samples_leaf=2, random_state=0)</span> 
+</span><span class="label"><a id="x7-33015r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10-</span></span><span style="color:#008662"><span class="ec-lmtt-9">fold</span></span><span style="color:#008662"> <span class="ec-lmtt-9">CV accuracy:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cross_val_score(tree, S, y, cv=10).mean().</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33016r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y)</span> 
+</span><span class="label"><a id="x7-33017r60"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">n_alarms_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarms</span></span><span style="color:#008662"> <span class="ec-lmtt-9">are needed:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33018r61"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarm_limits_</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">variable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">condition</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">limit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">samples</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">04_design/plot_02_decision_tree_limits</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_02_decision_tree_limits.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 82 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_02_decision_tree_limits.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 84 --></p><p class="indent">   On four weeks of the benchmark plant, a tree of depth six classifies
+the extrema of the first ten minutes after each onset with 92 percent
+ten-fold cross-validated accuracy, using seventeen limits on ten variables
+(fig. <a href="#the-alarmdesign-tree">5.3</a>). The two slowly developing faults, the fouling of the reboiler
+and of the cooler, are hardly visible in ten minutes and are classified as
+normal; most of the remaining faults are recognised with few errors. The
+table of limits deserves as much attention as the accuracy. The first split,
+the reactor temperature at 161.0, coincides with the configured high
+limit of 161.03, which confirms that limit from the side of the faults. The
+coolant supply temperature appears four times with thresholds between
+38.9 and 46.1: one variable needs a low, a lower and a high alarm to
+separate three faults. Sixteen of the twenty-six measured variables do not
+appear at all; for the identification of these eleven faults they need no
+alarm.
+</p>
+<figure class="figure">
+<!-- l. 86 --><p class="noindent" id="the-alarmdesign-tree"><img alt="Figure 5.3" class="exfig" src="figures/04_design/plot_02_decision_tree_limits_1.png"/> <a id="x7-33021r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3. </span></span><span class="content"><span class="ec-lmr-10">The upper three levels of the decision tree trained on the extrema of
+the first ten minutes after the faults. Every split is an alarm limit; every path from
+the root is an alarm-based rule that identifies a fault.</span> </span></figcaption><!-- tex4ht:label?: x7-33021r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_02_decision_tree_limits.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_design/plot_02_decision_tree_limits.html" target="_blank" rel="noopener">Example <code>plot_02_decision_tree_limits.py</code> in the gallery</a></p></figure>
+<!-- l. 88 --><p class="indent">   The online test runs the tree on the sliding-window extrema of a fortnight it
+has never seen.
+</p>
+<!-- l. 90 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x7-33022r102"></a></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.datasets.load_plant(days=14, random_state=7)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">an unseen fortnight</span> 
+</span><span class="label"><a id="x7-33023r103"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= tree.identify(test.X, window=120)</span> 
+</span><span class="label"><a id="x7-33024r104"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= test.labels.to_numpy()</span> 
+</span><span class="label"><a id="x7-33025r105"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fault_mask</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= truth != 0</span> 
+</span><span class="label"><a id="x7-33026r106"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">normal operation: no fault in the current window nor in the 30 minutes before it</span> 
+</span><span class="label"><a id="x7-33027r107"></a></span><span style="color:#000000"><span class="ec-lmtt-9">quiet</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= test.labels.ne(0).rolling(480, min_periods=1).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">== 0</span> 
+</span><span class="label"><a id="x7-33028r108"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sample</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">wise</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy during faults:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">accuracy_score</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">fault_mask</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pred[fault_mask]), 3))</span> 
+</span><span class="label"><a id="x7-33029r109"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">false</span></span><span style="color:#008662"> <span class="ec-lmtt-9">identification in normal operation:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">quiet</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!= 0)), 3))</span> 
+</span><span class="label"><a id="x7-33030r110"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">per fault occurrence: the first class the tree names after the onset, and when</span> 
+</span><span class="label"><a id="x7-33031r111"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x7-33032r112"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, f</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test.faults.iterrows():</span> 
+</span><span class="label"><a id="x7-33033r113"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">i0, i1 = test.X.index.get_indexer([f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">nearest</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33034r114"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">hit = np.flatnonzero(pred[i0:i1 + 120] != 0)</span> 
+</span><span class="label"><a id="x7-33035r115"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault_id</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pred[i0 + hit[0]]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0, hit[0] * test.info[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dt</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nan))</span> 
+</span><span class="label"><a id="x7-33036r116"></a></span><span style="color:#000000"><span class="ec-lmtt-9">first</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array(rows, dtype=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33037r117"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">occurrences</span></span><span style="color:#008662"> <span class="ec-lmtt-9">identified correctly:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">first</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0] == first[:, 1])), 3),</span> 
+</span><span class="label"><a id="x7-33038r118"></a></span><span style="color:#000000">      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">median delay:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nanmedian(first[:, 2]),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">04_design/plot_02_decision_tree_limits</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_02_decision_tree_limits.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 90 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_02_decision_tree_limits.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 92 --></p><p class="indent">   In normal operation the tree names a fault in only 0.4 percent of the samples.
+During the faults the sample-wise accuracy is only 37 percent, because every
+fault starts before its symptoms reach the limits; per fault occurrence, the
+first class that the tree names is the right one in 63 percent of the cases,
+after a median of three and a half minutes (fig. <a href="#online-fault-identification-by-the-tree">5.4</a>). The confusions are
+physically sensible: the faults that disturb the reactor temperature are
+mistaken for each other, and the slow fouling faults are found late or not at
+all.
+</p>
+<figure class="figure">
+<!-- l. 94 --><p class="noindent" id="online-fault-identification-by-the-tree"><img alt="Figure 5.4" class="exfig" src="figures/04_design/plot_02_decision_tree_limits_2.png"/> <a id="x7-33041r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.4. </span></span><span class="content"><span class="ec-lmr-10">Online fault identification by the alarm-design tree on an unseen
+fortnight: the true fault of each occurrence against the first class the tree named.</span> </span></figcaption><!-- tex4ht:label?: x7-33041r4  -->
+</figure>
+<h3 class="sectionHead" id="sec-5-3"><span class="titlemark">5.3   </span> <a id="x7-340005.3"></a>Multivariate and state-based alarms</h3>
+<!-- l. 98 --><p class="noindent">Univariate limits handle two situations badly. When variables are
+coupled, the normal operating region is not a box, and a fault may move
+the process out of it without any single variable crossing its limit. A
+multivariate alarm on the principal components of normal data, Hotelling’s
+<!-- l. 98 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+in the model space and the squared prediction error
+<!-- l. 98 --><math display="inline"><mi>Q</mi></math> in
+the residual space, watches the correlation structure as well [<a id="x7-34001"></a><a id="page.136"></a><a href="#X0-kondaveeti_2009_multivariate">36</a>]. Let
+<!-- l. 98 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math> be a scaled sample,
+<!-- l. 98 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></math> the loadings of the first
+<!-- l. 98 --><math display="inline"><mi>k</mi></math> principal components
+of normal data and <!-- l. 98 --><math display="inline"><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></math>
+the diagonal matrix of their variances. The scores are
+<!-- l. 98 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>, and
+</p><table class="equation"><tr><td>
+<!-- l. 99 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-34002r3"></mstyle><!-- endlabel --><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>Q</mi><mo>=</mo><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>.</mo></mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
+<!-- l. 101 --><p class="noindent"><!-- l. 102 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> is the
+distance of the sample from the centre of normal operation, measured
+along the directions in which the plant normally moves; it is large when
+the usual pattern of variation is exaggerated, as in a large load change.
+<!-- l. 102 --><math display="inline"><mi>Q</mi></math> is
+the distance from the model plane; it is large when the pattern itself is
+broken, for example when a temperature rises without the pressure that
+                                                                     
+
+                                                                     
+always accompanied it. Sensor faults and local equipment faults appear in
+<!-- l. 102 --><math display="inline"><mi>Q</mi></math> first.
+Two alarms replace dozens, and the contributions of the variables to the statistic
+tell the operator where to look.
+</p><!-- l. 104 --><p class="indent"> <span class="ec-lmtt-10x-x-109">PCAAlarm </span>fits the model on normal operation, sets the control limits of both
+statistics at a chosen confidence, and returns the annunciations of the two alarms
+with delay-timers if needed.
+</p>
+<div class="box apibox">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtk-10x-x-109">PCAAlarm(n_components=0.9, alpha=0.99)</span>
+</p><!-- l. 107 --><p class="indent"> <span class="ec-lmtt-10x-x-109">n_components</span>: number of components, or the share of
+variance to keep; too few components move normal variation into
+<!-- l. 107 --><math display="inline"><mi>Q</mi></math> and
+raise false alarms, too many hide faults in the model. <span class="ec-lmtt-10x-x-109">alpha</span>: confidence
+level of the control limits; the false alarm rate on normal data is about
+<!-- l. 107 --><math display="inline"><mn>1</mn><mo>−</mo><mi>α</mi></math> per
+statistic if the training data cover all normal operation. After <span class="ec-lmtt-10x-x-109">fit</span>: <span class="ec-lmtt-10x-x-109">k_</span>,
+<span class="ec-lmtt-10x-x-109">t2_limit_</span>, <span class="ec-lmtt-10x-x-109">q_limit_</span>; <span class="ec-lmtt-10x-x-109">statistics(X) </span>returns both statistics, <span class="ec-lmtt-10x-x-109">predict(X) </span>the
+alarm.
+</p>
+</div>
+<!-- l. 110 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x7-34003r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X[(lab == 0) &amp; (X.index &lt;</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-03-10</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-34004r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pca</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.PCAAlarm(n_components=0.9, alpha=0.995).fit(train)</span> 
+</span><span class="label"><a id="x7-34005r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X[X.index &gt;=</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-03-10</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-34006r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alarm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pca.predict(test)</span> 
+</span><span class="label"><a id="x7-34007r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tl</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= lab[test.index].to_numpy()</span> 
+</span><span class="label"><a id="x7-34008r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pca</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">k_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">components</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">FAR"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarm</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">tl</span></span><span style="color:#000000"> <span class="ec-lmtt-9">== 0].mean(), 3),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">detection in faults"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarm</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">tl</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!= 0].mean(), 3))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">04_design/plot_03_multivariate_and_modes</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_03_multivariate_and_modes.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 110 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_03_multivariate_and_modes.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 112 --></p><p class="indent">   On the benchmark plant the two statistics raise an alarm in 65 percent of the
+faulty samples and in 7 percent of the normal ones (fig. <a href="#pcabased-multivariate-alarms">5.5</a>). The false alarms
+come mostly from operating modes that the model has seen rarely, which leads to
+the second situation.
+</p>
+<figure class="figure">
+<!-- l. 114 --><p class="noindent" id="pcabased-multivariate-alarms"><img alt="Figure 5.5" class="exfig" src="figures/04_design/plot_03_multivariate_and_modes_1.png"/> <a id="x7-34011r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.5.                                                                   </span></span><span class="content"><span class="ec-lmr-10">Hotelling’s</span>
+<!-- l. 114 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">and                                                                                                   the</span>
+<!-- l. 114 --><math display="inline"><mi>Q</mi></math>
+<span class="ec-lmr-10">statistic of the benchmark plant over two days, with their control limits (dashed)
+and the faults (shaded).</span> </span></figcaption><!-- tex4ht:label?: x7-34011r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_03_multivariate_and_modes.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_design/plot_03_multivariate_and_modes.html" target="_blank" rel="noopener">Example <code>plot_03_multivariate_and_modes.py</code> in the gallery</a></p></figure>
+<!-- l. 116 --><p class="indent">   When the plant changes its operating point, fixed limits that were set for one
+mode raise alarms that are normal for the new one; when the limits are widened
+to cover all modes, they miss the faults within each mode. State-based alarming
+moves the limits with the mode [<a id="x7-34012"></a><a id="page.140"></a><a href="#X0-wang_2016_statebased">37</a>]. <span class="ec-lmtt-10x-x-109">ModeBasedLimits </span>places the limits at
+quantiles of the normal data of each mode and applies the limits of the current
+mode.
+</p>
+<!-- l. 118 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x7-34013r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FT</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">F</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">MX</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">F</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FT</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-34014r96"></a></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (lab == 0).to_numpy()</span> 
+</span><span class="label"><a id="x7-34015r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mb</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ak.ModeBasedLimits(quantile=0.9995, margin=0.3).fit(X.loc[normal, cols], res.modes[normal])</span> 
+</span><span class="label"><a id="x7-34016r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fixed</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.log.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tags</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-34017r99"></a></span><span style="color:#000000"><span class="ec-lmtt-9">state_based</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mb.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">apply</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.modes)</span> 
+</span><span class="label"><a id="x7-34018r100"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fixed</span></span><span style="color:#008662"> <span class="ec-lmtt-9">limits:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fixed</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms_only</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">annunciations</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662">  <span class="ec-lmtt-9">mode-based:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">state_based</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-34019r101"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fixed</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">value_counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-34020r102"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">state_based</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">value_counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">04_design/plot_03_multivariate_and_modes</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/alarmkit/auto_examples/04_design/plot_03_multivariate_and_modes.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 118 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples/04_design/plot_03_multivariate_and_modes.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 120 --></p><p class="indent">   For the four throughput-sensitive variables of the feed tank and the mixer,
+the fixed limits raised 9,869 annunciations in four weeks, almost all of them at
+mode changes; the mode-based limits raise 21, which belong to the faults of the
+feed valve. This is the configuration that the benchmark plant uses with
+<span class="ec-lmtt-10x-x-109">state_based=True</span>.
+   
+</p>
+<h3 class="sectionHead" id="sec-5-4"><span class="titlemark">5.4   </span> <a id="x7-350005.4"></a>Choosing a design method</h3>
+<!-- l. 124 --><p class="noindent">The methods of this chapter answer different questions and need different data
+(table <a href="#methods-of-alarm-design">5.1</a>). The analysis of a single limit is the tool of rationalisation: one alarm
+is on the table, and the team wants to know what a change of its limit, deadband
+or delay would cost. It needs samples of the variable in normal operation and in
+the abnormal condition the alarm is meant to detect. The decision tree is
+the tool of identification: it looks at all variables and all faults together
+and proposes which variables to alarm. It needs labelled occurrences of
+the faults, which in practice means a dynamic simulator or a well-kept
+incident history. The multivariate alarm needs only normal data and
+detects what nobody anticipated, but it does not say what the problem
+is. Mode-based limits need the operating mode as a signal and are the
+remedy wherever the bad-actor list shows high and low alarms of the same
+                                                                     
+
+                                                                     
+variable.
+</p><!-- l. 126 --><p class="indent">   Whatever the method, its output is a proposal. A limit found by an algorithm
+must still leave the operator the time to respond, must have a defined response,
+and must pass the rationalisation of section <a href="10-supporting-the-operator.html#the-rationalisation-worksheet">10.6</a>.
+</p>
+<div class="table">
+<!-- l. 128 --><p class="indent"> </p><figure class="float" id="x7-35001r1"><span id="methods-of-alarm-design"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.1. </span></span><span class="content"><span class="ec-lmr-10">The design methods of this chapter: the data they need, what they
+return, and when to choose them.</span> </span></figcaption><!-- tex4ht:label?: x7-35001r1  -->
+<table class="tabular" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/><col id="TBL-37-4"/></colgroup><tr id="TBL-37-1-"><td class="td01" id="TBL-37-1-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-37-1-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Needs</span> </p></td><td class="td11" id="TBL-37-1-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Returns</span> </p></td><td class="td10" id="TBL-37-1-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Choose
+  when</span> </p></td>
+</tr><tr id="TBL-37-2-"><td class="td01" id="TBL-37-2-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">roc_table</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">optimal_limit</span> </p></td><td class="td11" id="TBL-37-2-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">normal
+  and
+  abnormal
+  samples
+  of
+  one
+  variable</span> </p></td><td class="td11" id="TBL-37-2-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">FAR
+  and
+  MAR
+  for
+  every
+  limit</span> </p></td><td class="td10" id="TBL-37-2-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">reviewing
+  one
+  existing
+  limit</span> </p></td>
+</tr><tr id="TBL-37-3-"><td class="td01" id="TBL-37-3-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">design_alarm
+</span><span class="ec-lmr-10">(Markov)</span> </p></td><td class="td11" id="TBL-37-3-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">the
+  same</span> </p></td><td class="td11" id="TBL-37-3-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">FAR,
+  MAR
+  and
+  delay
+  for
+  limits,
+  deadbands
+  and
+  timers</span> </p></td><td class="td10" id="TBL-37-3-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">adding
+  a
+  deadband
+  or
+  timer
+  to
+  one
+  alarm</span> </p></td>
+</tr><tr id="TBL-37-4-"><td class="td01" id="TBL-37-4-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">filter_signal</span> </p></td><td class="td11" id="TBL-37-4-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">the
+  same</span> </p></td><td class="td11" id="TBL-37-4-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">a
+  smoothed
+  signal</span> </p></td><td class="td10" id="TBL-37-4-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">the
+  nuisance
+  is
+  measurement
+  noise</span> </p></td>
+</tr><tr id="TBL-37-5-"><td class="td01" id="TBL-37-5-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">AlarmLimitTree</span> </p></td><td class="td11" id="TBL-37-5-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">process
+  data
+  with
+  labelled
+  fault
+  occurrences</span> </p></td><td class="td11" id="TBL-37-5-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">variables
+  to
+  alarm,
+  limits,
+  a
+  readable
+  identification
+  rule</span> </p></td><td class="td10" id="TBL-37-5-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">designing
+  the
+  alarms
+  of
+  a
+  unit
+  for
+  a
+  list
+  of
+  known
+  faults</span> </p></td>
+</tr><tr id="TBL-37-6-"><td class="td01" id="TBL-37-6-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">PCAAlarm</span> </p></td><td class="td11" id="TBL-37-6-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">normal
+  process
+  data</span> </p></td><td class="td11" id="TBL-37-6-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">two
+  alarms
+  on</span>
+<!-- l. 139 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">and</span>
+<!-- l. 139 --><math display="inline"><mi>Q</mi></math> </p></td><td class="td10" id="TBL-37-6-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">coupled
+  variables;
+  faults
+  not
+  known
+  in
+  advance</span> </p></td>
+</tr><tr id="TBL-37-7-"><td class="td01" id="TBL-37-7-1" style="text-align:left;"><!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">ModeBasedLimits</span> </p></td><td class="td11" id="TBL-37-7-2" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">normal
+  data
+  with
+  the
+  operating
+  mode</span> </p></td><td class="td11" id="TBL-37-7-3" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">limits
+  per
+  mode</span> </p></td><td class="td10" id="TBL-37-7-4" style="text-align:left;"> <!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">alarms
+  that
+  follow
+  throughput
+  or
+  grade
+  changes</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<div class="box summarybox">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Designing alarms</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">False alarm rate, missed alarm rate and detection delay are the three
+     objectives of alarm design; the Markov analysis computes them for any
+     limit, deadband and delay-timer.
+     </li>
+<li class="itemize">A decision tree trained on the extrema after the faults chooses the
+     variables to alarm and their limits in one step and turns the alarms
+     into an interpretable fault-identification rule.
+     </li>
+<li class="itemize">Multivariate alarms watch the correlation of the variables; mode-based
+     limits follow the operating point and remove the alarms that a change
+     of mode would raise.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch5.html"></a> </p>
+<nav class='pager'><a class='prev' href='04-nuisance-alarms-chattering-fleeting-and.html'><small>Previous</small>Nuisance alarms: chattering, fleeting and standing</a><a class='next' href='06-finding-related-alarms-and-the.html'><small>Next</small>Finding related alarms and the paths of propagation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-320005.1'>5.1 False alarms, missed alarms and delay</a></li><li><a href='#x7-330005.2'>5.2 Limits that identify faults</a></li><li><a href='#x7-340005.3'>5.3 Multivariate and state-based alarms</a></li><li><a href='#x7-350005.4'>5.4 Choosing a design method</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

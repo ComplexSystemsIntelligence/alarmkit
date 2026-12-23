@@ -1,0 +1,12 @@
+﻿alarmkit.correlation.lagged\_correlation
+========================================
+
+.. currentmodule:: alarmkit.correlation
+
+.. autofunction:: lagged_correlation
+
+.. include:: alarmkit.correlation.lagged_correlation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

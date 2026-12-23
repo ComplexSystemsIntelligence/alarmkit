@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.add\_fault\_events
+====================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: add_fault_events
+
+.. include:: alarmkit.patterns.add_fault_events.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

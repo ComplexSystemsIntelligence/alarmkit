@@ -1,0 +1,12 @@
+﻿alarmkit.patterns.characteristic\_patterns
+==========================================
+
+.. currentmodule:: alarmkit.patterns
+
+.. autofunction:: characteristic_patterns
+
+.. include:: alarmkit.patterns.characteristic_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

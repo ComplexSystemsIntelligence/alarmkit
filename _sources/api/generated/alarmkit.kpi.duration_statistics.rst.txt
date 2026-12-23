@@ -1,0 +1,12 @@
+﻿alarmkit.kpi.duration\_statistics
+=================================
+
+.. currentmodule:: alarmkit.kpi
+
+.. autofunction:: duration_statistics
+
+.. include:: alarmkit.kpi.duration_statistics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

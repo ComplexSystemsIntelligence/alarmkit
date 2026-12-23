@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Computation times &#8212; alarmkit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0aae88da" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sg_execution_times';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/sg_execution_times.html" />
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">alarmkit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Gallery of examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Alarm management in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/alarmkit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Computation times</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="computation-times">
+<span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
+<p><strong>14:24.692</strong> total execution time for 37 files <strong>from all galleries</strong>:</p>
+<div class="docutils container">
+<style scoped>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+</style>
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script type="text/javascript" class="init">
+$(document).ready( function () {
+    $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+} );
+</script><div class="pst-scrollable-table-container"><table class="table table-striped sg-datatable">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Time</p></th>
+<th class="head"><p>Mem (MB)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/08_prediction/plot_04_vam_benchmark.html#sphx-glr-auto-examples-08-prediction-plot-04-vam-benchmark-py"><span class="std std-ref">The recurrent network on its original benchmark</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/08_prediction/plot_04_vam_benchmark.py</span></code>)</p></td>
+<td><p>04:23.946</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/08_prediction/plot_01_next_alarm.html#sphx-glr-auto-examples-08-prediction-plot-01-next-alarm-py"><span class="std std-ref">What comes next? Predicting the next event of a sequence</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/08_prediction/plot_01_next_alarm.py</span></code>)</p></td>
+<td><p>03:28.371</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/09_operator/plot_03_operator_actions.html#sphx-glr-auto-examples-09-operator-plot-03-operator-actions-py"><span class="std std-ref">What do the operators do when an alarm comes?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/09_operator/plot_03_operator_actions.py</span></code>)</p></td>
+<td><p>01:38.014</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/10_operation/plot_03_benchmark.html#sphx-glr-auto-examples-10-operation-plot-03-benchmark-py"><span class="std std-ref">How good is a method, and how sure are we? A benchmark and model cards</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/10_operation/plot_03_benchmark.py</span></code>)</p></td>
+<td><p>01:00.853</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/07_floods/plot_03_flood_classification.html#sphx-glr-auto-examples-07-floods-plot-03-flood-classification-py"><span class="std std-ref">What is this flood? Early and open-set classification</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/07_floods/plot_03_flood_classification.py</span></code>)</p></td>
+<td><p>00:40.577</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/10_operation/plot_01_drift.html#sphx-glr-auto-examples-10-operation-plot-01-drift-py"><span class="std std-ref">Has the alarm system changed? Detecting drift in daily KPIs</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/10_operation/plot_01_drift.py</span></code>)</p></td>
+<td><p>00:28.727</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_01_multitemporal.html#sphx-glr-auto-examples-06-patterns-plot-01-multitemporal-py"><span class="std std-ref">What follows what, and how? Multi-temporal sequences</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_01_multitemporal.py</span></code>)</p></td>
+<td><p>00:21.994</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/08_prediction/plot_03_lstm.html#sphx-glr-auto-examples-08-prediction-plot-03-lstm-py"><span class="std std-ref">A recurrent network that reads alarm sequences</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/08_prediction/plot_03_lstm.py</span></code>)</p></td>
+<td><p>00:21.042</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/02_kpi/plot_03_quality_vs_quantity.html#sphx-glr-auto-examples-02-kpi-plot-03-quality-vs-quantity-py"><span class="std std-ref">Quality versus quantity: a rationalisation that the alarm rate does not see</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/02_kpi/plot_03_quality_vs_quantity.py</span></code>)</p></td>
+<td><p>00:19.695</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/01_data/plot_02_plant_simulator.html#sphx-glr-auto-examples-01-data-plot-02-plant-simulator-py"><span class="std std-ref">The benchmark plant</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/01_data/plot_02_plant_simulator.py</span></code>)</p></td>
+<td><p>00:18.956</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/05_correlation/plot_03_transfer_entropy.html#sphx-glr-auto-examples-05-correlation-plot-03-transfer-entropy-py"><span class="std std-ref">Cause or coincidence? Transfer entropy and Granger causality</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/05_correlation/plot_03_transfer_entropy.py</span></code>)</p></td>
+<td><p>00:14.075</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/04_design/plot_02_decision_tree_limits.html#sphx-glr-auto-examples-04-design-plot-02-decision-tree-limits-py"><span class="std std-ref">Limits that identify faults: alarm design with a decision tree</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/04_design/plot_02_decision_tree_limits.py</span></code>)</p></td>
+<td><p>00:10.197</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/10_operation/plot_02_online_assistant.html#sphx-glr-auto-examples-10-operation-plot-02-online-assistant-py"><span class="std std-ref">All models together: an online assistant and its explanations</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/10_operation/plot_02_online_assistant.py</span></code>)</p></td>
+<td><p>00:07.643</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/08_prediction/plot_02_predictive_alarms.html#sphx-glr-auto-examples-08-prediction-plot-02-predictive-alarms-py"><span class="std std-ref">Can an alarm be announced before it is raised?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/08_prediction/plot_02_predictive_alarms.py</span></code>)</p></td>
+<td><p>00:07.163</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/03_nuisance/plot_02_delays_and_durations.html#sphx-glr-auto-examples-03-nuisance-plot-02-delays-and-durations-py"><span class="std std-ref">Fleeting and standing alarms, and what delay-timers would have done</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/03_nuisance/plot_02_delays_and_durations.py</span></code>)</p></td>
+<td><p>00:06.972</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/09_operator/plot_02_early_isolation.html#sphx-glr-auto-examples-09-operator-plot-02-early-isolation-py"><span class="std std-ref">How early can a fault be named?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/09_operator/plot_02_early_isolation.py</span></code>)</p></td>
+<td><p>00:06.192</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_06_log_partition.html#sphx-glr-auto-examples-06-patterns-plot-06-log-partition-py"><span class="std std-ref">One readable process model per scenario</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_06_log_partition.py</span></code>)</p></td>
+<td><p>00:05.011</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/07_floods/plot_02_flood_clustering.html#sphx-glr-auto-examples-07-floods-plot-02-flood-clustering-py"><span class="std std-ref">Which floods keep coming back? Clustering floods into types</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/07_floods/plot_02_flood_clustering.py</span></code>)</p></td>
+<td><p>00:04.252</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_05_compression.html#sphx-glr-auto-examples-06-patterns-plot-05-compression-py"><span class="std std-ref">Finding recurring patterns by compression</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_05_compression.py</span></code>)</p></td>
+<td><p>00:03.892</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/02_kpi/plot_01_load_metrics.html#sphx-glr-auto-examples-02-kpi-plot-01-load-metrics-py"><span class="std std-ref">Is the operator overloaded? Load metrics and the EEMUA chart</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/02_kpi/plot_01_load_metrics.py</span></code>)</p></td>
+<td><p>00:02.229</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/09_operator/plot_01_embedding.html#sphx-glr-auto-examples-09-operator-plot-01-embedding-py"><span class="std std-ref">What did the recurrent network learn about the alarms?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/09_operator/plot_01_embedding.py</span></code>)</p></td>
+<td><p>00:01.619</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/10_operation/plot_04_pipeline.html#sphx-glr-auto-examples-10-operation-plot-04-pipeline-py"><span class="std std-ref">From the log to a saved model: pipelines, honest validation, hand-over</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/10_operation/plot_04_pipeline.py</span></code>)</p></td>
+<td><p>00:01.552</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_02_fault_characterization.html#sphx-glr-auto-examples-06-patterns-plot-02-fault-characterization-py"><span class="std std-ref">What does each fault do to the alarm system?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_02_fault_characterization.py</span></code>)</p></td>
+<td><p>00:01.494</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/05_correlation/plot_01_similarity_map.html#sphx-glr-auto-examples-05-correlation-plot-01-similarity-map-py"><span class="std std-ref">Which alarms belong together? Similarity maps, clusters and embeddings</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/05_correlation/plot_01_similarity_map.py</span></code>)</p></td>
+<td><p>00:01.441</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/08_prediction/plot_05_event_tree.html#sphx-glr-auto-examples-08-prediction-plot-05-event-tree-py"><span class="std std-ref">From the next event to scenarios: roll-outs and event trees</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/08_prediction/plot_05_event_tree.py</span></code>)</p></td>
+<td><p>00:01.315</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/04_design/plot_03_multivariate_and_modes.html#sphx-glr-auto-examples-04-design-plot-03-multivariate-and-modes-py"><span class="std std-ref">Beyond single limits: multivariate alarms and mode-based limits</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/04_design/plot_03_multivariate_and_modes.py</span></code>)</p></td>
+<td><p>00:01.289</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_04_hierarchical.html#sphx-glr-auto-examples-06-patterns-plot-04-hierarchical-py"><span class="std std-ref">From areas to alarms: mining along the plant hierarchy</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_04_hierarchical.py</span></code>)</p></td>
+<td><p>00:01.191</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/06_patterns/plot_03_suppression_rules.html#sphx-glr-auto-examples-06-patterns-plot-03-suppression-rules-py"><span class="std std-ref">Which alarms can be predicted, and safely suppressed?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/06_patterns/plot_03_suppression_rules.py</span></code>)</p></td>
+<td><p>00:01.117</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/03_nuisance/plot_01_chatter_index.html#sphx-glr-auto-examples-03-nuisance-plot-01-chatter-index-py"><span class="std std-ref">Chattering alarms: the chatter index and run-length based cleaning</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/03_nuisance/plot_01_chatter_index.py</span></code>)</p></td>
+<td><p>00:00.638</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/09_operator/plot_05_display_design.html#sphx-glr-auto-examples-09-operator-plot-05-display-design-py"><span class="std std-ref">Do the displays fit the scenarios?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/09_operator/plot_05_display_design.py</span></code>)</p></td>
+<td><p>00:00.621</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/04_design/plot_01_far_mar.html#sphx-glr-auto-examples-04-design-plot-01-far-mar-py"><span class="std std-ref">Where to put a limit: false alarms, missed alarms and detection delay</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/04_design/plot_01_far_mar.py</span></code>)</p></td>
+<td><p>00:00.535</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/07_floods/plot_01_flood_detection.html#sphx-glr-auto-examples-07-floods-plot-01-flood-detection-py"><span class="std std-ref">When was the operator flooded, and are two floods the same?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/07_floods/plot_01_flood_detection.py</span></code>)</p></td>
+<td><p>00:00.527</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/02_kpi/plot_02_bad_actors.html#sphx-glr-auto-examples-02-kpi-plot-02-bad-actors-py"><span class="std std-ref">Which alarms cause the load? Bad actors, HDAP and priorities</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/02_kpi/plot_02_bad_actors.py</span></code>)</p></td>
+<td><p>00:00.384</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/02_kpi/plot_04_alkylation.html#sphx-glr-auto-examples-02-kpi-plot-04-alkylation-py"><span class="std std-ref">A real plant: load and actionability of the alkylation unit</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/02_kpi/plot_04_alkylation.py</span></code>)</p></td>
+<td><p>00:00.361</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/09_operator/plot_04_rationalization.html#sphx-glr-auto-examples-09-operator-plot-04-rationalization-py"><span class="std std-ref">Where should the rationalisation team start?</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/09_operator/plot_04_rationalization.py</span></code>)</p></td>
+<td><p>00:00.340</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="auto_examples/05_correlation/plot_02_propagation.html#sphx-glr-auto-examples-05-correlation-plot-02-propagation-py"><span class="std std-ref">Where do disturbances travel? The propagation network of production units</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/05_correlation/plot_02_propagation.py</span></code>)</p></td>
+<td><p>00:00.311</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="auto_examples/01_data/plot_01_alarm_log.html#sphx-glr-auto-examples-01-data-plot-01-alarm-log-py"><span class="std std-ref">The alarm log</span></a> (<code class="docutils literal notranslate"><span class="pre">_gallery_src/01_data/plot_01_alarm_log.py</span></code>)</p></td>
+<td><p>00:00.157</p></td>
+<td><p>0.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/sg_execution_times.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Gyula Dörgő, László Bántay, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

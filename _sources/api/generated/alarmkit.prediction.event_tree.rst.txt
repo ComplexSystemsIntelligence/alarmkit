@@ -1,0 +1,12 @@
+﻿alarmkit.prediction.event\_tree
+===============================
+
+.. currentmodule:: alarmkit.prediction
+
+.. autofunction:: event_tree
+
+.. include:: alarmkit.prediction.event_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

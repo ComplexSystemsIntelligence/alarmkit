@@ -1,0 +1,12 @@
+﻿alarmkit.causality.follow\_counts
+=================================
+
+.. currentmodule:: alarmkit.causality
+
+.. autofunction:: follow_counts
+
+.. include:: alarmkit.causality.follow_counts.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

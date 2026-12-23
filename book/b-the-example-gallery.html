@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B The example gallery · Data-Driven Alarm Management in Python</title>
+<meta name="description" content="Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…" />
+<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.html" />
+<meta property="og:title" content="B The example gallery · Data-Driven Alarm Management in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/alarmkit/book/cover.png" />
+<meta property="og:description" content="Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.html#chapter","name":"B The example gallery","url":"https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.html","description":"Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/alarmkit/book/#book","name":"Data-Driven Alarm Management in Python","url":"https://complexsystemsintelligence.github.io/alarmkit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/alarmkit/#software"},"author":{"@type":"Person","name":"Gyula Dörgő","givenName":"Gyula","familyName":"Dörgő","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/alarmkit/book/b-the-example-gallery.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data-Driven Alarm Management in Python</b><small>The alarmkit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-alarm-management-as-a-data.html'><span class='num'>1</span>Alarm management as a data problem</a></li><li><a href='02-alarm-data-logs-configuration-hierarchy.html'><span class='num'>2</span>Alarm data: logs, configuration, hierarchy and benchmarks</a></li><li><a href='03-measuring-alarm-system-performance.html'><span class='num'>3</span>Measuring alarm-system performance</a></li><li><a href='04-nuisance-alarms-chattering-fleeting-and.html'><span class='num'>4</span>Nuisance alarms: chattering, fleeting and standing</a></li><li><a href='05-designing-informative-alarms.html'><span class='num'>5</span>Designing informative alarms</a></li><li><a href='06-finding-related-alarms-and-the.html'><span class='num'>6</span>Finding related alarms and the paths of propagation</a></li><li><a href='07-mining-temporal-patterns-and-suppressing.html'><span class='num'>7</span>Mining temporal patterns and suppressing predictable
+alarms</a></li><li><a href='08-detecting-comparing-and-classifying-alarm.html'><span class='num'>8</span>Detecting, comparing and classifying alarm floods</a></li><li><a href='09-predicting-alarms.html'><span class='num'>9</span>Predicting alarms</a></li><li><a href='10-supporting-the-operator.html'><span class='num'>10</span>Supporting the operator</a></li><li><a href='11-bringing-alarm-analytics-into-operation.html'><span class='num'>11</span>Bringing alarm analytics into operation</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="the-example-gallery"><span class="titlemark">Appendix B</span><br/> <a id="x15-105000B"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts load or simulate their own data and produce the gallery of the online
+documentation, the Jupyter notebooks and every computed figure and code
+listing of this book. The tables list them by folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first
+figure of the book that each script produced.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-B-1"><span class="titlemark">B.1   </span> <a id="x15-106000B.1"></a>Alarm data</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_data/</span>. The methods are described in chapter <a href="02-alarm-data-logs-configuration-hierarchy.html#alarm-data-logs-configuration-hierarchy-and-benchmarks">2</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x15-106001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-90"><colgroup id="TBL-90-1g"><col id="TBL-90-1"/><col id="TBL-90-2"/><col id="TBL-90-3"/></colgroup>
+<tr id="TBL-90-1-"><td class="td01" colspan="3" id="TBL-90-1-1" style="text-align:left;"></td></tr><tr id="TBL-90-2-"><td class="td01" id="TBL-90-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-90-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-90-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-90-3-"><td class="td01" colspan="3" id="TBL-90-3-1" style="text-align:left;"></td></tr><tr id="TBL-90-5-"><td class="td01" id="TBL-90-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-90-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-90-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-90-14-"><td class="td01" id="TBL-90-14-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10">plot_01_alarm_log.py</span> </p></td><td class="td11" id="TBL-90-14-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">The
+  alarm
+  log</span> </p></td><td class="td10" id="TBL-90-14-3" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><a href="02-alarm-data-logs-configuration-hierarchy.html#a-small-alarm-log-as-a-timeline"><span class="ec-lmr-10">2.2</span><!-- tex4ht:ref: fig:01_data/plot_01_alarm_log_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-90-15-"><td class="td01" id="TBL-90-15-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10">plot_02_plant_simulator.py</span> </p></td><td class="td11" id="TBL-90-15-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">The
+  benchmark
+  plant</span> </p></td><td class="td10" id="TBL-90-15-3" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><a href="02-alarm-data-logs-configuration-hierarchy.html#a-fault-of-the-benchmark-plant"><span class="ec-lmr-10">2.3</span><!-- tex4ht:ref: fig:01_data/plot_02_plant_simulator_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-90-11-"><td class="td01" colspan="3" id="TBL-90-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-2"><span class="titlemark">B.2   </span> <a id="x15-107000B.2"></a>Measuring alarm-system performance</h3>
+<!-- l. 16 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_kpi/</span>. The methods are described in chapter <a href="03-measuring-alarm-system-performance.html#measuring-alarmsystem-performance">3</a>.
+</p><!-- l. 18 --><p class="indent">
+<a id="x15-107001r2"></a></p> <!-- l. 19 --><div class="longtable"> <table class="longtable" id="TBL-91"><colgroup id="TBL-91-1g"><col id="TBL-91-1"/><col id="TBL-91-2"/><col id="TBL-91-3"/></colgroup>
+<tr id="TBL-91-1-"><td class="td01" colspan="3" id="TBL-91-1-1" style="text-align:left;"></td></tr><tr id="TBL-91-2-"><td class="td01" id="TBL-91-2-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-91-2-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-91-2-3" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-91-3-"><td class="td01" colspan="3" id="TBL-91-3-1" style="text-align:left;"></td></tr><tr id="TBL-91-5-"><td class="td01" id="TBL-91-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-91-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-91-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-91-14-"><td class="td01" id="TBL-91-14-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10">plot_01_load_metrics.py</span> </p></td><td class="td11" id="TBL-91-14-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">Is
+  the
+  operator
+  overloaded?
+  Load
+  metrics
+  and
+  the
+  EEMUA
+  chart</span> </p></td><td class="td10" id="TBL-91-14-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><a href="03-measuring-alarm-system-performance.html#alarm-rate-of-the-two-consoles"><span class="ec-lmr-10">3.1</span><!-- tex4ht:ref: fig:02_kpi/plot_01_load_metrics_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-91-15-"><td class="td01" id="TBL-91-15-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10">plot_02_bad_actors.py</span> </p></td><td class="td11" id="TBL-91-15-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">Which
+  alarms
+  cause
+  the
+  load?
+  Bad
+  actors,
+  HDAP
+  and
+  priorities</span> </p></td><td class="td10" id="TBL-91-15-3" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><a href="03-measuring-alarm-system-performance.html#bad-actors-of-the-benchmark-plant"><span class="ec-lmr-10">3.3</span><!-- tex4ht:ref: fig:02_kpi/plot_02_bad_actors_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-91-16-"><td class="td01" id="TBL-91-16-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10">plot_03_quality_vs_quantity.py</span> </p> </td><td class="td11" id="TBL-91-16-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Quality
+  versus
+  quantity:
+  a
+  rationalisation
+  that
+  the
+  alarm
+  rate
+  does
+  not
+  see</span> </p></td><td class="td10" id="TBL-91-16-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><a href="03-measuring-alarm-system-performance.html#before-and-after-rationalisation"><span class="ec-lmr-10">3.6</span><!-- tex4ht:ref: fig:02_kpi/plot_03_quality_vs_quantity_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-91-17-"><td class="td01" id="TBL-91-17-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10">plot_04_alkylation.py</span> </p></td><td class="td11" id="TBL-91-17-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">A
+  real
+  plant:
+  load
+  and
+  actionability
+  of
+  the
+  alkylation
+  unit</span> </p></td><td class="td10" id="TBL-91-17-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><a href="03-measuring-alarm-system-performance.html#load-and-bad-actors-of-the-alkylation-plant"><span class="ec-lmr-10">3.5</span><!-- tex4ht:ref: fig:02_kpi/plot_04_alkylation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-91-11-"><td class="td01" colspan="3" id="TBL-91-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-3"><span class="titlemark">B.3   </span> <a id="x15-108000B.3"></a>Nuisance alarms</h3>
+<!-- l. 27 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_nuisance/</span>. The methods are described in chapter <a href="04-nuisance-alarms-chattering-fleeting-and.html#nuisance-alarms-chattering-fleeting-and-standing">4</a>.
+</p><!-- l. 29 --><p class="indent">
+<a id="x15-108001r3"></a></p> <!-- l. 30 --><div class="longtable"> <table class="longtable" id="TBL-92"><colgroup id="TBL-92-1g"><col id="TBL-92-1"/><col id="TBL-92-2"/><col id="TBL-92-3"/></colgroup>
+<tr id="TBL-92-1-"><td class="td01" colspan="3" id="TBL-92-1-1" style="text-align:left;"></td></tr><tr id="TBL-92-2-"><td class="td01" id="TBL-92-2-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-92-2-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-92-2-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-92-3-"><td class="td01" colspan="3" id="TBL-92-3-1" style="text-align:left;"></td></tr><tr id="TBL-92-5-"><td class="td01" id="TBL-92-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-92-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-92-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-92-14-"><td class="td01" id="TBL-92-14-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">plot_01_chatter_index.py</span> </p></td><td class="td11" id="TBL-92-14-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Chattering
+  alarms:
+  the
+  chatter
+  index
+  and
+  run-length
+  based
+  cleaning</span> </p></td><td class="td10" id="TBL-92-14-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><a href="04-nuisance-alarms-chattering-fleeting-and.html#runlength-distributions"><span class="ec-lmr-10">4.1</span><!-- tex4ht:ref: fig:03_nuisance/plot_01_chatter_index_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-92-15-"><td class="td01" id="TBL-92-15-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">plot_02_delays_and_durations.py</span> </p> </td><td class="td11" id="TBL-92-15-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Fleeting
+  and
+  standing
+  alarms,
+  and
+  what
+  delay-timers
+  would
+  have
+  done</span> </p></td><td class="td10" id="TBL-92-15-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><a href="04-nuisance-alarms-chattering-fleeting-and.html#what-delaytimers-would-have-removed"><span class="ec-lmr-10">4.3</span><!-- tex4ht:ref: fig:03_nuisance/plot_02_delays_and_durations_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-92-11-"><td class="td01" colspan="3" id="TBL-92-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-4"><span class="titlemark">B.4   </span> <a id="x15-109000B.4"></a>Designing informative alarms</h3>
+<!-- l. 36 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_design/</span>. The methods are described in chapter <a href="05-designing-informative-alarms.html#designing-informative-alarms">5</a>.
+</p><!-- l. 38 --><p class="indent">
+<a id="x15-109001r4"></a></p> <!-- l. 39 --><div class="longtable"> <table class="longtable" id="TBL-93"><colgroup id="TBL-93-1g"><col id="TBL-93-1"/><col id="TBL-93-2"/><col id="TBL-93-3"/></colgroup>
+<tr id="TBL-93-1-"><td class="td01" colspan="3" id="TBL-93-1-1" style="text-align:left;"></td></tr><tr id="TBL-93-2-"><td class="td01" id="TBL-93-2-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-93-2-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-93-2-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-93-3-"><td class="td01" colspan="3" id="TBL-93-3-1" style="text-align:left;"></td></tr><tr id="TBL-93-5-"><td class="td01" id="TBL-93-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-93-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-93-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-93-14-"><td class="td01" id="TBL-93-14-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10">plot_01_far_mar.py</span> </p></td><td class="td11" id="TBL-93-14-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Where
+  to
+  put
+  a
+  limit:
+  false
+  alarms,
+  missed
+  alarms
+  and
+  detection
+  delay</span> </p></td><td class="td10" id="TBL-93-14-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><a href="05-designing-informative-alarms.html#far-mar-and-the-roc-curve-of-an-alarm"><span class="ec-lmr-10">5.1</span><!-- tex4ht:ref: fig:04_design/plot_01_far_mar_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-93-15-"><td class="td01" id="TBL-93-15-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10">plot_02_decision_tree_limits.py</span> </p> </td><td class="td11" id="TBL-93-15-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">Limits
+  that
+  identify
+  faults:
+  alarm
+  design
+  with
+  a
+  decision
+  tree</span> </p></td><td class="td10" id="TBL-93-15-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><a href="05-designing-informative-alarms.html#the-alarmdesign-tree"><span class="ec-lmr-10">5.3</span><!-- tex4ht:ref: fig:04_design/plot_02_decision_tree_limits_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-93-16-"><td class="td01" id="TBL-93-16-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10">plot_03_multivariate_and_modes.py</span> </p> </td><td class="td11" id="TBL-93-16-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Beyond
+  single
+  limits:
+  multivariate
+  alarms
+  and
+  mode-based
+  limits</span> </p></td><td class="td10" id="TBL-93-16-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><a href="05-designing-informative-alarms.html#pcabased-multivariate-alarms"><span class="ec-lmr-10">5.5</span><!-- tex4ht:ref: fig:04_design/plot_03_multivariate_and_modes_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-93-11-"><td class="td01" colspan="3" id="TBL-93-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-5"><span class="titlemark">B.5   </span> <a id="x15-110000B.5"></a>Correlation, causality and propagation</h3>
+<!-- l. 46 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_correlation/</span>. The methods are described in chapter <a href="06-finding-related-alarms-and-the.html#finding-related-alarms-and-the-paths-of-propagation">6</a>.
+</p><!-- l. 48 --><p class="indent">
+<a id="x15-110001r5"></a></p> <!-- l. 49 --><div class="longtable"> <table class="longtable" id="TBL-94"><colgroup id="TBL-94-1g"><col id="TBL-94-1"/><col id="TBL-94-2"/><col id="TBL-94-3"/></colgroup>
+<tr id="TBL-94-1-"><td class="td01" colspan="3" id="TBL-94-1-1" style="text-align:left;"></td></tr><tr id="TBL-94-2-"><td class="td01" id="TBL-94-2-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-94-2-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-94-2-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-94-3-"><td class="td01" colspan="3" id="TBL-94-3-1" style="text-align:left;"></td></tr><tr id="TBL-94-5-"><td class="td01" id="TBL-94-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-94-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-94-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-94-14-"><td class="td01" id="TBL-94-14-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">plot_01_similarity_map.py</span> </p></td><td class="td11" id="TBL-94-14-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Which
+  alarms
+  belong
+  together?
+  Similarity
+  maps,
+  clusters
+  and
+  embeddings</span> </p></td><td class="td10" id="TBL-94-14-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><a href="06-finding-related-alarms-and-the.html#alarm-similarity-colour-map"><span class="ec-lmr-10">6.1</span><!-- tex4ht:ref: fig:05_correlation/plot_01_similarity_map_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-94-15-"><td class="td01" id="TBL-94-15-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">plot_02_propagation.py</span> </p></td><td class="td11" id="TBL-94-15-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Where
+  do
+  disturbances
+  travel?
+  The
+  propagation
+  network
+  of
+  production
+  units</span> </p></td><td class="td10" id="TBL-94-15-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><a href="06-finding-related-alarms-and-the.html#propagation-network-of-production-units"><span class="ec-lmr-10">6.2</span><!-- tex4ht:ref: fig:05_correlation/plot_02_propagation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-94-16-"><td class="td01" id="TBL-94-16-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">plot_03_transfer_entropy.py</span> </p></td><td class="td11" id="TBL-94-16-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Cause
+  or
+  coincidence?
+  Transfer
+  entropy
+  and
+  Granger
+  causality</span> </p></td><td class="td10" id="TBL-94-16-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><a href="06-finding-related-alarms-and-the.html#transfer-entropy-between-alarms"><span class="ec-lmr-10">6.3</span><!-- tex4ht:ref: fig:05_correlation/plot_03_transfer_entropy_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-94-11-"><td class="td01" colspan="3" id="TBL-94-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-6"><span class="titlemark">B.6   </span> <a id="x15-111000B.6"></a>Temporal patterns and suppression</h3>
+<!-- l. 56 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_patterns/</span>. The methods are described in chapter <a href="07-mining-temporal-patterns-and-suppressing.html#mining-temporal-patterns-and-suppressing-predictable-alarms">7</a>.
+</p><!-- l. 58 --><p class="indent">
+<a id="x15-111001r6"></a></p> <!-- l. 59 --><div class="longtable"> <table class="longtable" id="TBL-95"><colgroup id="TBL-95-1g"><col id="TBL-95-1"/><col id="TBL-95-2"/><col id="TBL-95-3"/></colgroup>
+<tr id="TBL-95-1-"><td class="td01" colspan="3" id="TBL-95-1-1" style="text-align:left;"></td></tr><tr id="TBL-95-2-"><td class="td01" id="TBL-95-2-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-95-2-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-95-2-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-95-3-"><td class="td01" colspan="3" id="TBL-95-3-1" style="text-align:left;"></td></tr><tr id="TBL-95-5-"><td class="td01" id="TBL-95-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-95-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-95-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-95-14-"><td class="td01" id="TBL-95-14-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">plot_01_multitemporal.py</span> </p></td><td class="td11" id="TBL-95-14-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">What
+  follows
+  what,
+  and
+  how?
+  Multi-temporal
+  sequences</span> </p></td><td class="td10" id="TBL-95-14-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#the-example-database"><span class="ec-lmr-10">7.2</span><!-- tex4ht:ref: fig:06_patterns/plot_01_multitemporal_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-95-15-"><td class="td01" id="TBL-95-15-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">plot_02_fault_characterization.py</span> </p> </td><td class="td11" id="TBL-95-15-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">What
+  does
+  each
+  fault
+  do
+  to
+  the
+  alarm
+  system?</span> </p></td><td class="td10" id="TBL-95-15-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#complexity-and-similarity-of-faults"><span class="ec-lmr-10">7.4</span><!-- tex4ht:ref: fig:06_patterns/plot_02_fault_characterization_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-95-16-"><td class="td01" id="TBL-95-16-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">plot_03_suppression_rules.py</span> </p></td><td class="td11" id="TBL-95-16-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Which
+  alarms
+  can
+  be
+  predicted,
+  and
+  safely
+  suppressed?</span> </p></td><td class="td10" id="TBL-95-16-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#suppressible-annunciations"><span class="ec-lmr-10">7.5</span><!-- tex4ht:ref: fig:06_patterns/plot_03_suppression_rules_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-95-17-"><td class="td01" id="TBL-95-17-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">plot_04_hierarchical.py</span> </p></td><td class="td11" id="TBL-95-17-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">From
+  areas
+  to
+  alarms:
+  mining
+  along
+  the
+  plant
+  hierarchy</span> </p></td><td class="td10" id="TBL-95-17-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#hierarchical-patterns"><span class="ec-lmr-10">7.7</span><!-- tex4ht:ref: fig:06_patterns/plot_04_hierarchical_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-95-18-"><td class="td01" id="TBL-95-18-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">plot_05_compression.py</span> </p></td><td class="td11" id="TBL-95-18-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Finding
+  recurring
+  patterns
+  by
+  compression</span> </p></td><td class="td10" id="TBL-95-18-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#characteristic-patterns-of-the-alkylation-plant"><span class="ec-lmr-10">7.8</span><!-- tex4ht:ref: fig:06_patterns/plot_05_compression_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-95-19-"><td class="td01" id="TBL-95-19-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">plot_06_log_partition.py</span> </p></td><td class="td11" id="TBL-95-19-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">One
+  readable
+  process
+  model
+  per
+  scenario</span> </p></td><td class="td10" id="TBL-95-19-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><a href="07-mining-temporal-patterns-and-suppressing.html#process-models-of-the-whole-log-and-of-its-sublogs"><span class="ec-lmr-10">7.9</span><!-- tex4ht:ref: fig:06_patterns/plot_06_log_partition_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-95-11-"><td class="td01" colspan="3" id="TBL-95-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-7"><span class="titlemark">B.7   </span> <a id="x15-112000B.7"></a>Alarm floods</h3>
+<!-- l. 69 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_floods/</span>. The methods are described in chapter <a href="08-detecting-comparing-and-classifying-alarm.html#detecting-comparing-and-classifying-alarm-floods">8</a>.
+</p><!-- l. 71 --><p class="indent">
+<a id="x15-112001r7"></a></p> <!-- l. 72 --><div class="longtable"> <table class="longtable" id="TBL-96"><colgroup id="TBL-96-1g"><col id="TBL-96-1"/><col id="TBL-96-2"/><col id="TBL-96-3"/></colgroup>
+<tr id="TBL-96-1-"><td class="td01" colspan="3" id="TBL-96-1-1" style="text-align:left;"></td></tr><tr id="TBL-96-2-"><td class="td01" id="TBL-96-2-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-96-2-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-96-2-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-96-3-"><td class="td01" colspan="3" id="TBL-96-3-1" style="text-align:left;"></td></tr><tr id="TBL-96-5-"><td class="td01" id="TBL-96-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-96-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-96-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-96-14-"><td class="td01" id="TBL-96-14-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">plot_01_flood_detection.py</span> </p></td><td class="td11" id="TBL-96-14-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">When
+  was
+  the
+  operator
+  flooded,
+  and
+  are
+  two
+  floods
+  the
+  same?</span> </p></td><td class="td10" id="TBL-96-14-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><a href="08-detecting-comparing-and-classifying-alarm.html#alarm-floods-in-three-days"><span class="ec-lmr-10">8.1</span><!-- tex4ht:ref: fig:07_floods/plot_01_flood_detection_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-96-15-"><td class="td01" id="TBL-96-15-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">plot_02_flood_clustering.py</span> </p></td><td class="td11" id="TBL-96-15-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Which
+  floods
+  keep
+  coming
+  back?
+  Clustering
+  floods
+  into
+  types</span> </p></td><td class="td10" id="TBL-96-15-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><a href="08-detecting-comparing-and-classifying-alarm.html#clustering-of-floods"><span class="ec-lmr-10">8.3</span><!-- tex4ht:ref: fig:07_floods/plot_02_flood_clustering_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-96-16-"><td class="td01" id="TBL-96-16-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">plot_03_flood_classification.py</span> </p> </td><td class="td11" id="TBL-96-16-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">What
+  is
+  this
+  flood?
+  Early
+  and
+  open-set
+  classification</span> </p></td><td class="td10" id="TBL-96-16-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><a href="08-detecting-comparing-and-classifying-alarm.html#early-classification-of-floods"><span class="ec-lmr-10">8.4</span><!-- tex4ht:ref: fig:07_floods/plot_03_flood_classification_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-96-11-"><td class="td01" colspan="3" id="TBL-96-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-8"><span class="titlemark">B.8   </span> <a id="x15-113000B.8"></a>Predicting alarms</h3>
+<!-- l. 79 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/08_prediction/</span>. The methods are described in chapter <a href="09-predicting-alarms.html#predicting-alarms">9</a>.
+</p><!-- l. 81 --><p class="indent">
+<a id="x15-113001r8"></a></p> <!-- l. 82 --><div class="longtable"> <table class="longtable" id="TBL-97"><colgroup id="TBL-97-1g"><col id="TBL-97-1"/><col id="TBL-97-2"/><col id="TBL-97-3"/></colgroup>
+<tr id="TBL-97-1-"><td class="td01" colspan="3" id="TBL-97-1-1" style="text-align:left;"></td></tr><tr id="TBL-97-2-"><td class="td01" id="TBL-97-2-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-97-2-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-97-2-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-97-3-"><td class="td01" colspan="3" id="TBL-97-3-1" style="text-align:left;"></td></tr><tr id="TBL-97-5-"><td class="td01" id="TBL-97-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-97-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-97-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-97-14-"><td class="td01" id="TBL-97-14-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-10">plot_01_next_alarm.py</span> </p></td><td class="td11" id="TBL-97-14-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">What
+  comes
+  next?
+  Predicting
+  the
+  next
+  event
+  of
+  a
+  sequence</span> </p></td><td class="td10" id="TBL-97-14-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><a href="09-predicting-alarms.html#nextevent-prediction"><span class="ec-lmr-10">9.1</span><!-- tex4ht:ref: fig:08_prediction/plot_01_next_alarm_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-97-15-"><td class="td01" id="TBL-97-15-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-10">plot_02_predictive_alarms.py</span> </p></td><td class="td11" id="TBL-97-15-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Can
+  an
+  alarm
+  be
+  announced
+  before
+  it
+  is
+  raised?</span> </p></td><td class="td10" id="TBL-97-15-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><a href="09-predicting-alarms.html#predicted-alarm-risk"><span class="ec-lmr-10">9.3</span><!-- tex4ht:ref: fig:08_prediction/plot_02_predictive_alarms_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-97-16-"><td class="td01" id="TBL-97-16-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-10">plot_03_lstm.py</span> </p></td><td class="td11" id="TBL-97-16-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A
+  recurrent
+  network
+  that
+  reads
+  alarm
+  sequences</span> </p></td><td class="td10" id="TBL-97-16-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><a href="09-predicting-alarms.html#training-and-evaluation-of-the-lstm"><span class="ec-lmr-10">9.5</span><!-- tex4ht:ref: fig:08_prediction/plot_03_lstm_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-97-17-"><td class="td01" id="TBL-97-17-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10">plot_04_vam_benchmark.py</span> </p></td><td class="td11" id="TBL-97-17-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">The
+  recurrent
+  network
+  on
+  its
+  original
+  benchmark</span> </p></td><td class="td10" id="TBL-97-17-3" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><a href="09-predicting-alarms.html#the-vinylacetate-benchmark"><span class="ec-lmr-10">9.7</span><!-- tex4ht:ref: fig:08_prediction/plot_04_vam_benchmark_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-97-18-"><td class="td01" id="TBL-97-18-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">plot_05_event_tree.py</span> </p></td><td class="td11" id="TBL-97-18-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">From
+  the
+  next
+  event
+  to
+  scenarios:
+  roll-outs
+  and
+  event
+  trees</span> </p></td><td class="td10" id="TBL-97-18-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><a href="09-predicting-alarms.html#event-tree-after-an-alarm"><span class="ec-lmr-10">9.2</span><!-- tex4ht:ref: fig:08_prediction/plot_05_event_tree_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-97-11-"><td class="td01" colspan="3" id="TBL-97-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-9"><span class="titlemark">B.9   </span> <a id="x15-114000B.9"></a>Diagnosis and the operator</h3>
+<!-- l. 91 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/09_operator/</span>. The methods are described in chapter <a href="10-supporting-the-operator.html#supporting-the-operator">10</a>.
+</p><!-- l. 93 --><p class="indent">
+<a id="x15-114001r9"></a></p> <!-- l. 94 --><div class="longtable"> <table class="longtable" id="TBL-98"><colgroup id="TBL-98-1g"><col id="TBL-98-1"/><col id="TBL-98-2"/><col id="TBL-98-3"/></colgroup>
+<tr id="TBL-98-1-"><td class="td01" colspan="3" id="TBL-98-1-1" style="text-align:left;"></td></tr><tr id="TBL-98-2-"><td class="td01" id="TBL-98-2-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-98-2-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-98-2-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-98-3-"><td class="td01" colspan="3" id="TBL-98-3-1" style="text-align:left;"></td></tr><tr id="TBL-98-5-"><td class="td01" id="TBL-98-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-98-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-98-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-98-14-"><td class="td01" id="TBL-98-14-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-10">plot_01_embedding.py</span> </p></td><td class="td11" id="TBL-98-14-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">What
+  did
+  the
+  recurrent
+  network
+  learn
+  about
+  the
+  alarms?</span> </p></td><td class="td10" id="TBL-98-14-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><a href="10-supporting-the-operator.html#embedding-of-alarms-and-activities-of-the-lstm"><span class="ec-lmr-10">10.2</span><!-- tex4ht:ref: fig:09_operator/plot_01_embedding_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-98-15-"><td class="td01" id="TBL-98-15-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-10">plot_02_early_isolation.py</span> </p></td><td class="td11" id="TBL-98-15-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">How
+  early
+  can
+  a
+  fault
+  be
+  named?</span> </p></td><td class="td10" id="TBL-98-15-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><a href="10-supporting-the-operator.html#fault-isolation-from-the-first-alarms"><span class="ec-lmr-10">10.1</span><!-- tex4ht:ref: fig:09_operator/plot_02_early_isolation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-98-16-"><td class="td01" id="TBL-98-16-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-10">plot_03_operator_actions.py</span> </p></td><td class="td11" id="TBL-98-16-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">What
+  do
+  the
+  operators
+  do
+  when
+  an
+  alarm
+  comes?</span> </p></td><td class="td10" id="TBL-98-16-3" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><a href="10-supporting-the-operator.html#alarms-and-the-actions-that-answer-them"><span class="ec-lmr-10">10.4</span><!-- tex4ht:ref: fig:09_operator/plot_03_operator_actions_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-98-17-"><td class="td01" id="TBL-98-17-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-10">plot_04_rationalization.py</span> </p></td><td class="td11" id="TBL-98-17-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Where
+  should
+  the
+  rationalisation
+  team
+  start?</span> </p></td><td class="td10" id="TBL-98-17-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><a href="10-supporting-the-operator.html#review-order-of-the-alarms"><span class="ec-lmr-10">10.6</span><!-- tex4ht:ref: fig:09_operator/plot_04_rationalization_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-98-18-"><td class="td01" id="TBL-98-18-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">plot_05_display_design.py</span> </p></td><td class="td11" id="TBL-98-18-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Do
+  the
+  displays
+  fit
+  the
+  scenarios?</span> </p></td><td class="td10" id="TBL-98-18-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><a href="10-supporting-the-operator.html#transitions-within-and-between-displays"><span class="ec-lmr-10">10.5</span><!-- tex4ht:ref: fig:09_operator/plot_05_display_design_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-98-11-"><td class="td01" colspan="3" id="TBL-98-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-10"><span class="titlemark">B.10   </span> <a id="x15-115000B.10"></a>From analysis to operation</h3>
+<!-- l. 103 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/10_operation/</span>. The methods are described in chapter <a href="11-bringing-alarm-analytics-into-operation.html#bringing-alarm-analytics-into-operation">11</a>.
+</p><!-- l. 105 --><p class="indent">
+<a id="x15-115001r10"></a></p> <!-- l. 106 --><div class="longtable"> <table class="longtable" id="TBL-99"><colgroup id="TBL-99-1g"><col id="TBL-99-1"/><col id="TBL-99-2"/><col id="TBL-99-3"/></colgroup>
+<tr id="TBL-99-1-"><td class="td01" colspan="3" id="TBL-99-1-1" style="text-align:left;"></td></tr><tr id="TBL-99-2-"><td class="td01" id="TBL-99-2-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-99-2-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-99-2-3" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-99-3-"><td class="td01" colspan="3" id="TBL-99-3-1" style="text-align:left;"></td></tr><tr id="TBL-99-5-"><td class="td01" id="TBL-99-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-99-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-99-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-99-14-"><td class="td01" id="TBL-99-14-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">plot_01_drift.py</span> </p></td><td class="td11" id="TBL-99-14-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Has
+  the
+  alarm
+  system
+  changed?
+  Detecting
+  drift
+  in
+  daily
+  KPIs</span> </p></td><td class="td10" id="TBL-99-14-3" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><a href="11-bringing-alarm-analytics-into-operation.html#drift-of-daily-alarm-kpis"><span class="ec-lmr-10">11.1</span><!-- tex4ht:ref: fig:10_operation/plot_01_drift_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-99-15-"><td class="td01" id="TBL-99-15-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-10">plot_02_online_assistant.py</span> </p></td><td class="td11" id="TBL-99-15-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">All
+  models
+  together:
+  an
+  online
+  assistant
+  and
+  its
+  explanations</span> </p></td><td class="td10" id="TBL-99-15-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><a href="11-bringing-alarm-analytics-into-operation.html#the-assistant-during-a-flood"><span class="ec-lmr-10">11.3</span><!-- tex4ht:ref: fig:10_operation/plot_02_online_assistant_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-99-16-"><td class="td01" id="TBL-99-16-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-10">plot_03_benchmark.py</span> </p></td><td class="td11" id="TBL-99-16-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">How
+  good
+  is
+  a
+  method,
+  and
+  how
+  sure
+  are
+  we?
+  A
+  benchmark
+  and
+  model
+  cards</span> </p></td><td class="td10" id="TBL-99-16-3" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><a href="11-bringing-alarm-analytics-into-operation.html#benchmark-results"><span class="ec-lmr-10">11.4</span><!-- tex4ht:ref: fig:10_operation/plot_03_benchmark_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-99-17-"><td class="td01" id="TBL-99-17-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-10">plot_04_pipeline.py</span> </p></td><td class="td11" id="TBL-99-17-2" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">From
+  the
+  log
+  to
+  a
+  saved
+  model:
+  pipelines,
+  honest
+  validation,
+  hand-over</span> </p></td><td class="td10" id="TBL-99-17-3" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><a href="11-bringing-alarm-analytics-into-operation.html#the-kpi-dashboard"><span class="ec-lmr-10">11.2</span><!-- tex4ht:ref: fig:10_operation/plot_04_pipeline_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-99-11-"><td class="td01" colspan="3" id="TBL-99-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 40 -->
+<!-- l. 40 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-106000B.1'>B.1 Alarm data</a></li><li><a href='#x15-107000B.2'>B.2 Measuring alarm-system performance</a></li><li><a href='#x15-108000B.3'>B.3 Nuisance alarms</a></li><li><a href='#x15-109000B.4'>B.4 Designing informative alarms</a></li><li><a href='#x15-110000B.5'>B.5 Correlation, causality and propagation</a></li><li><a href='#x15-111000B.6'>B.6 Temporal patterns and suppression</a></li><li><a href='#x15-112000B.7'>B.7 Alarm floods</a></li><li><a href='#x15-113000B.8'>B.8 Predicting alarms</a></li><li><a href='#x15-114000B.9'>B.9 Diagnosis and the operator</a></li><li><a href='#x15-115000B.10'>B.10 From analysis to operation</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../alarmkit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/alarmkit' target="_blank" rel="noopener">alarmkit</a> (MIT) · <code>pip install alarmkit</code></footer>
+</body>
+</html>

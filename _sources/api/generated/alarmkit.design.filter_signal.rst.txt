@@ -1,0 +1,12 @@
+﻿alarmkit.design.filter\_signal
+==============================
+
+.. currentmodule:: alarmkit.design
+
+.. autofunction:: filter_signal
+
+.. include:: alarmkit.design.filter_signal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

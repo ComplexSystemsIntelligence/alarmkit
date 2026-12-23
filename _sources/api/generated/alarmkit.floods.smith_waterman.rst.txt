@@ -1,0 +1,12 @@
+﻿alarmkit.floods.smith\_waterman
+===============================
+
+.. currentmodule:: alarmkit.floods
+
+.. autofunction:: smith_waterman
+
+.. include:: alarmkit.floods.smith_waterman.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

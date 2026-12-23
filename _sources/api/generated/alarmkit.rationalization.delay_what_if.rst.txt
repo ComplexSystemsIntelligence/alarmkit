@@ -1,0 +1,12 @@
+﻿alarmkit.rationalization.delay\_what\_if
+========================================
+
+.. currentmodule:: alarmkit.rationalization
+
+.. autofunction:: delay_what_if
+
+.. include:: alarmkit.rationalization.delay_what_if.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿alarmkit.viz.plot\_event\_tree
+==============================
+
+.. currentmodule:: alarmkit.viz
+
+.. autofunction:: plot_event_tree
+
+.. include:: alarmkit.viz.plot_event_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
