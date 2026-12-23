@@ -103,7 +103,7 @@ in place and never applies a rule on its own.
 Please cite the toolbox together with the original publications of the methods
 you use (see `CITATION.cff`; every docstring and every chapter of the book lists them):
 
-> G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in Python*, version 1.0.1, 2026. https://doi.org/10.5281/zenodo.25150501
+> G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in Python*, version 1.0.2, 2026. https://doi.org/10.5281/zenodo.25150501
 >
 > G. Dörgő, *Machine learning techniques for alarm management*, PhD thesis, University of Pannonia, Veszprém, 2021.
 

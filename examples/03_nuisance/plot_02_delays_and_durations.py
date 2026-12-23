@@ -63,7 +63,7 @@ best = wi[(wi.on_delay == 10) & (wi.off_delay == 120)].set_index("alarm")["reduc
 print(best.round(2))
 # [/snippet:whatif]
 # %%
-# With a 10 s on-delay and a 120 s off-delay, 92 % of the annunciations of the
+# With a 10 s on-delay and a 120 s off-delay, 97 % of the annunciations of the
 # chattering ``K.I.HI`` would disappear, about 40 % of those of the two feed-
 # flow alarms, a third of the column temperature alarms. The heatmap shows the
 # whole grid.

@@ -221,6 +221,11 @@ def detection_delays(log: AlarmLog, faults: pd.DataFrame, alarms=None, horizon="
 
     ``faults`` needs ``start`` (and optionally ``fault_id``) columns, e.g. the
     ``faults`` table of :class:`~alarmkit.datasets.PlantSimulator`.
+
+    The first alarm in the window counts as the detection even if it has nothing to do with
+    the fault: with frequent nuisance alarms a short delay may be a coincidence. Restrict
+    ``alarms`` to those related to the fault, and compare with the delays from random start
+    times in normal operation.
     """
     a = log.alarms_only() if alarms is None else log.filter(alarms=alarms)
     df = a.to_frame()
