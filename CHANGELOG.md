@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-12-23)
+
+* Fixed: `DelayTimerFilter` with an on-delay and an off-delay together. The off-delay merged the signals before the on-delay was applied, so a train of short pulses raised an alarm that the control system would never raise. The off-delay now holds only an alarm that the on-delay has raised, and the raise times equal those of a second-by-second simulation of the timer logic. `rationalization.delay_what_if` uses the same filter.
+* Results that change: combined settings only. In the book, a 10 s on-delay with a 120 s off-delay removes 97 instead of 92 percent of the annunciations of the chattering alarm. A single timer gives the same result as before.
+* Documented: the `end` of a filtered annunciation is the end of its last signal, without the off-delay; `detection_delays` counts any first alarm in the window, also a coincidental one.
+
 ## 1.0.1 (2026-12-13)
 
 Same content as 1.0; released again so that the Zenodo archive and the DOI are created.

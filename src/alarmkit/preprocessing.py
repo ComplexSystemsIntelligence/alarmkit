@@ -134,6 +134,31 @@ def _merge_close(log: AlarmLog, gap: float) -> AlarmLog:
     return AlarmLog(pd.concat([res, others], ignore_index=True))
 
 
+def _replay(log: AlarmLog, on: float, off: float) -> AlarmLog:
+    """On- and off-delay together: the off-delay can only hold an alarm that the on-delay has raised."""
+    df = log.to_frame()
+    is_alarm = df["kind"].isin(["alarm", "warning"])
+    t_on, t_off = pd.Timedelta(seconds=on), pd.Timedelta(seconds=off)
+    out = []
+    for _, grp in df[is_alarm].sort_values(["alarm", "start"]).groupby("alarm", sort=False):
+        cur = last = None  # the raised alarm and the end of its last signal
+        for r in grp.to_dict("records"):
+            known = pd.notna(r["end"])
+            if cur is not None and r["start"] - last <= t_off:
+                end = r["end"] if known else r["start"]
+                cur["end"] = max(last, end) if known else r["end"]
+                cur["merged"] += 1
+                last = max(last, end)
+            elif not known or r["end"] - r["start"] >= t_on:
+                cur = {**r, "start": r["start"] + t_on, "merged": 1}
+                out.append(cur)
+                last = r["end"] if known else r["start"]
+            else:
+                cur = None
+    res = pd.DataFrame(out) if out else df[is_alarm].iloc[:0].assign(merged=1)
+    return AlarmLog(pd.concat([res, df[~is_alarm]], ignore_index=True))
+
+
 class DurationFilter(_LogTransformer):
     """Drop fleeting and long-standing annunciations (thesis, ch. 5).
 
@@ -175,8 +200,14 @@ class DelayTimerFilter(_LogTransformer):
     An on-delay of :math:`T_\\text{on}` seconds suppresses annunciations
     shorter than :math:`T_\\text{on}` and delays the others; an off-delay of
     :math:`T_\\text{off}` merges an annunciation with the next one of the same
-    alarm when it returns within :math:`T_\\text{off}`. The result estimates
-    the log that the delay-timers would have produced, without process data.
+    alarm when it returns within :math:`T_\\text{off}`. With both timers the
+    off-delay can only hold an alarm that the on-delay has already raised, as
+    in the control system: a train of pulses that are all shorter than
+    :math:`T_\\text{on}` never raises the alarm. The result estimates the log
+    that the delay-timers would have produced, without process data.
+
+    The ``end`` of an annunciation is the end of its last signal; the alarm
+    would stay on the operator's list for :math:`T_\\text{off}` longer.
     """
 
     def __init__(self, on_delay: float = 0.0, off_delay: float = 0.0, alarms=None):
@@ -187,10 +218,15 @@ class DelayTimerFilter(_LogTransformer):
     def transform(self, X: AlarmLog) -> AlarmLog:
         target = X if self.alarms is None else X.filter(alarms=self.alarms)
         rest = None if self.alarms is None else X.filter(exclude_alarms=self.alarms)
-        out = _merge_close(target, self.off_delay) if self.off_delay > 0 else target
-        if self.on_delay > 0:
-            df = out.to_frame()
-            d = out.durations().to_numpy()
+        if self.on_delay > 0 and self.off_delay > 0:
+            out = _replay(target, self.on_delay, self.off_delay)
+        elif self.off_delay > 0:
+            out = _merge_close(target, self.off_delay)
+        elif self.on_delay <= 0:
+            out = target
+        else:
+            df = target.to_frame()
+            d = target.durations().to_numpy()
             alarm = df["kind"].isin(["alarm", "warning"]).to_numpy()
             drop = alarm & ~np.isnan(d) & (d < self.on_delay)
             df.loc[alarm, "start"] = df.loc[alarm, "start"] + pd.Timedelta(seconds=self.on_delay)
