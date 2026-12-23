@@ -6,6 +6,13 @@ version: "1.0.2"
 date-released: 2026-12-23
 license: MIT
 doi: "10.5281/zenodo.25150501"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25567320"
+    description: "Version 1.0.2 (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25150501"
+    description: "All versions (Zenodo concept DOI)"
 repository-code: "https://github.com/ComplexSystemsIntelligence/alarmkit"
 url: "https://complexsystemsintelligence.github.io/alarmkit"
 authors:
